@@ -70,4 +70,4 @@ Hồ sơ archive mới nhất: [hợp nhất nền tảng và màn hình CMS](pl
 - Ticket trong `plan/tasks/` đặt tên theo slug (`login-page`), chưa đánh số `NN-`. Một ticket có thể có `audit.md` cho kết quả rà soát.
 - `testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`.
 - Có `archive/` cho giai đoạn dựng CMS ban đầu; chưa có `business/` vì luật nghiệp vụ thuộc Backend.
-- Chưa có kiểm tra tài liệu tự động như `docs:check` của Storefront.
+- `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.
