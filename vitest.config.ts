@@ -14,7 +14,7 @@ export default defineConfig((env) =>
       test: {
         environment: 'jsdom',
         globals: false,
-        include: ['src/**/*.spec.ts', 'eslint.config.spec.ts'], // + test bảng ranh giới (D41)
+        include: ['src/**/*.spec.ts', 'eslint.config.spec.ts', 'scripts/**/*.spec.ts'], // + test bảng ranh giới (D41)
         setupFiles: ['src/test/Setup.ts'],
         restoreMocks: true,
         env: { VITE_API_BASE_URL: 'http://localhost:8080/api' },

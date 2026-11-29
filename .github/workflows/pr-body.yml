@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             .github/pull_request_template.md
             scripts/check-pr-body.sh
+            scripts/ai-reference/
           sparse-checkout-cone-mode: false
       - name: Check body follows .github/pull_request_template.md
         env:
