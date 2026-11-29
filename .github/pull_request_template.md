@@ -84,4 +84,4 @@
 
 ---
 
-📖 [README](../blob/dev/README.md) · [Quy ước (CONVENTIONS)](../blob/dev/docs/CONVENTIONS.md) · [Kiến trúc FE](../blob/dev/docs/FE_architecture.md)
+📖 [README](https://github.com/LuongCongThanh/fashion-store-cms/blob/dev/README.md) · [Hướng dẫn phát triển](https://github.com/LuongCongThanh/fashion-store-cms/blob/dev/docs/conventions/README.md) · [Kiến trúc CMS](https://github.com/LuongCongThanh/fashion-store-cms/blob/dev/docs/architecture/README.md)

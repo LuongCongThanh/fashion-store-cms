@@ -9,7 +9,7 @@ Cần Node 22 (`nvm use`).
 ```bash
 npm ci
 cp .env.example .env.local   # sửa VITE_API_BASE_URL nếu cần
-npm run dev
+npm run dev                  # http://localhost:3001, cần Backend ở cổng 8080
 ```
 
 | Lệnh                                                    | Việc                                                  |
@@ -24,7 +24,7 @@ npm run dev
 
 ## Tài liệu
 
-- Kiến trúc frontend: [docs/FE_architecture.md](docs/FE_architecture.md)
-- Quy ước code (cây thư mục, đặt tên, lint, test, HTTP, lỗi, i18n, design system): [docs/CONVENTIONS.md](docs/CONVENTIONS.md)
+- Kiến trúc frontend: [docs/architecture/README.md](docs/architecture/README.md)
+- Quy ước code (cây thư mục, đặt tên, lint, test, HTTP, lỗi, i18n, design system): [docs/conventions/README.md](docs/conventions/README.md)
 - Thuật ngữ: [GLOSSARY.md](GLOSSARY.md)
-- Giao diện: [`DESIGN.md`](DESIGN.md) là nguồn chuẩn về visual direction và quy tắc UI (thay cho phần design system trong CONVENTIONS §L) — xem thêm [UI/UX hardening plan](docs/plans/ui-ux-hardening-plan.md)
+- Giao diện: [`DESIGN.md`](DESIGN.md) là nguồn chuẩn về visual direction và quy tắc UI (thay cho phần design system trong CONVENTIONS §L) — xem thêm [UI/UX hardening plan](docs/plan/initiatives/ui-hardening/map.md)
