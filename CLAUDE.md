@@ -8,7 +8,7 @@ Read `DESIGN.md` before changing any UI. It is the design contract; external des
 
 ### Issue tracker
 
-Issues and specs are tracked as local markdown files under `docs/plan/tasks/{todo,done,wontfix}/<feature>/`, Wayfinder maps under `docs/plan/initiatives/`. See `docs/agents/issue-tracker.md`.
+Issues and specs are tracked as local markdown files under `docs/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`, Wayfinder maps under `docs/plan/initiatives/`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 

@@ -6,7 +6,7 @@ Issues and specs for this repo live as markdown files in `docs/plan/tasks/`, gro
 
 ## Conventions
 
-- One feature per directory: `docs/plan/tasks/todo/<feature-slug>/` while open
+- One feature per directory: `docs/plan/tasks/todo/<NN>-<feature-slug>/` while open (`NN` is the next number after the highest one in `todo/`, `done/` and `wontfix/`; numbers are never reused)
 - The spec is `<feature-dir>/spec.md`
 - Implementation issues are one file per ticket at `<feature-dir>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (e.g. `needs-triage`, `ready-for-agent`, `wontfix`)
@@ -16,7 +16,7 @@ Issues and specs for this repo live as markdown files in `docs/plan/tasks/`, gro
 
 ## When a skill says "publish to the issue tracker"
 
-Create a new file under `docs/plan/tasks/todo/<feature-slug>/` (creating the directory if needed) and add the feature to `docs/plan/README.md`.
+Create a new file under `docs/plan/tasks/todo/<NN>-<feature-slug>/` (creating the directory if needed) and add the feature to `docs/plan/README.md`.
 
 ## When a skill says "fetch the relevant ticket"
 

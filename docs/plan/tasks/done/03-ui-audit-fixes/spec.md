@@ -2,7 +2,7 @@
 
 Status: done
 
-Nguồn: audit `/impeccable` ngày 2026-11-10 (điểm 13/20), báo cáo đầy đủ ở `audit.md`. Spec này chỉ gồm các lỗi **chưa** có ticket. Dashboard theo archetype đã nằm ở `ui-ux-hardening/issues/12`, rollout archetype List ở `ui-ux-hardening/issues/08`; không làm lại ở đây.
+Nguồn: audit `/impeccable` ngày 2026-11-10 (điểm 13/20), báo cáo đầy đủ ở `audit.md`. Spec này chỉ gồm các lỗi **chưa** có ticket. Dashboard theo archetype đã nằm ở `01-ui-ux-hardening/issues/12`, rollout archetype List ở `01-ui-ux-hardening/issues/08`; không làm lại ở đây.
 
 ## Problem Statement
 
@@ -98,8 +98,8 @@ Sửa trong 3 lát nhỏ, mỗi lát một PR vào `dev`:
 
 ## Out of Scope
 
-- Dựng lại dashboard theo archetype (KPI hero, hàng đợi "Cần xử lý", chart): `ui-ux-hardening/issues/12`.
-- Thêm `DataTableToolbar`, nút chọn cột, thanh thao tác hàng loạt và tab bộ lọc đã lưu cho các list còn lại: `ui-ux-hardening/issues/08`.
+- Dựng lại dashboard theo archetype (KPI hero, hàng đợi "Cần xử lý", chart): `01-ui-ux-hardening/issues/12`.
+- Thêm `DataTableToolbar`, nút chọn cột, thanh thao tác hàng loạt và tab bộ lọc đã lưu cho các list còn lại: `01-ui-ux-hardening/issues/08`.
 - Tạo `PRODUCT.md` (`/impeccable init`).
 - Đổi token brand hoặc font.
 - Sắp xếp ảnh bằng kéo-thả.
