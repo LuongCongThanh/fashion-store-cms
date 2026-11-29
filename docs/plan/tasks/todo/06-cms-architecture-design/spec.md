@@ -27,6 +27,8 @@ Source cũ/new có thể coexist tạm với allowlist/rule giới hạn; mỗi 
 
 ## Gate chung cho slice
 
+C11 của plan tái cấu trúc API không áp dụng cho migration: slice chỉ thêm test mà gate yêu cầu, spec gãy vì tên/đường dẫn thì sửa tối thiểu (xác nhận 30/11/2026, xem issue 01).
+
 Mỗi issue 07–14 phải đạt đủ bốn mục dưới; issue 03–06 áp dụng mục 2–3 cho phần đã chuyển.
 
 1. **Coverage API.** Mọi dòng có cột Slice trùng số issue trong checklist đạt `typed`, hoặc `blocked-no-contract`/`external`/`removed` có evidence. Evidence phủ method/path/path params/query/body/success response; cast hoặc annotation DTO đơn thuần không đủ.

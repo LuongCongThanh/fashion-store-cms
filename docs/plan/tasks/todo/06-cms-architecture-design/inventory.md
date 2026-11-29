@@ -6,7 +6,7 @@ Tổng số file dưới `src`: **295**, gồm **43** file `.spec.ts`. Bao gồm
 
 ## Baseline (issue 01, 30/11/2026)
 
-Chạy tại `39bef9b` trên nhánh `docs/inventory-baseline`, không đổi source. Node **v24.22.2** (PATH mặc định; `.nvmrc` ghi 22, CI dùng `.nvmrc`), npm script của repo.
+Chạy tại `39bef9b` trên nhánh `docs/inventory-baseline`, không đổi source, bằng npm script của repo. Mốc chính chạy bằng **Node v22.23.5** (`mise exec node@22`, khớp `.nvmrc` và CI). Lần chạy đầu bằng Node v24.22.2 (PATH mặc định) cho cùng kết quả, trừ ghi chú E2E.
 
 | Lệnh                     | Kết quả  | Ghi chú                                                                                                                                                       |
 | ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,9 +17,9 @@ Chạy tại `39bef9b` trên nhánh `docs/inventory-baseline`, không đổi sou
 | `npm run knip`           | đạt      | Không có export/file/dependency thừa; 2 configuration hint (`lint-staged` trong `ignoreDependencies`, `.css` không theo import)                               |
 | `npm run format:check`   | đạt      |                                                                                                                                                               |
 | `npm run docs:check`     | đạt      |                                                                                                                                                               |
-| `npx playwright test`    | **flaky** | Lần chạy đầu: 5 đạt, 1 lỗi `UiAudit.spec.ts:47` "Product images and Variant table fit 1280px in light" (ảnh `Linen 0` không hiện kịp). Chạy lại `UiAudit.spec.ts --repeat-each=3`: 12/12 đạt. Lỗi có sẵn, không do thay đổi. E2E dùng `e2e/MockApi.ts`, không cần Backend |
+| `npx playwright test`    | đạt, có 1 test **flaky chưa rõ nguyên nhân** | Node 22, `--retries=0`: 3 lần liên tiếp, mỗi lần 6/6 đạt. Node 24: lần đầu 5/6, lỗi `UiAudit.spec.ts:47` "Product images and Variant table fit 1280px in light" (ảnh `Linen 0` chưa kịp hiện); chạy lại `UiAudit.spec.ts --repeat-each=3` đạt 12/12. Job `e2e` trên CI của PR #90 đạt. Chưa xác định lỗi do timing hay do Node 24; slice nào gặp lại thì điều tra, không mặc định bỏ qua. E2E dùng `e2e/MockApi.ts`, không cần Backend |
 
-Kết quả trên chỉ là mốc so sánh cho các slice sau; không suy ra CI remote xanh.
+Kết quả trên chỉ là mốc so sánh cho các slice sau. Job CI chỉ được nêu cho PR #90, không suy ra CI của nhánh khác.
 
 ## Theo nghiệp vụ
 
@@ -41,7 +41,7 @@ Kết quả trên chỉ là mốc so sánh cho các slice sau; không suy ra CI 
 
 ## Public symbols thực tế (issue 01, 30/11/2026)
 
-Cách lấy: quét mọi câu lệnh `import`/`export … from`, `import()` động và `vi.mock()` trong `src/` và `e2e/` có specifier `@features/<x>/…` từ file **ngoài** feature `<x>`. Import tương đối `../` không cần quét vì lint đã cấm và `grep` không thấy cái nào; `./` chỉ dùng trong cùng thư mục. `knip` không báo export thừa, nên mọi export còn lại đều có consumer. Đây là đầu vào cho public entry ở issue 02.
+Cách lấy: dùng TypeScript compiler API (`ts.resolveModuleName` theo `tsconfig.app.json`, duyệt AST của `.ts` và `<script>` trong `.vue`) để resolve mọi `import`, `export … from`, `import()` và `vi.mock()` trong `src/` và `e2e/`, rồi giữ các import trỏ vào file của feature khác. Resolver bắt được cả import tương đối, nên không phụ thuộc vào alias. Không có `export *` nào. Kết quả trùng khít với lần quét regex theo alias `@features/<x>/…` trước đó. `knip` không báo export thừa, nên mọi export còn lại đều có consumer. Đây là đầu vào cho public entry ở issue 02.
 
 | Module     | Symbol (file hiện tại)                           | Consumer ngoài module                                                                                                                                                                                                                                                                        |
 | ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -263,13 +263,16 @@ Mapping từng file theo [cây đã duyệt](../../../initiatives/structure-migr
 4. **`Permission.ts` tách đôi:** `Permission` (contract) vào `integrations/backend`; `PendingPermission`, `RequiredPermission` (chính sách chặn màn hình chưa có API) vào `modules/auth`.
 5. **Còn lại chỉ đổi tên và chuyển vùng, không tách file.** Tách file do slice quyết định khi làm. Riêng `*.api.ts` tách theo ADR 0003: endpoint và mapper vào `integrations/backend`, query/mutation Vue Query vào module.
 
-Quy tắc tên (ADR 0001): `.vue` giữ PascalCase; `Use*.ts` → `use*.ts`; module TS và file có hậu tố vai trò hạ chữ đầu (`Format.ts` → `format.ts`, `ProductList.schema.ts` → `productList.schema.ts`); test giữ tên source rồi thêm `.spec.ts` (spec của component Vue giữ PascalCase). Endpoint gom theo tài nguyên Backend (`staff`, `productOptions`…); tên file endpoint/query cụ thể và hình thức public entry chốt ở slice/issue 02. Cột Slice là issue chịu trách nhiệm di chuyển file; `—` là file không đổi vị trí.
+Quy tắc tên (ADR 0001): `.vue` giữ PascalCase; `Use*.ts` → `use*.ts`; module TS và file có hậu tố vai trò hạ chữ đầu (`Format.ts` → `format.ts`, `ProductList.schema.ts` → `productList.schema.ts`); test giữ tên source rồi thêm `.spec.ts` (spec của component Vue giữ PascalCase). Endpoint gom theo tài nguyên Backend (`staff`, `productOptions`…); tên file endpoint/query cụ thể và hình thức public entry chốt ở slice/issue 02. Cột Slice là **issue sở hữu file**: issue đó đổi tên, chuyển hoặc tách file, và sửa import của nó. "giữ nguyên" nghĩa là đường dẫn không đổi, nhưng slice vẫn có thể phải sửa import bên trong; `—` là file không issue nào cần động tới. Có 254 file đổi đường dẫn hoặc tách, 41 file giữ nguyên đường dẫn.
 
-Ghi chú cho slice: `ProductEditor.api.ts` và `SalePrices.api.ts` đang import `Product.schema`/`SalePrice.types` của module, nên khi tách endpoint sang integration (vốn không được import module) slice 07 phải đổi hướng dependency đó.
+Ghi chú cho slice:
+
+- Endpoint gom theo tài nguyên Backend, không theo file source. Endpoint gán/bỏ quyền trong `InternalAccounts.api.ts` thuộc `roles.api.ts`. Widget `products` của dashboard dùng lại endpoint danh sách sản phẩm của slice 07, để mỗi operation chỉ có một định nghĩa typed.
+- `ProductEditor.api.ts` và `SalePrices.api.ts` đang import `Product.schema`/`SalePrice.types` của module, nên khi tách endpoint sang integration (vốn không được import module) slice 07 phải đổi hướng dependency đó.
 
 | Source | Đích | Slice |
 | --- | --- | --- |
-| `src/App.vue` | `src/App.vue` | — |
+| `src/App.vue` | giữ nguyên | — |
 | `src/app/Runtime.spec.ts` | `src/app/runtime.spec.ts` | 05 |
 | `src/app/Runtime.ts` | `src/app/runtime.ts` | 05 |
 | `src/app/config/Env.config.spec.ts` | `src/app/config/env.config.spec.ts` | 05 |
@@ -283,15 +286,15 @@ Ghi chú cho slice: `ProductEditor.api.ts` và `SalePrices.api.ts` đang import 
 | `src/app/router/Router.ts` | `src/app/router/router.ts` | 05 |
 | `src/app/router/Routes.ts` | `src/app/router/routes.ts` | 05 |
 | `src/app/views/CmsRouting.spec.ts` | `src/app/views/cmsRouting.spec.ts` | 05 |
-| `src/app/views/ForbiddenView.vue` | `src/app/views/ForbiddenView.vue` | 05 |
+| `src/app/views/ForbiddenView.vue` | giữ nguyên | 05 |
 | `src/app/views/Layout.spec.ts` | `src/app/views/layout.spec.ts` | 05 |
-| `src/app/views/NotFoundView.vue` | `src/app/views/NotFoundView.vue` | 05 |
-| `src/assets/images/Logo.svg` | `src/assets/images/Logo.svg` | — |
+| `src/app/views/NotFoundView.vue` | giữ nguyên | 05 |
+| `src/assets/images/Logo.svg` | giữ nguyên | — |
 | `src/assets/styles/main.css` | `src/styles/main.css` | 04 |
-| `src/env.d.ts` | `src/env.d.ts` | — |
+| `src/env.d.ts` | giữ nguyên | — |
 | `src/features/accounts/InternalAccounts.routes.ts` | `src/modules/accounts/internalAccounts.routes.ts` | 09 |
 | `src/features/accounts/api/InternalAccount.mapper.ts` | `src/integrations/backend/mappers/internalAccount.mapper.ts` | 09 |
-| `src/features/accounts/api/InternalAccounts.api.ts` | Endpoint → integrations/backend/endpoints/staff.api.ts; query/mutation → src/modules/accounts/queries/ | 09 |
+| `src/features/accounts/api/InternalAccounts.api.ts` | Endpoint `/admin/staff…` → integrations/backend/endpoints/staff.api.ts; endpoint gán/bỏ quyền `PUT`/`DELETE /admin/internal-accounts/{accountId}/roles/{roleId}` (roles controller) → integrations/backend/endpoints/roles.api.ts; query/mutation → src/modules/accounts/queries/ | 09 |
 | `src/features/accounts/components/InternalAccountForm.vue` | `src/modules/accounts/components/InternalAccountForm.vue` | 09 |
 | `src/features/accounts/components/InternalAccountRoles.vue` | `src/modules/accounts/components/InternalAccountRoles.vue` | 09 |
 | `src/features/accounts/components/InternalAccountTable.vue` | `src/modules/accounts/components/InternalAccountTable.vue` | 09 |
@@ -308,7 +311,7 @@ Ghi chú cho slice: `ProductEditor.api.ts` và `SalePrices.api.ts` đang import 
 | `src/features/auth/SafeRedirect.ts` | `src/modules/auth/safeRedirect.ts` | 05 |
 | `src/features/auth/UseAuth.spec.ts` | `src/modules/auth/composables/useAuth.spec.ts` | 05 |
 | `src/features/auth/UseAuth.ts` | `src/modules/auth/composables/useAuth.ts` | 05 |
-| `src/features/auth/api/Auth.api.ts` | Endpoint → integrations/backend/endpoints/auth.api.ts; `useAuthApi`, `useAuthMutations` → modules/auth/queries/ | 05 (typed ở 06) |
+| `src/features/auth/api/Auth.api.ts` | Endpoint (`createAuthApi`, `AuthApi`) → integrations/backend/endpoints/auth.api.ts; `useAuthApi` (chỉ nối endpoint với HTTP client) → src/modules/auth/composables/; `useAuthMutations` → src/modules/auth/queries/ | 05 (typed ở 06) |
 | `src/features/auth/api/Auth.mapper.spec.ts` | `src/integrations/backend/mappers/auth.mapper.spec.ts` | 05 |
 | `src/features/auth/api/Auth.mapper.ts` | `src/integrations/backend/mappers/auth.mapper.ts` | 05 |
 | `src/features/auth/components/LoginForm.vue` | `src/modules/auth/components/LoginForm.vue` | 05 |
@@ -365,7 +368,7 @@ Ghi chú cho slice: `ProductEditor.api.ts` và `SalePrices.api.ts` đang import 
 | `src/features/customers/views/CustomerListView.spec.ts` | `src/modules/customers/CustomerListView.spec.ts` | 13 |
 | `src/features/customers/views/CustomerListView.vue` | `src/modules/customers/CustomerListView.vue` | 13 |
 | `src/features/dashboard/Dashboard.routes.ts` | `src/modules/dashboard/dashboard.routes.ts` | 14 |
-| `src/features/dashboard/api/Dashboard.api.ts` | Endpoint → integrations/backend/endpoints/dashboard.api.ts; query/mutation → src/modules/dashboard/queries/ | 14 |
+| `src/features/dashboard/api/Dashboard.api.ts` | Endpoint `GET /dashboard/{key}` → integrations/backend/endpoints/dashboard.api.ts; widget `products` dùng lại endpoint danh sách sản phẩm ở integrations/backend/endpoints/products.api.ts (slice 07), không tạo bản sao; query → src/modules/dashboard/queries/ | 14 |
 | `src/features/dashboard/components/DashboardList.vue` | `src/modules/dashboard/components/DashboardList.vue` | 14 |
 | `src/features/dashboard/components/OrderChart.vue` | `src/modules/dashboard/components/OrderChart.vue` | 14 |
 | `src/features/dashboard/components/RevenueChart.vue` | `src/modules/dashboard/components/RevenueChart.vue` | 14 |
@@ -484,49 +487,49 @@ Ghi chú cho slice: `ProductEditor.api.ts` và `SalePrices.api.ts` đang import 
 | `src/features/vouchers/views/VoucherCreateView.vue` | `src/modules/vouchers/VoucherCreateView.vue` | 10 |
 | `src/features/vouchers/views/VoucherEditView.vue` | `src/modules/vouchers/VoucherEditView.vue` | 10 |
 | `src/features/vouchers/views/VoucherListView.vue` | `src/modules/vouchers/VoucherListView.vue` | 10 |
-| `src/layouts/AuthLayout.vue` | `src/layouts/AuthLayout.vue` | 05 |
-| `src/layouts/DashboardLayout.vue` | `src/layouts/DashboardLayout.vue` | 05 |
+| `src/layouts/AuthLayout.vue` | giữ nguyên | 05 |
+| `src/layouts/DashboardLayout.vue` | giữ nguyên | 05 |
 | `src/layouts/Navigation.spec.ts` | `src/layouts/navigation.spec.ts` | 05 |
 | `src/layouts/Navigation.ts` | `src/layouts/navigation.ts` | 05 |
-| `src/layouts/components/AppBreadcrumb.vue` | `src/layouts/components/AppBreadcrumb.vue` | 05 |
-| `src/layouts/components/AppHeader.vue` | `src/layouts/components/AppHeader.vue` | 05 |
-| `src/layouts/components/AppShell.vue` | `src/layouts/components/AppShell.vue` | 05 |
-| `src/layouts/components/AppSidebar.vue` | `src/layouts/components/AppSidebar.vue` | 05 |
-| `src/layouts/components/LanguageSwitcher.vue` | `src/layouts/components/LanguageSwitcher.vue` | 05 |
-| `src/layouts/components/SidebarNav.vue` | `src/layouts/components/SidebarNav.vue` | 05 |
-| `src/layouts/components/ThemeSwitcher.vue` | `src/layouts/components/ThemeSwitcher.vue` | 05 |
-| `src/layouts/components/UserMenu.vue` | `src/layouts/components/UserMenu.vue` | 05 |
+| `src/layouts/components/AppBreadcrumb.vue` | giữ nguyên | 05 |
+| `src/layouts/components/AppHeader.vue` | giữ nguyên | 05 |
+| `src/layouts/components/AppShell.vue` | giữ nguyên | 05 |
+| `src/layouts/components/AppSidebar.vue` | giữ nguyên | 05 |
+| `src/layouts/components/LanguageSwitcher.vue` | giữ nguyên | 05 |
+| `src/layouts/components/SidebarNav.vue` | giữ nguyên | 05 |
+| `src/layouts/components/ThemeSwitcher.vue` | giữ nguyên | 05 |
+| `src/layouts/components/UserMenu.vue` | giữ nguyên | 05 |
 | `src/locales/en.json` | `src/i18n/locales/en.json` | 04 |
 | `src/locales/vi.json` | `src/i18n/locales/vi.json` | 04 |
-| `src/main.ts` | `src/main.ts` | 05 |
-| `src/shared/components/confirm/ConfirmDialog.vue` | `src/shared/components/confirm/ConfirmDialog.vue` | 04 |
+| `src/main.ts` | giữ nguyên | 05 |
+| `src/shared/components/confirm/ConfirmDialog.vue` | giữ nguyên | 04 |
 | `src/shared/components/confirm/UseConfirm.spec.ts` | `src/shared/components/confirm/useConfirm.spec.ts` | 04 |
 | `src/shared/components/confirm/UseConfirm.ts` | `src/shared/components/confirm/useConfirm.ts` | 04 |
-| `src/shared/components/feedback/EmptyState.vue` | `src/shared/components/feedback/EmptyState.vue` | 04 |
-| `src/shared/components/feedback/ErrorState.spec.ts` | `src/shared/components/feedback/ErrorState.spec.ts` | 04 |
-| `src/shared/components/feedback/ErrorState.vue` | `src/shared/components/feedback/ErrorState.vue` | 04 |
-| `src/shared/components/feedback/LoadingState.vue` | `src/shared/components/feedback/LoadingState.vue` | 04 |
-| `src/shared/components/feedback/OfflineBanner.spec.ts` | `src/shared/components/feedback/OfflineBanner.spec.ts` | 04 |
-| `src/shared/components/feedback/OfflineBanner.vue` | `src/shared/components/feedback/OfflineBanner.vue` | 04 |
-| `src/shared/components/feedback/StatusBadge.vue` | `src/shared/components/feedback/StatusBadge.vue` | 04 |
-| `src/shared/components/form/FormActions.vue` | `src/shared/components/form/FormActions.vue` | 04 |
-| `src/shared/components/form/FormSection.vue` | `src/shared/components/form/FormSection.vue` | 04 |
-| `src/shared/components/list/ActiveFilterTags.vue` | `src/shared/components/list/ActiveFilterTags.vue` | 04 |
-| `src/shared/components/list/FilterBar.vue` | `src/shared/components/list/FilterBar.vue` | 04 |
-| `src/shared/components/list/FilterDateRange.vue` | `src/shared/components/list/FilterDateRange.vue` | 04 |
-| `src/shared/components/list/FilterSelect.vue` | `src/shared/components/list/FilterSelect.vue` | 04 |
-| `src/shared/components/list/ListSearch.vue` | `src/shared/components/list/ListSearch.vue` | 04 |
-| `src/shared/components/page/PageContainer.vue` | `src/shared/components/page/PageContainer.vue` | 04 |
-| `src/shared/components/page/PageHeader.vue` | `src/shared/components/page/PageHeader.vue` | 04 |
-| `src/shared/components/page/PageTabs.vue` | `src/shared/components/page/PageTabs.vue` | 04 |
-| `src/shared/components/table/DataTable.vue` | `src/shared/components/table/DataTable.vue` | 04 |
-| `src/shared/components/table/DataTablePagination.spec.ts` | `src/shared/components/table/DataTablePagination.spec.ts` | 04 |
-| `src/shared/components/table/DataTablePagination.vue` | `src/shared/components/table/DataTablePagination.vue` | 04 |
-| `src/shared/components/table/DataTableToolbar.vue` | `src/shared/components/table/DataTableToolbar.vue` | 04 |
-| `src/shared/components/table/RowActions.vue` | `src/shared/components/table/RowActions.vue` | 04 |
+| `src/shared/components/feedback/EmptyState.vue` | giữ nguyên | 04 |
+| `src/shared/components/feedback/ErrorState.spec.ts` | giữ nguyên | 04 |
+| `src/shared/components/feedback/ErrorState.vue` | giữ nguyên | 04 |
+| `src/shared/components/feedback/LoadingState.vue` | giữ nguyên | 04 |
+| `src/shared/components/feedback/OfflineBanner.spec.ts` | giữ nguyên | 04 |
+| `src/shared/components/feedback/OfflineBanner.vue` | giữ nguyên | 04 |
+| `src/shared/components/feedback/StatusBadge.vue` | giữ nguyên | 04 |
+| `src/shared/components/form/FormActions.vue` | giữ nguyên | 04 |
+| `src/shared/components/form/FormSection.vue` | giữ nguyên | 04 |
+| `src/shared/components/list/ActiveFilterTags.vue` | giữ nguyên | 04 |
+| `src/shared/components/list/FilterBar.vue` | giữ nguyên | 04 |
+| `src/shared/components/list/FilterDateRange.vue` | giữ nguyên | 04 |
+| `src/shared/components/list/FilterSelect.vue` | giữ nguyên | 04 |
+| `src/shared/components/list/ListSearch.vue` | giữ nguyên | 04 |
+| `src/shared/components/page/PageContainer.vue` | giữ nguyên | 04 |
+| `src/shared/components/page/PageHeader.vue` | giữ nguyên | 04 |
+| `src/shared/components/page/PageTabs.vue` | giữ nguyên | 04 |
+| `src/shared/components/table/DataTable.vue` | giữ nguyên | 04 |
+| `src/shared/components/table/DataTablePagination.spec.ts` | giữ nguyên | 04 |
+| `src/shared/components/table/DataTablePagination.vue` | giữ nguyên | 04 |
+| `src/shared/components/table/DataTableToolbar.vue` | giữ nguyên | 04 |
+| `src/shared/components/table/RowActions.vue` | giữ nguyên | 04 |
 | `src/shared/components/table/SortHeader.ts` | `src/shared/components/table/sortHeader.ts` | 04 |
-| `src/shared/components/table/TableFoundationView.spec.ts` | `src/shared/components/table/tableFoundation.spec.ts` | 04 |
-| `src/shared/components/table/TableLink.vue` | `src/shared/components/table/TableLink.vue` | 04 |
+| `src/shared/components/table/TableFoundationView.spec.ts` | giữ nguyên | 04 |
+| `src/shared/components/table/TableLink.vue` | giữ nguyên | 04 |
 | `src/shared/composables/UseHydrateForm.ts` | `src/shared/composables/useHydrateForm.ts` | 04 |
 | `src/shared/composables/UseListState.spec.ts` | `src/shared/composables/useListState.spec.ts` | 04 |
 | `src/shared/composables/UseListState.ts` | `src/shared/composables/useListState.ts` | 04 |
