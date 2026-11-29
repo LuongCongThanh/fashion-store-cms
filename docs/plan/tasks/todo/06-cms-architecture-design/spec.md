@@ -17,6 +17,8 @@ Tổ chức lại toàn repo Vue/Vite theo nghiệp vụ/workflow và trách nhi
 
 Một issue Markdown cho mỗi slice tại issues/. Issue 01 hoàn thiện mapping/baseline; các issue sau phải kiểm readiness lại trên source mới nhất. Dependency ghi theo số issue, không tự chạy mọi issue vì thiết kế đã duyệt. Chuỗi hiện tại ưu tiên tuần tự để kiểm mẫu. Q15 ghi thứ tự "inventory → naming/boundary → pilot products"; các issue 03–06 nằm trước pilot vì products phụ thuộc trực tiếp vào HTTP/generated (03), shared/i18n/testing (04), runtime/session (05) và cách nối typing (06). Pilot 07 kiểm mẫu cấu trúc module trên nền đó, nên vẫn là slice nghiệp vụ đầu tiên; issue 01 có thể chia nhỏ một slice hoặc cập nhật thứ tự theo dependency thực tế, bảo toàn quyết định thiết kế.
 
+**Phối hợp với plan khác (người dùng xác nhận 30/11/2026):** phần sửa source của [UI/UX hardening](../01-ui-ux-hardening/spec.md) và phần CMS của [category end-to-end](../../../initiatives/category-end-to-end/map.md) tạm dừng cho đến khi pilot 07 merge, rồi viết tiếp trên cấu trúc mới. Mỗi issue một nhánh và một PR vào `dev`; làm tuần tự, dừng review sau mỗi issue.
+
 Source cũ/new có thể coexist tạm với allowlist/rule giới hạn; mỗi slice sửa đủ consumers để build/test. Chốt public symbols cụ thể bằng inventory, không cho phép mọi export. Giữ Generated API ở cùng Contract Version khi move file; generator/CI/imports cập nhật cùng thay đổi.
 
 ## Coverage typed API bắt buộc

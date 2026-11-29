@@ -35,3 +35,22 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 30/11/2026 — refresh và baseline (phần 1)
+
+Nhánh `docs/inventory-baseline` từ `dev` = `origin/dev` = `39bef9b`. Chỉ sửa docs, không đổi source.
+
+- File đổi: `inventory.md` (baseline, public symbols, refresh config, trạng thái còn mở), `api-contract-checklist.md` (xác nhận call site, denominator 67, evidence gating), `spec.md` (phối hợp với plan khác và nhịp delivery).
+- Lệnh đã chạy (Node v24.22.2): `lint`, `typecheck`, `test` (44 file, 243 test), `build`, `knip`, `format:check`, `docs:check` đều đạt. `npx playwright test`: lần đầu 1/6 lỗi ở `UiAudit.spec.ts:47`, chạy lại `--repeat-each=3` đạt 12/12, nên ghi là flaky có sẵn.
+- Còn mở: mapping đích cấp file, chờ người dùng chốt các câu hỏi mapping.
+- Ngoài scope, không động vào: 4 worktree cũ ở scratchpad của phiên trước (`feat/catalog-options-categories`, `feat/catalog-products`, `feat/product-gender`, `feat/sale-prices`, ngày 13–14/11) được git báo `prunable`; nội dung gender và sale prices đã có trên `dev`.
+
+### 30/11/2026 — mapping cấp file (phần 2)
+
+Người dùng chốt 5 quyết định mapping: (1) view của module không chia workflow ở gốc module; (2) tạo Sản phẩm thuộc `product-editor/`; (3) file dùng chung trong products ở gốc module; (4) tách `Permission.ts` thành phần contract (integration) và phần chính sách chặn (auth); (5) còn lại chỉ đổi tên và chuyển vùng, riêng `*.api.ts` tách theo ADR 0003.
+
+- `inventory.md`: thay bảng owner cấp vùng bằng bảng mapping 295 file (source → đích → slice). Phân bổ theo slice: 03: 8, 04: 55, 05: 53, 07: 30, 08: 39, 09: 30, 10: 13, 11: 19, 12: 14, 13: 14, 14: 17, không đổi vị trí: 3.
+- Không chia lại ticket: mỗi slice chuyển một nhóm file kèm consumer và build được độc lập, nhờ cho phép cũ/mới cùng tồn tại (issue 02). Lưu ý cho mọi slice: sửa link docs trỏ tới file đã chuyển, nếu không `docs:check` đỏ.
+- Đã chạy lại `prettier --check` và `docs:check` cho docs: đạt.
+
+Tiêu chí hoàn tất của issue 01 đã đạt; chờ review và PR.
