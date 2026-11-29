@@ -48,7 +48,7 @@ Báo cáo và metrics là dữ liệu lịch sử: giữ kết quả cũ, ghi th
 ## Kiểm tra trước khi bàn giao
 
 1. Đọc lại từ [mục lục docs](../README.md) theo công việc cụ thể.
-2. Kiểm đường dẫn tương đối, heading anchors và code fences, kể cả tài liệu bị chuyển thư mục.
+2. Chạy `npm run docs:check`: kiểm link tương đối và heading anchor trong mọi file Markdown (trừ skill vendored trong `skills-lock.json`). Link sang `be-demo`, Storefront hoặc workspace chỉ được kiểm khi thư mục đó có mặt cạnh repo; CI chỉ checkout CMS nên bỏ qua chúng. Code fence vẫn kiểm bằng mắt.
 3. Kiểm độ dài từng file, policy trùng, câu “sẽ tạo” cho phần đã tồn tại và trạng thái migration.
 4. Sửa liên kết bên trong repo và tracker cùng thay đổi; giữ các entrypoint repo còn sử dụng.
 5. Chạy `git diff --check`; khi cần format Markdown, dùng Prettier với ignore path riêng vì cấu hình repo chỉ format source.
