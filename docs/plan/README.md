@@ -7,7 +7,7 @@
 ```text
 docs/plan/
 ├── README.md
-├── initiatives/<slug>/     # plan tổng và map Wayfinder (map.md + issues/): api-restructure, structure-migration, ui-hardening, cms-docs-cleanup
+├── initiatives/<slug>/     # plan tổng và map Wayfinder (map.md + issues/): api-restructure, structure-migration, ui-hardening, cms-docs-cleanup, category-end-to-end
 └── tasks/
     ├── todo/               # effort còn ít nhất một issue mở
     ├── done/               # mọi issue đã done, resolved hoặc superseded
@@ -22,7 +22,7 @@ docs/plan/
 | [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
 | [tasks/done/](tasks/done)           | 2         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
-| [initiatives/](initiatives)          | 4         | Plan tổng và map Wayfinder; `resolved` không phải merge. |
+| [initiatives/](initiatives)          | 5         | Plan tổng và map Wayfinder; `resolved` không phải merge. |
 
 ## Chưa hoàn tất (`tasks/todo/`)
 
@@ -50,6 +50,7 @@ docs/plan/
 | Map                                                       | Trạng thái                                                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [cms-docs-cleanup](initiatives/cms-docs-cleanup/map.md)    | 01–04 `resolved`; kết quả đã merge ở #83                                    |
+| [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–03 `resolved`; 04–07 mở, 06 chờ 03, 04, 05, 07. Phía Backend đã xong ở be-demo task 24 |
 
 ## Thứ tự tiếp tục
 
