@@ -60,9 +60,9 @@ Nhánh lúc audit: `feat/form-controls` (commit `1b52982`). Đối chiếu với
 - Hạng mục: Bám design system / Thứ bậc thị giác
 - Hiện trạng:
   - 9 widget trong cùng một lưới `md:grid-cols-2 xl:grid-cols-4`, mỗi ô là card y hệt nhau. Chart rộng ngang một con số, nên không có điểm nhìn đầu tiên.
-  - Thiếu câu tóm tắt, hàng đợi "Cần xử lý", KPI hero kèm chart 2 cột, và cặp đơn gần đây / sắp hết hàng (archetype đã duyệt trong `DESIGN.md` và `ui-ux-hardening/mockup-decision.md`).
+  - Thiếu câu tóm tắt, hàng đợi "Cần xử lý", KPI hero kèm chart 2 cột, và cặp đơn gần đây / sắp hết hàng (archetype đã duyệt trong `DESIGN.md` và `01-ui-ux-hardening/mockup-decision.md`).
   - Dòng 78: khi rỗng vẫn render lưới trống dưới `EmptyState`.
-- Ticket: lưới trống ở `issues/01`; bố cục ở `ui-ux-hardening/issues/12`.
+- Ticket: lưới trống ở `issues/01`; bố cục ở `01-ui-ux-hardening/issues/12`.
 
 ### P2 — lượt sau
 
@@ -79,7 +79,7 @@ Nhánh lúc audit: `feat/form-controls` (commit `1b52982`). Đối chiếu với
 **7. Các màn list chưa theo archetype List**
 - Vị trí: 8 view list (Order, Customer, Inventory, Stock Movement, Promotion, User, Role, Category); chỉ `ProductListView` dùng `DataTableToolbar`.
 - Hiện trạng: không có tiêu đề bảng, nút chọn cột, thanh thao tác hàng loạt hay tab bộ lọc đã lưu. Phân trang vẫn hiện khi đang tải hoặc lỗi (ví dụ `OrderListView.vue:47`).
-- Ticket: phân trang ở `issues/01`; toolbar và tab ở `ui-ux-hardening/issues/08`.
+- Ticket: phân trang ở `issues/01`; toolbar và tab ở `01-ui-ux-hardening/issues/08`.
 
 **8. Icon cảnh báo Caps Lock quá nhạt**
 - Vị trí: `src/features/auth/components/LoginForm.vue:100`
@@ -96,7 +96,7 @@ Nhánh lúc audit: `feat/form-controls` (commit `1b52982`). Đối chiếu với
 
 ## Lỗi lặp lại thành hệ thống
 
-- **Màn chưa được làm lại thì lệch contract, màn đã làm lại thì đạt.** Mọi lỗi P1 nằm ở màn chưa qua đợt `ui-ux-hardening` (dashboard, chi tiết Product, gallery). Đây là khoảng trống rollout, không phải lỗi token hay component dùng chung.
+- **Màn chưa được làm lại thì lệch contract, màn đã làm lại thì đạt.** Mọi lỗi P1 nằm ở màn chưa qua đợt `01-ui-ux-hardening` (dashboard, chi tiết Product, gallery). Đây là khoảng trống rollout, không phải lỗi token hay component dùng chung.
 - **Thứ bậc hành động bị dẹt.** Ở gallery và dashboard, mọi phần tử nặng như nhau: nút toàn solid primary, card toàn cùng cỡ, KPI toàn cùng cỡ. Contract có quy định thứ bậc (1 nút chính, KPI hero/phụ, lưới 2+1) nhưng các màn này chưa áp.
 - **Màu trạng thái dùng làm chữ/nền đặc.** 2 chỗ (banner, icon Caps Lock) dùng bước 500 cho chữ hoặc icon, đúng điều `DESIGN.md` đã cảnh báo. Có thể thêm lint rule chặn `text-(success|warning|info|error)` và `variant="solid"` với 3 màu này.
 - **Ảnh không theo quy ước.** Cả 3 nơi hiển thị ảnh lớn đều thiếu `loading="lazy"`, tỉ lệ 3:4 và bo góc. Nên có một component ảnh dùng chung.
@@ -113,7 +113,7 @@ Nhánh lúc audit: `feat/form-controls` (commit `1b52982`). Đối chiếu với
 
 ## Hướng dẫn cho lượt sửa tiếp theo
 
-- **Ticket:** `issues/01` → `issues/02` → `issues/03` (01–03 độc lập; nên làm 03 trước `ui-ux-hardening/issues/12`). Sau đó `ui-ux-hardening/issues/12` (dashboard) và `ui-ux-hardening/issues/08` (list).
+- **Ticket:** `issues/01` → `issues/02` → `issues/03` (01–03 độc lập; nên làm 03 trước `01-ui-ux-hardening/issues/12`). Sau đó `01-ui-ux-hardening/issues/12` (dashboard) và `01-ui-ux-hardening/issues/08` (list).
 - **Lệnh `/impeccable` gợi ý:**
   - `harden` cho OfflineBanner, LoginForm, ImageGallery, ProductDetailView
   - `layout` cho dashboard

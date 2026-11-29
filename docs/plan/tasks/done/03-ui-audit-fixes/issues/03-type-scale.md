@@ -12,7 +12,7 @@ Xem `../spec.md`, lát 3 (story 29–31).
 
 Test: StatCard spec cho hai cỡ; spec hiện có vẫn xanh.
 
-Ghi chú: nên merge trước `ui-ux-hardening/issues/12` để dashboard mới dùng được `size="hero"`.
+Ghi chú: nên merge trước `01-ui-ux-hardening/issues/12` để dashboard mới dùng được `size="hero"`.
 
 ## Comments
 
