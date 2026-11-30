@@ -10,11 +10,11 @@ import OrderStatusBadge from '@features/orders/components/OrderStatusBadge.vue'
 import OrderSummary from '@features/orders/components/OrderSummary.vue'
 import OrderTimeline from '@features/orders/components/OrderTimeline.vue'
 import PaymentStatusBadge from '@features/orders/components/PaymentStatusBadge.vue'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 const route = useRoute()
 const { t } = useT()

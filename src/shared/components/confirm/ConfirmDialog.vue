@@ -2,7 +2,7 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 import UModal from '@nuxt/ui/components/Modal.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 const props = defineProps<{
   title: string

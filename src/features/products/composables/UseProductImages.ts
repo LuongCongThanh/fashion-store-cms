@@ -8,10 +8,10 @@ import {
   useUpdateProductImageMutation,
   useUploadProductImageMutation,
 } from '@features/products/api/ProductImages.api'
+import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/UseConfirm'
 import { useNotify } from '@shared/composables/UseNotify'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { ColorGallery, ProductDetail, ProductImage } from '@features/products/types/Product.types'
 

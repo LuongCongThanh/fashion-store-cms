@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import ColorForm from '@features/colors/components/ColorForm.vue'
 import { useColorEditor } from '@features/colors/composables/UseColorEditor'
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useColorEditor()
 const { t } = useT()
 </script>

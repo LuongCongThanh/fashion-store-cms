@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import UInput from '@nuxt/ui/components/Input.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 defineProps<{ modelValue?: string; size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const { t } = useT()

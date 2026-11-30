@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import ProductInfoForm from '@features/products/components/ProductInfoForm.vue'
 import { useProductCreate } from '@features/products/composables/UseProductCreate'
+import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useProductCreate()
 const { t } = useT()
 </script>

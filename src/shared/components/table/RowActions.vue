@@ -3,7 +3,7 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UDropdownMenu from '@nuxt/ui/components/DropdownMenu.vue'
 import { computed } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 const props = defineProps<{ actions: { id: string; label: string; allowed: boolean }[]; label?: string }>()
 const emit = defineEmits<{ action: [id: string] }>()
 const { t } = useT()

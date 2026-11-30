@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import USelect from '@nuxt/ui/components/Select.vue'
 
-import { useLocale, useT } from '@shared/lib/i18n/I18n'
+import { useLocale, useT } from '@i18n/i18n'
 
-import type { AppLocale } from '@shared/lib/i18n/I18n'
+import type { AppLocale } from '@i18n/i18n'
 const { locale, setLocale } = useLocale()
 const { t } = useT()
 

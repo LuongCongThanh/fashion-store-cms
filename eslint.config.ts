@@ -32,7 +32,7 @@ const featureBoundaryFor = (feature: string): Restriction => ({
   regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
 })
 // ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
-// Cây cũ (`features/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
+// Cây cũ (`features/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
 // cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
 
 /** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
@@ -404,7 +404,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|locales|modules|shared|testing)/'],
+          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|modules|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',

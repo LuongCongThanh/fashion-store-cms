@@ -1,6 +1,6 @@
-import { useLocale } from '@shared/lib/i18n/I18n'
+import { useLocale } from '@i18n/i18n'
 
-import type { AppLocale } from '@shared/lib/i18n/I18n'
+import type { AppLocale } from '@i18n/i18n'
 
 /** Cách hiển thị một giá trị số: tiền (VND) hay số đếm. */
 export type ValueFormat = 'money' | 'number'

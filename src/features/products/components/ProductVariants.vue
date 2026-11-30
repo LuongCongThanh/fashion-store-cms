@@ -6,9 +6,9 @@ import UInputNumber from '@nuxt/ui/components/InputNumber.vue'
 import USelect from '@nuxt/ui/components/Select.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Color } from '@features/colors/types/Color.types'
 import type { VariantInput } from '@features/products/schemas/Product.schema'

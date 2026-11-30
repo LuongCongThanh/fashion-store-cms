@@ -3,8 +3,8 @@ import { computed } from 'vue'
 
 import type { ComputedRef } from 'vue'
 
+import { useLocale } from '@i18n/i18n'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
-import { useLocale } from '@shared/lib/i18n/I18n'
 
 import type { DashboardPayload, DashboardWidget } from '@features/dashboard/types/Dashboard.types'
 import type { components } from '@integrations/backend/generated/api.generated'

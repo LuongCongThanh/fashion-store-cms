@@ -3,10 +3,10 @@ import { computed, h } from 'vue'
 
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
+import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Voucher } from '@features/vouchers/types/Voucher.types'
 

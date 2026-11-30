@@ -5,11 +5,11 @@ import { useOrdersQuery } from '@features/orders/api/Orders.api'
 import OrderFilters from '@features/orders/components/OrderFilters.vue'
 import OrderTable from '@features/orders/components/OrderTable.vue'
 import { orderListSchema } from '@features/orders/schemas/OrderList.schema'
+import { useT } from '@i18n/i18n'
 import ActiveFilterTags from '@shared/components/list/ActiveFilterTags.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/UseListState'
-import { useT } from '@shared/lib/i18n/I18n'
 const { t } = useT()
 const { params, setFilter, setPage, setSort, reset } = useListState(orderListSchema)
 const query = useOrdersQuery(params)

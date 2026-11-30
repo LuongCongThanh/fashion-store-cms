@@ -3,10 +3,10 @@ import { computed, h } from 'vue'
 
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
+import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Role } from '@features/roles/types/Role.types'
 defineProps<{

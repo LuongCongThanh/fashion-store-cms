@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 defineProps<{ pending?: boolean; draft?: boolean }>()
 const emit = defineEmits<{ cancel: []; draft: [] }>()
 const { t } = useT()

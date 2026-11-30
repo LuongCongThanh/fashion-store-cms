@@ -11,11 +11,11 @@ import { useProductEditor } from '@features/products/composables/UseProductEdito
 import { useProductImages } from '@features/products/composables/UseProductImages'
 import { useProductSalePrices } from '@features/products/composables/UseProductSalePrices'
 import { useProductVariants } from '@features/products/composables/UseProductVariants'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 const editor = useProductEditor()
 const variants = useProductVariants(editor.id, editor.query.data)

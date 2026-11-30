@@ -5,15 +5,15 @@ import { useAuth } from '@features/auth/UseAuth'
 import { useDashboardQuery } from '@features/dashboard/api/Dashboard.api'
 import DashboardList from '@features/dashboard/components/DashboardList.vue'
 import StatCard from '@features/dashboard/components/StatCard.vue'
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/UseNotify'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { DashboardWidget } from '@features/dashboard/types/Dashboard.types'
-import type { MessageKey } from '@shared/lib/i18n/I18n'
+import type { MessageKey } from '@i18n/i18n'
 const { t } = useT()
 const { can, ensureUser } = useAuth()
 const notify = useNotify()

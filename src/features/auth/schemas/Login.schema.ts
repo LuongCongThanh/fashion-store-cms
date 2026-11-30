@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import type { MessageKey } from '@shared/lib/i18n/I18n'
+import type { MessageKey } from '@i18n/i18n'
 
 type Translate = (key: MessageKey) => string
 

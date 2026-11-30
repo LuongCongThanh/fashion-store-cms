@@ -10,13 +10,13 @@ import CustomerAddressList from '@features/customers/components/CustomerAddressL
 import CustomerOrderTable from '@features/customers/components/CustomerOrderTable.vue'
 import CustomerProfile from '@features/customers/components/CustomerProfile.vue'
 import { useOrdersQuery } from '@features/orders/UseOrders'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import PageTabs from '@shared/components/page/PageTabs.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/UseListState'
-import { useT } from '@shared/lib/i18n/I18n'
 const route = useRoute()
 const { t } = useT()
 const { can } = useAuth()

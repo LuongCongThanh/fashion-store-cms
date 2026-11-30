@@ -10,7 +10,7 @@ import { computed, reactive, ref } from 'vue'
 import type { FormSubmitEvent } from '@nuxt/ui'
 
 import { loginSchema } from '@features/auth/schemas/Login.schema'
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 import type { LoginInput } from '@features/auth/schemas/Login.schema'
 

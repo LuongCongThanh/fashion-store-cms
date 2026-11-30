@@ -3,8 +3,8 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UDropdownMenu from '@nuxt/ui/components/DropdownMenu.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 /**
  * Hàng tiêu đề của bảng (DESIGN.md mục Bảng): bình thường là tiêu đề + nút chọn cột;

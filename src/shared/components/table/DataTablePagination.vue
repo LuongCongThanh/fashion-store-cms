@@ -2,8 +2,8 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 import USelect from '@nuxt/ui/components/Select.vue'
 
+import { useT } from '@i18n/i18n'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Paginated } from '@shared/types/Pagination.types'
 defineProps<{ meta?: Paginated<unknown>['meta'] }>()

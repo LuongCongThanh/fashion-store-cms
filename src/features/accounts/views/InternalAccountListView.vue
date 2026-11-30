@@ -5,10 +5,10 @@ import { useInternalAccountsQuery } from '@features/accounts/api/InternalAccount
 import InternalAccountTable from '@features/accounts/components/InternalAccountTable.vue'
 import { internalAccountListSchema } from '@features/accounts/schemas/InternalAccount.schema'
 import { useAuth } from '@features/auth/UseAuth'
+import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/UseListState'
-import { useT } from '@shared/lib/i18n/I18n'
 const { t } = useT()
 const { can } = useAuth()
 const { params, setFilter, setPage } = useListState(internalAccountListSchema)

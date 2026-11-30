@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Order } from '@features/orders/types/Order.types'
 defineProps<{ items: Order['items'] }>()

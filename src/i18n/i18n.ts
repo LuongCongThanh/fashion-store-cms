@@ -4,8 +4,8 @@ import { createI18n, useI18n } from 'vue-i18n'
 
 import type { App, InjectionKey, Ref } from 'vue'
 
-import en from '@locales/en.json'
-import vi from '@locales/vi.json'
+import en from '@i18n/locales/en.json'
+import vi from '@i18n/locales/vi.json'
 
 export type MessageSchema = typeof vi
 

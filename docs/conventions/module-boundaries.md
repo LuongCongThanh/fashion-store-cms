@@ -95,7 +95,7 @@ Bảng gồm shared module (`shared/`) và interface công khai của feature / 
 | `shared/components/confirm/UseConfirm.ts`            | `useConfirm()` → `(opts) => Promise<boolean>`                                                                                               | `useOverlay`, `ConfirmDialog.vue`                                             |
 | `app/providers/ErrorHandling.ts`                     | `installErrorHandling(app, deps)`                                                                                                           | errorHandler, unhandledrejection, chunk reload                                |
 | `shared/lib/query/QueryClient.ts`                    | `createAppQueryClient({ onMutationError, retry })`                                                                                          | Nối errorPolicy vào Vue Query (retry, MutationCache)                          |
-| `shared/lib/i18n/I18n.ts`                            | `createAppI18n()`, `useLocale()`, `useT()`                                                                                                  | persist, `<html lang>`, locale Nuxt UI — do instance sở hữu                   |
+| `i18n/i18n.ts`                                       | `createAppI18n()`, `useLocale()`, `useT()`                                                                                                  | persist, `<html lang>`, locale Nuxt UI — do instance sở hữu                   |
 | `shared/composables/UseTheme.ts`                     | `useTheme()` → `{ mode }` (ref ghi được)                                                                                                    | storage key, đồng bộ script chống nháy                                        |
 
 ---

@@ -4,7 +4,7 @@ import type { InjectionKey } from 'vue'
 
 import { isSilent, messageKeyOf } from '@integrations/backend/errors/errorPolicy'
 
-import type { MessageKey } from '@shared/lib/i18n/I18n'
+import type { MessageKey } from '@i18n/i18n'
 
 /** Hiển thị toast; key lỗi lấy từ ErrorPolicy.messageKeyOf (§O.4). */
 export interface Notifier {

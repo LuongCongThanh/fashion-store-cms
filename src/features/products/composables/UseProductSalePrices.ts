@@ -11,11 +11,11 @@ import {
   useUpdateSalePriceMutation,
 } from '@features/products/api/SalePrices.api'
 import { discountPercent, salePriceFormSchema } from '@features/products/schemas/SalePrice.schema'
+import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/UseConfirm'
 import { useNotify } from '@shared/composables/UseNotify'
 import { isoToLocal, localToIso } from '@shared/lib/format/DateTimeLocal'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { SalePriceFormInput } from '@features/products/schemas/SalePrice.schema'
 import type { ProductDetail } from '@features/products/types/Product.types'

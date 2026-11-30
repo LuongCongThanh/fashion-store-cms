@@ -3,10 +3,10 @@ import UIcon from '@nuxt/ui/components/Icon.vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
+import { useT } from '@i18n/i18n'
 import { useNavigation } from '@layouts/Navigation'
-import { useT } from '@shared/lib/i18n/I18n'
 
-import type { MessageKey } from '@shared/lib/i18n/I18n'
+import type { MessageKey } from '@i18n/i18n'
 const route = useRoute()
 const navigation = useNavigation()
 const { t } = useT()

@@ -7,9 +7,9 @@ import USelect from '@nuxt/ui/components/Select.vue'
 import UTextarea from '@nuxt/ui/components/Textarea.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { CategoryInput } from '@features/categories/schemas/Category.schema'
 import type { Category } from '@features/categories/types/Category.types'

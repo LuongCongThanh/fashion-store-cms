@@ -2,7 +2,7 @@
 import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 defineProps<{ from?: string; to?: string }>()
 const emit = defineEmits<{ filter: [key: string, value: string] }>()
 const { t } = useT()

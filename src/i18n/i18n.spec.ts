@@ -5,7 +5,7 @@ import { defineComponent, h } from 'vue'
 
 import { renderWithPlugins } from '@testing/render'
 
-import { useLocale, useT } from './I18n'
+import { useLocale, useT } from './i18n'
 
 /** Hiện text đã dịch + nút đổi sang tiếng Anh — test qua cái người dùng thấy. */
 const LocaleProbe = defineComponent({

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import CategoryForm from '@features/categories/components/CategoryForm.vue'
 import { useCategoryEditor } from '@features/categories/composables/UseCategoryEditor'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useCategoryEditor()
 const { t } = useT()
 </script>

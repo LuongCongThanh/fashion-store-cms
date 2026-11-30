@@ -2,11 +2,11 @@
 import { computed } from 'vue'
 
 import { PRODUCT_STATUSES } from '@features/products/types/Product.types'
+import { useT } from '@i18n/i18n'
 import ActiveFilterTags from '@shared/components/list/ActiveFilterTags.vue'
 import FilterBar from '@shared/components/list/FilterBar.vue'
 import FilterSelect from '@shared/components/list/FilterSelect.vue'
 import ListSearch from '@shared/components/list/ListSearch.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Category } from '@features/categories/types/Category.types'
 import type { ProductListParams } from '@features/products/schemas/ProductList.schema'

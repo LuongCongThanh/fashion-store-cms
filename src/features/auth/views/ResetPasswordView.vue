@@ -12,10 +12,10 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 
 import { resetPasswordSchema } from '@features/auth/schemas/Login.schema'
 import { useAuth } from '@features/auth/UseAuth'
+import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/UseNotify'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { ResetPasswordInput } from '@features/auth/schemas/Login.schema'
 

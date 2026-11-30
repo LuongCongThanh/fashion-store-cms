@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import USkeleton from '@nuxt/ui/components/Skeleton.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 const { t } = useT()
 </script>
 

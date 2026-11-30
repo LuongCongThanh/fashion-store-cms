@@ -10,7 +10,7 @@ import type { Component } from 'vue'
 import type { Router } from 'vue-router'
 
 import { createAppRuntime } from '@app/Runtime'
-import { useLocale } from '@shared/lib/i18n/I18n'
+import { useLocale } from '@i18n/i18n'
 
 import type { CurrentUser } from '@features/auth/types/Auth.types'
 import type { Notifier } from '@shared/composables/UseNotify'

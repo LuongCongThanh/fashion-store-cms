@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
+import { useLocale } from '@i18n/i18n'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
-import { useLocale } from '@shared/lib/i18n/I18n'
 
 import type { Order } from '@features/orders/types/Order.types'
 import type { Paginated } from '@shared/types/Pagination.types'

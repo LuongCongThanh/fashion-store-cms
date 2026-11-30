@@ -8,10 +8,10 @@ import InventoryFilters from '@features/inventory/components/InventoryFilters.vu
 import InventoryTable from '@features/inventory/components/InventoryTable.vue'
 import StockAdjustDialog from '@features/inventory/components/StockAdjustDialog.vue'
 import { inventoryListSchema, stockAdjustSchema } from '@features/inventory/schemas/Inventory.schema'
+import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/UseListState'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { InventoryItem } from '@features/inventory/types/Inventory.types'
 const { t } = useT()
