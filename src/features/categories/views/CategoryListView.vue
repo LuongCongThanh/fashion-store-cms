@@ -3,11 +3,11 @@ import { useAuth } from '@features/auth/UseAuth'
 import { useCategoriesQuery, useMoveCategoryMutation } from '@features/categories/api/Categories.api'
 import CategoryTree from '@features/categories/components/CategoryTree.vue'
 import CategoryTreeToolbar from '@features/categories/components/CategoryTreeToolbar.vue'
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const { t } = useT()
 const { can } = useAuth()
 const query = useCategoriesQuery()

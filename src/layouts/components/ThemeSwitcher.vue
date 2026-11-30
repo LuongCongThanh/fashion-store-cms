@@ -2,8 +2,8 @@
 import USelect from '@nuxt/ui/components/Select.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import { useTheme } from '@shared/composables/UseTheme'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { ThemeMode } from '@shared/composables/UseTheme'
 const { mode } = useTheme()

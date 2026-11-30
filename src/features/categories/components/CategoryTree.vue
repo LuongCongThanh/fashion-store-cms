@@ -2,7 +2,7 @@
 import UBadge from '@nuxt/ui/components/Badge.vue'
 import { computed } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 import type { Category } from '@features/categories/types/Category.types'
 const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean }>()

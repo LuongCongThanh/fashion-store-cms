@@ -2,7 +2,7 @@
 import UAlert from '@nuxt/ui/components/Alert.vue'
 import { useOnline } from '@vueuse/core'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 /** Banner cố định đầu trang khi mất mạng (§R.2). */
 const { t } = useT()

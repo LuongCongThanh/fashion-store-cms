@@ -168,6 +168,14 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/app/router/Guards.ts', '@integrations/backend/session/session', true],
   ['src/app/Runtime.ts', '@integrations/backend/errors/errorPolicy', true],
   ['src/app/providers/ErrorHandling.ts', '@integrations/backend/client/httpClient', true],
+  // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
+  ['src/i18n/i18n.ts', '@app/Runtime', true],
+  ['src/i18n/i18n.ts', '@modules/auth/composables/useAuth', true],
+  ['src/i18n/i18n.ts', '@features/auth/UseAuth', true],
+  ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
+  ['src/i18n/i18n.ts', '@shared/composables/UseNotify', true],
+  ['src/i18n/i18n.ts', '@shared/lib/format/Format', false],
+  ['src/i18n/i18n.spec.ts', '@testing/render', false],
   // shared/ đọc error policy, không gọi HTTP
   ['src/shared/composables/UseNotify.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/errors/errorPolicy', false],

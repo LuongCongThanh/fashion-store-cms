@@ -3,9 +3,9 @@ import UCheckbox from '@nuxt/ui/components/Checkbox.vue'
 import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 
+import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { ColorInput } from '@features/colors/schemas/Color.schema'
 const props = defineProps<{

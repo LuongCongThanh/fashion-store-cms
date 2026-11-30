@@ -6,11 +6,11 @@ import { useMediaQuery } from '@vueuse/core'
 import { computed } from 'vue'
 
 import { useAuth } from '@features/auth/UseAuth'
+import { useLocale, useT } from '@i18n/i18n'
 import { useTheme } from '@shared/composables/UseTheme'
-import { useLocale, useT } from '@shared/lib/i18n/I18n'
 
+import type { AppLocale } from '@i18n/i18n'
 import type { ThemeMode } from '@shared/composables/UseTheme'
-import type { AppLocale } from '@shared/lib/i18n/I18n'
 
 const { t } = useT()
 const { mode } = useTheme()

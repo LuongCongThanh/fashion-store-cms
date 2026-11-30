@@ -4,11 +4,11 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import VoucherForm from '@features/vouchers/components/VoucherForm.vue'
 import VoucherStatusBadge from '@features/vouchers/components/VoucherStatusBadge.vue'
 import { useVoucherEditor } from '@features/vouchers/composables/UseVoucherEditor'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useVoucherEditor()
 const { t } = useT()
 const format = useFormat()

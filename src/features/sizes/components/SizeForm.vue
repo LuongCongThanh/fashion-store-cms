@@ -4,9 +4,9 @@ import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 import UInputNumber from '@nuxt/ui/components/InputNumber.vue'
 
+import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { SizeInput } from '@features/sizes/schemas/Size.schema'
 const props = defineProps<{

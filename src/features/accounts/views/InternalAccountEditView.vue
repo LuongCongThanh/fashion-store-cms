@@ -5,12 +5,12 @@ import UInput from '@nuxt/ui/components/Input.vue'
 
 import InternalAccountRoles from '@features/accounts/components/InternalAccountRoles.vue'
 import { useInternalAccountEditor } from '@features/accounts/composables/UseInternalAccountEditor'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useInternalAccountEditor()
 const { t } = useT()
 function retry() {

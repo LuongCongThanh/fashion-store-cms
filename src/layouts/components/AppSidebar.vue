@@ -2,7 +2,7 @@
 import UDashboardSidebar from '@nuxt/ui/components/DashboardSidebar.vue'
 import UDashboardSidebarCollapse from '@nuxt/ui/components/DashboardSidebarCollapse.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 import SidebarNav from './SidebarNav.vue'
 

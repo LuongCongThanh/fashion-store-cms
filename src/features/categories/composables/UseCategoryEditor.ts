@@ -11,13 +11,13 @@ import {
 } from '@features/categories/api/CategoryEditor.api'
 import { categorySchema } from '@features/categories/schemas/Category.schema'
 import { categoryParentOptions } from '@features/categories/schemas/CategoryTree'
+import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/UseConfirm'
 import { useHydrateForm } from '@shared/composables/UseHydrateForm'
 import { useNotify } from '@shared/composables/UseNotify'
 import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
 import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { CategoryInput } from '@features/categories/schemas/Category.schema'
 

@@ -19,7 +19,6 @@
       "@i18n/*": ["./src/i18n/*"],
       "@integrations/*": ["./src/integrations/*"],
       "@layouts/*": ["./src/layouts/*"],
-      "@locales/*": ["./src/locales/*"],
       "@modules/*": ["./src/modules/*"],
       "@shared/*": ["./src/shared/*"],
       "@testing/*": ["./src/testing/*"]

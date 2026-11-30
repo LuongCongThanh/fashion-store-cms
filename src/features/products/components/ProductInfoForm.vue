@@ -7,9 +7,9 @@ import UTextarea from '@nuxt/ui/components/Textarea.vue'
 import { computed } from 'vue'
 
 import { PRODUCT_GENDERS, type ProductGender } from '@features/products/types/Product.types'
+import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Category } from '@features/categories/types/Category.types'
 import type { ProductInfoInput } from '@features/products/schemas/Product.schema'

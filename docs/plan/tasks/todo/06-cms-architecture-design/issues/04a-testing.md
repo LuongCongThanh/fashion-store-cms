@@ -1,7 +1,7 @@
 # Chuyển hạ tầng test sang testing/
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 03
 
 ## Mục tiêu và owner
@@ -51,3 +51,6 @@ Review hai trục (chuẩn code, spec). Đã sửa: dòng trống cuối 3 file 
 
 Gate mục 3 (public entry) không áp dụng: `testing/` không phải module hay integration, chỉ file test được import (`noTest`). Đóng issue 03 nằm trong PR này vì là sổ sách sau khi PR #94 merge.
 
+### 30/11/2026 — đóng issue
+
+PR #95 đã merge vào `dev` (squash `d7aa3c3`), CI xanh toàn bộ (lint, typecheck, test, build, e2e, knip, openapi-contract).

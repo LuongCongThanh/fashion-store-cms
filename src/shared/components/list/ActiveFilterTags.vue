@@ -3,7 +3,7 @@ import UBadge from '@nuxt/ui/components/Badge.vue'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 defineProps<{ filters: { key: string; label: string; value: string }[] }>()
 const emit = defineEmits<{ remove: [key: string]; clear: [] }>()
 const { t } = useT()

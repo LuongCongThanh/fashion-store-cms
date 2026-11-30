@@ -4,10 +4,10 @@ import { computed } from 'vue'
 
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 type RowSelectionState = Record<string, boolean>
 type VisibilityState = Record<string, boolean>
 type SortingState = { id: string; desc: boolean }[]

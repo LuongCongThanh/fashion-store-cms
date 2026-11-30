@@ -3,10 +3,10 @@ import UButton from '@nuxt/ui/components/Button.vue'
 
 import RoleForm from '@features/roles/components/RoleForm.vue'
 import { useRoleEditor } from '@features/roles/composables/UseRoleEditor'
+import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useRoleEditor()
 const { t } = useT()
 function retry() {

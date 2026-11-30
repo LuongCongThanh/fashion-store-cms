@@ -2,11 +2,11 @@
 import UCheckbox from '@nuxt/ui/components/Checkbox.vue'
 import { computed } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 import type { PermissionGroup } from '@features/roles/types/Role.types'
+import type { MessageKey } from '@i18n/i18n'
 import type { Permission } from '@integrations/backend/permission'
-import type { MessageKey } from '@shared/lib/i18n/I18n'
 
 const props = defineProps<{ groups: PermissionGroup[]; modelValue: Permission[]; disabled?: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: Permission[]] }>()

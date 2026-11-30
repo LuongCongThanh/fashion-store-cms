@@ -6,7 +6,7 @@ import UInputNumber from '@nuxt/ui/components/InputNumber.vue'
 import UModal from '@nuxt/ui/components/Modal.vue'
 import { ref } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 defineProps<{ open: boolean; sku: string; pending: boolean; errors: Record<string, string> }>()
 const emit = defineEmits<{ close: []; submit: [input: { quantity: number; reason: string }] }>()
 const { t } = useT()

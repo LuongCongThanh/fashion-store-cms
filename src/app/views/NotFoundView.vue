@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 const { t } = useT()
 </script>

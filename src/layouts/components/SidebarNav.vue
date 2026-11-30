@@ -2,10 +2,10 @@
 import UNavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import { useNavigation } from '@layouts/Navigation'
-import { useT } from '@shared/lib/i18n/I18n'
 
-import type { MessageKey } from '@shared/lib/i18n/I18n'
+import type { MessageKey } from '@i18n/i18n'
 
 defineProps<{ collapsed?: boolean }>()
 

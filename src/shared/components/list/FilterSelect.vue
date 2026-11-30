@@ -3,7 +3,7 @@ import UFormField from '@nuxt/ui/components/FormField.vue'
 import USelect from '@nuxt/ui/components/Select.vue'
 import { computed } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 /**
  * Select của thanh lọc: label hiển thị + option "Tất cả".

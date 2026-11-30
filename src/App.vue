@@ -3,9 +3,9 @@ import UApp from '@nuxt/ui/components/App.vue'
 import { defineAsyncComponent, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useLocale } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
-import { useLocale } from '@shared/lib/i18n/I18n'
 
 const { uiLocale } = useLocale()
 

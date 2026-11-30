@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import SizeForm from '@features/sizes/components/SizeForm.vue'
 import { useSizeEditor } from '@features/sizes/composables/UseSizeEditor'
+import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 const editor = useSizeEditor()
 const { t } = useT()
 </script>

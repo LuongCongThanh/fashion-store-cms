@@ -5,12 +5,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '@features/auth/UseAuth'
 import { useSaveSizeMutation, useSizesQuery } from '@features/sizes/api/Sizes.api'
 import { sizeSchema } from '@features/sizes/schemas/Size.schema'
+import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useHydrateForm } from '@shared/composables/UseHydrateForm'
 import { useNotify } from '@shared/composables/UseNotify'
 import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
 import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { SizeInput } from '@features/sizes/schemas/Size.schema'
 

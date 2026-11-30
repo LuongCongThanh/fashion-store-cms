@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import FilterBar from '@shared/components/list/FilterBar.vue'
 import FilterDateRange from '@shared/components/list/FilterDateRange.vue'
 import FilterSelect from '@shared/components/list/FilterSelect.vue'
 import ListSearch from '@shared/components/list/ListSearch.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 defineProps<{ params: { search: string; type?: string; from?: string; to?: string } }>()
 const emit = defineEmits<{ filter: [key: string, value: unknown] }>()
 const { t } = useT()

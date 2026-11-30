@@ -3,9 +3,9 @@ import { computed, h } from 'vue'
 
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
+import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { Order } from '@features/orders/types/Order.types'
 defineProps<{ data: Order[]; loading: boolean; error?: unknown }>()

@@ -5,7 +5,7 @@ import UIcon from '@nuxt/ui/components/Icon.vue'
 import UProgress from '@nuxt/ui/components/Progress.vue'
 import { onBeforeUnmount, ref, useId } from 'vue'
 
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 defineProps<{
   uploading: boolean

@@ -6,9 +6,9 @@ import UInputNumber from '@nuxt/ui/components/InputNumber.vue'
 import USelect from '@nuxt/ui/components/Select.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { VoucherInput } from '@features/vouchers/schemas/Voucher.schema'
 const props = defineProps<{

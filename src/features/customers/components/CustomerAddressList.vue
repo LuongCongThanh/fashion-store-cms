@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useT } from '@shared/lib/i18n/I18n'
+import { useT } from '@i18n/i18n'
 
 import type { Customer } from '@features/customers/types/Customer.types'
 defineProps<{ addresses: Customer['addresses'] }>()

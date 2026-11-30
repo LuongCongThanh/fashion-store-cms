@@ -8,9 +8,9 @@ import UInputNumber from '@nuxt/ui/components/InputNumber.vue'
 import URadioGroup from '@nuxt/ui/components/RadioGroup.vue'
 import { computed } from 'vue'
 
+import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import { useFormat } from '@shared/lib/format/Format'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { SalePriceFormInput } from '@features/products/schemas/SalePrice.schema'
 import type { ProductVariant } from '@features/products/types/Product.types'

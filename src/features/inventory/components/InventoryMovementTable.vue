@@ -3,8 +3,8 @@ import { computed } from 'vue'
 
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
+import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
-import { useT } from '@shared/lib/i18n/I18n'
 
 import type { InventoryMovement } from '@features/inventory/types/Inventory.types'
 defineProps<{ data: InventoryMovement[]; loading: boolean; error?: unknown; sort: string }>()

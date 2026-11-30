@@ -32,7 +32,7 @@ const featureBoundaryFor = (feature: string): Restriction => ({
   regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
 })
 // ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
-// Cây cũ (`features/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
+// Cây cũ (`features/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
 // cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
 
 /** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
@@ -217,6 +217,11 @@ const libIsBottom: Restriction = {
   group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*'],
   message: 'shared/lib/ is the bottom layer: must not import components/ or composables/ (§A).',
 }
+// i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên (như shared/lib cũ).
+const noSharedUiInI18n: Restriction = {
+  group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**'],
+  message: 'i18n/ is infrastructure: must not import shared components/ or composables/ (§A).',
+}
 const noHttpInSharedUi: Restriction = {
   group: BACKEND_CALLS,
   message: 'shared/components/ must not call the API (§A).',
@@ -318,6 +323,11 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [noIntegrationUpward],
   },
   {
+    name: 'i18n',
+    files: ['src/i18n/**/*.ts'],
+    forbid: [noUpper, noGenerated, integrationPublic, noSharedUiInI18n],
+  },
+  {
     name: 'shared',
     files: ['src/shared/**/*.{ts,vue}'],
     forbid: [noUpper, noGenerated, integrationForErrorPolicy],
@@ -340,6 +350,8 @@ export const BOUNDARIES: Boundary[] = [
 ]
 
 const TEST_FILES = ['**/*.spec.ts', 'src/testing/**']
+// TEST_FILES thu về file .ts (thư mục `src/testing/**` thành mọi file .ts bên trong), cho block rule riêng của test.
+const TEST_TS_FILES = TEST_FILES.map((glob) => (glob.endsWith('/**') ? `${glob}/*.ts` : glob))
 
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
@@ -404,7 +416,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|locales|modules|shared|testing)/'],
+          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|modules|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',
@@ -511,7 +523,7 @@ export default defineConfig(
   },
   {
     // Component host nhỏ trong test là bình thường; mock/axios history/JSON.parse trả `any`.
-    files: TEST_FILES.map((glob) => (glob.endsWith('/**') ? `${glob}/*.ts` : glob)),
+    files: TEST_TS_FILES,
     rules: {
       'vue/one-component-per-file': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
