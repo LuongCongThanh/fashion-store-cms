@@ -1,5 +1,5 @@
 import type { InternalAccount } from '@features/accounts/types/InternalAccount.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 export type StaffResponseDto = components['schemas']['StaffResponseDto']
 

@@ -32,7 +32,7 @@ Closure chỉ chạy khi refresh xảy ra: đây là wiring trì hoãn có chủ
 không phải bằng chứng circular import cần xử lý bằng global singleton.
 Phải giữ single-flight refresh, phân biệt 401 với lỗi mạng/5xx, cache cleanup và test isolation khi refactor.
 Nguồn: [Runtime](../../../src/app/Runtime.ts), [Session](../../../src/shared/lib/session/Session.ts),
-[HttpClient](../../../src/shared/lib/api/client/HttpClient.ts).
+[HttpClient](../../../src/integrations/backend/client/httpClient.ts).
 
 TypeScript generated chỉ cung cấp type tĩnh, không tự kiểm JSON runtime.
 Runtime validation mới cần thiết kế theo boundary/contract thực tế, không sao chép mọi DTO thành schema form.

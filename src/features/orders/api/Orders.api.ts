@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { useLocale } from '@shared/lib/i18n/I18n'
 
 import type { Order } from '@features/orders/types/Order.types'

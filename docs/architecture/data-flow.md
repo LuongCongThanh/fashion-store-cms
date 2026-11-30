@@ -17,7 +17,7 @@
             [api/<Entity>.mapper.ts] DTO ⇄ Model — chỉ khi lệch
             └──┼──────────────────────────────────────────────────────────────┘
                ▼
-            shared/lib/api/client/HttpClient  ──►  BE
+            integrations/backend/client/httpClient  ──►  BE
 ```
 
 | Tầng                           | Được làm                                                                                                                                   | Không được làm                                                          |
@@ -42,7 +42,7 @@
 
 > Source đã chuyển theo cấu trúc mới dùng quy tắc của ADR 0001 (bảng thay thế), không dùng mục này.
 
-- Kiểu `components['schemas'][...]` từ `Api.generated.ts` **chỉ** được import trong `features/*/api/**` và `shared/lib/api/**` (ESLint [§E](../conventions/module-boundaries.md), `noDto`).
+- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` và endpoint cũ ở `features/*/api/**` (ADR 0003) (ESLint [§E](../conventions/module-boundaries.md), `noGenerated`).
 - Khi DTO trùng Model: **không tạo mapper**. `types/` vẫn khai báo Model độc lập (không alias DTO); `api/` trả DTO với kiểu Model — TypeScript so khớp cấu trúc nên BE đổi field là typecheck báo lỗi ngay trong `api/`.
 - Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `<Entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
 
@@ -53,7 +53,7 @@ Không dùng lại DTO hoặc endpoint giả của scaffold. Các ví dụ đã 
 - [Products.api.ts](../../src/features/products/api/Products.api.ts): request, query key và list composable.
 - [Product mapper](../../src/features/products/api/Product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
 - [ProductListView.vue](../../src/features/products/views/ProductListView.vue): container nối query, list state và component.
-- [HttpClient.ts](../../src/shared/lib/api/client/HttpClient.ts): transport được runtime inject, không singleton.
+- [httpClient.ts](../../src/integrations/backend/client/httpClient.ts): transport được runtime inject, không singleton.
 
 Khi viết mới, lấy operation/type thực tế từ Generated API và dùng alias theo [import boundary](../conventions/module-boundaries.md); không sao chép import `../` trái rule của repo. Form làm việc trên draft, không sửa trực tiếp query result.
 

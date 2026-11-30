@@ -3,11 +3,11 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { RoleInput, RoleListParams } from '@features/roles/schemas/Role.schema'
 import type { PermissionGroup, Role } from '@features/roles/types/Role.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 import type { Paginated } from '@shared/types/Pagination.types'
 
 import { toRole } from './Role.mapper'

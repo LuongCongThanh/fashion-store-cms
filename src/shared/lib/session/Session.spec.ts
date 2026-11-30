@@ -2,8 +2,8 @@ import { QueryClient } from '@tanstack/vue-query'
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@shared/lib/api/errors/ApiError'
-import { ErrorCode } from '@shared/lib/api/errors/ErrorCode'
+import { ApiError } from '@integrations/backend/errors/apiError'
+import { ErrorCode } from '@integrations/backend/errors/errorCode'
 
 import { createSession } from './Session'
 

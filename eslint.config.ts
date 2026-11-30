@@ -118,6 +118,39 @@ const noIntegrationUpward: Restriction = {
   ],
   message: 'integrations/ must not import app/, layouts/, modules/, features/ or shared UI (ADR 0003).',
 }
+/**
+ * Public entry của `integrations/backend` = allowlist đường dẫn file tính từ `backend/` (không đuôi; kết thúc bằng
+ * `/` là mọi file trong thư mục), chốt ở issue 03. Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền
+ * riêng qua integrationBoundary([...]). Bên trong integrations/ import tự do.
+ */
+export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode', 'permission']
+/** Quyền riêng của module (ngoài INTEGRATION_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
+export const MODULE_INTEGRATION_EXTRA: Record<string, string[]> = { auth: ['session/session'] }
+// File test được thêm `session/session` (dựng session giả), chốt khi triage issue 03.
+const TEST_INTEGRATION_EXTRA = ['session/session']
+
+const integrationRegex = (entries: string[]) => {
+  const alternatives = entries.map((entry) => (entry.endsWith('/') ? `${escapeRegex(entry)}.+` : escapeRegex(entry)))
+  return `^@integrations/(?!backend/(?:${alternatives.join('|')})$).+`
+}
+/** Bản cho file test của từng rule integration; toFlatConfig thay rule bằng bản này ở block test. */
+const TEST_VARIANT = new Map<Restriction, Restriction>()
+const integrationBoundary = (extra: string[] = []): Restriction => {
+  // generated/ do noGenerated quyết định riêng (DTO), allowlist này không chặn trùng.
+  const base = [...INTEGRATION_PUBLIC, 'generated/', ...extra]
+  const message = 'Only import a public entry of integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0003).'
+  const rule = { regex: integrationRegex(base), message }
+  TEST_VARIANT.set(rule, { regex: integrationRegex([...base, ...TEST_INTEGRATION_EXTRA]), message })
+  return rule
+}
+const integrationPublic = integrationBoundary()
+// app/Runtime.ts dựng runtime: tạo HTTP client, nối session (ADR 0002, Q13/Q17).
+const integrationForRuntime = integrationBoundary(['client/httpClient', 'session/session'])
+// app/providers và shared/ hiển thị/xử lý lỗi theo policy; module thì không đọc policy.
+const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
+// Endpoint cũ ở features/*/api/ gọi HTTP client cho tới khi slice của nó chuyển sang integrations/backend/endpoints.
+const integrationForOldEndpoints = integrationBoundary(['client/httpClient'])
+
 // Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
   '@integrations/backend/client/*',
@@ -166,10 +199,6 @@ const noUpper: Restriction = {
   group: ['@app/*', '@app/**', '@layouts/*', '@layouts/**', '@features/*', '@features/**', '@modules/*', '@modules/**'],
   message: 'shared/ must not import app/, layouts/, features/, modules/.',
 }
-const noDto: Restriction = {
-  group: ['@shared/lib/api/Api.generated'],
-  message: 'DTOs are only allowed in features/*/api/ and shared/lib/api/ — use Models from types/ (§T.3).',
-}
 // Chặn cả import thẳng thư mục (index) và file ở thư mục con của chính feature.
 const presentationalFor = (feature: string): Restriction => ({
   group: ['api', 'stores', 'composables']
@@ -189,7 +218,7 @@ const libIsBottom: Restriction = {
   message: 'shared/lib/ is the bottom layer: must not import components/ or composables/ (§A).',
 }
 const noHttpInSharedUi: Restriction = {
-  group: ['@shared/lib/api/client/*', ...BACKEND_CALLS],
+  group: BACKEND_CALLS,
   message: 'shared/components/ must not call the API (§A).',
 }
 const featureBoundaryForRoutes: Restriction = {
@@ -211,25 +240,26 @@ const featureRows = (feature: string): Boundary[] => {
     {
       name: `features/${feature}`,
       files: [`src/features/${feature}/**/*.{ts,vue}`],
-      forbid: [...base, noDto, noGenerated],
+      forbid: [...base, noGenerated, integrationPublic],
     },
     {
       name: `features/${feature}/components`,
       files: [`src/features/${feature}/components/**/*.{ts,vue}`],
-      forbid: [...base, noDto, noGenerated, presentationalFor(feature), noFeatureComposable],
+      forbid: [...base, noGenerated, integrationPublic, presentationalFor(feature), noFeatureComposable],
     },
     {
-      // Endpoint cũ dùng DTO ở vị trí cũ hoặc mới cho tới khi slice của nó chuyển sang integrations/backend.
+      // Endpoint cũ dùng DTO và HTTP client cho tới khi slice của nó chuyển sang integrations/backend/endpoints.
       name: `features/${feature}/api (DTO ok)`,
       files: [`src/features/${feature}/api/**/*.ts`],
-      forbid: base,
+      forbid: [...base, integrationForOldEndpoints],
     },
   ]
 }
 
 /** Hai dòng cho một phạm vi trong module (gốc module hoặc một workflow): chung và components/. */
 const moduleScopeRows = (module: string, scope: string, extra: Restriction[]): Boundary[] => {
-  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noDto, noGenerated, ...extra]
+  const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[module] ?? [])
+  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated, integration, ...extra]
   return [
     { name: `modules/${scope}`, files: [`src/modules/${scope}/**/*.{ts,vue}`], forbid: base },
     {
@@ -257,12 +287,27 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'default',
     files: ['src/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noDto, noGenerated],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationPublic],
+  },
+  {
+    name: 'app',
+    files: ['src/app/**/*.{ts,vue}'],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationPublic],
+  },
+  {
+    name: 'app/runtime',
+    files: ['src/app/Runtime.ts', 'src/app/runtime.ts'],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForRuntime],
+  },
+  {
+    name: 'app/providers',
+    files: ['src/app/providers/**/*.ts'],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForErrorPolicy],
   },
   {
     name: 'layouts',
     files: ['src/layouts/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noApp, noDto, noGenerated],
+    forbid: [featureBoundary, moduleBoundary, noApp, noGenerated, integrationPublic],
   },
   ...FEATURES.flatMap(featureRows),
   ...Object.entries(MODULES).flatMap(moduleRows),
@@ -272,26 +317,25 @@ export const BOUNDARIES: Boundary[] = [
     files: ['src/integrations/backend/**/*.ts'],
     forbid: [noIntegrationUpward],
   },
-  { name: 'shared', files: ['src/shared/**/*.{ts,vue}'], forbid: [noUpper, noDto, noGenerated] },
+  {
+    name: 'shared',
+    files: ['src/shared/**/*.{ts,vue}'],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy],
+  },
   {
     name: 'shared/components',
     files: ['src/shared/components/**/*.{ts,vue}'],
-    forbid: [noUpper, noDto, noGenerated, noHttpInSharedUi],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy, noHttpInSharedUi],
   },
   {
     name: 'shared/lib',
     files: ['src/shared/lib/**/*.ts'],
-    forbid: [noUpper, noDto, noGenerated, libIsBottom],
-  },
-  {
-    name: 'shared/lib/api (DTO ok)',
-    files: ['src/shared/lib/api/**/*.ts'],
-    forbid: [noUpper, libIsBottom],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
   },
   {
     name: 'router routes',
     files: ['src/app/router/Routes.ts', 'src/app/router/routes.ts'],
-    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noDto, noGenerated],
+    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noGenerated, integrationPublic],
   },
 ]
 
@@ -300,12 +344,16 @@ const TEST_FILES = ['**/*.spec.ts', 'src/test/**', 'src/testing/**']
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
  * không lặp trong bảng. Mỗi dòng sinh 2 block: code thường, và file test (giao `files` × TEST_FILES)
- * không có noTest — test được import @test/*.
+ * không có noTest và rule integration đổi sang TEST_VARIANT — test được import @test/*, @testing/*, session.
  */
 const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
   rows.flatMap(({ files, forbid, name }) => [
     { files, name, patterns: [...forbid, noParentImport, noTest] },
-    { files: files.flatMap((f) => TEST_FILES.map((t) => [f, t])), name: `${name} (test)`, patterns: [...forbid, noParentImport] },
+    {
+      files: files.flatMap((f) => TEST_FILES.map((t) => [f, t])),
+      name: `${name} (test)`,
+      patterns: [...forbid.map((rule) => TEST_VARIANT.get(rule) ?? rule), noParentImport],
+    },
   ]).map(({ files, name, patterns }) => ({
     name: `boundaries/${name}`,
     files,
@@ -332,7 +380,6 @@ export default defineConfig(
       'dev-dist/',
       'playwright-report/',
       'test-results/',
-      'src/shared/lib/api/Api.generated.ts',
       'src/integrations/backend/generated/**',
     ],
   },

@@ -4,9 +4,9 @@ import { useRouter } from 'vue-router'
 
 import { useCreateInternalAccountMutation } from '@features/accounts/api/InternalAccounts.api'
 import { createInternalAccountSchema } from '@features/accounts/schemas/InternalAccount.schema'
+import { isApiError } from '@integrations/backend/errors/apiError'
 import { useNotify } from '@shared/composables/UseNotify'
 import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
-import { isApiError } from '@shared/lib/api/errors/ApiError'
 import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
 import { useT } from '@shared/lib/i18n/I18n'
 

@@ -4,7 +4,7 @@ import type { QueryClient } from '@tanstack/vue-query'
 import type { Pinia } from 'pinia'
 import type { InjectionKey } from 'vue'
 
-import { isApiError } from '@shared/lib/api/errors/ApiError'
+import { isApiError } from '@integrations/backend/errors/apiError'
 
 import { useSessionStore } from './Session.store'
 

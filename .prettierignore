@@ -4,4 +4,4 @@
 /src/**/*.*
 !/src/**/*.ts
 !/src/**/*.vue
-src/shared/lib/api/Api.generated.ts
+src/integrations/backend/generated/api.generated.ts

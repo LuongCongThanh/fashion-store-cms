@@ -1,5 +1,5 @@
 import type { Category } from '@features/categories/types/Category.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 export type CategoryResponseDto = components['schemas']['CategoryResponseDto']
 

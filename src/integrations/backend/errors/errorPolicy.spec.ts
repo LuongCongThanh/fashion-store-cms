@@ -1,8 +1,8 @@
 import { CanceledError } from 'axios'
 import { describe, expect, it } from 'vitest'
 
-import { ApiError } from './ApiError'
-import { isRetryable, isSilent, messageKeyOf, routeMutationError } from './ErrorPolicy'
+import { ApiError } from './apiError'
+import { isRetryable, isSilent, messageKeyOf, routeMutationError } from './errorPolicy'
 
 const err = (status: number, code: string, fields?: Record<string, string[]>) =>
   new ApiError(status, code, 'raw', fields)

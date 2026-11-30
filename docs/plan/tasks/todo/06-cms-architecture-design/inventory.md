@@ -538,7 +538,7 @@ Ghi chú cho slice:
 | `src/shared/composables/UsePwa.ts` | `src/pwa/usePwa.ts` | 04 |
 | `src/shared/composables/UseTheme.ts` | `src/shared/composables/useTheme.ts` | 04 |
 | `src/shared/composables/UseUnsavedGuard.ts` | `src/shared/composables/useUnsavedGuard.ts` | 04 |
-| `src/shared/lib/api/Api.generated.ts` | src/integrations/backend/generated/api.generated.ts (tên chốt cùng generator/CI) | 03 |
+| `src/shared/lib/api/Api.generated.ts` | `src/integrations/backend/generated/api.generated.ts` (chốt 30/11/2026, issue 03) | 03 |
 | `src/shared/lib/api/Permission.ts` | Tách: `Permission` → src/integrations/backend/permission.ts; `PendingPermission`, `RequiredPermission` → src/modules/auth/types/permission.types.ts | 03 + 05 |
 | `src/shared/lib/api/client/HttpClient.spec.ts` | `src/integrations/backend/client/httpClient.spec.ts` | 03 |
 | `src/shared/lib/api/client/HttpClient.ts` | `src/integrations/backend/client/httpClient.ts` | 03 |

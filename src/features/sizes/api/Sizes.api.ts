@@ -3,11 +3,11 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { SizeInput } from '@features/sizes/schemas/Size.schema'
 import type { Size } from '@features/sizes/types/Size.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 import { toSize } from './Size.mapper'
 

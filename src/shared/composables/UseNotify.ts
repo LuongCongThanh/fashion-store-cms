@@ -2,7 +2,7 @@ import { inject } from 'vue'
 
 import type { InjectionKey } from 'vue'
 
-import { isSilent, messageKeyOf } from '@shared/lib/api/errors/ErrorPolicy'
+import { isSilent, messageKeyOf } from '@integrations/backend/errors/errorPolicy'
 
 import type { MessageKey } from '@shared/lib/i18n/I18n'
 

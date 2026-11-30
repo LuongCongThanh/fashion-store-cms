@@ -3,11 +3,11 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { ProductInfoInput, VariantInput } from '@features/products/schemas/Product.schema'
 import type { ProductStatus } from '@features/products/types/Product.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 import { toProductDetail } from './Product.mapper'
 

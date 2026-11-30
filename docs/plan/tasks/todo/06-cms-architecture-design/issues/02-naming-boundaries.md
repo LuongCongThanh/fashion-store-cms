@@ -1,7 +1,7 @@
 # Chuẩn bị naming, alias và import boundaries
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 01
 
 ## Mục tiêu và owner
@@ -80,4 +80,8 @@ Ghi nhận, không sửa trong issue này:
 - Public entry của `integrations/` (gate 3 của spec) chuyển cho issue 03, khi `integrations/backend` có source.
 - Ngoại lệ `PascalCase.spec.ts` ở cây mới không phân biệt được spec của `.vue` với spec của file TS camelCase (check-file chỉ thấy tên file); review PR sẽ bắt trường hợp lệch.
 - Smell trùng lặp khuôn regex (`featureBoundaryFor`/`moduleBoundaryFor`, `SUFFIX`/`NEW_SUFFIX`) giữ nguyên; cây cũ bị xoá ở issue 15 thì phần trùng tự biến mất.
+
+### 30/11/2026 — đóng issue
+
+PR #93 đã merge vào `dev` (squash `9d58a8f`), CI xanh toàn bộ (lint, typecheck, test, build, e2e, knip, openapi-contract).
 

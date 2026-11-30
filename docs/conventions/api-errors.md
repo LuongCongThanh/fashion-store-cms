@@ -8,26 +8,26 @@
 
 Mọi lỗi đi ra khỏi HttpClient **luôn** là `ApiError` (kể cả mất mạng, timeout, lỗi parse). Code phía trên không bao giờ phải đọc `AxiosError`.
 
-> Nguồn: [`src/shared/lib/api/errors/ApiError.ts`](../../src/shared/lib/api/errors/ApiError.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/integrations/backend/errors/apiError.ts`](../../src/integrations/backend/errors/apiError.ts) — tài liệu không chép lại code, đọc file.
 
-## Mã lỗi (`ErrorCode.ts`)
+## Mã lỗi (`errorCode.ts`)
 
 Hai nguồn mã:
 
 | Nguồn                                | Ví dụ                                                                                                                                                             | Khai báo ở                                                                  |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Client (mặc định theo status / mạng) | `NETWORK_ERROR`, `TIMEOUT`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_FAILED`, `CONFLICT`, `BUSINESS_RULE`, `RATE_LIMITED`, `SERVER_ERROR`, `UNKNOWN` | `shared/lib/api/errors/ErrorCode.ts`                                        |
-| BE nghiệp vụ                         | `PRODUCT_SLUG_TAKEN`, `ORDER_ALREADY_SHIPPED`                                                                                                                     | Swagger (enum trong `Api.generated.ts`) khi BE cung cấp; trước đó là string |
+| Client (mặc định theo status / mạng) | `NETWORK_ERROR`, `TIMEOUT`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_FAILED`, `CONFLICT`, `BUSINESS_RULE`, `RATE_LIMITED`, `SERVER_ERROR`, `UNKNOWN` | `integrations/backend/errors/errorCode.ts`                                        |
+| BE nghiệp vụ                         | `PRODUCT_SLUG_TAKEN`, `ORDER_ALREADY_SHIPPED`                                                                                                                     | Swagger (enum trong `api.generated.ts`) khi BE cung cấp; trước đó là string |
 
-> Nguồn: [`src/shared/lib/api/errors/ErrorCode.ts`](../../src/shared/lib/api/errors/ErrorCode.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/integrations/backend/errors/errorCode.ts`](../../src/integrations/backend/errors/errorCode.ts) — tài liệu không chép lại code, đọc file.
 
-**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `ErrorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `UseNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
+**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `UseNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
 
 ## Xử lý trong HttpClient
 
-Toàn bộ là **chi tiết nội bộ** trong `HttpClient.ts`; interface vẫn chỉ là `createHttpClient(deps)` ([§M](../architecture/http-session.md)). Ba bước dưới là ba hàm private trong cùng file:
+Toàn bộ là **chi tiết nội bộ** trong `httpClient.ts`; interface vẫn chỉ là `createHttpClient(deps)` ([§M](../architecture/http-session.md)). Ba bước dưới là ba hàm private trong cùng file:
 
-| Thứ tự | Hàm nội bộ (trong `HttpClient.ts`) | Loại                 | Việc làm                                                                                                                                                                  |
+| Thứ tự | Hàm nội bộ (trong `httpClient.ts`) | Loại                 | Việc làm                                                                                                                                                                  |
 | ------ | ---------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1      | `attachHeaders(config)`            | request interceptor  | Gắn `Authorization` (bỏ nếu `skipAuth`), `Accept-Language`                                                                                                                |
 | 2      | `retryAfterRefresh(error)`         | response interceptor | 401 → chờ **một** `session.refresh()` đang chạy, gắn token mới, gửi lại request; refresh trả null → ném lỗi (Session đã phát `authFailure`); bỏ qua request có `skipAuth` |
@@ -49,9 +49,9 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 
 ## Xử lý lỗi: global hay internal
 
-**Error policy** (`shared/lib/api/errors/ErrorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `ErrorPolicy.spec.ts` có một ca cho mỗi dòng.
+**Error policy** (`integrations/backend/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `errorPolicy.spec.ts` có một ca cho mỗi dòng.
 
-> Nguồn: [`src/shared/lib/api/errors/ErrorPolicy.ts`](../../src/shared/lib/api/errors/ErrorPolicy.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/integrations/backend/errors/errorPolicy.ts`](../../src/integrations/backend/errors/errorPolicy.ts) — tài liệu không chép lại code, đọc file.
 
 Các module tiêu thụ chỉ là adapter mỏng:
 
@@ -59,7 +59,7 @@ Các module tiêu thụ chỉ là adapter mỏng:
 - `shared/composables/UseNotify.ts` — chỉ hiển thị: `error(e)` = toast `t(messageKeyOf(e, te))`; bỏ qua nếu `isSilent(e)`.
 - `shared/lib/form/ApplyApiErrorToForm.ts` — được gọi khi `routeMutationError` trả `'form'`.
 - `app/providers/ErrorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
-- `toApiError` trong `HttpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
+- `toApiError` trong `httpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
 
 Nguyên tắc: **lỗi đọc dữ liệu (query) hiển thị tại chỗ; lỗi hành động (mutation) mặc định toast global**, trừ khi màn hình tự xử lý được tốt hơn.
 

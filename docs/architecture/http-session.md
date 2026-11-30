@@ -8,17 +8,17 @@
 
 ## Interface hẹp, không lộ axios
 
-> Nguồn: [`src/shared/lib/api/client/HttpClient.ts`](../../src/shared/lib/api/client/HttpClient.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/integrations/backend/client/httpClient.ts`](../../src/integrations/backend/client/httpClient.ts) — tài liệu không chép lại code, đọc file.
 
-- Không trả `AxiosInstance`: caller không đổi được `validateStatus`, không gắn interceptor riêng, không đi vòng qua chuẩn hoá lỗi. Thay transport tập trung ở `HttpClient.ts`, giữ interface của caller.
-- `HTTP_CLIENT_KEY` và `useHttpClient()` nằm chung `HttpClient.ts` (một module, một file interface).
+- Không trả `AxiosInstance`: caller không đổi được `validateStatus`, không gắn interceptor riêng, không đi vòng qua chuẩn hoá lỗi. Thay transport tập trung ở `httpClient.ts`, giữ interface của caller.
+- `HTTP_CLIENT_KEY` và `useHttpClient()` nằm chung `httpClient.ts` (một module, một file interface).
 - `HttpClientDeps` không có kiểu axios. Test thay transport bằng `deps.transport` (qua `createAppRuntime({ transport })`), không có hàm nội bộ riêng cho test.
-- **Một module** (`HttpClient.ts`): không tách `AxiosTransport` / `RefreshQueue` / `NormalizeError`, không cần rule ESLint `noClientInternals` (D40). Chỉ tách khi file > ~300 dòng **và** phần tách ra có spec riêng có ích.
+- **Một module** (`httpClient.ts`): không tách `AxiosTransport` / `RefreshQueue` / `NormalizeError`, không cần rule ESLint `noClientInternals` (D40). Chỉ tách khi file > ~300 dòng **và** phần tách ra có spec riêng có ích.
 - `skipAuth` là cách duy nhất để gọi API không kèm token; refresh vì thế vẫn có `Accept-Language` và lỗi vẫn là `ApiError`.
 - Generated API đã tồn tại, nhưng `HasPaths = false` trong HttpClient vẫn cho path tự do và body/response kiểu `unknown`. Chạy generator không tự bật kiểm kiểu caller. Hướng typing mới và proof trước pilot thuộc [ADR 0003](../adr/0003-backend-api-boundary.md).
-- `OPENAPI_URL` trong `.env.development` pin asset `openapi.json` của một tag `openapi-v*` của be-demo. Đổi hợp đồng = đổi tag ở đây rồi chạy `npm run gen:api`; job CI `openapi-contract` sinh lại và fail khi `Api.generated.ts` lệch. Muốn sinh từ BE local thì ghi đè `OPENAPI_URL` trong `.env.local`.
+- `OPENAPI_URL` trong `.env.development` pin asset `openapi.json` của một tag `openapi-v*` của be-demo. Đổi hợp đồng = đổi tag ở đây rồi chạy `npm run gen:api`; job CI `openapi-contract` sinh lại và fail khi `api.generated.ts` lệch. Muốn sinh từ BE local thì ghi đè `OPENAPI_URL` trong `.env.local`.
 - Flow Contract Version/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Automation thực thi ở [contract-bump.yml](../../.github/workflows/contract-bump.yml) và [contract-bump.sh](../../scripts/contract-bump.sh); không chép thêm một policy bump tag khác ở đây.
-- Quyền: `Permission` là enum của API (`shared/lib/api/Permission.ts`). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
+- Quyền: `Permission` là enum của API (`integrations/backend/permission.ts`). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
 - Upload ảnh trực tiếp lên storage không qua HttpClient: [ProductImages.api.ts](../../src/features/products/api/ProductImages.api.ts) dùng XHR POST với fields/file, có progress và hủy, không gắn token/credentials. [Form và ảnh](README.md) giữ mô tả lifecycle.
 
 ## Session và composition root

@@ -36,11 +36,11 @@ Shared không biết nghiệp vụ, chỉ tách khi có consumer dùng lại th�
 
 ### HTTP Client
 
-HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [HttpClient.ts](../../src/shared/lib/api/client/HttpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
+HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [httpClient.ts](../../src/integrations/backend/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
 
 ### API Contract — Swagger
 
-[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/lib/api/Api.generated.ts`](../../src/shared/lib/api/Api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
+[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/integrations/backend/generated/api.generated.ts`](../../src/integrations/backend/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
 Contract Version pin trong [cấu hình development](../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; caller typing đang là công việc delivery của ADR 0003.
 
@@ -62,7 +62,7 @@ Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là M�
 
 ### RBAC
 
-`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Permission hiện có cả mã Generated API và quyền tạm cho feature chưa nối contract; xem [`Permission.ts`](../../src/shared/lib/api/Permission.ts). Quyền tạm không tự được cấp.
+`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API ([`permission.ts`](../../src/integrations/backend/permission.ts)) và quyền tạm cho feature chưa nối contract ([`Permission.ts`](../../src/shared/lib/api/Permission.ts), issue 05 chuyển sang `modules/auth`). Quyền tạm không tự được cấp.
 
 Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc header `X-Store-Id`. Kiểm quyền phía CMS phục vụ UI; Backend sở hữu authorization. Không coi UI ẩn nút là bằng chứng Backend đã kiểm quyền.
 

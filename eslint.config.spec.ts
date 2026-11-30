@@ -7,7 +7,7 @@ import { ESLint } from 'eslint'
 import tseslint from 'typescript-eslint'
 import { describe, expect, it } from 'vitest'
 
-import { MODULE_PUBLIC, MODULE_TECH_DIRS, MODULES } from './eslint.config.ts'
+import { INTEGRATION_PUBLIC, MODULE_PUBLIC, MODULE_TECH_DIRS, MODULES } from './eslint.config.ts'
 
 // lintText() dùng đường dẫn giả không thuộc tsconfig → tắt lint có type, chỉ kiểm rule cú pháp.
 const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
@@ -39,7 +39,7 @@ const CASES: [string, string, boolean][] = [
   ['src/shared/lib/query/QueryClient.ts', '../api/errors/ErrorPolicy', true],
   ['src/app/router/Routes.ts', '@features/auth/views/LoginView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
-  ['src/layouts/AuthLayout.vue', '@shared/lib/api/client/HttpClient', false],
+  ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
   ['src/test/Render.ts', '@app/Runtime', false],
   ['src/features/auth/api/Auth.api.ts', '@app/Runtime', true],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
@@ -49,14 +49,14 @@ const CASES: [string, string, boolean][] = [
   ['src/features/auth/UseAuth.ts', '@layouts/DashboardLayout.vue', true],
   ['src/shared/composables/UseNotify.ts', '@features/auth/UseAuth', true],
   ['src/shared/lib/query/QueryClient.ts', '@shared/composables/UseNotify', true],
-  ['src/shared/lib/api/client/HttpClient.ts', '@shared/components/confirm/UseConfirm', true],
-  ['src/shared/lib/query/QueryClient.ts', '@shared/lib/api/errors/ErrorPolicy', false],
-  ['src/shared/components/feedback/ErrorState.vue', '@shared/lib/api/client/HttpClient', true],
+  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/UseConfirm', true],
+  ['src/shared/lib/query/QueryClient.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/UseNotify', false],
   ['src/features/auth/components/LoginForm.vue', '../api/Auth.api', true],
   ['src/features/auth/components/LoginForm.vue', 'vue-router', true],
-  ['src/features/auth/views/LoginView.vue', '@shared/lib/api/Api.generated', true],
-  ['src/features/auth/api/Auth.api.ts', '@shared/lib/api/Api.generated', false],
+  ['src/features/auth/views/LoginView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/auth/api/Auth.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/features/auth/views/LoginView.vue', '@test/Render', true],
   ['src/features/auth/views/LoginView.spec.ts', '@test/Render', false],
 ]
@@ -144,6 +144,61 @@ describe('ranh giới import (BOUNDARIES)', () => {
 describe('ranh giới import của cây đích (modules/integrations/testing)', () => {
   it.each(MODULE_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
     expect(await isBlocked(from, path)).toBe(blocked)
+  })
+})
+
+// Public entry của integrations/backend (issue 03): allowlist chung và quyền riêng theo nơi import.
+const INTEGRATION_CASES: [string, string, boolean][] = [
+  // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
+  ['src/features/auth/views/LoginView.vue', '@integrations/backend/errors/apiError', false],
+  ['src/layouts/Navigation.ts', '@integrations/backend/permission', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/errors/errorCode', false],
+  // Phần riêng tư
+  ['src/features/auth/views/LoginView.vue', '@integrations/backend/client/httpClient', true],
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/session/session', true],
+  ['src/layouts/Navigation.ts', '@integrations/backend/errors/errorPolicy', true],
+  // app/ dựng runtime
+  ['src/app/Runtime.ts', '@integrations/backend/client/httpClient', false],
+  ['src/app/Runtime.ts', '@integrations/backend/session/session', false],
+  ['src/app/providers/ErrorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/app/Runtime.ts', '@integrations/backend/session/session.store', true],
+  ['src/app/router/Routes.ts', '@integrations/backend/client/httpClient', true],
+  ['src/app/router/Guards.ts', '@integrations/backend/session/session', true],
+  ['src/app/Runtime.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/app/providers/ErrorHandling.ts', '@integrations/backend/client/httpClient', true],
+  // shared/ đọc error policy, không gọi HTTP
+  ['src/shared/composables/UseNotify.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/errors/errorPolicy', false],
+  ['src/shared/composables/UseNotify.ts', '@integrations/backend/client/httpClient', true],
+  // module không đọc error policy; riêng auth dùng session
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session', false],
+  ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session.store', true],
+  // Endpoint cũ gọi HTTP client
+  ['src/features/products/api/Products.api.ts', '@integrations/backend/client/httpClient', false],
+  ['src/features/products/api/Products.api.ts', '@integrations/backend/session/session', true],
+  // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
+  ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
+  ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
+  ['src/test/Render.ts', '@integrations/backend/session/session', false],
+  ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/session/session', false],
+  ['src/test/Render.ts', '@integrations/backend/session/session.store', true],
+  ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/client/httpClient', true],
+  ['src/modules/products/product-list/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
+]
+
+describe('public entry của integrations/backend', () => {
+  it.each(INTEGRATION_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
+    expect(await isBlocked(from, path)).toBe(blocked)
+  })
+
+  it('allowlist dạng đường dẫn file trỏ tới file có thật', () => {
+    const missing = INTEGRATION_PUBLIC.filter((entry) => !entry.endsWith('/')).filter(
+      (entry) => !existsSync(new URL(`./src/integrations/backend/${entry}.ts`, import.meta.url)),
+    )
+    expect(missing).toEqual([])
   })
 })
 
