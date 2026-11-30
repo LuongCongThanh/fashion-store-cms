@@ -1,7 +1,7 @@
-import type { components } from '@shared/lib/api/Api.generated'
+import type { Permission } from '@integrations/backend/permission'
 
-/** Quyền (Permission) do API định nghĩa — enum trong OpenAPI. FE không tự đặt chuỗi quyền. */
-export type Permission = components['schemas']['Permission']
+// Chính sách chặn màn hình chưa có API. Issue 05 chuyển file này sang `modules/auth/types/permission.types.ts`;
+// kiểu `Permission` của API Contract đã ở `integrations/backend/permission.ts` (issue 03).
 
 /**
  * Quyền của màn hình chưa có hợp đồng API (đơn hàng, tồn kho, khách hàng, cài đặt).

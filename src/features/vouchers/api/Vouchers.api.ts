@@ -3,10 +3,10 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { Voucher, VoucherStatus } from '@features/vouchers/types/Voucher.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 import type { Paginated } from '@shared/types/Pagination.types'
 
 import { toVoucher } from './Voucher.mapper'

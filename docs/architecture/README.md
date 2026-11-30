@@ -36,11 +36,11 @@ Shared không biết nghiệp vụ, chỉ tách khi có consumer dùng lại th�
 
 ### HTTP Client
 
-HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [HttpClient.ts](../../src/shared/lib/api/client/HttpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
+HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [httpClient.ts](../../src/integrations/backend/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
 
 ### API Contract — Swagger
 
-[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/lib/api/Api.generated.ts`](../../src/shared/lib/api/Api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
+[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/integrations/backend/generated/api.generated.ts`](../../src/integrations/backend/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
 Contract Version pin trong [cấu hình development](../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; caller typing đang là công việc delivery của ADR 0003.
 

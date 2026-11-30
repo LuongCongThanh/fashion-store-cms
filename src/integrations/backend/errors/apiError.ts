@@ -1,4 +1,4 @@
-import type { ErrorCodeValue } from './ErrorCode'
+import type { ErrorCodeValue } from './errorCode'
 
 /** Kiểu lỗi duy nhất đi ra khỏi HttpClient (§O.1). `message` là message thô của BE — KHÔNG hiển thị. */
 export class ApiError extends Error {

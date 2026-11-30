@@ -3,9 +3,9 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 import { productDetailKey } from './ProductEditor.api'
 

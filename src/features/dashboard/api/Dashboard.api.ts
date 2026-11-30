@@ -3,11 +3,11 @@ import { computed } from 'vue'
 
 import type { ComputedRef } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { useLocale } from '@shared/lib/i18n/I18n'
 
 import type { DashboardPayload, DashboardWidget } from '@features/dashboard/types/Dashboard.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 type PaginatedProductResponseDto = components['schemas']['PaginatedProductResponseDto']
 

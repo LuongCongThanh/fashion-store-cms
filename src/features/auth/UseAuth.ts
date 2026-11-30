@@ -1,6 +1,6 @@
 import { computed, readonly } from 'vue'
 
-import { isApiError } from '@shared/lib/api/errors/ApiError'
+import { isApiError } from '@integrations/backend/errors/apiError'
 import { useSession } from '@shared/lib/session/Session'
 
 import type { RequiredPermission } from '@shared/lib/api/Permission'

@@ -3,7 +3,7 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UEmpty from '@nuxt/ui/components/Empty.vue'
 import { computed } from 'vue'
 
-import { messageKeyOf } from '@shared/lib/api/errors/ErrorPolicy'
+import { messageKeyOf } from '@integrations/backend/errors/errorPolicy'
 import { useT } from '@shared/lib/i18n/I18n'
 
 import type { MessageKey } from '@shared/lib/i18n/I18n'

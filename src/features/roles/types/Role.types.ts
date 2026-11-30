@@ -1,4 +1,4 @@
-import type { Permission } from '@shared/lib/api/Permission'
+import type { Permission } from '@integrations/backend/permission'
 
 /** Vai trò (Role): tập Quyền cấu hình được, gán cho Tài khoản nội bộ. */
 export interface Role {

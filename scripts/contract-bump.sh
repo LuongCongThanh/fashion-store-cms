@@ -64,9 +64,9 @@ npm run --silent gen:api
 title="chore(api): bump API Contract to $tag"
 compare="https://github.com/$BACKEND_REPO/compare/openapi-v$current...$tag"
 if [[ -n "$breaking" ]]; then
-  result="Đổi minor nên có Breaking Change: \`Api.generated.ts\` đổi, code dùng các type đó có thể không còn typecheck."
+  result="Đổi minor nên có Breaking Change: \`api.generated.ts\` đổi, code dùng các type đó có thể không còn typecheck."
   gap="Có Breaking Change. Sửa code theo type mới ngay trên nhánh này, rồi merge bằng tay."
-  attention="Đọc diff \`Api.generated.ts\` và các endpoint bị đổi trong [so sánh tag]($compare)."
+  attention="Đọc diff \`api.generated.ts\` và các endpoint bị đổi trong [so sánh tag]($compare)."
 else
   result="Đổi patch, không có Breaking Change. PR tự merge khi mọi check CI xanh."
   gap="Không"
@@ -88,7 +88,7 @@ cat >"$body" <<EOF
 
 ## 📌 Summary
 
-**Làm gì:** Nâng API Contract từ \`openapi-v$current\` lên \`$tag\` và sinh lại \`Api.generated.ts\`.
+**Làm gì:** Nâng API Contract từ \`openapi-v$current\` lên \`$tag\` và sinh lại \`api.generated.ts\`.
 
 **Vì sao:** Backend vừa phát hành \`$tag\`. Workflow \`contract-bump.yml\` mở PR này tự động.
 
@@ -105,7 +105,7 @@ cat >"$body" <<EOF
 ## 📋 Changes
 
 - \`.env.development\`, \`.env.example\` → \`OPENAPI_URL\` trỏ tới \`$tag\` → theo hợp đồng mới của Backend.
-- \`src/shared/lib/api/Api.generated.ts\` → sinh lại bằng \`npm run gen:api\` → khớp hợp đồng mới ([so sánh tag]($compare)).
+- \`src/integrations/backend/generated/api.generated.ts\` → sinh lại bằng \`npm run gen:api\` → khớp hợp đồng mới ([so sánh tag]($compare)).
 
 ## 🔌 API / Migration / Cấu hình
 
@@ -145,7 +145,7 @@ Tạo bởi \`scripts/contract-bump.sh\`. Code review: diff chỉ gồm tag và 
 EOF
 bash scripts/check-pr-body.sh "$body"
 
-git add "${PIN_FILES[@]}" src/shared/lib/api/Api.generated.ts
+git add "${PIN_FILES[@]}" src/integrations/backend/generated/api.generated.ts
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
   commit --quiet --no-verify -m "$title"
 

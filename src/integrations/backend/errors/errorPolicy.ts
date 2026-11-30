@@ -1,8 +1,8 @@
 // Nơi DUY NHẤT trả lời "lỗi này xử lý thế nào" (§O.4, D39). Các module khác chỉ là adapter mỏng.
 import { isCancel } from 'axios'
 
-import { isApiError } from './ApiError'
-import { codeFromStatus, ErrorCode } from './ErrorCode'
+import { isApiError } from './apiError'
+import { codeFromStatus, ErrorCode } from './errorCode'
 
 /** Query/mutation có retry không: chỉ NETWORK_ERROR, TIMEOUT, 5xx. */
 export function isRetryable(e: unknown): boolean {

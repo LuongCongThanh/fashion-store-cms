@@ -1,12 +1,12 @@
 import { useMutation } from '@tanstack/vue-query'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
-import { ApiError } from '@shared/lib/api/errors/ApiError'
-import { ErrorCode } from '@shared/lib/api/errors/ErrorCode'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { ApiError } from '@integrations/backend/errors/apiError'
+import { ErrorCode } from '@integrations/backend/errors/errorCode'
 
 import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@features/auth/types/Auth.types'
-import type { components } from '@shared/lib/api/Api.generated'
-import type { HttpClient } from '@shared/lib/api/client/HttpClient'
+import type { HttpClient } from '@integrations/backend/client/httpClient'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 import { toCurrentUser } from './Auth.mapper'
 

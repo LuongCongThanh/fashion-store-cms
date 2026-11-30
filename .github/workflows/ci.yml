@@ -68,7 +68,7 @@ jobs:
       - run: npm ci
       - run: npm run test:coverage
 
-  # Api.generated.ts phải khớp hợp đồng OpenAPI của tag pin trong .env.development (OPENAPI_URL).
+  # api.generated.ts phải khớp hợp đồng OpenAPI của tag pin trong .env.development (OPENAPI_URL).
   openapi-contract:
     runs-on: ubuntu-latest
     steps:
@@ -79,7 +79,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run gen:api
-      - run: git diff --exit-code src/shared/lib/api/Api.generated.ts
+      - run: git diff --exit-code src/integrations/backend/generated/api.generated.ts
 
   build:
     runs-on: ubuntu-latest

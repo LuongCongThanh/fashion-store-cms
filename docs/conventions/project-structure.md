@@ -25,7 +25,7 @@ Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../
 - Trạng thái nghiệp vụ dùng chung giữa các feature là **một feature** có interface riêng, không phải store của `app/`.
 - Trong `shared/`: `lib/` không import `components/`, `composables/`; `components/` không gọi API. Một component kèm composable mở nó (VD `confirm/`) đặt chung một thư mục.
 - `shared/utils/`: mỗi file một chủ đề (`Money.ts`, `Slug.ts`), không có `Helpers.ts` gom linh tinh.
-- `shared/types/Common.types.ts`, `Pagination.types.ts` chỉ tạo khi có type dùng chung thật, không tạo file chỉ re-export `Api.generated.ts`.
+- `shared/types/Common.types.ts`, `Pagination.types.ts` chỉ tạo khi có type dùng chung thật, không tạo file chỉ re-export `api.generated.ts`.
 - `locales/` giữ một file mỗi ngôn ngữ; khi > ~500 dòng mới tách theo feature ([§H](localization.md)).
 
 Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boundaries.md)) là bản được ESLint kiểm. Mỗi quy tắc import ở đây phải có dòng tương ứng trong `BOUNDARIES` và ít nhất một ca trong `eslint.config.spec.ts` — sửa một bên thì sửa cả bên kia.
@@ -46,7 +46,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | `@assets/*`   | `src/assets/*`   | `@assets/images/Logo.svg`                                                                                        |
 | `@features/*` | `src/features/*` | `@features/auth/UseAuth`                                                                                         |
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
-| `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/lib/api/errors/ApiError`, `@shared/lib/api/Api.generated` |
+| `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/lib/form/ApplyApiErrorToForm` |
 | `@locales/*`  | `src/locales/*`  | `@locales/vi.json`                                                                                               |
 | `@test/*`     | `src/test/*`     | `@test/Render` (chỉ trong `*.spec.ts` và `src/test/`)                                                            |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |

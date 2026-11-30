@@ -6,10 +6,10 @@ import { inject } from 'vue'
 import type { AxiosAdapter, InternalAxiosRequestConfig } from 'axios'
 import type { InjectionKey } from 'vue'
 
-import { ApiError } from '@shared/lib/api/errors/ApiError'
-import { codeFromStatus, ErrorCode } from '@shared/lib/api/errors/ErrorCode'
+import { ApiError } from '@integrations/backend/errors/apiError'
+import { codeFromStatus, ErrorCode } from '@integrations/backend/errors/errorCode'
 
-import type { paths } from '@shared/lib/api/Api.generated'
+import type { paths } from '@integrations/backend/generated/api.generated'
 import type { Session } from '@shared/lib/session/Session'
 
 type Method = 'delete' | 'get' | 'patch' | 'post' | 'put'

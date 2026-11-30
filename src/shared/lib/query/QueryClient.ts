@@ -1,6 +1,6 @@
 import { MutationCache, QueryClient } from '@tanstack/vue-query'
 
-import { isRetryable, routeMutationError } from '@shared/lib/api/errors/ErrorPolicy'
+import { isRetryable, routeMutationError } from '@integrations/backend/errors/errorPolicy'
 
 /** QueryClient của app — chỉ là adapter của ErrorPolicy (§O.4), không tự quyết định gì. */
 export function createAppQueryClient(opts: {

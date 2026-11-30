@@ -28,7 +28,7 @@ Chọn tầng thấp nhất còn hiệu quả: luật quyền được Backend k
 
 Quy ước chung về tên test (bắt đầu bằng mã kịch bản), assertion, locator và dữ liệu test nằm ở README của `docs/testing/` trong repo workspace. CMS bổ sung:
 
-- Dữ liệu fake trong component test lấy kiểu từ client sinh (`Api.generated.ts`); không tự viết kiểu response.
+- Dữ liệu fake trong component test lấy kiểu từ client sinh (`api.generated.ts`); không tự viết kiểu response.
 - Danh sách quyền trong `e2e/MockApi.ts` phải khớp seed Vai trò hệ thống của Backend. Khi Backend đổi seed quyền, cập nhật file này trong cùng đợt.
 - Accessibility: form huỷ đơn, ghi nhận Hoàn tiền và Đổi trả kiểm được bằng bàn phím, có label, lỗi được đọc ra.
 

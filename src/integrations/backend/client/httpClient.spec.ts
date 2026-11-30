@@ -4,12 +4,12 @@ import MockAdapter from 'axios-mock-adapter'
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@shared/lib/api/errors/ApiError'
+import { ApiError } from '@integrations/backend/errors/apiError'
 import { createSession } from '@shared/lib/session/Session'
 
 import type { AuthTokens, SessionSnapshot } from '@shared/lib/session/Session'
 
-import { createHttpClient } from './HttpClient'
+import { createHttpClient } from './httpClient'
 
 const BASE = 'http://api.test'
 

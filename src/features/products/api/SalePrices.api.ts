@@ -3,10 +3,10 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@shared/lib/api/client/HttpClient'
+import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { SalePrice } from '@features/products/types/SalePrice.types'
-import type { components } from '@shared/lib/api/Api.generated'
+import type { components } from '@integrations/backend/generated/api.generated'
 
 type SalePriceResponseDto = components['schemas']['SalePriceResponseDto']
 type CreateSalePriceDto = components['schemas']['CreateSalePriceDto']

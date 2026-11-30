@@ -10,11 +10,11 @@ import {
   useSaveRoleMutation,
 } from '@features/roles/api/Roles.api'
 import { roleSchema } from '@features/roles/schemas/Role.schema'
+import { isApiError } from '@integrations/backend/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/UseConfirm'
 import { useHydrateForm } from '@shared/composables/UseHydrateForm'
 import { useNotify } from '@shared/composables/UseNotify'
 import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
-import { isApiError } from '@shared/lib/api/errors/ApiError'
 import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
 import { useT } from '@shared/lib/i18n/I18n'
 
