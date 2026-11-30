@@ -1,6 +1,6 @@
 # Checklist coverage API Contract của CMS
 
-Status: initial-inventory — đã liệt kê mọi call site trong source tại `4f44bb7` và operation ứng viên ở Contract Version đã pin; chưa triển khai typed boundary.
+Status: initial-inventory — đã liệt kê mọi call site trong source tại `4f44bb7` và operation ứng viên ở Contract Version đã pin; chưa triển khai typed boundary. Issue 01 xác nhận lại ngày 30/11/2026 tại `39bef9b` (xem [mục xác nhận](#xác-nhận-issue-01-30112026)).
 
 ## Phạm vi và cách hoàn thiện
 
@@ -96,6 +96,20 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 | POST {signed.uploadUrl} (storage) | ProductImages.api.ts:postToStorage (XHR presigned POST) | — external | Byte upload, progress/cancel; không gắn auth Backend | external | 07 |
 
 Issue 01 xác nhận lại bảng trên source mới nhất (call site mới, wrapper, consumer trực tiếp), bổ sung evidence gating cho các dòng không có path, rồi chốt denominator. Mỗi slice 06–14 chỉ đóng khi mọi dòng có cột Slice trùng số issue đạt trạng thái đích.
+
+## Xác nhận issue 01 (30/11/2026)
+
+**Call site.** `git log 4f44bb7..39bef9b -- src` rỗng. Quét lại mọi lời gọi `http.get|post|put|patch|delete`, `fetch(`, `XMLHttpRequest` và `axios` trong source production: chỉ có trong `src/features/*/api/*.api.ts`, `src/app/Runtime.ts:60` (refresh) và transport `src/shared/lib/api/client/HttpClient.ts`. Không có `fetch` hoặc wrapper HTTP nào khác. Mọi call site khớp các dòng trong bảng. **Denominator chốt: 67 dòng** (56 có operation ứng viên, 10 chưa có path, 1 external).
+
+**Contract.** `OPENAPI_URL` vẫn pin `openapi-v0.7.0`; tag mới nhất ở `be-demo` cũng là `openapi-v0.7.0`. `Api.generated.ts` không có path nào cho `/orders`, `/inventory`, `/customers`, `/settings`, `/dashboard` (kể cả dạng `/admin/…`).
+
+**Evidence gating cho 10 dòng chưa có path.** Các màn hình này vẫn có route và lệnh menu, nhưng bị chặn bằng quyền:
+
+- `src/shared/lib/api/Permission.ts` định nghĩa `PendingPermission` (`order:read|write`, `inventory:read|write`, `customer:read`, `settings:read|write`). API không cấp các chuỗi này (không có trong enum `Permission` generated và không có trong source `be-demo`), nên `can()` luôn trả false: route ẩn khỏi menu và guard trả 403.
+- Route dùng các quyền đó: `Orders.routes.ts` (`order:read`), `Inventory.routes.ts` (`inventory:read`), `Customers.routes.ts` (`customer:read`), `Settings.routes.ts` (`settings:read`, `settings:write`).
+- Dashboard: `DashboardView.vue:33–64` lọc widget bằng `can(widget.permission)`. Mọi widget gọi `GET /dashboard/{key}` đều cần `order:read`, `customer:read` hoặc `inventory:read`. Chỉ widget `products` (quyền `CATALOG_PRODUCT_VIEW`) hiện thật, và nó gọi `GET /admin/products`, không gọi `/dashboard/products`.
+
+Với evidence trên, slice 11–14 có thể đổi 10 dòng này sang `blocked-no-contract` sau khi gắn ticket nhu cầu Backend (đang ở [issue 07 của tái cấu trúc API](../05-three-repo-restructure/issues/07-tier1-contract-needs.md)). Issue 01 giữ chúng ở `unverified`, đúng quy tắc "không tự phân `blocked-no-contract`".
 
 ## Gate theo slice và toàn bộ migration
 

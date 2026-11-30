@@ -17,6 +17,8 @@ Tổ chức lại toàn repo Vue/Vite theo nghiệp vụ/workflow và trách nhi
 
 Một issue Markdown cho mỗi slice tại issues/. Issue 01 hoàn thiện mapping/baseline; các issue sau phải kiểm readiness lại trên source mới nhất. Dependency ghi theo số issue, không tự chạy mọi issue vì thiết kế đã duyệt. Chuỗi hiện tại ưu tiên tuần tự để kiểm mẫu. Q15 ghi thứ tự "inventory → naming/boundary → pilot products"; các issue 03–06 nằm trước pilot vì products phụ thuộc trực tiếp vào HTTP/generated (03), shared/i18n/testing (04), runtime/session (05) và cách nối typing (06). Pilot 07 kiểm mẫu cấu trúc module trên nền đó, nên vẫn là slice nghiệp vụ đầu tiên; issue 01 có thể chia nhỏ một slice hoặc cập nhật thứ tự theo dependency thực tế, bảo toàn quyết định thiết kế.
 
+**Phối hợp với plan khác (người dùng xác nhận 30/11/2026):** phần sửa source của [UI/UX hardening](../01-ui-ux-hardening/spec.md) và phần CMS của [category end-to-end](../../../initiatives/category-end-to-end/map.md) tạm dừng cho đến khi pilot 07 merge, rồi viết tiếp trên cấu trúc mới. Mỗi issue một nhánh và một PR vào `dev`; làm tuần tự, dừng review sau mỗi issue.
+
 Source cũ/new có thể coexist tạm với allowlist/rule giới hạn; mỗi slice sửa đủ consumers để build/test. Chốt public symbols cụ thể bằng inventory, không cho phép mọi export. Giữ Generated API ở cùng Contract Version khi move file; generator/CI/imports cập nhật cùng thay đổi.
 
 ## Coverage typed API bắt buộc
@@ -24,6 +26,8 @@ Source cũ/new có thể coexist tạm với allowlist/rule giới hạn; mỗi 
 [Checklist operation](api-contract-checklist.md) là bằng chứng coverage. Bảng đã liệt kê 67 call site tại 4f44bb7 (55 operation Backend có trong contract đã pin, 10 call site không có path, 1 request external); issue 01 xác nhận lại trên source mới nhất và bổ sung evidence gating; issue 05 bàn giao legacy auth/session; issue 06 proof rồi retrofit mọi auth/session operation đã phát hành, kể cả refresh trong runtime. Mỗi issue 07–14 phải typed mọi operation đã phát hành thuộc scope. Issue 15 đối chiếu source ngược checklist và yêu cầu 100% operation đã phát hành/còn dùng đạt typed, không còn unverified/legacy-untyped. Pending phải có gating/ticket, external không tính như Backend typed. Generated diff chỉ kiểm đồng bộ contract, không chứng minh caller typing.
 
 ## Gate chung cho slice
+
+C11 của plan tái cấu trúc API không áp dụng cho migration: slice chỉ thêm test mà gate yêu cầu, spec gãy vì tên/đường dẫn thì sửa tối thiểu (xác nhận 30/11/2026, xem issue 01).
 
 Mỗi issue 07–14 phải đạt đủ bốn mục dưới; issue 03–06 áp dụng mục 2–3 cho phần đã chuyển.
 
