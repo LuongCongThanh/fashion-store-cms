@@ -28,7 +28,7 @@ Source hiện hành: `app/Runtime.ts` dựng runtime; `app/router` ghép route; 
 
 Feature hiện sở hữu request, mapping, query keys và Vue Query trong các file `api/*.api.ts`; feature lớn như products đã có nhiều file theo workflow, không ép về một file duy nhất. View/composable điều phối; component dùng props/emits. Quy tắc chi tiết: [CONVENTIONS §T](../conventions/README.md).
 
-Sau migration, endpoint/mapping thuộc integration và query thuộc module theo [ADR 0003](../adr/0003-backend-api-boundary.md). Chỉ áp dụng khi slice tương ứng chuyển source.
+Sau migration, endpoint/mapping thuộc integration và query thuộc module theo [ADR 0003](../adr/0003-backend-api-boundary.md). Chỉ áp dụng khi slice tương ứng chuyển source. Public entry của module là allowlist `MODULE_PUBLIC` trong [ESLint](../../eslint.config.ts), giải thích ở [ranh giới của cây đích](../conventions/module-boundaries.md#ranh-giới-của-cây-đích).
 
 ### Shared Modules
 

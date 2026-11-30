@@ -16,10 +16,14 @@
       "@app/*": ["./src/app/*"],
       "@assets/*": ["./src/assets/*"],
       "@features/*": ["./src/features/*"],
+      "@i18n/*": ["./src/i18n/*"],
+      "@integrations/*": ["./src/integrations/*"],
       "@layouts/*": ["./src/layouts/*"],
       "@locales/*": ["./src/locales/*"],
+      "@modules/*": ["./src/modules/*"],
       "@shared/*": ["./src/shared/*"],
-      "@test/*": ["./src/test/*"]
+      "@test/*": ["./src/test/*"],
+      "@testing/*": ["./src/testing/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]

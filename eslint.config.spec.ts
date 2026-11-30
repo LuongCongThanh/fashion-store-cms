@@ -1,9 +1,13 @@
 // @vitest-environment node
 // Kiểm tra BẢNG RANH GIỚI (BOUNDARIES) chạy đúng — thay cho kiểm tay ở Step 2 (D41).
 // lintText() lint một đoạn code giả như thể nó nằm ở `filePath` → không cần tạo file thật.
+import { existsSync, readdirSync } from 'node:fs'
+
 import { ESLint } from 'eslint'
 import tseslint from 'typescript-eslint'
 import { describe, expect, it } from 'vitest'
+
+import { MODULE_PUBLIC, MODULE_TECH_DIRS, MODULES } from './eslint.config.ts'
 
 // lintText() dùng đường dẫn giả không thuộc tsconfig → tắt lint có type, chỉ kiểm rule cú pháp.
 const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
@@ -57,9 +61,123 @@ const CASES: [string, string, boolean][] = [
   ['src/features/auth/views/LoginView.spec.ts', '@test/Render', false],
 ]
 
+// Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, integrations, testing và cũ/mới cùng chạy.
+const MODULE_CASES: [string, string, boolean][] = [
+  // Public entry = allowlist đường dẫn file
+  ['src/layouts/components/UserMenu.vue', '@modules/auth/composables/useAuth', false],
+  ['src/layouts/components/UserMenu.vue', '@modules/auth/stores/auth.store', true],
+  ['src/layouts/navigation.ts', '@modules/auth/types/permission.types', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/queries/useCategoriesQuery', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/types/category.types', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/components/CategoryTree.vue', true],
+  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories', true],
+  ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/queries/useOrdersQuery', false],
+  ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/schemas/orderList.schema', true],
+  // Trong chính module: tự do
+  ['src/modules/auth/LoginView.vue', '@modules/auth/stores/auth.store', false],
+  ['src/modules/auth/LoginView.vue', '@modules/auth/safeRedirect', false],
+  // Workflow lồng: dùng gốc module và chính nó, không dùng workflow anh em
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@modules/products/types/product.types', false],
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@modules/products/schemas/product.schema', false],
+  ['src/modules/products/product-editor/ProductEditView.vue', '@modules/products/product-editor/components/ProductInfoForm.vue', false],
+  ['src/modules/products/product-editor/ProductEditView.vue', '@modules/products/variants/components/ProductVariants.vue', true],
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@modules/products/product-list/schemas/productList.schema', true],
+  ['src/modules/products/product-editor/components/ProductInfoForm.vue', '@modules/products/sale-prices/types/salePrice.types', true],
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '../product-list/schemas/productList.schema', true],
+  // components/ presentational
+  ['src/modules/products/product-list/components/ProductTable.vue', '@modules/products/types/product.types', false],
+  ['src/modules/products/product-list/components/ProductTable.vue', '@modules/products/product-list/composables/useProductList', true],
+  ['src/modules/products/product-list/components/ProductTable.vue', '@modules/products/product-list/queries/useProductsQuery', true],
+  ['src/modules/products/components/ProductStatusBadge.vue', '@modules/products/stores/x.store', true],
+  ['src/modules/products/components/ProductStatusBadge.vue', '@integrations/backend/endpoints/products.api', true],
+  ['src/modules/products/components/ProductStatusBadge.vue', 'vue-router', true],
+  ['src/modules/products/components/ProductStatusBadge.vue', '@modules/auth/composables/useAuth', true],
+  ['src/modules/roles/components/PermissionMatrix.vue', '@integrations/backend/permission', false],
+  ['src/modules/roles/components/PermissionMatrix.vue', '@integrations/backend/session/session', true],
+  // Route chỉ router import
+  ['src/app/router/routes.ts', '@modules/products/products.routes', false],
+  ['src/app/router/Routes.ts', '@modules/products/products.routes', false],
+  ['src/app/router/routes.ts', '@modules/products/product-list/ProductListView.vue', true],
+  ['src/modules/customers/customers.routes.ts', '@modules/orders/orders.routes', true],
+  // Generated API chỉ trong integrations/backend (và endpoint cũ còn ở features/*/api)
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
+  ['src/features/products/views/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/products/api/Products.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/integrations/storage/storageUpload.ts', '@integrations/backend/generated/api.generated', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
+  // integrations/ không phụ thuộc ngược
+  ['src/integrations/backend/client/httpClient.ts', '@modules/auth/composables/useAuth', true],
+  ['src/integrations/backend/client/httpClient.ts', '@features/auth/UseAuth', true],
+  ['src/integrations/backend/client/httpClient.ts', '@app/runtime', true],
+  ['src/integrations/backend/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
+  ['src/integrations/backend/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
+  ['src/integrations/backend/session/session.ts', '@integrations/backend/client/httpClient', false],
+  // app/ và layouts/
+  ['src/modules/auth/composables/useAuth.ts', '@app/runtime', true],
+  ['src/modules/auth/composables/useAuth.ts', '@layouts/DashboardLayout.vue', true],
+  ['src/testing/render.ts', '@app/runtime', false],
+  // testing/ chỉ cho test
+  ['src/modules/auth/LoginView.vue', '@testing/render', true],
+  ['src/app/router/guards.ts', '@testing/factories/user.factory', true],
+  ['src/modules/auth/LoginView.spec.ts', '@testing/render', false],
+  ['src/testing/renderFeature.ts', '@testing/render', false],
+  // shared/
+  ['src/shared/composables/useNotify.ts', '@modules/auth/composables/useAuth', true],
+  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
+  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/session/session', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/errors/apiError', false],
+  // Cũ/mới cùng chạy: module mới dùng feature cũ qua whitelist cũ, feature cũ dùng module mới qua allowlist
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@features/categories/UseCategories', false],
+  ['src/modules/products/product-editor/composables/useProductEditor.ts', '@features/categories/api/Categories.api', true],
+  ['src/features/products/views/ProductListView.vue', '@modules/auth/composables/useAuth', false],
+  ['src/features/products/views/ProductListView.vue', '@modules/auth/stores/auth.store', true],
+]
+
 describe('ranh giới import (BOUNDARIES)', () => {
   it.each(CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
     expect(await isBlocked(from, path)).toBe(blocked)
+  })
+})
+
+describe('ranh giới import của cây đích (modules/integrations/testing)', () => {
+  it.each(MODULE_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
+    expect(await isBlocked(from, path)).toBe(blocked)
+  })
+})
+
+describe('MODULES và MODULE_PUBLIC khớp thư mục thật', () => {
+  const modulesDir = new URL('./src/modules/', import.meta.url)
+  const dirsIn = (url: URL) =>
+    existsSync(url)
+      ? readdirSync(url, { withFileTypes: true })
+          .filter((entry) => entry.isDirectory())
+          .map((entry) => entry.name)
+      : []
+
+  it('mọi thư mục trong src/modules đã khai báo trong MODULES', () => {
+    expect(dirsIn(modulesDir).filter((name) => !(name in MODULES))).toEqual([])
+  })
+
+  it('mọi thư mục con của module là thư mục kỹ thuật hoặc workflow đã khai báo', () => {
+    const undeclared = Object.entries(MODULES).flatMap(([module, workflows]) =>
+      dirsIn(new URL(`${module}/`, modulesDir))
+        .filter((name) => !MODULE_TECH_DIRS.includes(name) && !workflows.includes(name))
+        .map((name) => `${module}/${name}`),
+    )
+    expect(undeclared).toEqual([])
+  })
+
+  it('public entry thuộc module đã khai báo và trỏ tới file có thật khi module đã chuyển', () => {
+    const problems = Object.entries(MODULE_PUBLIC).flatMap(([module, files]) => {
+      if (!(module in MODULES)) return [`${module}: chưa khai báo trong MODULES`]
+      if (!existsSync(new URL(`${module}/`, modulesDir))) return []
+      return files
+        .filter((file) => !existsSync(new URL(`${module}/${file}.ts`, modulesDir)))
+        .map((file) => `${module}/${file}.ts không tồn tại`)
+    })
+    expect(problems).toEqual([])
   })
 })
 
@@ -105,5 +223,58 @@ describe('đặt tên file', () => {
       filePath: 'src/features/auth/stores/Auth.store.ts',
     })
     expect(result?.messages.some((m) => m.ruleId?.startsWith('check-file/'))).toBe(false)
+  })
+})
+
+describe('đặt tên ở cây đích (ADR 0001)', () => {
+  /** Trả rule check-file bị vi phạm (rỗng nếu tên hợp lệ). */
+  const namingErrors = async (filePath: string) => {
+    const text = filePath.endsWith('.vue') ? '<script setup lang="ts"></script>\n' : 'export {}\n'
+    const [result] = await eslint.lintText(text, { filePath })
+    return (result?.messages ?? []).filter((m) => m.ruleId?.startsWith('check-file/')).map((m) => m.ruleId)
+  }
+
+  it.each([
+    'src/modules/products/product-list/ProductListView.vue',
+    'src/modules/products/product-list/ProductListView.spec.ts',
+    'src/modules/products/product-editor/composables/useProductEditor.ts',
+    'src/modules/auth/composables/useAuth.spec.ts',
+    'src/modules/products/schemas/product.schema.ts',
+    'src/modules/products/sale-prices/types/salePrice.types.ts',
+    'src/modules/products/products.routes.ts',
+    'src/modules/categories/schemas/categoryTree.ts',
+    'src/modules/products/images/services/uploadProductImage.service.ts',
+    'src/modules/products/images/constants/imageUpload.constants.ts',
+    'src/integrations/backend/client/httpClient.ts',
+    'src/integrations/backend/session/session.store.ts',
+    'src/testing/factories/user.factory.ts',
+    'src/i18n/i18n.ts',
+  ])('chấp nhận %s', async (filePath) => {
+    expect(await namingErrors(filePath)).toEqual([])
+  })
+
+  it.each([
+    ['src/modules/products/product-list/productListView.vue', 'check-file/filename-naming-convention'],
+    ['src/modules/products/schemas/Product.schema.ts', 'check-file/filename-naming-convention'],
+    ['src/modules/products/schemas/product.Schema.ts', 'check-file/filename-naming-convention'],
+    ['src/integrations/backend/client/HttpClient.ts', 'check-file/filename-naming-convention'],
+    ['src/modules/products/product-editor/composables/UseProductEditor.ts', 'check-file/filename-naming-convention'],
+    ['src/modules/products/product-editor/composables/productEditor.ts', 'check-file/filename-naming-convention'],
+    ['src/modules/products/salePrices/types/salePrice.types.ts', 'check-file/folder-naming-convention'],
+    ['src/modules/products/SalePrices/types/salePrice.types.ts', 'check-file/folder-naming-convention'],
+    ['src/modules/auth/composables/useAuth.test.ts', 'check-file/filename-naming-convention'],
+    ['src/integrations/backend/client/httpClient.test.ts', 'check-file/filename-naming-convention'],
+  ])('báo lỗi %s', async (filePath, rule) => {
+    expect(await namingErrors(filePath)).toContain(rule)
+  })
+
+  it('cây cũ giữ quy ước hiện hành trong giai đoạn migration', async () => {
+    expect(await namingErrors('src/features/auth/stores/auth.store.ts')).toContain(
+      'check-file/filename-naming-convention',
+    )
+    expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
+      'check-file/folder-naming-convention',
+    )
+    expect(await namingErrors('src/shared/composables/UseNotify.ts')).toEqual([])
   })
 })

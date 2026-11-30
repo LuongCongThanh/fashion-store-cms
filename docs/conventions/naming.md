@@ -36,6 +36,18 @@ Ngoại lệ (giữ tên do tool quy định): `main.ts`, `main.css`, `env.d.ts`
 
 Lưu ý: tên file `UseAuth.ts` khác hoa/thường với hàm `useAuth` là có chủ đích (D14). Khi đổi tên chỉ khác hoa/thường (VD file Vite sinh sẵn) phải dùng `git mv` — macOS/Windows không phân biệt hoa/thường nên git không nhận đổi tên.
 
+## Cây đích trong giai đoạn migration
+
+Thư mục chỉ có ở cây đích (`modules/`, `integrations/`, `i18n/`, `testing/`, `pwa/`, `styles/`) đặt tên theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) ngay; bảng trên chỉ áp cho cây cũ. `app/`, `layouts/`, `shared/`, `assets/` giữ bảng trên cho tới slice đổi tên chúng (issue 04, 05); slice đó chuyển thư mục vào `NEW_ROOTS` trong [`eslint.config.ts`](../../eslint.config.ts) cùng thay đổi.
+
+| Loại                    | Quy tắc ở cây đích                                                                                             | Ví dụ                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Thư mục                 | kebab-case                                                                                                     | `product-editor/`, `sale-prices/`                         |
+| Component, view, layout | PascalCase `.vue`                                                                                              | `ProductTable.vue`, `ProductEditView.vue`                 |
+| Composable              | `use` + PascalCase; file trong `composables/` bắt buộc dạng này                                                | `useProductEditor.ts`                                     |
+| Module TypeScript       | camelCase, hậu tố vai trò viết thường theo `NEW_SUFFIX` trong [`eslint.config.ts`](../../eslint.config.ts) (thêm `.service`, `.constants` so với cây cũ) | `httpClient.ts`, `product.schema.ts`, `products.routes.ts` |
+| Test                    | Tên source + `.spec.ts` (test của component giữ PascalCase)                                                    | `useAuth.spec.ts`, `ProductListView.spec.ts`              |
+
 ## Trong code
 
 | Loại                     | Quy tắc                                                                                                   | Ví dụ                               |

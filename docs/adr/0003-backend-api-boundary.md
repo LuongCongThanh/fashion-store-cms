@@ -4,7 +4,7 @@ Status: accepted — Q10/Q11/Q18 duyệt ngày 26/11/2026. Chưa triển khai so
 
 `integrations/backend` sở hữu transport, endpoints, Generated API (`integrations/backend/generated`) và mapping dữ liệu API. `queries` trong module sở hữu Vue Query/cache/refetch/invalidation. Schema form thuộc chức năng. Type đi theo owner, không khai báo trùng DTO chỉ để đủ tầng.
 
-Module chỉ dùng public entry được ghi nhận và lint; không import private internals hoặc tạo barrel toàn module.
+Module chỉ dùng public entry được ghi nhận và lint; không import private internals hoặc tạo barrel toàn module. Public entry là allowlist đường dẫn file sở hữu symbol trong ESLint config, không có file re-export; `<x>.routes.ts` chỉ `app/router` được import (chốt 30/11/2026, issue 02).
 
 Endpoint kiểm kiểu method/path/params/body/response theo Generated API của Contract Version đã pin, giữ Axios/session hiện có; cách nối typing được chứng minh ở issue 06 trước pilot products. Cast DTO không thay kiểm dữ liệu lúc chạy. Chức năng chưa có API Contract theo dõi riêng, không đoán API.
 

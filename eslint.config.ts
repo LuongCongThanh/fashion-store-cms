@@ -31,29 +31,140 @@ const featureBoundaryFor = (feature: string): Restriction => ({
   ...featureBoundary,
   regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
 })
+// ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
+// Cây cũ (`features/`, `test/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
+// cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
+
+/** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
+export const MODULES: Record<string, string[]> = {
+  accounts: [],
+  auth: [],
+  categories: [],
+  colors: [],
+  customers: [],
+  dashboard: [],
+  inventory: [],
+  orders: [],
+  products: ['images', 'product-editor', 'product-list', 'sale-prices', 'variants'],
+  roles: [],
+  settings: [],
+  sizes: [],
+  vouchers: [],
+}
+/** Thư mục kỹ thuật ở gốc module hoặc workflow; mọi thư mục con khác của module là workflow. */
+export const MODULE_TECH_DIRS = [
+  'components',
+  'composables',
+  'constants',
+  'queries',
+  'schemas',
+  'services',
+  'stores',
+  'types',
+  'utils',
+]
+/**
+ * Public entry của module = allowlist đường dẫn file (không đuôi, tính từ gốc module), không có file re-export
+ * (ADR 0003, chốt 30/11/2026). Module khác, app/, layouts/, testing/ chỉ được import các file này.
+ * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
+ */
+export const MODULE_PUBLIC: Record<string, string[]> = {
+  auth: ['composables/useAuth', 'types/auth.types', 'types/permission.types'],
+  categories: ['queries/useCategoriesQuery', 'types/category.types'],
+  colors: ['queries/useColorsQuery', 'types/color.types'],
+  orders: ['queries/useOrdersQuery', 'types/order.types'],
+  roles: ['queries/useRolesQuery', 'types/role.types'],
+  sizes: ['queries/useSizesQuery', 'types/size.types'],
+}
+
+const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
+const MODULE_PUBLIC_ALT = Object.entries(MODULE_PUBLIC)
+  .flatMap(([module, files]) => files.map((file) => escapeRegex(`${module}/${file}`)))
+  .join('|')
+const TECH_ALT = MODULE_TECH_DIRS.join('|')
+const moduleBoundary: Restriction = {
+  regex: `^@modules/(?!(?:${MODULE_PUBLIC_ALT})$).+`,
+  message: 'Only import a public entry of another module (MODULE_PUBLIC in eslint.config.ts, ADR 0003).',
+}
+// Trong module `m`: alias tới chính `m` được tự do, module khác chỉ qua public entry.
+const moduleBoundaryFor = (module: string): Restriction => ({
+  ...moduleBoundary,
+  regex: `^@modules/(?!${module}/)(?!(?:${MODULE_PUBLIC_ALT})$).+`,
+})
+// Workflow không import file riêng của workflow anh em; code dùng chung đặt ở gốc module.
+const siblingWorkflowFor = (module: string, workflow: string): Restriction => ({
+  regex: `^@modules/${module}/(?!(?:${escapeRegex(workflow)}|${TECH_ALT})/)[^/]+/.+`,
+  message:
+    'A workflow must not import private files of a sibling workflow; move shared code to the module root (ADR 0001).',
+})
+const noGenerated: Restriction = {
+  group: ['@integrations/backend/generated', '@integrations/backend/generated/**'],
+  message: 'Generated API types stay in integrations/backend; use the types its endpoints export (ADR 0003).',
+}
+const noIntegrationUpward: Restriction = {
+  group: [
+    '@app/*',
+    '@app/**',
+    '@layouts/*',
+    '@layouts/**',
+    '@modules/*',
+    '@modules/**',
+    '@features/*',
+    '@features/**',
+    '@shared/components/*',
+    '@shared/components/**',
+    '@shared/composables/*',
+    '@shared/composables/**',
+  ],
+  message: 'integrations/ must not import app/, layouts/, modules/, features/ or shared UI (ADR 0003).',
+}
+// Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
+const BACKEND_CALLS = [
+  '@integrations/backend/client/*',
+  '@integrations/backend/client/**',
+  '@integrations/backend/endpoints/*',
+  '@integrations/backend/endpoints/**',
+  '@integrations/backend/session/*',
+  '@integrations/backend/session/**',
+]
+const modulePresentational: Restriction = {
+  group: [
+    '@modules/**/composables',
+    '@modules/**/composables/**',
+    '@modules/**/queries',
+    '@modules/**/queries/**',
+    '@modules/**/stores',
+    '@modules/**/stores/**',
+    ...BACKEND_CALLS,
+    'vue-router',
+  ],
+  message:
+    'components/ are presentational: props/emits only, no query/store/composable/router/Backend calls (ADR 0001).',
+}
+
 // Cấm MỌI import lên thư mục cha (../ hoặc ..) ở toàn bộ src/; chỉ cho ./ cùng thư mục.
 // Một regex cho mọi chỗ chặn `../`: import tĩnh, import() động, vi.*().
 // `/` viết là \u002F vì selector của no-restricted-syntax (esquery) không cho `/` trong regex.
 const PARENT_PATH = String.raw`^\.\.(\u002F|$)`
 const noParentImport: Restriction = {
   regex: PARENT_PATH,
-  message: 'Relative parent imports (../) are not allowed; use an alias such as @features/... (§N).',
+  message: 'Relative parent imports (../) are not allowed; use an alias such as @modules/... (§N).',
 }
 const noApp: Restriction = {
   group: ['@app/*', '@app/**'],
-  message: 'Only main.ts and src/test/ may import @app/* (§A, D37).',
+  message: 'Only main.ts, src/test/ and src/testing/ may import @app/* (§A, D37).',
 }
 const noTest: Restriction = {
-  group: ['@test/*', '@test/**'],
-  message: 'Production code must not import @test/* (only *.spec.ts and src/test/).',
+  group: ['@test/*', '@test/**', '@testing/*', '@testing/**'],
+  message: 'Production code must not import @test/* or @testing/* (only *.spec.ts, src/test/ and src/testing/).',
 }
 const noLayouts: Restriction = {
   group: ['@layouts/*', '@layouts/**'],
-  message: 'features/ must not import layouts/.',
+  message: 'features/ and modules/ must not import layouts/.',
 }
 const noUpper: Restriction = {
-  group: ['@app/*', '@app/**', '@layouts/*', '@layouts/**', '@features/*', '@features/**'],
-  message: 'shared/ must not import app/, layouts/, features/.',
+  group: ['@app/*', '@app/**', '@layouts/*', '@layouts/**', '@features/*', '@features/**', '@modules/*', '@modules/**'],
+  message: 'shared/ must not import app/, layouts/, features/, modules/.',
 }
 const noDto: Restriction = {
   group: ['@shared/lib/api/Api.generated'],
@@ -78,33 +189,63 @@ const libIsBottom: Restriction = {
   message: 'shared/lib/ is the bottom layer: must not import components/ or composables/ (§A).',
 }
 const noHttpInSharedUi: Restriction = {
-  group: ['@shared/lib/api/client/*'],
+  group: ['@shared/lib/api/client/*', ...BACKEND_CALLS],
   message: 'shared/components/ must not call the API (§A).',
 }
 const featureBoundaryForRoutes: Restriction = {
   ...featureBoundary,
   regex: String.raw`^@features/[^/]+/(?!(?:${FEATURE_PUBLIC}|views/[^/]+|[^/]+\.routes)$).+`,
 }
+// Chỉ router được import `<module>/<x>.routes`.
+const moduleBoundaryForRoutes: Restriction = {
+  ...moduleBoundary,
+  regex: String.raw`^@modules/(?!(?:${MODULE_PUBLIC_ALT}|[^/]+/[^/]+\.routes)$).+`,
+}
 
 type Boundary = { files: string[]; forbid: Restriction[]; name: string }
 
 /** Ba dòng ranh giới cho một feature: chung, components/ (presentational), api/ (DTO ok). */
 const featureRows = (feature: string): Boundary[] => {
-  const base = [featureBoundaryFor(feature), noApp, noLayouts]
+  const base = [featureBoundaryFor(feature), moduleBoundary, noApp, noLayouts]
   return [
-    { name: `features/${feature}`, files: [`src/features/${feature}/**/*.{ts,vue}`], forbid: [...base, noDto] },
+    {
+      name: `features/${feature}`,
+      files: [`src/features/${feature}/**/*.{ts,vue}`],
+      forbid: [...base, noDto, noGenerated],
+    },
     {
       name: `features/${feature}/components`,
       files: [`src/features/${feature}/components/**/*.{ts,vue}`],
-      forbid: [...base, noDto, presentationalFor(feature), noFeatureComposable],
+      forbid: [...base, noDto, noGenerated, presentationalFor(feature), noFeatureComposable],
     },
     {
+      // Endpoint cũ dùng DTO ở vị trí cũ hoặc mới cho tới khi slice của nó chuyển sang integrations/backend.
       name: `features/${feature}/api (DTO ok)`,
       files: [`src/features/${feature}/api/**/*.ts`],
       forbid: base,
     },
   ]
 }
+
+/** Hai dòng cho một phạm vi trong module (gốc module hoặc một workflow): chung và components/. */
+const moduleScopeRows = (module: string, scope: string, extra: Restriction[]): Boundary[] => {
+  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noDto, noGenerated, ...extra]
+  return [
+    { name: `modules/${scope}`, files: [`src/modules/${scope}/**/*.{ts,vue}`], forbid: base },
+    {
+      name: `modules/${scope}/components`,
+      files: [`src/modules/${scope}/components/**/*.{ts,vue}`],
+      forbid: [...base, modulePresentational, noFeatureComposable],
+    },
+  ]
+}
+/** Dòng ranh giới của một module: gốc module, rồi từng workflow (đặt sau để thay dòng gốc). */
+const moduleRows = ([module, workflows]: [string, string[]]): Boundary[] => [
+  ...moduleScopeRows(module, module, []),
+  ...workflows.flatMap((workflow) =>
+    moduleScopeRows(module, `${module}/${workflow}`, [siblingWorkflowFor(module, workflow)]),
+  ),
+]
 
 /**
  * BẢNG RANH GIỚI — nguồn duy nhất cho no-restricted-imports (D41).
@@ -116,24 +257,31 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'default',
     files: ['src/**/*.{ts,vue}'],
-    forbid: [featureBoundary, noDto],
+    forbid: [featureBoundary, moduleBoundary, noDto, noGenerated],
   },
   {
     name: 'layouts',
     files: ['src/layouts/**/*.{ts,vue}'],
-    forbid: [featureBoundary, noApp, noDto],
+    forbid: [featureBoundary, moduleBoundary, noApp, noDto, noGenerated],
   },
   ...FEATURES.flatMap(featureRows),
-  { name: 'shared', files: ['src/shared/**/*.{ts,vue}'], forbid: [noUpper, noDto] },
+  ...Object.entries(MODULES).flatMap(moduleRows),
+  { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
+  {
+    name: 'integrations/backend (DTO ok)',
+    files: ['src/integrations/backend/**/*.ts'],
+    forbid: [noIntegrationUpward],
+  },
+  { name: 'shared', files: ['src/shared/**/*.{ts,vue}'], forbid: [noUpper, noDto, noGenerated] },
   {
     name: 'shared/components',
     files: ['src/shared/components/**/*.{ts,vue}'],
-    forbid: [noUpper, noDto, noHttpInSharedUi],
+    forbid: [noUpper, noDto, noGenerated, noHttpInSharedUi],
   },
   {
     name: 'shared/lib',
     files: ['src/shared/lib/**/*.ts'],
-    forbid: [noUpper, noDto, libIsBottom],
+    forbid: [noUpper, noDto, noGenerated, libIsBottom],
   },
   {
     name: 'shared/lib/api (DTO ok)',
@@ -141,13 +289,13 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [noUpper, libIsBottom],
   },
   {
-    name: 'Routes.ts',
-    files: ['src/app/router/Routes.ts'],
-    forbid: [featureBoundaryForRoutes, noDto],
+    name: 'router routes',
+    files: ['src/app/router/Routes.ts', 'src/app/router/routes.ts'],
+    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noDto, noGenerated],
   },
 ]
 
-const TEST_FILES = ['**/*.spec.ts', 'src/test/**']
+const TEST_FILES = ['**/*.spec.ts', 'src/test/**', 'src/testing/**']
 
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
@@ -166,6 +314,16 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
 
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
+// Thư mục gốc chỉ có ở cây mới: đặt tên theo ADR 0001 ngay. app/, layouts/, shared/, assets/ giữ quy ước cũ
+// cho tới slice đổi tên chúng (04, 05); slice đó chuyển thư mục vào NEW_ROOTS trong cùng thay đổi.
+const NEW_ROOTS = ['modules', 'integrations', 'i18n', 'testing', 'pwa', 'styles']
+const NEW_ROOT_GLOBS = NEW_ROOTS.map((root) => `src/${root}/**`)
+// Vue: PascalCase. TS thường: camelCase + hậu tố vai trò viết thường; test của component giữ tên PascalCase.
+const NEW_SUFFIX =
+  '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.service|.constants|.d)?(.spec)'
+const PASCAL = '[A-Z]*([a-zA-Z0-9])'
+const CAMEL = '[a-z]*([a-zA-Z0-9])'
+
 export default defineConfig(
   {
     ignores: [
@@ -175,6 +333,7 @@ export default defineConfig(
       'playwright-report/',
       'test-results/',
       'src/shared/lib/api/Api.generated.ts',
+      'src/integrations/backend/generated/**',
     ],
   },
   ...tseslint.configs.strictTypeChecked,
@@ -198,7 +357,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|layouts|locales|shared|test)/'],
+          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|locales|modules|shared|test|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',
@@ -260,6 +419,7 @@ export default defineConfig(
     },
   },
   {
+    ignores: NEW_ROOT_GLOBS,
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/folder-naming-convention': [
@@ -275,7 +435,7 @@ export default defineConfig(
   {
     // Một block chung cho src/, e2e/, scripts/: middle extension được khớp qua SUFFIX.
     files: ['src/**/*.{ts,vue}', 'e2e/**/*.ts', 'scripts/**/*.ts'],
-    ignores: ['src/main.ts', 'src/env.d.ts'],
+    ignores: ['src/main.ts', 'src/env.d.ts', ...NEW_ROOT_GLOBS],
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/filename-naming-convention': [
@@ -286,8 +446,25 @@ export default defineConfig(
     },
   },
   {
+    // Cây mới (ADR 0001): folder kebab-case; .vue PascalCase; .ts camelCase + hậu tố vai trò; composable useXxx.
+    files: NEW_ROOT_GLOBS,
+    plugins: { 'check-file': checkFile },
+    rules: {
+      'check-file/folder-naming-convention': ['error', { 'src/**/': 'KEBAB_CASE' }],
+      'check-file/filename-naming-convention': [
+        'error',
+        {
+          '**/*.vue': PASCAL,
+          '**/*.ts': `@(${CAMEL}${NEW_SUFFIX}|${PASCAL}.spec)`,
+          '**/composables/*.ts': 'use[A-Z]*([a-zA-Z0-9])?(.spec)',
+        },
+        { ignoreMiddleExtensions: false },
+      ],
+    },
+  },
+  {
     // Component host nhỏ trong test là bình thường; mock/axios history/JSON.parse trả `any`.
-    files: ['**/*.spec.ts', 'src/test/**/*.ts'],
+    files: ['**/*.spec.ts', 'src/test/**/*.ts', 'src/testing/**/*.ts'],
     rules: {
       'vue/one-component-per-file': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',

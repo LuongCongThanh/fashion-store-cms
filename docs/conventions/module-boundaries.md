@@ -12,6 +12,17 @@
 - `types/` chỉ chứa type/const thuần dữ liệu. Map hành vi (VD `OrderStatus → color`) đặt trong `components/` của feature ([§L.4](ui-components.md)), không đặt trong `types/` vì `types/` là interface công khai.
 - Không dùng `index.ts` barrel.
 
+## Ranh giới của cây đích
+
+Rule cho `modules/`, `integrations/`, `testing/` đã có trong [`eslint.config.ts`](../../eslint.config.ts) trước khi source chuyển (issue 02 của task 06), theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) và [ADR 0003](../adr/0003-backend-api-boundary.md). Cây cũ và cây mới cùng chạy: module mới dùng feature cũ qua whitelist `Use*`/`types/`, feature cũ dùng module mới qua public entry.
+
+- **Public entry** là allowlist đường dẫn file trong `MODULE_PUBLIC`, không có file re-export. Module khác, `app/`, `layouts/`, `testing/` chỉ import các file này; `<module>.routes.ts` chỉ router được import. Slice chuyển module giữ allowlist khớp file thật (test kiểm khi thư mục module đã tồn tại).
+- **Module và workflow** khai báo trong `MODULES`; thư mục con không nằm trong `MODULE_TECH_DIRS` là workflow và phải được khai báo (test đối chiếu thư mục thật). Workflow dùng gốc module và chính nó, không import file riêng của workflow anh em; code dùng chung đặt ở gốc module.
+- **`components/`** trong module là presentational: không import `composables/`, `queries/`, `stores/` của module, không gọi `client/`, `endpoints/`, `session/` của `integrations/backend` hay `vue-router`. Type từ integration (ví dụ `Permission`) vẫn được import.
+- **`integrations/`** không import `app/`, `layouts/`, `modules/`, `features/` hay `shared/components`, `shared/composables`. Generated API (`integrations/backend/generated`) chỉ được dùng trong `integrations/backend/` (và endpoint cũ ở `features/*/api/` cho tới slice của nó); nơi khác dùng type mà endpoint export.
+- `modules/` không import `app/` hay `layouts/`; `shared/` không import `modules/`; `shared/components/` không gọi client, endpoint hay session của Backend.
+- Code production không import `@testing/*`; `src/testing/` được import `@app/*` như `src/test/`.
+
 ---
 
 ## ESLint rules
@@ -30,7 +41,7 @@ Flat config `eslint.config.ts`, dựa trên `typescript-eslint` (`strictTypeChec
 | `@typescript-eslint/switch-exhaustiveness-check`                                | error                                                | `switch` trên union phải đủ case                                                                                                              |
 | `@typescript-eslint/restrict-template-expressions`                              | error, cho phép `number`                             |                                                                                                                                               |
 | `no-console`                                                                    | error, cho phép `warn`/`error`                       |                                                                                                                                               |
-| `no-restricted-imports`                                                         | error                                                | Ranh giới feature ([§B.3](module-boundaries.md), whitelist); cấm mọi `../` trong `src/`, dùng alias; code production cấm `@test/*` (`noTest`) |
+| `no-restricted-imports` | error | Ranh giới feature ([§B.3](module-boundaries.md), whitelist) và module (public entry `MODULE_PUBLIC`, [ranh giới cây đích](#ranh-giới-của-cây-đích)); cấm mọi `../` trong `src/`, dùng alias; code production cấm `@test/*`, `@testing/*` (`noTest`) |
 | `no-restricted-syntax`                                                          | error                                                | Cấm `../` trong `import()` động và `vi.mock()`/`vi.importActual()`                                                                            |
 | `vue/multi-word-component-names`                                                | error                                                | Component ≥ 2 từ                                                                                                                              |
 | `vue/component-name-in-template-casing`                                         | error, `PascalCase`                                  | `<ProductTable />`                                                                                                                            |
@@ -45,8 +56,8 @@ Flat config `eslint.config.ts`, dựa trên `typescript-eslint` (`strictTypeChec
 | `vue/no-ref-object-reactivity-loss`, `vue/no-useless-v-bind`                    | error                                                |                                                                                                                                               |
 | `vue/padding-line-between-blocks`                                               | error                                                | Một dòng trống giữa `<script>`, `<template>`, `<style>`                                                                                       |
 | `vue/no-bare-strings-in-template`                                               | warn (allowlist: dấu câu, `SKU`, tên ngôn ngữ)       | Text phải qua i18n ([§H](localization.md)).                                                                                                   |
-| `check-file/filename-naming-convention`                                         | error                                                | `src/**/*.{ts,vue}` = PascalCase (bỏ qua phần hậu tố `.store`, `.api`…; ngoại lệ [§B.1](naming.md))                                           |
-| `check-file/folder-naming-convention`                                           | error                                                | `src/**/`, `e2e/**/`, `scripts/**/` = `^([a-z0-9]+                                                                                            | [A-Z][a-zA-Z0-9]*)$` (một từ thường hoặc PascalCase) |
+| `check-file/filename-naming-convention` | error | Cây cũ: `src/**/*.{ts,vue}` = PascalCase (bỏ qua phần hậu tố `.store`, `.api`…; ngoại lệ [§B.1](naming.md)). Thư mục trong `NEW_ROOTS` theo [cây đích](naming.md#cây-đích-trong-giai-đoạn-migration) |
+| `check-file/folder-naming-convention` | error | Cây cũ: `src/**/`, `e2e/**/`, `scripts/**/` = một từ thường hoặc PascalCase. Thư mục trong `NEW_ROOTS`: kebab-case |
 | `check-file/filename-naming-convention` (ngoài src)                             | error                                                | `e2e/**`, `scripts/**`, `src/assets/**`, `public/**` = PascalCase (trừ `favicon.svg`, `robots.txt`)                                           |
 | `vue/attribute-hyphenation`, `vue/v-on-event-hyphenation`                       | error, `never`                                       | Không kebab-case trong template                                                                                                               |
 
@@ -54,7 +65,7 @@ Ranh giới feature là whitelist; các dòng của từng feature được sinh
 
 > Nguồn: [`eslint.config.ts`](../../eslint.config.ts) — tài liệu không chép lại code, đọc file.
 
-Ghi chú: trong flat config, block sau **thay** (không gộp) giá trị `no-restricted-imports` của block trước cho cùng file, nên mỗi block liệt kê đủ pattern của nó. Các pattern khác dùng `group` (cú pháp gitignore). Mỗi feature `x` có rule riêng: alias `@features/x/**` được phép trong chính `x`, feature khác chỉ qua `Use*`/`types/`. `components/` không import `@features/x/api|stores|composables`, `vue-router`, và không gọi hook `use*` lấy từ `Use*.ts` (vẫn lấy được component). `import()` động và `vi.*('../...')` bị chặn bằng `no-restricted-syntax`. Mọi ca ranh giới có test tự động trong `eslint.config.spec.ts` (D41) — sửa bảng thì thêm ca vào đó. `noParentImport` và `noTest` được `toFlatConfig` tự thêm vào mọi dòng; với mỗi dòng nó sinh thêm một block cho `**/*.spec.ts` và `src/test/**` không có `noTest`, nên test vẫn import được `@test/*`.
+Ghi chú: trong flat config, block sau **thay** (không gộp) giá trị `no-restricted-imports` của block trước cho cùng file, nên mỗi block liệt kê đủ pattern của nó. Các pattern khác dùng `group` (cú pháp gitignore). Mỗi feature `x` có rule riêng: alias `@features/x/**` được phép trong chính `x`, feature khác chỉ qua `Use*`/`types/`. `components/` không import `@features/x/api|stores|composables`, `vue-router`, và không gọi hook `use*` lấy từ `Use*.ts` (vẫn lấy được component). `import()` động và `vi.*('../...')` bị chặn bằng `no-restricted-syntax`. Mọi ca ranh giới có test tự động trong `eslint.config.spec.ts` (D41) — sửa bảng thì thêm ca vào đó. `noParentImport` và `noTest` được `toFlatConfig` tự thêm vào mọi dòng; với mỗi dòng nó sinh thêm một block cho `**/*.spec.ts`, `src/test/**` và `src/testing/**` không có `noTest`, nên test vẫn import được `@test/*`, `@testing/*`.
 
 `eslint-disable` chỉ dùng cho báo nhầm từ thư viện hoặc API deprecated chưa thay được: luôn dùng dạng `-next-line` (hoặc cặp `disable`/`enable` bao một khối nhỏ), ghi rõ tên rule, và đặt comment giải thích ngay dòng trên (hoặc sau `--`).
 

@@ -34,12 +34,10 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 
 ## Import alias
 
-> Source đã chuyển theo cấu trúc mới dùng quy tắc của ADR 0001 (bảng thay thế), không dùng mục này.
+Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`, `@test`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@test`, `@locales` ở issue 04; `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
-Mỗi thư mục cấp 1 trong `src/` có một alias (7 alias: `@app`, `@assets`, `@features`, `@layouts`, `@locales`, `@shared`, `@test`). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
-
-- **Ngoài `features/`**: chỉ được `./` (cùng thư mục). Mọi `../` đều bị chặn, kể cả trong cùng thư mục cấp 1 (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
-- **Trong một feature**: được `./` và `../` (một cấp, giữa `api/`, `components/`…); `../../` bị chặn.
+- Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
+- Import nội bộ của một feature/module dùng alias của chính nó (`@features/auth/stores/Auth.store`, `@modules/products/product-editor/composables/useProductEditor`).
 - Còn lại luôn dùng alias.
 
 | Alias         | Trỏ tới          | Ví dụ                                                                                                            |
@@ -51,6 +49,10 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (7 alias: `@app`, `@assets
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/lib/api/errors/ApiError`, `@shared/lib/api/Api.generated` |
 | `@locales/*`  | `src/locales/*`  | `@locales/vi.json`                                                                                               |
 | `@test/*`     | `src/test/*`     | `@test/Render` (chỉ trong `*.spec.ts` và `src/test/`)                                                            |
+| `@modules/*`      | `src/modules/*`      | `@modules/auth/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |
+| `@integrations/*` | `src/integrations/*` | `@integrations/backend/client/httpClient` (cây đích)                                                 |
+| `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n` (cây đích, thay `@locales` và `shared/lib/i18n`)                                        |
+| `@testing/*`      | `src/testing/*`      | `@testing/render` (cây đích, thay `@test`; chỉ trong `*.spec.ts` và `src/testing/`)                  |
 
 - Không có alias gốc `@/` — mỗi import cho thấy ngay nó thuộc tầng nào, ESLint kiểm tra chiều phụ thuộc ([§A](#cây-thư-mục-đầy-đủ)) dễ hơn.
 - **Nguồn duy nhất là `tsconfig.app.json`** (`paths` dạng `./src/...`, không cần `baseUrl`); Vite/Vitest đọc lại qua `vite-tsconfig-paths` với `loose: true` (thiếu `loose` thì import alias từ file `.vue` không resolve), không khai báo lặp `resolve.alias`.
@@ -59,7 +61,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (7 alias: `@app`, `@assets
 
 > Nguồn: [`vite.config.ts`](../../vite.config.ts) — tài liệu không chép lại code, đọc file.
 
-Thứ tự nhóm import (`perfectionist/sort-imports`): built-in → package ngoài → alias nội bộ (`@app`, `@features`… theo bảng) → tương đối `./ ../` → `import type` cuối mỗi nhóm. Cấu hình `internalPattern: ['^@(app|assets|features|layouts|locales|shared|test)/']`.
+Thứ tự nhóm import (`perfectionist/sort-imports`): built-in → package ngoài → alias nội bộ (`@app`, `@features`… theo bảng) → tương đối `./ ../` → `import type` cuối mỗi nhóm. Cấu hình `internalPattern` liệt kê đủ alias cũ và mới.
 
 ---
 

@@ -31,3 +31,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 30/11/2026 — alias cũ
+
+Theo quyết định ở issue 02: alias cũ được xoá trong slice làm rỗng thư mục (`@test`/`@locales` ở 04, `@features` ở slice nghiệp vụ cuối). Issue này chỉ kiểm tra không còn alias, import hay config nào trỏ tới `@features`, `@locales`, `@test`.
