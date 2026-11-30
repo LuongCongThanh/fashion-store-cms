@@ -28,6 +28,11 @@ if grep -Eq '^-[[:space:]]*$' <<< "$BODY"; then
   echo "::error::Changes còn dòng '-' trống"
   status=1
 fi
+# Không ghi AI attribution (CONTRIBUTING.md); cùng mẫu với commitlint (scripts/ai-reference/attribution.ere)
+if found=$(grep -Eio -f "$root/scripts/ai-reference/attribution.ere" <<< "$BODY" | head -1) && [[ -n "$found" ]]; then
+  echo "::error::PR body không được ghi AI attribution (gặp \"$found\"). Xem CONTRIBUTING.md"
+  status=1
+fi
 ticked=$(grep -Ec '^- \[[xX]\] (✨ Feature|🐛 Bug|♻️ Refactor|⚡ Perf|🧪 Test|🧹 Chore|📚 Docs)[[:space:]]*$' <<< "$BODY" || true)
 if [[ "$ticked" != 1 ]]; then
   echo "::error::Tick exactly one Type checkbox (found $ticked)"

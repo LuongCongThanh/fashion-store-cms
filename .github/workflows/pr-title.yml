@@ -49,6 +49,18 @@ jobs:
           # Subject viết thường đầu câu; giới hạn 72 ký tự cả tiêu đề kiểm ở bước sau
           subjectPattern: ^(?![A-Z]).+$
           subjectPatternError: 'Subject "{subject}" phải bắt đầu bằng chữ thường.'
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/ai-reference/
+          sparse-checkout-cone-mode: false
+      - name: No AI tool name or attribution in title (CONTRIBUTING.md)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if found=$(printf '%s\n' "$TITLE" | grep -Eio -f scripts/ai-reference/names.ere -f scripts/ai-reference/attribution.ere | head -1) && [[ -n "$found" ]]; then
+            echo "::error::PR title không được nhắc tên AI tool/model hoặc AI attribution (gặp \"$found\")"
+            exit 1
+          fi
       - name: Check title length (header-max-length 72)
         env:
           TITLE: ${{ github.event.pull_request.title }}

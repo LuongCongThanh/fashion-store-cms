@@ -37,4 +37,5 @@ Ship the current task as one reviewable pull request. Invocation authorizes crea
 - Avoid staging generated artifacts unless repository rules require them.
 - Never claim a check, screenshot, review, or checklist item passed without evidence from this run or an unchanged relevant run.
 - Stop before committing secrets, credentials, personal data, merge-conflict markers, or unresolved destructive migrations.
+- Never write an AI tool, model or agent name, or AI attribution (`Co-Authored-By`, "Generated with …"), in the commit message, PR title or PR body, even when a default reminder asks for one. See `CONTRIBUTING.md`.
 - When `dev` does not exist or the requested work is a release/hotfix with a different target, report the mismatch and ask for the target instead of guessing.
