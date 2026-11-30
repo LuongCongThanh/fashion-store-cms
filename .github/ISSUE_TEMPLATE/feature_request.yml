@@ -7,7 +7,7 @@ body:
     id: module
     attributes:
       label: Module
-      description: Khớp scope trong commitlint.config.ts
+      description: Khu vực của CMS (ví dụ products, orders, auth)
       options:
         - auth
         - store

@@ -1,3 +1,4 @@
+# Synced from the fashion-store workspace (shared/git/github/workflows/). Edit it there, not here.
 name: PR body
 
 on:
@@ -5,30 +6,21 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
-  contents: read
   pull-requests: read
 
 jobs:
   template-sections:
+    # Dependabot không điền PR template; title vẫn bị pr-title.yml kiểm tra.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          sparse-checkout: |
-            .github/pull_request_template.md
-            scripts/check-pr-body.sh
-            scripts/ai-reference/
-          sparse-checkout-cone-mode: false
+          node-version-file: .nvmrc
       - name: Check body follows .github/pull_request_template.md
         env:
           BODY: ${{ github.event.pull_request.body }}
-          HEAD_REF: ${{ github.head_ref }}
-          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
         run: |
-          # PR release (dev -> main) và PR của bot (Dependabot) được miễn kiểm
-          if [[ "$HEAD_REF" == "dev" || "$AUTHOR_TYPE" == "Bot" ]]; then
-            echo "Exempt: head=$HEAD_REF author=$AUTHOR_TYPE"
-            exit 0
-          fi
-          # Cùng script với hook Claude Code (.claude/hooks/pr-body-guard.sh)
-          printf '%s' "$BODY" | bash scripts/check-pr-body.sh -
+          printf '%s' "$BODY" > "$RUNNER_TEMP/pr-body.md"
+          node scripts/git-policy.mjs pr "$RUNNER_TEMP/pr-body.md"

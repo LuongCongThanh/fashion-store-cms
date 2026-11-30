@@ -26,7 +26,6 @@
     "eslint.config.ts",
     "eslint.config.spec.ts",
     "lint-staged.config.ts",
-    "commitlint.config.ts",
     "e2e/**/*.ts",
     "scripts/**/*.ts",
     "pwa-assets.config.ts",

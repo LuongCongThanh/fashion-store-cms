@@ -21,7 +21,7 @@ Single-context: one `GLOSSARY.md` at the repo root. See `docs/agents/domain.md`.
 - Use `feature` for implementation work, `vitest` for test-related work, and `api-security-review` only for static, read-only review of API contracts or client-side security handling.
 - `api-security-review` does not authorize requests to running services, active scans, or use of credentials. Review client-visible code and contracts only; backend authorization must be verified in the backend repository.
 - Issues and specs live under `docs/plan/tasks/`; use `.agents/skills/ship-pr/` only when the user explicitly asks to ship a change. Do not commit, push, or open a PR otherwise.
-- Never write an AI tool, model or agent name, or AI attribution (`Co-Authored-By`, "Generated with …"), in commits, PR titles or bodies, reviews or comments, the same as the Backend and the Storefront. Write "every agent" when text must refer to agents. Hooks and CI enforce it ([CONTRIBUTING](CONTRIBUTING.md#không-ghi-ai-attribution)).
+- Never write an AI tool, model or agent name, or AI attribution (`Co-Authored-By`, "Generated with …"), in commits, PR titles or bodies, reviews or comments, the same as the Backend and the Storefront. Write "every agent" when text must refer to agents. Hooks and CI enforce it ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
 - Use the repository's declared npm scripts and existing test/configuration patterns. Do not assume commands or framework conventions from sibling repositories.
 
 ## AI configuration and skills
