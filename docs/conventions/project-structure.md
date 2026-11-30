@@ -12,13 +12,13 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 | [`src/features`](../../src/features)             | Nghiệp vụ, API/query/mapper, routes và màn hình |
 | [`src/layouts`](../../src/layouts)               | Shell và navigation suy từ route meta           |
 | [`src/shared`](../../src/shared)                 | UI và kỹ thuật dùng chung, không biết nghiệp vụ |
-| [`src/i18n`](../../src/i18n)                     | Bản dịch giao diện                              |
+| [`src/i18n`](../../src/i18n)                     | Khởi tạo i18n và bản dịch giao diện             |
 | [`src/assets`](../../src/assets)                 | Font/ảnh/CSS theo DESIGN                        |
 | [`src/testing`](../../src/testing), [`e2e`](../../e2e) | Test helpers và hành trình toàn ứng dụng        |
 
 Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../plan/initiatives/structure-migration/map.md). Cây Phase ban đầu được giữ trong [scaffold plan](../archive/cms-initial-build/README.md), chỉ dùng tra lịch sử.
 
-- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `Ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng (locale, theme, PWA) nằm ở `shared/`, không ở `app/`.
+- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `Ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme và PWA ở `shared/`.
 - `layouts/` không import `app/`; `features/` không import `app/`, `layouts/`.
 - `shared/` không import `app/`, `layouts/`, `features/` — điều kiện để tái sử dụng được (ESLint, [§E](module-boundaries.md)).
 - Code đưa vào `shared/` khi có **≥ 2 nơi** dùng thật; trước đó để trong feature. Không đưa code nghiệp vụ (biết `Product`, `Order`, endpoint riêng…) vào `shared/` — VD upload ảnh nằm trong `features/products/` vì products là consumer nghiệp vụ hiện tại duy nhất.
@@ -26,7 +26,7 @@ Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../
 - Trong `shared/`: `lib/` không import `components/`, `composables/`; `components/` không gọi API. Một component kèm composable mở nó (VD `confirm/`) đặt chung một thư mục.
 - `shared/utils/`: mỗi file một chủ đề (`Money.ts`, `Slug.ts`), không có `Helpers.ts` gom linh tinh.
 - `shared/types/Common.types.ts`, `Pagination.types.ts` chỉ tạo khi có type dùng chung thật, không tạo file chỉ re-export `api.generated.ts`.
-- `i18n/locales/` giữ một file mỗi ngôn ngữ; khi > ~500 dòng mới tách theo feature ([§H](localization.md)).
+- Cách tổ chức file bản dịch trong `i18n/locales/`: xem [§H](localization.md).
 
 Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boundaries.md)) là bản được ESLint kiểm. Mỗi quy tắc import ở đây phải có dòng tương ứng trong `BOUNDARIES` và ít nhất một ca trong `eslint.config.spec.ts` — sửa một bên thì sửa cả bên kia.
 
