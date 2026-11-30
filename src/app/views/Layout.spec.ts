@@ -7,9 +7,9 @@ import type { VueWrapper } from '@vue/test-utils'
 
 import { useAuth } from '@features/auth/UseAuth'
 import AppShell from '@layouts/components/AppShell.vue'
-import { buildUser } from '@test/factories/User.factory'
-import { renderWithPlugins } from '@test/Render'
-import { chooseOption } from '@test/Select'
+import { buildUser } from '@testing/factories/user.factory'
+import { renderWithPlugins } from '@testing/render'
+import { chooseOption } from '@testing/select'
 
 const mounted: VueWrapper[] = []
 afterEach(() => {

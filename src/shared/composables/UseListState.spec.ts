@@ -4,7 +4,7 @@ import { defineComponent, h } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { z } from 'zod'
 
-import { renderWithPlugins } from '@test/Render'
+import { renderWithPlugins } from '@testing/render'
 
 import { useListState } from './UseListState'
 

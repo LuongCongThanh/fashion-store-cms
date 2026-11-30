@@ -2,9 +2,9 @@ import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { categoryPage } from '@test/factories/Category.factory'
-import { renderWithPlugins } from '@test/Render'
-import { chooseOption } from '@test/Select'
+import { categoryPage } from '@testing/factories/category.factory'
+import { renderWithPlugins } from '@testing/render'
+import { chooseOption } from '@testing/select'
 
 import ProductListView from './ProductListView.vue'
 
@@ -47,7 +47,7 @@ it('removes one active filter without dropping the others', async () => {
 })
 
 it('filters products using category options from the category feature', async () => {
-  const { renderFeature } = await import('@test/RenderFeature')
+  const { renderFeature } = await import('@testing/renderFeature')
   const { wrapper, router } = await renderFeature(ProductListView, {
     path: '/products',
     mock(http) {

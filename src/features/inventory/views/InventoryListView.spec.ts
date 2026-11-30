@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 
-import { setNumber } from '@test/NumberField'
-import { renderFeature } from '@test/RenderFeature'
+import { setNumber } from '@testing/numberField'
+import { renderFeature } from '@testing/renderFeature'
 
 import InventoryListView from './InventoryListView.vue'
 

@@ -2,9 +2,9 @@ import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 
 import CategoryForm from '@features/categories/components/CategoryForm.vue'
-import { categoryPage } from '@test/factories/Category.factory'
-import { renderFeature } from '@test/RenderFeature'
-import { findCombobox } from '@test/Select'
+import { categoryPage } from '@testing/factories/category.factory'
+import { renderFeature } from '@testing/renderFeature'
+import { findCombobox } from '@testing/select'
 
 import CategoryEditView from './CategoryEditView.vue'
 

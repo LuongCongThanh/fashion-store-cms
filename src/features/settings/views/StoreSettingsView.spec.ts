@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 
-import { renderFeature } from '@test/RenderFeature'
+import { renderFeature } from '@testing/renderFeature'
 
 import StoreSettingsView from './StoreSettingsView.vue'
 

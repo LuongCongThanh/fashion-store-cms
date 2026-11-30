@@ -4,8 +4,8 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
 import { authGuard } from '@app/router/Guards'
 import { routes } from '@app/router/Routes'
-import { buildUser } from '@test/factories/User.factory'
-import { renderWithPlugins } from '@test/Render'
+import { buildUser } from '@testing/factories/user.factory'
+import { renderWithPlugins } from '@testing/render'
 
 async function renderCms(permissions: string[]) {
   const router = createRouter({ history: createMemoryHistory(), routes })

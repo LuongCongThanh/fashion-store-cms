@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 
-import { categoryPage } from '@test/factories/Category.factory'
-import { renderFeature } from '@test/RenderFeature'
+import { categoryPage } from '@testing/factories/category.factory'
+import { renderFeature } from '@testing/renderFeature'
 
 import ProductEditView from './ProductEditView.vue'
 

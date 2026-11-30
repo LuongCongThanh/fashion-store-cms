@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { renderWithPlugins } from '@test/Render'
+import { renderWithPlugins } from '@testing/render'
 
 import StatCard from './StatCard.vue'
 

@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 
-import { renderFeature } from '@test/RenderFeature'
-import { chooseOption, findField } from '@test/Select'
+import { renderFeature } from '@testing/renderFeature'
+import { chooseOption, findField } from '@testing/select'
 
 import OrderListView from './OrderListView.vue'
 

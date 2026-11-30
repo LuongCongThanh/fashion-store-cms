@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { createFakeNotifier } from '@test/Render'
+import { createFakeNotifier } from '@testing/render'
 
 import { installErrorHandling } from './ErrorHandling'
 

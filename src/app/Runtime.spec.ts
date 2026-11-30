@@ -3,7 +3,7 @@ import MockAdapter from 'axios-mock-adapter'
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { createFakeNotifier } from '@test/Render'
+import { createFakeNotifier } from '@testing/render'
 
 import { createAppRuntime } from './Runtime'
 

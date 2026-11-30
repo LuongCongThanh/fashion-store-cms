@@ -2,9 +2,9 @@ import { flushPromises } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import { h } from 'vue'
 
-import { plainSpaces, withLocaleSwitch } from '@test/Intl'
-import { renderWithPlugins } from '@test/Render'
-import { chooseOption } from '@test/Select'
+import { plainSpaces, withLocaleSwitch } from '@testing/intl'
+import { renderWithPlugins } from '@testing/render'
+import { chooseOption } from '@testing/select'
 
 import DataTablePagination from './DataTablePagination.vue'
 

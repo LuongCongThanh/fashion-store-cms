@@ -33,7 +33,7 @@ Route meta dùng chung (khai báo kiểu trong `src/app/router/RouteMeta.d.ts`):
 | `vite-plugin-checker`          | Hiện lỗi `vue-tsc` + ESLint ngay trên overlay trình duyệt khi `npm run dev`          | Foundation |
 | `vite-plugin-vue-devtools`     | Vue devtools trong trang                                                             | Foundation |
 | `@tanstack/vue-query-devtools` | Xem cache query, chỉ load khi dev                                                    | Foundation |
-| `@faker-js/faker`              | Factory dữ liệu test: `src/test/factories/<Entity>.factory.ts`                       | Foundation |
+| `@faker-js/faker`              | Factory dữ liệu test: `src/testing/factories/<entity>.factory.ts`                       | Foundation |
 | `.github/dependabot.yml`       | PR cập nhật dependency hằng tuần, gom nhóm theo `vue`, `nuxt-ui`, `eslint`, `vitest` | Foundation |
 | `knip`                         | Tìm file/export/dependency thừa — chạy `npm run knip` trong CI (không chặn merge)    | Foundation |
 | `rollup-plugin-visualizer`     | `npm run analyze` xem kích thước bundle                                              | Foundation |
