@@ -12,6 +12,17 @@
 - `types/` chỉ chứa type/const thuần dữ liệu. Map hành vi (VD `OrderStatus → color`) đặt trong `components/` của feature ([§L.4](ui-components.md)), không đặt trong `types/` vì `types/` là interface công khai.
 - Không dùng `index.ts` barrel.
 
+## Ranh giới của cây đích
+
+Rule cho `modules/`, `integrations/`, `testing/` đã có trong [`eslint.config.ts`](../../eslint.config.ts) trước khi source chuyển (issue 02 của task 06), theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) và [ADR 0003](../adr/0003-backend-api-boundary.md). Cây cũ và cây mới cùng chạy: module mới dùng feature cũ qua whitelist `Use*`/`types/`, feature cũ dùng module mới qua public entry.
+
+- **Public entry** là allowlist đường dẫn file trong `MODULE_PUBLIC`, không có file re-export. Module khác, `app/`, `layouts/`, `testing/` chỉ import các file này; `<module>.routes.ts` chỉ router được import. Slice chuyển module giữ allowlist khớp file thật (test kiểm khi thư mục module đã tồn tại).
+- **Module và workflow** khai báo trong `MODULES`; thư mục con không nằm trong `MODULE_TECH_DIRS` là workflow và phải được khai báo (test đối chiếu thư mục thật). Workflow dùng gốc module và chính nó, không import file riêng của workflow anh em; code dùng chung đặt ở gốc module.
+- **`components/`** trong module là presentational: không import `composables/`, `queries/`, `stores/` của module, không import `@integrations/*` hay `vue-router`.
+- **`integrations/`** không import `app/`, `layouts/`, `modules/`, `features/` hay `shared/components`, `shared/composables`. Generated API (`integrations/backend/generated`) chỉ được dùng trong `integrations/backend/` (và endpoint cũ ở `features/*/api/` cho tới slice của nó); nơi khác dùng type mà endpoint export.
+- `modules/` không import `app/` hay `layouts/`; `shared/` không import `modules/`; `shared/components/` không gọi client, endpoint hay session của Backend.
+- Code production không import `@testing/*`; `src/testing/` được import `@app/*` như `src/test/`.
+
 ---
 
 ## ESLint rules

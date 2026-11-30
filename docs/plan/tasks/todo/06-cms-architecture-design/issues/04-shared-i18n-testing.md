@@ -29,3 +29,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 30/11/2026 — xoá alias cũ
+
+Theo quyết định ở issue 02: slice này chuyển hết `src/test` và `src/locales` thì xoá luôn alias `@test` và `@locales` (tsconfig, `internalPattern` của perfectionist, ESLint, docs).

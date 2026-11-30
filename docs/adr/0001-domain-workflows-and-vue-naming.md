@@ -30,7 +30,7 @@ ADR này và ADR 0002/0003 thay thế các mục sau của [CONVENTIONS](../conv
 | §A cây thư mục, §Q cấu trúc module         | `features/<x>/` với thư mục kỹ thuật cố định                     | `app`, `layouts`, `modules`, `integrations/backend`, `shared/*`... (mục Hệ quả)           |
 | §B.1 tên file và thư mục                   | Không kebab-case, composable `Use*.ts`, module thường PascalCase | Folder kebab-case, `useXxx.ts`, module thường camelCase, hậu tố vai trò viết thường       |
 | §B.3 ranh giới feature                     | Whitelist `@features/<x>/Use*` và `types/*`                      | Public entry của module được ghi và lint (ADR 0003)                                       |
-| §N import alias                            | 7 alias gồm `@features`                                          | Alias theo cây mới, chốt ở issue 02                                                       |
+| §N import alias                            | 7 alias gồm `@features`                                          | Mỗi thư mục gốc một alias (`@app`, `@layouts`, `@modules`, `@integrations`, `@shared`, `@i18n`, `@assets`, `@testing`), không `@/`; chốt 30/11/2026 ở issue 02 |
 | §T.3 DTO không ra khỏi `api/`              | Model độc lập bắt buộc                                           | Type đi theo owner, mapping ở `integrations/backend` (ADR 0003)                           |
 | Cây `docs/`: `decisions.md` "thay cho ADR" | Quyết định khó đảo ngược ghi trong thư mục plan của feature      | Quyết định cấp feature vẫn dùng `decisions.md`; quyết định xuyên module ghi ở `docs/adr/` |
 

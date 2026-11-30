@@ -1,7 +1,7 @@
 # Chốt mapping file, consumer và baseline
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: none
 
 ## Mục tiêu và owner
@@ -73,4 +73,8 @@ Người dùng chốt 5 quyết định mapping: (1) view của module không ch
 | Tên file endpoint/query cụ thể                                             | slice sở hữu (03, 05–14)        |
 | Vị trí adapter storage (`postToStorage`, `StorageUploadError`)            | 07                             |
 
-Chờ review PR #90; đổi `Status: done` khi merge.
+PR #90 đã merge vào `dev` (commit `37ddb0e`).
+
+### 30/11/2026 — đóng issue
+
+PR #90 đã merge (`37ddb0e`), nên đổi `Status: done`. Test flaky `UiAudit.spec.ts:47` giữ nguyên cách xử lý đã ghi trong spec: issue 07 điều tra nếu lỗi tái hiện, chưa mở ticket riêng (người dùng xác nhận 30/11/2026).
