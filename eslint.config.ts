@@ -118,6 +118,15 @@ const noIntegrationUpward: Restriction = {
   ],
   message: 'integrations/ must not import app/, layouts/, modules/, features/ or shared UI (ADR 0003).',
 }
+// Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
+const BACKEND_CALLS = [
+  '@integrations/backend/client/*',
+  '@integrations/backend/client/**',
+  '@integrations/backend/endpoints/*',
+  '@integrations/backend/endpoints/**',
+  '@integrations/backend/session/*',
+  '@integrations/backend/session/**',
+]
 const modulePresentational: Restriction = {
   group: [
     '@modules/**/composables',
@@ -126,8 +135,7 @@ const modulePresentational: Restriction = {
     '@modules/**/queries/**',
     '@modules/**/stores',
     '@modules/**/stores/**',
-    '@integrations/*',
-    '@integrations/**',
+    ...BACKEND_CALLS,
     'vue-router',
   ],
   message:
@@ -181,15 +189,7 @@ const libIsBottom: Restriction = {
   message: 'shared/lib/ is the bottom layer: must not import components/ or composables/ (§A).',
 }
 const noHttpInSharedUi: Restriction = {
-  group: [
-    '@shared/lib/api/client/*',
-    '@integrations/backend/client/*',
-    '@integrations/backend/client/**',
-    '@integrations/backend/endpoints/*',
-    '@integrations/backend/endpoints/**',
-    '@integrations/backend/session/*',
-    '@integrations/backend/session/**',
-  ],
+  group: ['@shared/lib/api/client/*', ...BACKEND_CALLS],
   message: 'shared/components/ must not call the API (§A).',
 }
 const featureBoundaryForRoutes: Restriction = {
@@ -266,9 +266,10 @@ export const BOUNDARIES: Boundary[] = [
   },
   ...FEATURES.flatMap(featureRows),
   ...Object.entries(MODULES).flatMap(moduleRows),
+  { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
   {
-    name: 'integrations (DTO ok)',
-    files: ['src/integrations/**/*.ts'],
+    name: 'integrations/backend (DTO ok)',
+    files: ['src/integrations/backend/**/*.ts'],
     forbid: [noIntegrationUpward],
   },
   { name: 'shared', files: ['src/shared/**/*.{ts,vue}'], forbid: [noUpper, noDto, noGenerated] },

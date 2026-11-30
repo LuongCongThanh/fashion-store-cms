@@ -65,3 +65,19 @@ Lệnh đã chạy (Node 22.21.1 theo `.nvmrc`): `npm run lint` đạt; `npm run
 
 C11: không áp dụng cho migration (đã xác nhận ở issue 01); test thêm là tiêu chí hoàn tất của chính issue này.
 
+### 30/11/2026 — sửa theo review PR #93
+
+Review hai trục (chuẩn code, spec). Đã sửa:
+
+- `components/` của module chỉ bị chặn gọi `client/`, `endpoints/`, `session/` của `integrations/backend`, không chặn mọi `@integrations/*`: `PermissionMatrix.vue` (đích `modules/roles/components/`, slice 09) cần `import type { Permission }` từ `integrations/backend/permission.ts` theo inventory.
+- Generated API chỉ trong `src/integrations/backend/**`; phần khác của `integrations/` có `noGenerated`.
+- Thêm ca `*.test.ts` bị từ chối ở cây mới.
+- Docs: bảng ESLint rules và ghi chú test trong `module-boundaries.md`; câu alias tự mâu thuẫn trong `project-structure.md`; `naming.md` trỏ tới `NEW_SUFFIX` thay vì chép danh sách hậu tố.
+
+Ghi nhận, không sửa trong issue này:
+
+- `auth: types/permission.types` trong allowlist lấy từ inventory (dòng tách `Permission.ts`: `PendingPermission`, `RequiredPermission` → `modules/auth/types/permission.types.ts`), vì layouts, app, test và dashboard đang dùng `RequiredPermission`; bảng public symbols chỉ liệt kê file `UseAuth.ts` và `Auth.types.ts`.
+- Public entry của `integrations/` (gate 3 của spec) chuyển cho issue 03, khi `integrations/backend` có source.
+- Ngoại lệ `PascalCase.spec.ts` ở cây mới không phân biệt được spec của `.vue` với spec của file TS camelCase (check-file chỉ thấy tên file); review PR sẽ bắt trường hợp lệch.
+- Smell trùng lặp khuôn regex (`featureBoundaryFor`/`moduleBoundaryFor`, `SUFFIX`/`NEW_SUFFIX`) giữ nguyên; cây cũ bị xoá ở issue 15 thì phần trùng tự biến mất.
+

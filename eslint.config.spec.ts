@@ -92,6 +92,8 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/components/ProductStatusBadge.vue', '@integrations/backend/endpoints/products.api', true],
   ['src/modules/products/components/ProductStatusBadge.vue', 'vue-router', true],
   ['src/modules/products/components/ProductStatusBadge.vue', '@modules/auth/composables/useAuth', true],
+  ['src/modules/roles/components/PermissionMatrix.vue', '@integrations/backend/permission', false],
+  ['src/modules/roles/components/PermissionMatrix.vue', '@integrations/backend/session/session', true],
   // Route chỉ router import
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/Routes.ts', '@modules/products/products.routes', false],
@@ -103,6 +105,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/features/products/views/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
   ['src/features/products/api/Products.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/integrations/storage/storageUpload.ts', '@integrations/backend/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
   // integrations/ không phụ thuộc ngược
   ['src/integrations/backend/client/httpClient.ts', '@modules/auth/composables/useAuth', true],
@@ -259,6 +262,8 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     ['src/modules/products/product-editor/composables/productEditor.ts', 'check-file/filename-naming-convention'],
     ['src/modules/products/salePrices/types/salePrice.types.ts', 'check-file/folder-naming-convention'],
     ['src/modules/products/SalePrices/types/salePrice.types.ts', 'check-file/folder-naming-convention'],
+    ['src/modules/auth/composables/useAuth.test.ts', 'check-file/filename-naming-convention'],
+    ['src/integrations/backend/client/httpClient.test.ts', 'check-file/filename-naming-convention'],
   ])('báo lỗi %s', async (filePath, rule) => {
     expect(await namingErrors(filePath)).toContain(rule)
   })

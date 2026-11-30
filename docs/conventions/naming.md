@@ -45,7 +45,7 @@ Thư mục chỉ có ở cây đích (`modules/`, `integrations/`, `i18n/`, `tes
 | Thư mục                 | kebab-case                                                                                                     | `product-editor/`, `sale-prices/`                         |
 | Component, view, layout | PascalCase `.vue`                                                                                              | `ProductTable.vue`, `ProductEditView.vue`                 |
 | Composable              | `use` + PascalCase; file trong `composables/` bắt buộc dạng này                                                | `useProductEditor.ts`                                     |
-| Module TypeScript       | camelCase, hậu tố vai trò viết thường (`.api`, `.mapper`, `.routes`, `.store`, `.schema`, `.types`, `.config`, `.factory`, `.generated`, `.service`, `.constants`, `.d`) | `httpClient.ts`, `product.schema.ts`, `products.routes.ts` |
+| Module TypeScript       | camelCase, hậu tố vai trò viết thường theo `NEW_SUFFIX` trong [`eslint.config.ts`](../../eslint.config.ts) (thêm `.service`, `.constants` so với cây cũ) | `httpClient.ts`, `product.schema.ts`, `products.routes.ts` |
 | Test                    | Tên source + `.spec.ts` (test của component giữ PascalCase)                                                    | `useAuth.spec.ts`, `ProductListView.spec.ts`              |
 
 ## Trong code

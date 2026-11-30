@@ -34,7 +34,7 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 
 ## Import alias
 
-Mỗi thư mục cấp 1 trong `src/` có một alias, kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`, `@test`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@test`, `@locales` ở issue 04; `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
+Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`, `@test`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@test`, `@locales` ở issue 04; `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
 - Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
 - Import nội bộ của một feature/module dùng alias của chính nó (`@features/auth/stores/Auth.store`, `@modules/products/product-editor/composables/useProductEditor`).
@@ -54,7 +54,6 @@ Mỗi thư mục cấp 1 trong `src/` có một alias, kể cả thư mục củ
 | `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n` (cây đích, thay `@locales` và `shared/lib/i18n`)                                        |
 | `@testing/*`      | `src/testing/*`      | `@testing/render` (cây đích, thay `@test`; chỉ trong `*.spec.ts` và `src/testing/`)                  |
 
-- `styles/` và `pwa/` chỉ có alias khi có file TypeScript import tới.
 - Không có alias gốc `@/` — mỗi import cho thấy ngay nó thuộc tầng nào, ESLint kiểm tra chiều phụ thuộc ([§A](#cây-thư-mục-đầy-đủ)) dễ hơn.
 - **Nguồn duy nhất là `tsconfig.app.json`** (`paths` dạng `./src/...`, không cần `baseUrl`); Vite/Vitest đọc lại qua `vite-tsconfig-paths` với `loose: true` (thiếu `loose` thì import alias từ file `.vue` không resolve), không khai báo lặp `resolve.alias`.
 
