@@ -1,1 +1,0 @@
-(co-authored-by|assisted-by|generated-by|reviewed-by): .*\b(claude|anthropic|codex|openai|chatgpt|copilot|gemini|windsurf|cline|aider|devin|ai|bot|agent|assistant)\b|generated (with|by) .*\b(claude|anthropic|codex|openai|chatgpt|copilot|gemini|windsurf|cline|aider|devin|ai|agent|assistant)\b|ai-generated|ai-assisted|noreply@anthropic\.com
