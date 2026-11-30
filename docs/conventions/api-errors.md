@@ -81,7 +81,7 @@ Nguyên tắc: **lỗi đọc dữ liệu (query) hiển thị tại chỗ; lỗ
 
 `ErrorHandling.ts` có một interface: `installErrorHandling(app, { router, notifier })` — gắn `app.config.errorHandler`, `unhandledrejection`, `router.onError`. `main.ts` gọi một lần.
 
-`notifier` tạo bằng `createNotifier({ toast, t, te })` trong `UseNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/test/Render.ts`). `useNotify()` inject đúng instance đó.
+`notifier` tạo bằng `createNotifier({ toast, t, te })` trong `UseNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/testing/render.ts`). `useNotify()` inject đúng instance đó.
 
 Component **không** tự `try/catch` để toast lỗi mutation (đã có global); chỉ toast **thành công** qua `useNotify().success(...)`.
 

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 
-import { plainSpaces } from '@test/Intl'
-import { renderFeature } from '@test/RenderFeature'
+import { plainSpaces } from '@testing/intl'
+import { renderFeature } from '@testing/renderFeature'
 
 import OrderDetailView from './OrderDetailView.vue'
 

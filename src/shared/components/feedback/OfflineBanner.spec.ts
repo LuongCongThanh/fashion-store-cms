@@ -1,7 +1,7 @@
 import UAlert from '@nuxt/ui/components/Alert.vue'
 import { expect, it, vi } from 'vitest'
 
-import { renderWithPlugins } from '@test/Render'
+import { renderWithPlugins } from '@testing/render'
 
 import OfflineBanner from './OfflineBanner.vue'
 

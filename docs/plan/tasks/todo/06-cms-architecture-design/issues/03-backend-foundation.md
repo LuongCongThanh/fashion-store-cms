@@ -1,7 +1,7 @@
 # Chuyển HTTP, Generated API và error policy
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 02
 
 ## Mục tiêu và owner
@@ -91,3 +91,7 @@ Ghi nhận, không sửa trong issue này:
 - Phụ thuộc vòng tạm thời `integrations/backend/client/httpClient.ts` → `shared/lib/session/Session` → `integrations/backend/errors/apiError`; hết khi issue 05 chuyển session vào `integrations/backend/session`.
 - `docs/testing/strategy.md` bảo test lấy kiểu fake data từ Generated API, nhưng `noGenerated` vẫn áp cho file test (có sẵn từ thời `noDto`). Cần quyết định riêng nếu muốn đổi.
 - Đổi `Status: done` của issue 02 nằm trong PR này (sổ sách sau khi PR #93 merge).
+
+### 30/11/2026 — đóng issue
+
+PR #94 đã merge vào `dev` (squash `82fa2b3`), CI xanh toàn bộ (lint, typecheck, test, build, e2e, knip, openapi-contract).

@@ -22,7 +22,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 Source hiện hành: `app/Runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `features` sở hữu nghiệp vụ; `shared` chứa kỹ thuật/UI dùng chung. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts).
 
-Đích migration được duyệt nhưng **chưa triển khai**: `modules`, `integrations/backend`, `i18n`, `styles`, `testing` và workflow colocated. Xem [thiết kế migration](../plan/initiatives/structure-migration/map.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
+Đích migration được duyệt và đang chuyển theo slice: đã có `integrations/backend` (issue 03) và `testing` (issue 04a); chưa có `modules`, `i18n`, `styles` và workflow colocated. Xem [thiết kế migration](../plan/initiatives/structure-migration/map.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
 
 ### API Layer
 

@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 
-import { renderFeature } from '@test/RenderFeature'
-import { setChecked } from '@test/Select'
+import { renderFeature } from '@testing/renderFeature'
+import { setChecked } from '@testing/select'
 
 import RoleCreateView from './RoleCreateView.vue'
 

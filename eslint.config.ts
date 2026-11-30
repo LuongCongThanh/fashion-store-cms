@@ -32,7 +32,7 @@ const featureBoundaryFor = (feature: string): Restriction => ({
   regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
 })
 // ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
-// Cây cũ (`features/`, `test/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
+// Cây cũ (`features/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
 // cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
 
 /** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
@@ -185,11 +185,11 @@ const noParentImport: Restriction = {
 }
 const noApp: Restriction = {
   group: ['@app/*', '@app/**'],
-  message: 'Only main.ts, src/test/ and src/testing/ may import @app/* (§A, D37).',
+  message: 'Only main.ts and src/testing/ may import @app/* (§A, D37).',
 }
 const noTest: Restriction = {
-  group: ['@test/*', '@test/**', '@testing/*', '@testing/**'],
-  message: 'Production code must not import @test/* or @testing/* (only *.spec.ts, src/test/ and src/testing/).',
+  group: ['@testing/*', '@testing/**'],
+  message: 'Production code must not import @testing/* (only *.spec.ts and src/testing/).',
 }
 const noLayouts: Restriction = {
   group: ['@layouts/*', '@layouts/**'],
@@ -339,12 +339,12 @@ export const BOUNDARIES: Boundary[] = [
   },
 ]
 
-const TEST_FILES = ['**/*.spec.ts', 'src/test/**', 'src/testing/**']
+const TEST_FILES = ['**/*.spec.ts', 'src/testing/**']
 
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
  * không lặp trong bảng. Mỗi dòng sinh 2 block: code thường, và file test (giao `files` × TEST_FILES)
- * không có noTest và rule integration đổi sang TEST_VARIANT — test được import @test/*, @testing/*, session.
+ * không có noTest và rule integration đổi sang TEST_VARIANT — test được import @testing/* và session.
  */
 const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
   rows.flatMap(({ files, forbid, name }) => [
@@ -404,7 +404,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|locales|modules|shared|test|testing)/'],
+          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|locales|modules|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',
@@ -511,7 +511,7 @@ export default defineConfig(
   },
   {
     // Component host nhỏ trong test là bình thường; mock/axios history/JSON.parse trả `any`.
-    files: ['**/*.spec.ts', 'src/test/**/*.ts', 'src/testing/**/*.ts'],
+    files: TEST_FILES.map((glob) => (glob.endsWith('/**') ? `${glob}/*.ts` : glob)),
     rules: {
       'vue/one-component-per-file': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',

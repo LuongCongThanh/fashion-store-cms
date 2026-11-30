@@ -9,13 +9,13 @@ export default defineConfig((env) =>
     viteConfig(env),
     defineConfig({
       resolve: {
-        alias: { 'virtual:pwa-register/vue': fileURLToPath(new URL('./src/test/PwaRegisterStub.ts', import.meta.url)) },
+        alias: { 'virtual:pwa-register/vue': fileURLToPath(new URL('./src/testing/pwaRegisterStub.ts', import.meta.url)) },
       },
       test: {
         environment: 'jsdom',
         globals: false,
         include: ['src/**/*.spec.ts', 'eslint.config.spec.ts', 'scripts/**/*.spec.ts'], // + test bảng ranh giới (D41)
-        setupFiles: ['src/test/Setup.ts'],
+        setupFiles: ['src/testing/setup.ts'],
         restoreMocks: true,
         env: { VITE_API_BASE_URL: 'http://localhost:8080/api' },
         coverage: {

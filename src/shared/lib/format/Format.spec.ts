@@ -2,8 +2,8 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
 
-import { plainSpaces, withLocaleSwitch } from '@test/Intl'
-import { renderWithPlugins } from '@test/Render'
+import { plainSpaces, withLocaleSwitch } from '@testing/intl'
+import { renderWithPlugins } from '@testing/render'
 
 import { formatDateTime, formatMoney, formatNumber, useFormat } from './Format'
 

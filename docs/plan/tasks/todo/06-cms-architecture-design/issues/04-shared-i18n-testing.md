@@ -1,7 +1,7 @@
 # Chuyển shared helpers, i18n, styles, PWA và testing
 
 Type: task
-Status: needs-triage
+Status: superseded
 Blocked by: 03
 
 ## Mục tiêu và owner
@@ -33,3 +33,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 30/11/2026 — xoá alias cũ
 
 Theo quyết định ở issue 02: slice này chuyển hết `src/test` và `src/locales` thì xoá luôn alias `@test` và `@locales` (tsconfig, `internalPattern` của perfectionist, ESLint, docs).
+
+### 30/11/2026 — tách thành 04a–04d
+
+Người dùng đồng ý tách vì một PR cho cả issue vượt xa ~400 dòng (riêng `src/test/Render.ts` có consumer ở hầu hết file spec). Thay bằng [04a testing](04a-testing.md), [04b i18n](04b-i18n.md), [04c shared](04c-shared.md), [04d styles/PWA](04d-styles-pwa.md), làm tuần tự. Việc xoá alias `@test`/`@locales` chuyển vào 04a/04b. Đề xuất ban đầu ghi 04c đổi quy ước tên cho cả `app/`, `layouts/`; đã sửa: hai thư mục đó thuộc issue 05.

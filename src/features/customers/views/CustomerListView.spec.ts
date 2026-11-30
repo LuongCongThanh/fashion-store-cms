@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { renderFeature } from '@test/RenderFeature'
+import { renderFeature } from '@testing/renderFeature'
 
 import CustomerListView from './CustomerListView.vue'
 

@@ -5,9 +5,8 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import type { Component } from 'vue'
 
 import { useAuth } from '@features/auth/UseAuth'
-
-import { buildUser } from './factories/User.factory'
-import { renderWithPlugins } from './Render'
+import { buildUser } from '@testing/factories/user.factory'
+import { renderWithPlugins } from '@testing/render'
 
 export async function renderFeature(
   view: Component,

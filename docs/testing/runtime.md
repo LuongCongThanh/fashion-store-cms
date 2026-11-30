@@ -24,16 +24,16 @@ Cấm `vi.mock` vào file nội bộ của feature (`api/`, `stores/`…): test 
 
 - Test đặt cạnh file nguồn (`*.spec.ts`); E2E ở `e2e/`, Vitest không quét `e2e/`.
 - Mỗi test tự tạo Pinia (`createTestingPinia` hoặc `setActivePinia(createPinia())`), `QueryClient` mới (`retry: false`), i18n mới — tất cả do `createAppRuntime()` tạo trong `renderWithPlugins()`; không có singleton nào để rò giữa các test.
-- `src/test/Setup.ts` bật `enableAutoUnmount(afterEach)` và xoá `localStorage`/`sessionStorage` sau mỗi test (Nuxt UI dùng shared composable cho locale/toast — không unmount là rò state).
-- Helper `renderWithPlugins()` trong `src/test/Render.ts` gọi **chính** `createAppRuntime()` của app (D37) với override: transport mock (`axios-mock-adapter`), `notifier` giả, `session` khởi tạo sẵn trạng thái đã đăng nhập (override được), `retry: false`. Trả về `http` mock để khai báo response và `notifier` để assert toast. Không tự ráp plugin riêng → wiring test không lệch wiring prod.
+- `src/testing/setup.ts` bật `enableAutoUnmount(afterEach)` và xoá `localStorage`/`sessionStorage` sau mỗi test (Nuxt UI dùng shared composable cho locale/toast — không unmount là rò state).
+- Helper `renderWithPlugins()` trong `src/testing/render.ts` gọi **chính** `createAppRuntime()` của app (D37) với override: transport mock (`axios-mock-adapter`), `notifier` giả, `session` khởi tạo sẵn trạng thái đã đăng nhập (override được), `retry: false`. Trả về `http` mock để khai báo response và `notifier` để assert toast. Không tự ráp plugin riêng → wiring test không lệch wiring prod.
 - Không snapshot toàn component; assert theo hành vi (text, event, gọi API).
 - Coverage hiện cấu hình báo cáo trong `vitest.config.ts`; không suy threshold từ một số đo lịch sử.
 
 > Nguồn: [`vitest.config.ts`](../../vitest.config.ts) — tài liệu không chép lại code, đọc file.
 
-> Nguồn: [`src/test/Setup.ts`](../../src/test/Setup.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/testing/setup.ts`](../../src/testing/setup.ts) — tài liệu không chép lại code, đọc file.
 
-> Nguồn: [`src/test/Render.ts`](../../src/test/Render.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/testing/render.ts`](../../src/testing/render.ts) — tài liệu không chép lại code, đọc file.
 
 Chạy coverage bằng `npm run test:coverage` theo package.json.
 

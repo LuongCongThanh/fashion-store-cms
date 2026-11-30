@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { defineComponent, h, onMounted } from 'vue'
 
 import { useAuth } from '@features/auth/UseAuth'
-import { buildUser, buildUserDto } from '@test/factories/User.factory'
-import { plainSpaces } from '@test/Intl'
-import { renderWithPlugins } from '@test/Render'
+import { buildUser, buildUserDto } from '@testing/factories/user.factory'
+import { plainSpaces } from '@testing/intl'
+import { renderWithPlugins } from '@testing/render'
 
 import DashboardView from './DashboardView.vue'
 

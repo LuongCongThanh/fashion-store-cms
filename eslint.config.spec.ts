@@ -40,7 +40,7 @@ const CASES: [string, string, boolean][] = [
   ['src/app/router/Routes.ts', '@features/auth/views/LoginView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
-  ['src/test/Render.ts', '@app/Runtime', false],
+  ['src/testing/render.ts', '@app/Runtime', false],
   ['src/features/auth/api/Auth.api.ts', '@app/Runtime', true],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
@@ -57,8 +57,8 @@ const CASES: [string, string, boolean][] = [
   ['src/features/auth/components/LoginForm.vue', 'vue-router', true],
   ['src/features/auth/views/LoginView.vue', '@integrations/backend/generated/api.generated', true],
   ['src/features/auth/api/Auth.api.ts', '@integrations/backend/generated/api.generated', false],
-  ['src/features/auth/views/LoginView.vue', '@test/Render', true],
-  ['src/features/auth/views/LoginView.spec.ts', '@test/Render', false],
+  ['src/features/auth/views/LoginView.vue', '@testing/render', true],
+  ['src/features/auth/views/LoginView.spec.ts', '@testing/render', false],
 ]
 
 // Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, integrations, testing và cũ/mới cùng chạy.
@@ -182,9 +182,9 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
   ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
   ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
-  ['src/test/Render.ts', '@integrations/backend/session/session', false],
+  ['src/testing/render.ts', '@integrations/backend/session/session', false],
   ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/session/session', false],
-  ['src/test/Render.ts', '@integrations/backend/session/session.store', true],
+  ['src/testing/render.ts', '@integrations/backend/session/session.store', true],
   ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/product-list/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
 ]

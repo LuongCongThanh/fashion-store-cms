@@ -14,11 +14,11 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 | [`src/shared`](../../src/shared)                 | UI và kỹ thuật dùng chung, không biết nghiệp vụ |
 | [`src/locales`](../../src/locales)               | Bản dịch giao diện                              |
 | [`src/assets`](../../src/assets)                 | Font/ảnh/CSS theo DESIGN                        |
-| [`src/test`](../../src/test), [`e2e`](../../e2e) | Test helpers và hành trình toàn ứng dụng        |
+| [`src/testing`](../../src/testing), [`e2e`](../../e2e) | Test helpers và hành trình toàn ứng dụng        |
 
 Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../plan/initiatives/structure-migration/map.md). Cây Phase ban đầu được giữ trong [scaffold plan](../archive/cms-initial-build/README.md), chỉ dùng tra lịch sử.
 
-- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `Ui.config.ts`, test của chính `app/`, và `src/test/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng (locale, theme, PWA) nằm ở `shared/`, không ở `app/`.
+- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `Ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng (locale, theme, PWA) nằm ở `shared/`, không ở `app/`.
 - `layouts/` không import `app/`; `features/` không import `app/`, `layouts/`.
 - `shared/` không import `app/`, `layouts/`, `features/` — điều kiện để tái sử dụng được (ESLint, [§E](module-boundaries.md)).
 - Code đưa vào `shared/` khi có **≥ 2 nơi** dùng thật; trước đó để trong feature. Không đưa code nghiệp vụ (biết `Product`, `Order`, endpoint riêng…) vào `shared/` — VD upload ảnh nằm trong `features/products/` vì products là consumer nghiệp vụ hiện tại duy nhất.
@@ -34,7 +34,7 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 
 ## Import alias
 
-Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`, `@test`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@test`, `@locales` ở issue 04; `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
+Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@locales` ở issue 04b, `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
 - Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
 - Import nội bộ của một feature/module dùng alias của chính nó (`@features/auth/stores/Auth.store`, `@modules/products/product-editor/composables/useProductEditor`).
@@ -48,11 +48,10 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/lib/form/ApplyApiErrorToForm` |
 | `@locales/*`  | `src/locales/*`  | `@locales/vi.json`                                                                                               |
-| `@test/*`     | `src/test/*`     | `@test/Render` (chỉ trong `*.spec.ts` và `src/test/`)                                                            |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |
 | `@integrations/*` | `src/integrations/*` | `@integrations/backend/client/httpClient` (cây đích)                                                 |
 | `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n` (cây đích, thay `@locales` và `shared/lib/i18n`)                                        |
-| `@testing/*`      | `src/testing/*`      | `@testing/render` (cây đích, thay `@test`; chỉ trong `*.spec.ts` và `src/testing/`)                  |
+| `@testing/*`      | `src/testing/*`      | `@testing/render` (chỉ trong `*.spec.ts` và `src/testing/`)                  |
 
 - Không có alias gốc `@/` — mỗi import cho thấy ngay nó thuộc tầng nào, ESLint kiểm tra chiều phụ thuộc ([§A](#cây-thư-mục-đầy-đủ)) dễ hơn.
 - **Nguồn duy nhất là `tsconfig.app.json`** (`paths` dạng `./src/...`, không cần `baseUrl`); Vite/Vitest đọc lại qua `vite-tsconfig-paths` với `loose: true` (thiếu `loose` thì import alias từ file `.vue` không resolve), không khai báo lặp `resolve.alias`.

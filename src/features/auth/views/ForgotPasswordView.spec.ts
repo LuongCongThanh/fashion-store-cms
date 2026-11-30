@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import { renderWithPlugins } from '@test/Render'
+import { renderWithPlugins } from '@testing/render'
 
 import ForgotPasswordView from './ForgotPasswordView.vue'
 

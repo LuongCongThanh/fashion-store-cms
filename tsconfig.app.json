@@ -22,7 +22,6 @@
       "@locales/*": ["./src/locales/*"],
       "@modules/*": ["./src/modules/*"],
       "@shared/*": ["./src/shared/*"],
-      "@test/*": ["./src/test/*"],
       "@testing/*": ["./src/testing/*"]
     }
   },

@@ -2,8 +2,8 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { buildUser, buildUserDto } from '@test/factories/User.factory'
-import { renderWithPlugins } from '@test/Render'
+import { buildUser, buildUserDto } from '@testing/factories/user.factory'
+import { renderWithPlugins } from '@testing/render'
 
 import LoginView from './LoginView.vue'
 
