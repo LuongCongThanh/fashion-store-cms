@@ -75,3 +75,20 @@ Lệnh đã chạy (Node 22.21.1):
 
 C11: không áp dụng (issue 01); không thêm test ngoài ca ranh giới mà gate 3 cần.
 
+### 30/11/2026 — sửa theo review PR #94
+
+Review hai trục (chuẩn code, spec). Đã sửa:
+
+- Thu hẹp quyền riêng cho đúng nơi dùng thật: `client/httpClient` + `session/session` chỉ cho `app/Runtime.ts`; `errors/errorPolicy` cho `app/providers/` và `shared/`; router và phần còn lại của `app/` chỉ dùng `INTEGRATION_PUBLIC`.
+- File test không còn được miễn toàn bộ: mỗi rule integration có bản test (`TEST_VARIANT`) chỉ thêm `session/session`, đúng quyết định triage. Hiện không file test nào import phần riêng khác.
+- Quyền riêng của module khai báo theo bảng `MODULE_INTEGRATION_EXTRA` thay cho so sánh `module === 'auth'`. `INTEGRATION_PUBLIC` là đường dẫn literal được escape (kết thúc `/` là cả thư mục).
+- Docs: GLOSSARY (DTO import ở đâu), `data-flow.md` (`noGenerated` thay `noDto`), `docs/architecture/README.md` (Permission tách hai file), `naming.md`, `api-errors.md`, `module-boundaries.md` (tên file mới, quyền riêng, ánh xạ allowlist ↔ public symbols).
+
+Chờ người dùng xác nhận: `app/Runtime.ts` được dùng `client/httpClient` dù triage ghi "chỉ `endpoints/` và endpoint cũ". Runtime phải gọi `createHttpClient`; thiết kế đã duyệt (ADR 0002, Q13/Q17) đặt việc nối HTTP/session ở runtime.
+
+Ghi nhận, không sửa trong issue này:
+
+- Phụ thuộc vòng tạm thời `integrations/backend/client/httpClient.ts` → `shared/lib/session/Session` → `integrations/backend/errors/apiError`; hết khi issue 05 chuyển session vào `integrations/backend/session`.
+- `docs/testing/strategy.md` bảo test lấy kiểu fake data từ Generated API, nhưng `noGenerated` vẫn áp cho file test (có sẵn từ thời `noDto`). Cần quyết định riêng nếu muốn đổi.
+- Đổi `Status: done` của issue 02 nằm trong PR này (sổ sách sau khi PR #93 merge).
+

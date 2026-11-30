@@ -49,7 +49,7 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 
 ## Xử lý lỗi: global hay internal
 
-**Error policy** (`integrations/backend/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `ErrorPolicy.spec.ts` có một ca cho mỗi dòng.
+**Error policy** (`integrations/backend/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `errorPolicy.spec.ts` có một ca cho mỗi dòng.
 
 > Nguồn: [`src/integrations/backend/errors/errorPolicy.ts`](../../src/integrations/backend/errors/errorPolicy.ts) — tài liệu không chép lại code, đọc file.
 

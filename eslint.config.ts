@@ -119,33 +119,37 @@ const noIntegrationUpward: Restriction = {
   message: 'integrations/ must not import app/, layouts/, modules/, features/ or shared UI (ADR 0003).',
 }
 /**
- * Public entry của `integrations/backend` = allowlist đường dẫn file (regex, tính từ `backend/`), chốt ở issue 03.
- * Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền riêng (xem integrationBoundary(...) bên dưới).
- * Bên trong integrations/ import tự do; file test được miễn (TEST_EXEMPT).
+ * Public entry của `integrations/backend` = allowlist đường dẫn file tính từ `backend/` (không đuôi; kết thúc bằng
+ * `/` là mọi file trong thư mục), chốt ở issue 03. Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền
+ * riêng qua integrationBoundary([...]). Bên trong integrations/ import tự do.
  */
-export const INTEGRATION_PUBLIC = ['endpoints/.+', 'errors/apiError', 'errors/errorCode', 'permission']
-const integrationBoundary = (extra: string[] = []): Restriction => ({
+export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode', 'permission']
+/** Quyền riêng của module (ngoài INTEGRATION_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
+export const MODULE_INTEGRATION_EXTRA: Record<string, string[]> = { auth: ['session/session'] }
+// File test được thêm `session/session` (dựng session giả), chốt khi triage issue 03.
+const TEST_INTEGRATION_EXTRA = ['session/session']
+
+const integrationRegex = (entries: string[]) => {
+  const alternatives = entries.map((entry) => (entry.endsWith('/') ? `${escapeRegex(entry)}.+` : escapeRegex(entry)))
+  return `^@integrations/(?!backend/(?:${alternatives.join('|')})$).+`
+}
+/** Bản cho file test của từng rule integration; toFlatConfig thay rule bằng bản này ở block test. */
+const TEST_VARIANT = new Map<Restriction, Restriction>()
+const integrationBoundary = (extra: string[] = []): Restriction => {
   // generated/ do noGenerated quyết định riêng (DTO), allowlist này không chặn trùng.
-  regex: `^@integrations/(?!backend/(?:${[...INTEGRATION_PUBLIC, 'generated/.+', ...extra].join('|')})$).+`,
-  message: 'Only import a public entry of integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0003).',
-})
+  const base = [...INTEGRATION_PUBLIC, 'generated/', ...extra]
+  const message = 'Only import a public entry of integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0003).'
+  const rule = { regex: integrationRegex(base), message }
+  TEST_VARIANT.set(rule, { regex: integrationRegex([...base, ...TEST_INTEGRATION_EXTRA]), message })
+  return rule
+}
 const integrationPublic = integrationBoundary()
-// app/ dựng runtime: tạo HTTP client, nối session, cài error policy (ADR 0002).
-const integrationForApp = integrationBoundary(['client/httpClient', 'errors/errorPolicy', 'session/session'])
-// shared/ hiển thị lỗi (UseNotify, ErrorState) theo policy; module thì không đọc policy.
-const integrationForShared = integrationBoundary(['errors/errorPolicy'])
-// modules/auth điều phối login/logout qua session (ADR 0002).
-const integrationForAuth = integrationBoundary(['session/session'])
+// app/Runtime.ts dựng runtime: tạo HTTP client, nối session (ADR 0002, Q13/Q17).
+const integrationForRuntime = integrationBoundary(['client/httpClient', 'session/session'])
+// app/providers và shared/ hiển thị/xử lý lỗi theo policy; module thì không đọc policy.
+const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
 // Endpoint cũ ở features/*/api/ gọi HTTP client cho tới khi slice của nó chuyển sang integrations/backend/endpoints.
 const integrationForOldEndpoints = integrationBoundary(['client/httpClient'])
-/** Rule mà file test được miễn: test dựng runtime/session giả nên cần cả phần riêng tư của integration. */
-const TEST_EXEMPT = new Set<Restriction>([
-  integrationPublic,
-  integrationForApp,
-  integrationForShared,
-  integrationForAuth,
-  integrationForOldEndpoints,
-])
 
 // Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
@@ -254,7 +258,7 @@ const featureRows = (feature: string): Boundary[] => {
 
 /** Hai dòng cho một phạm vi trong module (gốc module hoặc một workflow): chung và components/. */
 const moduleScopeRows = (module: string, scope: string, extra: Restriction[]): Boundary[] => {
-  const integration = module === 'auth' ? integrationForAuth : integrationPublic
+  const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[module] ?? [])
   const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated, integration, ...extra]
   return [
     { name: `modules/${scope}`, files: [`src/modules/${scope}/**/*.{ts,vue}`], forbid: base },
@@ -288,7 +292,17 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'app',
     files: ['src/app/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForApp],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationPublic],
+  },
+  {
+    name: 'app/runtime',
+    files: ['src/app/Runtime.ts', 'src/app/runtime.ts'],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForRuntime],
+  },
+  {
+    name: 'app/providers',
+    files: ['src/app/providers/**/*.ts'],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForErrorPolicy],
   },
   {
     name: 'layouts',
@@ -306,22 +320,22 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'shared',
     files: ['src/shared/**/*.{ts,vue}'],
-    forbid: [noUpper, noGenerated, integrationForShared],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy],
   },
   {
     name: 'shared/components',
     files: ['src/shared/components/**/*.{ts,vue}'],
-    forbid: [noUpper, noGenerated, integrationForShared, noHttpInSharedUi],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy, noHttpInSharedUi],
   },
   {
     name: 'shared/lib',
     files: ['src/shared/lib/**/*.ts'],
-    forbid: [noUpper, noGenerated, integrationForShared, libIsBottom],
+    forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
   },
   {
     name: 'router routes',
     files: ['src/app/router/Routes.ts', 'src/app/router/routes.ts'],
-    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noGenerated, integrationForApp],
+    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noGenerated, integrationPublic],
   },
 ]
 
@@ -330,7 +344,7 @@ const TEST_FILES = ['**/*.spec.ts', 'src/test/**', 'src/testing/**']
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
  * không lặp trong bảng. Mỗi dòng sinh 2 block: code thường, và file test (giao `files` × TEST_FILES)
- * không có noTest và TEST_EXEMPT — test được import @test/*, @testing/* và phần riêng của integrations.
+ * không có noTest và rule integration đổi sang TEST_VARIANT — test được import @test/*, @testing/*, session.
  */
 const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
   rows.flatMap(({ files, forbid, name }) => [
@@ -338,7 +352,7 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
     {
       files: files.flatMap((f) => TEST_FILES.map((t) => [f, t])),
       name: `${name} (test)`,
-      patterns: [...forbid.filter((rule) => !TEST_EXEMPT.has(rule)), noParentImport],
+      patterns: [...forbid.map((rule) => TEST_VARIANT.get(rule) ?? rule), noParentImport],
     },
   ]).map(({ files, name, patterns }) => ({
     name: `boundaries/${name}`,

@@ -42,7 +42,7 @@
 
 > Source đã chuyển theo cấu trúc mới dùng quy tắc của ADR 0001 (bảng thay thế), không dùng mục này.
 
-- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` và endpoint cũ ở `features/*/api/**` (ADR 0003) (ESLint [§E](../conventions/module-boundaries.md), `noDto`).
+- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` và endpoint cũ ở `features/*/api/**` (ADR 0003) (ESLint [§E](../conventions/module-boundaries.md), `noGenerated`).
 - Khi DTO trùng Model: **không tạo mapper**. `types/` vẫn khai báo Model độc lập (không alias DTO); `api/` trả DTO với kiểu Model — TypeScript so khớp cấu trúc nên BE đổi field là typecheck báo lỗi ngay trong `api/`.
 - Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `<Entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
 

@@ -62,7 +62,7 @@ Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là M�
 
 ### RBAC
 
-`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Permission hiện có cả mã Generated API và quyền tạm cho feature chưa nối contract; xem [`Permission.ts`](../../src/shared/lib/api/Permission.ts). Quyền tạm không tự được cấp.
+`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API ([`permission.ts`](../../src/integrations/backend/permission.ts)) và quyền tạm cho feature chưa nối contract ([`Permission.ts`](../../src/shared/lib/api/Permission.ts), issue 05 chuyển sang `modules/auth`). Quyền tạm không tự được cấp.
 
 Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc header `X-Store-Id`. Kiểm quyền phía CMS phục vụ UI; Backend sở hữu authorization. Không coi UI ẩn nút là bằng chứng Backend đã kiểm quyền.
 

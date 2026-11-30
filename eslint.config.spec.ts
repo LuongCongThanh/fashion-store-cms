@@ -164,7 +164,10 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/app/Runtime.ts', '@integrations/backend/session/session', false],
   ['src/app/providers/ErrorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/app/Runtime.ts', '@integrations/backend/session/session.store', true],
-  ['src/app/router/Routes.ts', '@integrations/backend/client/httpClient', false],
+  ['src/app/router/Routes.ts', '@integrations/backend/client/httpClient', true],
+  ['src/app/router/Guards.ts', '@integrations/backend/session/session', true],
+  ['src/app/Runtime.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/app/providers/ErrorHandling.ts', '@integrations/backend/client/httpClient', true],
   // shared/ đọc error policy, không gọi HTTP
   ['src/shared/composables/UseNotify.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/errors/errorPolicy', false],
@@ -176,10 +179,14 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // Endpoint cũ gọi HTTP client
   ['src/features/products/api/Products.api.ts', '@integrations/backend/client/httpClient', false],
   ['src/features/products/api/Products.api.ts', '@integrations/backend/session/session', true],
-  // Bên trong integrations và file test: tự do
+  // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
   ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
-  ['src/test/Render.ts', '@integrations/backend/session/session.store', false],
-  ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/client/httpClient', false],
+  ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
+  ['src/test/Render.ts', '@integrations/backend/session/session', false],
+  ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/session/session', false],
+  ['src/test/Render.ts', '@integrations/backend/session/session.store', true],
+  ['src/features/auth/UseAuth.spec.ts', '@integrations/backend/client/httpClient', true],
+  ['src/modules/products/product-list/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
 ]
 
 describe('public entry của integrations/backend', () => {
@@ -188,7 +195,7 @@ describe('public entry của integrations/backend', () => {
   })
 
   it('allowlist dạng đường dẫn file trỏ tới file có thật', () => {
-    const missing = INTEGRATION_PUBLIC.filter((entry) => !entry.includes('*') && !entry.includes('+')).filter(
+    const missing = INTEGRATION_PUBLIC.filter((entry) => !entry.endsWith('/')).filter(
       (entry) => !existsSync(new URL(`./src/integrations/backend/${entry}.ts`, import.meta.url)),
     )
     expect(missing).toEqual([])
