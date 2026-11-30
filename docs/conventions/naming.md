@@ -23,7 +23,6 @@
 | Test                              | tên file nguồn + `.spec.ts`                                                                                                                             | `Guards.spec.ts`, `ProductTable.spec.ts`                                                         |
 | Route của feature                 | `<Feature>` + `.routes.ts`                                                                                                                              | `Products.routes.ts`                                                                             |
 | Mapper                            | `<Entity>` + `.mapper.ts`, trong `api/`, chỉ khi DTO lệch Model ([§T.3](../architecture/data-flow.md))                                                                  | `Product.mapper.ts`                                                                              |
-| Test factory                      | `<Entity>` + `.factory.ts`                                                                                                                              | — (đã chuyển sang `testing/factories/`, đặt tên theo cây đích: `user.factory.ts`)                                                                                |
 | Khai báo kiểu                     | PascalCase + `.d.ts`                                                                                                                                    | `Router.d.ts`, `VueQuery.d.ts`                                                                   |
 | File sinh tự động                 | PascalCase + `.generated.ts`                                                                                                                            | — (cây cũ không còn file sinh; cây đích xem mục dưới)                                                                               |
 | Asset tĩnh (`assets/`, `public/`) | PascalCase (trừ `favicon.svg`, `robots.txt` do trình duyệt/bot yêu cầu)                                                                                 | `Logo.svg`, `EmptyBox.svg`                                                                       |
@@ -47,6 +46,7 @@ Thư mục chỉ có ở cây đích (`modules/`, `integrations/`, `i18n/`, `tes
 | Composable              | `use` + PascalCase; file trong `composables/` bắt buộc dạng này                                                | `useProductEditor.ts`                                     |
 | Module TypeScript       | camelCase, hậu tố vai trò viết thường theo `NEW_SUFFIX` trong [`eslint.config.ts`](../../eslint.config.ts) (thêm `.service`, `.constants` so với cây cũ) | `httpClient.ts`, `product.schema.ts`, `products.routes.ts` |
 | Test                    | Tên source + `.spec.ts` (test của component giữ PascalCase)                                                    | `useAuth.spec.ts`, `ProductListView.spec.ts`              |
+| Test factory            | `testing/factories/<entity>.factory.ts`, camelCase | `user.factory.ts` |
 
 ## Trong code
 

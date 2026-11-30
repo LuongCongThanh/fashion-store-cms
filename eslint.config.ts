@@ -32,7 +32,7 @@ const featureBoundaryFor = (feature: string): Restriction => ({
   regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
 })
 // ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
-// Cây cũ (`features/`, `test/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
+// Cây cũ (`features/`, `locales/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
 // cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
 
 /** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
@@ -511,7 +511,7 @@ export default defineConfig(
   },
   {
     // Component host nhỏ trong test là bình thường; mock/axios history/JSON.parse trả `any`.
-    files: ['**/*.spec.ts', 'src/testing/**/*.ts'],
+    files: TEST_FILES.map((glob) => (glob.endsWith('/**') ? `${glob}/*.ts` : glob)),
     rules: {
       'vue/one-component-per-file': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',

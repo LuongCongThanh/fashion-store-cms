@@ -33,7 +33,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 
 ### 30/11/2026 — triển khai (report)
 
-Nhánh `refactor/migration-04a-testing` từ `dev` (`82fa2b3`, sau khi PR #94 merge). Chưa commit/push.
+Nhánh `refactor/migration-04a-testing` từ `dev` (`82fa2b3`, sau khi PR #94 merge); commit `56e99d0`, PR #95.
 
 File đổi và lý do:
 
@@ -44,4 +44,10 @@ File đổi và lý do:
 - Docs: `project-structure.md` (bảng alias, vòng đời alias cũ, thư mục test), `module-boundaries.md`, `naming.md`, `api-errors.md`, `testing/runtime.md`, `architecture/app-capabilities.md`. Tracker: issue 03 `done` (PR #94), tách issue 04 thành 04a–04d, issue 05 `Blocked by: 04d`, dòng tiến độ trong `docs/plan/README.md`.
 
 Lệnh đã chạy (Node 22.21.1): `npm run lint` đạt (lần đầu 1 lỗi khoảng trắng giữa nhóm import trong `renderFeature.ts`, đã `--fix`); `npm run typecheck` đạt; `npx vitest run --maxWorkers=2` đạt 45 file, 375 test; `npm run build` đạt; `npm run knip` đạt (hint `.css` có sẵn); `npm run format:check` đạt; `npm run docs:check` chỉ còn link Storefront có từ trước. Không chạy E2E vì `e2e/` không dùng `src/test`; CI sẽ chạy.
+
+### 30/11/2026 — sửa theo review PR #95
+
+Review hai trục (chuẩn code, spec). Đã sửa: dòng trống cuối 3 file tracker (`git diff --check`); comment còn trỏ `src/test` trong `src/app/Runtime.ts` và `eslint.config.ts`; block tắt `no-unsafe-*` dựng từ `TEST_FILES` thay vì khai báo lặp; `docs/architecture/README.md` ghi `integrations/backend` và `testing` đã có (dòng này còn sót từ issue 03); bỏ câu lịch sử "đã xoá ở issue 04a" khỏi `module-boundaries.md`, `project-structure.md`; `naming.md` chuyển dòng test factory sang bảng cây đích; `docs/agents/issue-tracker.md` ghi quy ước hậu tố chữ cho sub-ticket; ngày cập nhật của `docs/plan/README.md`.
+
+Gate mục 3 (public entry) không áp dụng: `testing/` không phải module hay integration, chỉ file test được import (`noTest`). Đóng issue 03 nằm trong PR này vì là sổ sách sau khi PR #94 merge.
 

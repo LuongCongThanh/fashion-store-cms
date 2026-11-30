@@ -95,4 +95,3 @@ Ghi nhận, không sửa trong issue này:
 ### 30/11/2026 — đóng issue
 
 PR #94 đã merge vào `dev` (squash `82fa2b3`), CI xanh toàn bộ (lint, typecheck, test, build, e2e, knip, openapi-contract).
-

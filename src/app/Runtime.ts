@@ -1,5 +1,5 @@
 // Composition root: nơi DUY NHẤT tạo và nối mọi object dùng chung của app (D37).
-// main.ts gọi không tham số; src/test/Render.ts gọi với overrides (transport mock…).
+// main.ts gọi không tham số; src/testing/render.ts gọi với overrides (transport mock…).
 import { useToast } from '@nuxt/ui/composables'
 import ui from '@nuxt/ui/vue-plugin'
 import { VueQueryPlugin } from '@tanstack/vue-query'

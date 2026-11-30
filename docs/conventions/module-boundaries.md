@@ -22,7 +22,7 @@ Rule cho `modules/`, `integrations/`, `testing/` đã có trong [`eslint.config.
 - **`integrations/`** không import `app/`, `layouts/`, `modules/`, `features/` hay `shared/components`, `shared/composables`. Generated API (`integrations/backend/generated`) chỉ được dùng trong `integrations/backend/` (và endpoint cũ ở `features/*/api/` cho tới slice của nó); nơi khác dùng type mà endpoint export.
 - **Public entry của `integrations/backend`** là allowlist `INTEGRATION_PUBLIC` (issue 03): mọi nơi dùng `endpoints/**`, `errors/apiError`, `errors/errorCode`, `permission`. Thêm quyền riêng: `app/Runtime.ts` dùng `client/httpClient`, `session/session` (dựng runtime); `app/providers/` và `shared/` dùng `errors/errorPolicy` (xử lý, hiển thị lỗi); `modules/auth` dùng `session/session` (`MODULE_INTEGRATION_EXTRA`); endpoint cũ ở `features/*/api/` dùng `client/httpClient` cho tới slice của nó; file test có thêm `session/session`. Module không đọc error policy, hiển thị lỗi qua `useNotify`/`ErrorState`. Bên trong `integrations/` import tự do. Allowlist ghi theo đường dẫn file; symbol công khai của từng file lấy từ bảng public symbols trong inventory.
 - `modules/` không import `app/` hay `layouts/`; `shared/` không import `modules/`; `shared/components/` không gọi client, endpoint hay session của Backend.
-- Code production không import `@testing/*`; `src/testing/` được import `@app/*`. Alias `@test` đã xoá ở issue 04a.
+- Code production không import `@testing/*`; `src/testing/` được import `@app/*`.
 
 ---
 

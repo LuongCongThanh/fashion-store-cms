@@ -34,7 +34,7 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 
 ## Import alias
 
-Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@test` đã xoá ở issue 04a, `@locales` ở 04b, `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
+Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ (`@features`, `@locales`) chạy song song với alias mới; mỗi alias cũ bị xoá trong slice làm rỗng thư mục của nó (`@locales` ở issue 04b, `@features` ở slice nghiệp vụ cuối). Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
 - Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
 - Import nội bộ của một feature/module dùng alias của chính nó (`@features/auth/stores/Auth.store`, `@modules/products/product-editor/composables/useProductEditor`).

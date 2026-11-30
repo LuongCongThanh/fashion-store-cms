@@ -54,7 +54,7 @@ docs/plan/
 
 ## Thứ tự tiếp tục
 
-Cập nhật ngày 29/11/2026. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
+Cập nhật ngày 30/11/2026. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
 
 1. **`06-cms-architecture-design` 01→15**, tuần tự theo `Blocked by`. 01–03 `done`; 04 tách thành 04a–04d, đang làm 04a; mỗi issue sau chỉ được làm khi người dùng chuyển nó sang `ready-for-agent`.
 2. **`01-ui-ux-hardening`**: các ticket còn mở làm sau slice chuyển cấu trúc của màn hình tương ứng. 07 cần người dùng duyệt Product list; việc duyệt không phụ thuộc migration và đang chặn 08.
