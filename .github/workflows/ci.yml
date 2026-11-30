@@ -116,3 +116,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run knip
+
+  # Chặn PR thêm dependency có lỗ hổng từ mức moderate; lỗ hổng sẵn có do Dependabot alerts báo.
+  # Pin SHA vì tag của action có thể bị force-push (xem vụ trivy-action 03/2026).
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure

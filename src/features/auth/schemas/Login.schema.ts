@@ -24,7 +24,7 @@ export const resetPasswordSchema = (t: Translate) =>
       confirmPassword: z.string().min(1, t('auth.validation.required')),
     })
     .refine((value) => value.password === value.confirmPassword, {
-      message: t('auth.validation.passwordMismatch'),
+      error: t('auth.validation.passwordMismatch'),
       path: ['confirmPassword'],
     })
 export type ResetPasswordInput = z.infer<ReturnType<typeof resetPasswordSchema>>
