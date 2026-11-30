@@ -24,7 +24,8 @@
     "pwa:assets": "pwa-assets-generator",
     "knip": "knip",
     "analyze": "vite build --mode analyze",
-    "gen:api": "tsx scripts/GenApi.ts"
+    "gen:api": "tsx scripts/GenApi.ts",
+    "git-policy:test": "node --test scripts/git-policy.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",

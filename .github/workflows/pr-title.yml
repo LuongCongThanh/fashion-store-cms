@@ -1,3 +1,4 @@
+# Synced from the fashion-store workspace (shared/git/github/workflows/). Edit it there, not here.
 name: PR title
 
 on:
@@ -9,8 +10,6 @@ permissions:
 
 jobs:
   conventional-title:
-    # Bỏ qua PR của bot (Dependabot): tiêu đề do bot sinh, thường quá 72 ký tự
-    if: github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
       - uses: amannn/action-semantic-pull-request@v5
@@ -29,43 +28,5 @@ jobs:
             ci
             build
             revert
-          # Khớp scope-enum trong commitlint.config.ts
-          scopes: |
-            auth
-            store
-            products
-            orders
-            router
-            api
-            ui
-            i18n
-            pwa
-            test
-            deps
-            config
-            ci
-            docs
-          requireScope: false
-          # Subject viết thường đầu câu; giới hạn 72 ký tự cả tiêu đề kiểm ở bước sau
-          subjectPattern: ^(?![A-Z]).+$
-          subjectPatternError: 'Subject "{subject}" phải bắt đầu bằng chữ thường.'
-      - uses: actions/checkout@v7
-        with:
-          sparse-checkout: scripts/ai-reference/
-          sparse-checkout-cone-mode: false
-      - name: No AI tool name or attribution in title (CONTRIBUTING.md)
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          if found=$(printf '%s\n' "$TITLE" | grep -Eio -f scripts/ai-reference/names.ere -f scripts/ai-reference/attribution.ere | head -1) && [[ -n "$found" ]]; then
-            echo "::error::PR title không được nhắc tên AI tool/model hoặc AI attribution (gặp \"$found\")"
-            exit 1
-          fi
-      - name: Check title length (header-max-length 72)
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          if (( ${#TITLE} > 72 )); then
-            echo "::error::PR title dài ${#TITLE} ký tự, tối đa 72"
-            exit 1
-          fi
+            security
+            architecture
