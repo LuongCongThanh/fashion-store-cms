@@ -8,7 +8,7 @@ import { useT } from '@i18n/i18n'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 const editor = useVoucherEditor()
 const { t } = useT()
 const format = useFormat()

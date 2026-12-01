@@ -5,7 +5,7 @@ import { h } from 'vue'
 import { plainSpaces, withLocaleSwitch } from '@testing/intl'
 import { renderWithPlugins } from '@testing/render'
 
-import { formatDateTime, formatMoney, formatNumber, useFormat } from './Format'
+import { formatDateTime, formatMoney, formatNumber, useFormat } from './format'
 
 /** Render chuỗi do `useFormat()` tạo ra, kèm nút đổi sang tiếng Anh. */
 function probe(render: (format: ReturnType<typeof useFormat>) => string) {

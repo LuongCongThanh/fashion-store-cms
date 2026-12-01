@@ -45,14 +45,14 @@ const CASES: [string, string, boolean][] = [
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
   ['src/layouts/components/UserMenu.vue', '@app/Runtime', true],
-  ['src/layouts/components/UserMenu.vue', '@shared/composables/UseTheme', false],
+  ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
   ['src/features/auth/UseAuth.ts', '@layouts/DashboardLayout.vue', true],
-  ['src/shared/composables/UseNotify.ts', '@features/auth/UseAuth', true],
-  ['src/shared/lib/query/QueryClient.ts', '@shared/composables/UseNotify', true],
-  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/UseConfirm', true],
+  ['src/shared/composables/useNotify.ts', '@features/auth/UseAuth', true],
+  ['src/shared/lib/query/QueryClient.ts', '@shared/composables/useNotify', true],
+  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
   ['src/shared/lib/query/QueryClient.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
-  ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/UseNotify', false],
+  ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
   ['src/features/auth/components/LoginForm.vue', '../api/Auth.api', true],
   ['src/features/auth/components/LoginForm.vue', 'vue-router', true],
   ['src/features/auth/views/LoginView.vue', '@integrations/backend/generated/api.generated', true],
@@ -173,13 +173,18 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/i18n/i18n.ts', '@modules/auth/composables/useAuth', true],
   ['src/i18n/i18n.ts', '@features/auth/UseAuth', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
-  ['src/i18n/i18n.ts', '@shared/composables/UseNotify', true],
-  ['src/i18n/i18n.ts', '@shared/lib/format/Format', false],
+  ['src/i18n/i18n.ts', '@shared/composables/useNotify', true],
+  ['src/i18n/i18n.ts', '@shared/formatting/format', false],
   ['src/i18n/i18n.spec.ts', '@testing/render', false],
   // shared/ đọc error policy, không gọi HTTP
-  ['src/shared/composables/UseNotify.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/shared/composables/useNotify.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/errors/errorPolicy', false],
-  ['src/shared/composables/UseNotify.ts', '@integrations/backend/client/httpClient', true],
+  ['src/shared/composables/useNotify.ts', '@integrations/backend/client/httpClient', true],
+  // shared/form, shared/formatting là tầng đáy như shared/lib
+  ['src/shared/formatting/format.ts', '@shared/composables/useNotify', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@shared/components/feedback/ErrorState.vue', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/errors/apiError', false],
+  ['src/shared/formatting/format.ts', '@modules/auth/composables/useAuth', true],
   // module không đọc error policy; riêng auth dùng session
   ['src/modules/products/product-editor/composables/useProductEditor.ts', '@integrations/backend/errors/errorPolicy', true],
   ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session', false],
@@ -338,6 +343,19 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
       'check-file/folder-naming-convention',
     )
-    expect(await namingErrors('src/shared/composables/UseNotify.ts')).toEqual([])
+    expect(await namingErrors('src/shared/lib/query/QueryClient.ts')).toEqual([])
+  })
+
+  it('thư mục shared đã đổi tên theo quy ước cây đích', async () => {
+    expect(await namingErrors('src/shared/formatting/format.ts')).toEqual([])
+    expect(await namingErrors('src/shared/components/table/sortHeader.ts')).toEqual([])
+    expect(await namingErrors('src/shared/components/table/DataTable.vue')).toEqual([])
+    expect(await namingErrors('src/shared/formatting/Format.ts')).toContain('check-file/filename-naming-convention')
+    expect(await namingErrors('src/shared/components/table/SortHeader.ts')).toContain(
+      'check-file/filename-naming-convention',
+    )
+    expect(await namingErrors('src/shared/types/Pagination.types.ts')).toContain('check-file/filename-naming-convention')
+    expect(await namingErrors('src/shared/composables/useNotify.ts')).toEqual([])
+    expect(await namingErrors('src/shared/composables/UseNotify.ts')).toContain('check-file/filename-naming-convention')
   })
 })

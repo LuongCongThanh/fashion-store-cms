@@ -6,7 +6,7 @@ import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 import type { Category } from '@features/categories/types/Category.types'
 import type { ProductListItem } from '@features/products/types/Product.types'

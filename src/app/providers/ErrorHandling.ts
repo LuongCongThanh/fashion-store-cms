@@ -4,7 +4,7 @@ import type { Router } from 'vue-router'
 // Glue Vue cho lỗi không bắt (§O.4). Quyết định "có hiển thị không" nằm ở ErrorPolicy/Notifier.
 import { isSilent } from '@integrations/backend/errors/errorPolicy'
 
-import type { Notifier } from '@shared/composables/UseNotify'
+import type { Notifier } from '@shared/composables/useNotify'
 
 export interface ErrorHandlingDeps {
   router: Router

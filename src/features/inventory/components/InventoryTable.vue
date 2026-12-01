@@ -6,7 +6,7 @@ import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
 import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
-import { sortHeader } from '@shared/components/table/SortHeader'
+import { sortHeader } from '@shared/components/table/sortHeader'
 
 import type { InventoryItem } from '@features/inventory/types/Inventory.types'
 

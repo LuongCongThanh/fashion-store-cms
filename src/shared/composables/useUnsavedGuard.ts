@@ -5,7 +5,7 @@ import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { useConfirm } from '@shared/components/confirm/UseConfirm'
+import { useConfirm } from '@shared/components/confirm/useConfirm'
 export function useUnsavedGuard(dirty: MaybeRefOrGetter<boolean>) {
   const confirm = useConfirm()
   const { t } = useT()

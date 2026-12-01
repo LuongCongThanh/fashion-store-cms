@@ -30,3 +30,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 30/11/2026 — việc chuyển từ 04c
+
+04c tạm bỏ qua `src/shared/composables/UsePwa.ts` trong block đặt tên cây đích của `eslint.config.ts`. Khi chuyển file sang `src/pwa/usePwa.ts`, xoá dòng `ignores` đó cùng thay đổi.

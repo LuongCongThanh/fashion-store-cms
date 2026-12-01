@@ -213,13 +213,15 @@ const noFeatureComposable: Restriction = {
   importNamePattern: '^use[A-Z]',
   message: 'components/ are presentational: must not call use* hooks from features (§T.1).',
 }
+// UI dùng chung (component, composable); tầng đáy và hạ tầng không được phụ thuộc vào đây.
+const SHARED_UI = ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**']
 const libIsBottom: Restriction = {
-  group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*'],
-  message: 'shared/lib/ is the bottom layer: must not import components/ or composables/ (§A).',
+  group: SHARED_UI,
+  message: 'shared/lib, shared/form, shared/formatting are bottom layers: must not import components/ or composables/ (§A).',
 }
-// i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên (như shared/lib cũ).
+// i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên.
 const noSharedUiInI18n: Restriction = {
-  group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**'],
+  group: SHARED_UI,
   message: 'i18n/ is infrastructure: must not import shared components/ or composables/ (§A).',
 }
 const noHttpInSharedUi: Restriction = {
@@ -338,8 +340,8 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [noUpper, noGenerated, integrationForErrorPolicy, noHttpInSharedUi],
   },
   {
-    name: 'shared/lib',
-    files: ['src/shared/lib/**/*.ts'],
+    name: 'shared helpers (lib, form, formatting)',
+    files: ['src/shared/lib/**/*.ts', 'src/shared/form/**/*.ts', 'src/shared/formatting/**/*.ts'],
     forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
   },
   {
@@ -374,9 +376,21 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
 
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
-// Thư mục gốc chỉ có ở cây mới: đặt tên theo ADR 0001 ngay. app/, layouts/, shared/, assets/ giữ quy ước cũ
-// cho tới slice đổi tên chúng (04, 05); slice đó chuyển thư mục vào NEW_ROOTS trong cùng thay đổi.
-const NEW_ROOTS = ['modules', 'integrations', 'i18n', 'testing', 'pwa', 'styles']
+// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại của app/, layouts/,
+// shared/lib và assets/ giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
+const NEW_ROOTS = [
+  'modules',
+  'integrations',
+  'i18n',
+  'testing',
+  'pwa',
+  'styles',
+  'shared/components',
+  'shared/composables',
+  'shared/form',
+  'shared/formatting',
+  'shared/types',
+]
 const NEW_ROOT_GLOBS = NEW_ROOTS.map((root) => `src/${root}/**`)
 // Vue: PascalCase. TS thường: camelCase + hậu tố vai trò viết thường; test của component giữ tên PascalCase.
 const NEW_SUFFIX =
@@ -511,6 +525,8 @@ export default defineConfig(
   {
     // Cây mới (ADR 0001): folder kebab-case; .vue PascalCase; .ts camelCase + hậu tố vai trò; composable useXxx.
     files: NEW_ROOT_GLOBS,
+    // UsePwa.ts thuộc issue 04d (chuyển sang src/pwa/usePwa.ts); 04d xoá dòng bỏ qua này cùng lúc.
+    ignores: ['src/shared/composables/UsePwa.ts'],
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/folder-naming-convention': ['error', { 'src/**/': 'KEBAB_CASE' }],

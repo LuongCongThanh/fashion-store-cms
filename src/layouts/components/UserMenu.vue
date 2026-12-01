@@ -7,10 +7,10 @@ import { computed } from 'vue'
 
 import { useAuth } from '@features/auth/UseAuth'
 import { useLocale, useT } from '@i18n/i18n'
-import { useTheme } from '@shared/composables/UseTheme'
+import { useTheme } from '@shared/composables/useTheme'
 
 import type { AppLocale } from '@i18n/i18n'
-import type { ThemeMode } from '@shared/composables/UseTheme'
+import type { ThemeMode } from '@shared/composables/useTheme'
 
 const { t } = useT()
 const { mode } = useTheme()

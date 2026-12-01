@@ -16,7 +16,7 @@ import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import PageTabs from '@shared/components/page/PageTabs.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 const route = useRoute()
 const { t } = useT()
 const { can } = useAuth()

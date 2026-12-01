@@ -11,7 +11,7 @@ import { inventoryListSchema, stockAdjustSchema } from '@features/inventory/sche
 import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 
 import type { InventoryItem } from '@features/inventory/types/Inventory.types'
 const { t } = useT()

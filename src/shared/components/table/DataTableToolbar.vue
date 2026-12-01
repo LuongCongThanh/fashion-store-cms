@@ -4,7 +4,7 @@ import UDropdownMenu from '@nuxt/ui/components/DropdownMenu.vue'
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 /**
  * Hàng tiêu đề của bảng (DESIGN.md mục Bảng): bình thường là tiêu đề + nút chọn cột;

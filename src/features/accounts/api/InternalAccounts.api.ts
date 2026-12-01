@@ -12,7 +12,7 @@ import type {
 } from '@features/accounts/schemas/InternalAccount.schema'
 import type { InternalAccount } from '@features/accounts/types/InternalAccount.types'
 import type { components } from '@integrations/backend/generated/api.generated'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 
 import { toInternalAccount } from './InternalAccount.mapper'
 
