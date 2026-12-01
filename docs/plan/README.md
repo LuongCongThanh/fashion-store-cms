@@ -54,15 +54,25 @@ docs/plan/
 | [cms-docs-cleanup](initiatives/cms-docs-cleanup/map.md)    | 01–04 `resolved`; kết quả đã merge ở #83                                    |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
 
-## Thứ tự tiếp tục
+## Thứ tự thực hiện
 
-Cập nhật ngày 01/12/2026. Phase 0 là Phase "Foundation" của kế hoạch release ở workspace: CMS xong nền móng rồi mới làm Feature. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
+Cập nhật ngày 02/12/2026. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Trạng thái chỉ ghi trong từng issue. CMS xong nền móng (Phase 0) rồi mới làm Feature; chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần. Agent chạy song song tối đa năm worktree.
 
-1. **`08-phase-0-foundation`**: 01 (pin Contract Version mới nhất) làm ngay và merge trước 06/06; 02 (call-site không có contract) và 03 (Node 24) độc lập.
-2. **`06-cms-architecture-design`**: 05a → 05b → 05c → 05d, rồi 06 (typed boundary), 07 (pilot products), 08. Sau pilot 07, 09–14 chạy track song song theo `Blocked by` (13 chờ 11), mỗi PR review riêng; 15 chờ 04d và 08–14. 04d độc lập. Quyết định ngày 01/12/2026 ghi ở mục Delivery của [spec](tasks/todo/06-cms-architecture-design/spec.md#delivery).
-3. **`07-mvp-api-integration`**: mỗi issue sau slice 06 của module tương ứng.
-4. **`01-ui-ux-hardening`**: các ticket còn mở làm sau slice chuyển cấu trúc của màn hình tương ứng. 07 cần người dùng duyệt Product list; việc duyệt không phụ thuộc migration và đang chặn 08.
-5. **`05-three-repo-restructure` 07** chờ Backend phát hành API Tier 1 (đơn hàng, tồn kho, khách hàng). Effort chuyển sang `done/` khi 07 xong.
+**Phase 0 (Foundation)**
+
+1. **Đợt 1 (làm ngay, song song):**
+   - [08/01 Pin Contract Version mới nhất](tasks/todo/08-phase-0-foundation/issues/01-contract-pin-latest.md): merge trước 06/06.
+   - [06/04d Styles và PWA](tasks/todo/06-cms-architecture-design/issues/04d-styles-pwa.md) và [06/05a Runtime, providers](tasks/todo/06-cms-architecture-design/issues/05a-runtime-providers.md): mở đầu chuỗi restructure.
+   - Độc lập, xen vào khi rảnh: [08/02 Call-site không có contract](tasks/todo/08-phase-0-foundation/issues/02-no-contract-call-sites.md), [08/03 Node 24](tasks/todo/08-phase-0-foundation/issues/03-node-24.md), [08/04 Test chạm timeout](tasks/todo/08-phase-0-foundation/issues/04-test-timeouts.md), [08/05 Hướng dẫn kiểm UI local](tasks/todo/08-phase-0-foundation/issues/05-local-ui-check-guide.md), [01/01 Đối chiếu baseline](tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md), [01/02 Formatter dùng chung](tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md).
+2. **Đợt 2 (lần lượt):** [05b Session](tasks/todo/06-cms-architecture-design/issues/05b-session.md) → [05c Auth module](tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md) → [05d Layouts và router](tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md).
+3. **Đợt 3:** [06 Typed endpoint](tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) (cần 05d và 08/01) → [07 Products pilot](tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md) → song song [08 Categories và options](tasks/todo/06-cms-architecture-design/issues/08-categories-options.md), [09 Accounts và roles](tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md), [10 Vouchers](tasks/todo/06-cms-architecture-design/issues/10-vouchers.md).
+4. **Quyết định của người dùng:** duyệt [Product list reference](tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md) trên code sau 06/07 (map `phase-0-decisions` của workspace). [05/07 Nhu cầu Tier 1](tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md) đóng khi ticket "Xử lý chỗ thiếu của Tier 1" của map đó giải xong.
+
+**Phase 1:** [07/01 Nghiệm thu catalog trên API thật](tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) sau 06/08; [category-end-to-end 06](initiatives/category-end-to-end/issues/06-handoff-acceptance.md); UI hardening [01/08](tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md) (sau 01/07), [01/10](tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md), [01/11](tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md), [01/13](tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md).
+
+**Phase 2:** restructure [06/11 Orders](tasks/todo/06-cms-architecture-design/issues/11-orders.md) và [06/12 Inventory](tasks/todo/06-cms-architecture-design/issues/12-inventory.md) sau 06/07; [07/02 Login và quyền](tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) sau 06/09; [07/03 Đơn COD](tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) sau 06/11 và be-demo task 53; [07/04 Tồn kho](tasks/todo/07-mvp-api-integration/issues/04-inventory.md) sau 06/12; [07/05 Vouchers](tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md) sau 06/10; [01/09 Order detail](tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md).
+
+**Phase 3–5:** 06/13–15 và các issue UI hardening còn lại theo Phase của màn hình trong workspace.
 
 ## Quy tắc cập nhật
 
