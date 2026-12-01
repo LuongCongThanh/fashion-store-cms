@@ -7,7 +7,7 @@
 | Tool                | Vai trò                   | Package                                                                                                                                                                 |
 | ------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | EditorConfig        | Indent 2 space, LF, UTF-8 | —                                                                                                                                                                       |
-| nvm                 | Ghim Node 22              | `.nvmrc` + `"engines": { "node": ">=22" }`                                                                                                                              |
+| nvm                 | Ghim Node 24              | `.nvmrc` + `"engines": { "node": ">=24" }`                                                                                                                              |
 | ESLint              | Lint                      | `eslint`, `typescript-eslint`, `eslint-plugin-vue`, `eslint-plugin-perfectionist`, `eslint-plugin-unused-imports`, `eslint-plugin-check-file`, `eslint-config-prettier` |
 | Prettier            | Format                    | `prettier`, `prettier-plugin-tailwindcss`                                                                                                                               |
 | Husky               | Git hooks                 | `husky`                                                                                                                                                                 |
