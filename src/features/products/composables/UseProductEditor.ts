@@ -12,11 +12,11 @@ import {
 } from '@features/products/api/ProductEditor.api'
 import { productInfoSchema } from '@features/products/schemas/Product.schema'
 import { useT } from '@i18n/i18n'
-import { useConfirm } from '@shared/components/confirm/UseConfirm'
-import { useHydrateForm } from '@shared/composables/UseHydrateForm'
-import { useNotify } from '@shared/composables/UseNotify'
-import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
+import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useHydrateForm } from '@shared/composables/useHydrateForm'
+import { useNotify } from '@shared/composables/useNotify'
+import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
+import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { ProductInfoInput } from '@features/products/schemas/Product.schema'
 

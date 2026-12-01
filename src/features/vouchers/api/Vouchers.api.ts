@@ -7,7 +7,7 @@ import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { Voucher, VoucherStatus } from '@features/vouchers/types/Voucher.types'
 import type { components } from '@integrations/backend/generated/api.generated'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 
 import { toVoucher } from './Voucher.mapper'
 

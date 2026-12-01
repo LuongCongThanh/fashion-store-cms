@@ -45,7 +45,7 @@ Map màu ngữ nghĩa khai báo một lần trong `src/app/config/Ui.config.ts`;
 
 - 3 lựa chọn: Sáng / Tối / Theo hệ thống; mặc định **Theo hệ thống**.
 - Nút chuyển ở menu avatar (góc phải header); lưu `localStorage` key `cms.colorMode`.
-- Dùng `useColorMode` của VueUse, không tự viết; **phải** cấu hình `storageKey: 'cms.colorMode'` (mặc định của VueUse là `vueuse-color-scheme`) cho khớp script chống nháy bên dưới. Bọc trong một composable `useTheme()` (đặt ở `shared/composables/UseTheme.ts`) để key chỉ khai báo một chỗ.
+- Dùng `useColorMode` của VueUse, không tự viết; **phải** cấu hình `storageKey: 'cms.colorMode'` (mặc định của VueUse là `vueuse-color-scheme`) cho khớp script chống nháy bên dưới. Bọc trong một composable `useTheme()` (đặt ở `shared/composables/useTheme.ts`) để key chỉ khai báo một chỗ.
 - Chống nháy trắng: script inline trong `<head>` của `index.html` gắn class `dark` trước khi Vue chạy.
 
 > Nguồn: [`index.html`](../../index.html) — tài liệu không chép lại code, đọc file.

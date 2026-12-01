@@ -8,7 +8,7 @@ import { useHttpClient } from '@integrations/backend/client/httpClient'
 import type { RoleInput, RoleListParams } from '@features/roles/schemas/Role.schema'
 import type { PermissionGroup, Role } from '@features/roles/types/Role.types'
 import type { components } from '@integrations/backend/generated/api.generated'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 
 import { toRole } from './Role.mapper'
 

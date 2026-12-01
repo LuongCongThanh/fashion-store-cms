@@ -13,9 +13,9 @@ import {
 import { discountPercent, salePriceFormSchema } from '@features/products/schemas/SalePrice.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import { useConfirm } from '@shared/components/confirm/UseConfirm'
-import { useNotify } from '@shared/composables/UseNotify'
-import { isoToLocal, localToIso } from '@shared/lib/format/DateTimeLocal'
+import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useNotify } from '@shared/composables/useNotify'
+import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'
 
 import type { SalePriceFormInput } from '@features/products/schemas/SalePrice.schema'
 import type { ProductDetail } from '@features/products/types/Product.types'

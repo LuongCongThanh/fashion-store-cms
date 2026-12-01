@@ -6,7 +6,7 @@ import { z } from 'zod'
 
 import { renderWithPlugins } from '@testing/render'
 
-import { useListState } from './UseListState'
+import { useListState } from './useListState'
 
 const schema = z.object({
   page: z.coerce.number().int().positive().default(1),

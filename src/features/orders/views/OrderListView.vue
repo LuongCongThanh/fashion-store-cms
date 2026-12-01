@@ -9,7 +9,7 @@ import { useT } from '@i18n/i18n'
 import ActiveFilterTags from '@shared/components/list/ActiveFilterTags.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 const { t } = useT()
 const { params, setFilter, setPage, setSort, reset } = useListState(orderListSchema)
 const query = useOrdersQuery(params)

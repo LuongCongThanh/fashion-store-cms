@@ -8,7 +8,7 @@ import { useHttpClient } from '@integrations/backend/client/httpClient'
 import type { ProductListParams } from '@features/products/schemas/ProductList.schema'
 import type { ProductListItem } from '@features/products/types/Product.types'
 import type { components } from '@integrations/backend/generated/api.generated'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 
 import { toProductListItem } from './Product.mapper'
 

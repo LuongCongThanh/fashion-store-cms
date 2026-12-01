@@ -1,5 +1,5 @@
+import type { ValueFormat } from '@shared/formatting/format'
 import type { RequiredPermission } from '@shared/lib/api/Permission'
-import type { ValueFormat } from '@shared/lib/format/Format'
 
 export interface DashboardItem {
   id: string

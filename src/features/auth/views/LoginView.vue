@@ -9,7 +9,7 @@ import { useAuth } from '@features/auth/UseAuth'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useNotify } from '@shared/composables/UseNotify'
+import { useNotify } from '@shared/composables/useNotify'
 
 import type { LoginInput } from '@features/auth/schemas/Login.schema'
 

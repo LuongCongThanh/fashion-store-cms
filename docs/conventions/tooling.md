@@ -35,7 +35,7 @@ Nguyên tắc: chỉ cài khi có step/feature dùng đến; khoá version bằn
 
 ## Dependencies theo nhu cầu
 
-Chỉ thêm dependency khi có consumer thật và lý do cụ thể. Form hiện dùng vee-validate + Zod 4 `safeParse`, không cài adapter Zod 3. Format qua `shared/lib/format` và `Intl`; không cần dayjs. DOMPurify và `@internationalized/date` không được coi là dependency trực tiếp đã cài chỉ vì có trong kế hoạch scaffold. Nếu cần render HTML hoặc import DatePicker trực tiếp, đánh giá boundary và thêm dependency trong thay đổi có scope tương ứng.
+Chỉ thêm dependency khi có consumer thật và lý do cụ thể. Form hiện dùng vee-validate + Zod 4 `safeParse`, không cài adapter Zod 3. Format qua `shared/formatting` và `Intl`; không cần dayjs. DOMPurify và `@internationalized/date` không được coi là dependency trực tiếp đã cài chỉ vì có trong kế hoạch scaffold. Nếu cần render HTML hoặc import DatePicker trực tiếp, đánh giá boundary và thêm dependency trong thay đổi có scope tương ứng.
 
 Lý do chọn stack và đánh đổi: [stack](../architecture/README.md) và [form](../architecture/README.md). Các Phase cài đặt ban đầu chỉ là lịch sử trong [scaffold plan](../archive/cms-initial-build/README.md).
 

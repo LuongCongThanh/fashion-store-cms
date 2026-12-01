@@ -21,7 +21,7 @@ Hai nguồn mã:
 
 > Nguồn: [`src/integrations/backend/errors/errorCode.ts`](../../src/integrations/backend/errors/errorCode.ts) — tài liệu không chép lại code, đọc file.
 
-**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `UseNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
+**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `useNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
 
 ## Xử lý trong HttpClient
 
@@ -56,8 +56,8 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 Các module tiêu thụ chỉ là adapter mỏng:
 
 - `shared/lib/query/QueryClient.ts` — `retry` dùng `isRetryable`; `MutationCache.onError` dùng `routeMutationError` (`'toast'` → `onMutationError`).
-- `shared/composables/UseNotify.ts` — chỉ hiển thị: `error(e)` = toast `t(messageKeyOf(e, te))`; bỏ qua nếu `isSilent(e)`.
-- `shared/lib/form/ApplyApiErrorToForm.ts` — được gọi khi `routeMutationError` trả `'form'`.
+- `shared/composables/useNotify.ts` — chỉ hiển thị: `error(e)` = toast `t(messageKeyOf(e, te))`; bỏ qua nếu `isSilent(e)`.
+- `shared/form/applyApiErrorToForm.ts` — được gọi khi `routeMutationError` trả `'form'`.
 - `app/providers/ErrorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
 - `toApiError` trong `httpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
 
@@ -81,7 +81,7 @@ Nguyên tắc: **lỗi đọc dữ liệu (query) hiển thị tại chỗ; lỗ
 
 `ErrorHandling.ts` có một interface: `installErrorHandling(app, { router, notifier })` — gắn `app.config.errorHandler`, `unhandledrejection`, `router.onError`. `main.ts` gọi một lần.
 
-`notifier` tạo bằng `createNotifier({ toast, t, te })` trong `UseNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/testing/render.ts`). `useNotify()` inject đúng instance đó.
+`notifier` tạo bằng `createNotifier({ toast, t, te })` trong `useNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/testing/render.ts`). `useNotify()` inject đúng instance đó.
 
 Component **không** tự `try/catch` để toast lỗi mutation (đã có global); chỉ toast **thành công** qua `useNotify().success(...)`.
 
@@ -104,7 +104,7 @@ Quy tắc:
 - Rời trang khi form có thay đổi chưa lưu: `onBeforeRouteLeave` + `useConfirm()`.
 - Mọi dialog phải đóng được bằng Esc, focus quay về nút mở (Nuxt UI lo sẵn, không tắt).
 
-> Nguồn: [`src/shared/components/confirm/UseConfirm.ts`](../../src/shared/components/confirm/UseConfirm.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/shared/components/confirm/useConfirm.ts`](../../src/shared/components/confirm/useConfirm.ts) — tài liệu không chép lại code, đọc file.
 
 ```ts
 // dùng trong view

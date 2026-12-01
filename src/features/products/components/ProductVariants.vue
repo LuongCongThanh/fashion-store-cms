@@ -8,7 +8,7 @@ import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 import type { Color } from '@features/colors/types/Color.types'
 import type { VariantInput } from '@features/products/schemas/Product.schema'

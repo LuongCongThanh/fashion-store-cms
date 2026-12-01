@@ -6,7 +6,7 @@ import type { MaybeRefOrGetter } from 'vue'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { Customer } from '@features/customers/types/Customer.types'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 export function useCustomerQuery(id: MaybeRefOrGetter<string>) {
   const http = useHttpClient()
   return useQuery({

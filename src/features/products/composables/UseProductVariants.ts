@@ -8,7 +8,7 @@ import { suggestSku, variantSchema } from '@features/products/schemas/Product.sc
 import { useSizesQuery } from '@features/sizes/UseSizes'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import { useNotify } from '@shared/composables/UseNotify'
+import { useNotify } from '@shared/composables/useNotify'
 
 import type { VariantInput } from '@features/products/schemas/Product.schema'
 import type { ProductDetail, ProductVariant } from '@features/products/types/Product.types'

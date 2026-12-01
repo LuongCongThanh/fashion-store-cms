@@ -1,7 +1,7 @@
 # Đổi tên shared helpers và composables
 
 Type: task
-Status: needs-triage
+Status: ready-for-human
 Blocked by: 04b
 
 ## Mục tiêu và owner
@@ -30,3 +30,24 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 30/11/2026 — triage
+
+04b đã merge (PR #96); người dùng yêu cầu làm tiếp. Khảo sát trên `9592a2a`: khoảng 100 file import các helper này. `UsePwa.ts` (04d) còn ở `shared/composables`: 04c bật quy ước tên mới cho `shared/components`, `shared/composables`, `shared/form`, `shared/formatting`, `shared/types` và tạm bỏ qua riêng `UsePwa.ts` (composable đã đổi tên `use*` không thể giữ quy ước cũ).
+
+### 30/11/2026 — triển khai (report)
+
+Nhánh `refactor/migration-04c-shared` từ `dev` (`9592a2a`, sau khi PR #96 merge). Chưa commit/push.
+
+File đổi và lý do:
+
+- `git mv` 15 file theo inventory: `shared/components/confirm/useConfirm(.spec).ts`, `shared/components/table/sortHeader.ts`, `shared/composables/use{HydrateForm,ListState,Notify,Theme,UnsavedGuard}.ts` (+ spec của ListState, Notify), `shared/form/applyApiErrorToForm.ts`, `shared/formatting/{dateTimeLocal,format(.spec)}.ts`, `shared/types/pagination.types.ts`; xoá `shared/lib/form`, `shared/lib/format`. Nội dung không đổi ngoài đường dẫn import.
+- 61 file đổi import (alias, `./X` và `vi.mock`); `eslint --fix` sắp lại thứ tự import.
+- `eslint.config.ts`: `shared/components`, `shared/composables`, `shared/form`, `shared/formatting`, `shared/types` vào `NEW_ROOTS` (quy ước tên cây đích); tạm bỏ qua riêng `shared/composables/UsePwa.ts` cho tới 04d (đã ghi vào ticket 04d). Dòng tầng đáy (`libIsBottom`) phủ thêm `shared/form`, `shared/formatting` vì hai thư mục rời `shared/lib`; `libIsBottom` chặn cả thư mục con của `shared/composables`. Spec: 4 ca ranh giới, 8 kiểm tra đặt tên mới.
+- Docs: `api-errors.md`, `module-boundaries.md`, `naming.md`, `project-structure.md`, `tooling.md`, `ui-components.md`, `docs/architecture/{README,app-capabilities}.md`, `DESIGN.md` (đường dẫn formatter dùng chung). Tracker: 04b `done` (PR #96), 04c triage, dòng tiến độ `docs/plan/README.md`.
+
+Lệch so với triage ban đầu: định bật quy ước tên cho `shared/composables` ở 04d, nhưng composable đã đổi tên `use*` vi phạm quy ước cũ, nên bật ngay ở 04c và bỏ qua riêng `UsePwa.ts`.
+
+Gate mục 3 (public entry) không áp dụng: `shared/` là code dùng chung không biết nghiệp vụ, không phải module hay integration.
+
+Lệnh đã chạy (Node 22.21.1): `npm run lint` đạt (lần đầu 7 lỗi tên file ở `shared/composables` do quy ước cũ, đã xử lý như trên); `npm run typecheck` đạt; `npx vitest run --maxWorkers=2` đạt 45 file, 387 test; `npm run build` đạt; `npm run knip` đạt (hint `.css` có sẵn); `npm run format:check` đạt; `git diff --check` sạch; `npm run docs:check` chỉ còn link Storefront có từ trước. Không chạy E2E local; CI sẽ chạy.
