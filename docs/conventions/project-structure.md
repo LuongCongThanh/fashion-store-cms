@@ -23,7 +23,7 @@ Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../
 - `shared/` không import `app/`, `layouts/`, `features/` — điều kiện để tái sử dụng được (ESLint, [§E](module-boundaries.md)).
 - Code đưa vào `shared/` khi có **≥ 2 nơi** dùng thật; trước đó để trong feature. Không đưa code nghiệp vụ (biết `Product`, `Order`, endpoint riêng…) vào `shared/` — VD upload ảnh nằm trong `features/products/` vì products là consumer nghiệp vụ hiện tại duy nhất.
 - Trạng thái nghiệp vụ dùng chung giữa các feature là **một feature** có interface riêng, không phải store của `app/`.
-- Trong `shared/`: `lib/` không import `components/`, `composables/`; `components/` không gọi API. Một component kèm composable mở nó (VD `confirm/`) đặt chung một thư mục.
+- Trong `shared/`: `lib/`, `form/`, `formatting/` không import `components/`, `composables/`; `components/` không gọi API. Một component kèm composable mở nó (VD `confirm/`) đặt chung một thư mục.
 - `shared/utils/`: mỗi file một chủ đề (`Money.ts`, `Slug.ts`), không có `Helpers.ts` gom linh tinh.
 - `shared/types/common.types.ts`, `pagination.types.ts` chỉ tạo khi có type dùng chung thật, không tạo file chỉ re-export `api.generated.ts`.
 - Cách tổ chức file bản dịch trong `i18n/locales/`: xem [§H](localization.md).

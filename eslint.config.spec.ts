@@ -49,7 +49,7 @@ const CASES: [string, string, boolean][] = [
   ['src/features/auth/UseAuth.ts', '@layouts/DashboardLayout.vue', true],
   ['src/shared/composables/useNotify.ts', '@features/auth/UseAuth', true],
   ['src/shared/lib/query/QueryClient.ts', '@shared/composables/useNotify', true],
-  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/UseConfirm', true],
+  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
   ['src/shared/lib/query/QueryClient.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
@@ -174,7 +174,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/i18n/i18n.ts', '@features/auth/UseAuth', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
   ['src/i18n/i18n.ts', '@shared/composables/useNotify', true],
-  ['src/i18n/i18n.ts', '@shared/lib/format/Format', false],
+  ['src/i18n/i18n.ts', '@shared/formatting/format', false],
   ['src/i18n/i18n.spec.ts', '@testing/render', false],
   // shared/ đọc error policy, không gọi HTTP
   ['src/shared/composables/useNotify.ts', '@integrations/backend/errors/errorPolicy', false],

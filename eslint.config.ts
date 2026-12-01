@@ -213,13 +213,15 @@ const noFeatureComposable: Restriction = {
   importNamePattern: '^use[A-Z]',
   message: 'components/ are presentational: must not call use* hooks from features (§T.1).',
 }
+// UI dùng chung (component, composable); tầng đáy và hạ tầng không được phụ thuộc vào đây.
+const SHARED_UI = ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**']
 const libIsBottom: Restriction = {
-  group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**'],
+  group: SHARED_UI,
   message: 'shared/lib, shared/form, shared/formatting are bottom layers: must not import components/ or composables/ (§A).',
 }
-// i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên (như shared/lib cũ).
+// i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên.
 const noSharedUiInI18n: Restriction = {
-  group: ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**'],
+  group: SHARED_UI,
   message: 'i18n/ is infrastructure: must not import shared components/ or composables/ (§A).',
 }
 const noHttpInSharedUi: Restriction = {

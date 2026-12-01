@@ -57,7 +57,7 @@ Cây đích phía dưới là **đề xuất CMS**, không tự nhận tuân Ful
 | [ProductEditor.api.ts](../../../src/features/products/api/ProductEditor.api.ts) | Detail/query, mutations, invalidation, payload typed           | Không đổi endpoint/payload khi đổi folder |
 | [Product.mapper.ts](../../../src/features/products/api/Product.mapper.ts)       | DTO → model trong domain products                              | DTO không rò vào mọi view                 |
 | [UseCategories.ts](../../../src/features/categories/UseCategories.ts)           | Public facade dùng qua domain                                  | Boundary theo consumer thật               |
-| [UseListState.ts](../../../src/shared/composables/UseListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
+| [UseListState.ts](../../../src/shared/composables/useListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
 | [Session.ts](../../../src/shared/lib/session/Session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
 | [QueryClient.ts](../../../src/shared/lib/query/QueryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |
 | [Routes.ts](../../../src/app/router/Routes.ts)                                  | Composition routes/layout/fallback                             | URL và quyền truy cập                     |

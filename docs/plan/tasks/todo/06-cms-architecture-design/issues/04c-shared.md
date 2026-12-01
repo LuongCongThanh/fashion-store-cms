@@ -37,7 +37,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 
 ### 30/11/2026 — triển khai (report)
 
-Nhánh `refactor/migration-04c-shared` từ `dev` (`9592a2a`, sau khi PR #96 merge). Chưa commit/push.
+Nhánh `refactor/migration-04c-shared` từ `dev` (`9592a2a`, sau khi PR #96 merge); commit `a76da97`, PR #100.
 
 File đổi và lý do:
 
@@ -51,3 +51,13 @@ Lệch so với triage ban đầu: định bật quy ước tên cho `shared/com
 Gate mục 3 (public entry) không áp dụng: `shared/` là code dùng chung không biết nghiệp vụ, không phải module hay integration.
 
 Lệnh đã chạy (Node 22.21.1): `npm run lint` đạt (lần đầu 7 lỗi tên file ở `shared/composables` do quy ước cũ, đã xử lý như trên); `npm run typecheck` đạt; `npx vitest run --maxWorkers=2` đạt 45 file, 387 test; `npm run build` đạt; `npm run knip` đạt (hint `.css` có sẵn); `npm run format:check` đạt; `git diff --check` sạch; `npm run docs:check` chỉ còn link Storefront có từ trước. Không chạy E2E local; CI sẽ chạy.
+
+### 01/12/2026 — sửa theo review PR #100 và CI
+
+CI đỏ ở `docs:check`: 2 link trong `docs/archive` và `docs/research` trỏ `UseListState.ts`. Local không bắt được vì Windows không phân biệt hoa thường; đã kiểm toàn bộ link docs bằng `git ls-files` (phân biệt hoa thường), chỉ có 2 link này. Template PR đổi sau PR #98, đã viết lại body.
+
+Review hai trục (chuẩn code, spec). Đã sửa: `naming.md` liệt kê đúng các thư mục trong `NEW_ROOTS` và quy tắc `Use` + PascalCase chỉ còn ở `features/`; rule tầng đáy của `form/`, `formatting/` ghi ở `project-structure.md` (owner của quy tắc `shared/`), bỏ khỏi `module-boundaries.md`; 2 ca spec ESLint còn đường dẫn đã xoá; group UI dùng chung tách thành hằng `SHARED_UI` cho `libIsBottom` và `noSharedUiInI18n`.
+
+Nhánh được rebase lên `dev` (`39f7dcc`, gồm PR #97, #98) và đổi tên sang `chore/04c-shared-helpers` theo quy ước nhánh mới của `docs/agents/git-flow.md`.
+
+Gate mục 3 kết luận không áp dụng cho `shared/` theo đúng chữ của spec (chỉ module/integration); chưa có xác nhận riêng của người dùng.
