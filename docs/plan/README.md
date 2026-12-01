@@ -1,6 +1,6 @@
 # Kế hoạch và tracker CMS
 
-Đối chiếu ngày 29/11/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Dòng `Status:` trong từng file là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../agents/issue-tracker.md).
+Đối chiếu ngày 01/12/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Dòng `Status:` trong từng file là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../agents/issue-tracker.md).
 
 ## Cấu trúc
 
@@ -19,7 +19,7 @@ docs/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 4         | Còn issue mở.                               |
+| [tasks/todo/](tasks/todo)           | 5         | Còn issue mở.                               |
 | [tasks/done/](tasks/done)           | 2         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 5         | Plan tổng và map Wayfinder; `resolved` không phải merge. |
@@ -28,10 +28,11 @@ docs/plan/
 
 | Effort                                                                  | Plan tổng                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [06-cms-architecture-design](tasks/todo/06-cms-architecture-design/spec.md)   | [structure-migration](initiatives/structure-migration/map.md)   | 01 `ready-for-agent`; 02–15 `needs-triage`, chạy tuần tự theo `Blocked by`                                      |
+| [06-cms-architecture-design](tasks/todo/06-cms-architecture-design/spec.md)   | [structure-migration](initiatives/structure-migration/map.md)   | 05a–05d `ready-for-agent` (tuần tự); 04d, 06–15 `needs-triage`. Đã xong 01–03, 04a–04c; 04, 05 `superseded`. Sau pilot 07 chạy track song song theo `Blocked by` |
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [ui-hardening](initiatives/ui-hardening/map.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
 | [05-three-repo-restructure](tasks/todo/05-three-repo-restructure/issues/)     | [api-restructure](initiatives/api-restructure/map.md)           | 07 `ready-for-human` (nhu cầu API Tier 1). Đã xong 01–06 (#70–#74)                                             |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–04 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
+| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
+| [08-phase-0-foundation](tasks/todo/08-phase-0-foundation/spec.md) | Kế hoạch release ở workspace, Phase 0 (`docs/business-implementation/phases/phase-0.md`) | 01–03 `ready-for-agent`; 01 merge trước 06/06 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -51,15 +52,17 @@ docs/plan/
 | Map                                                       | Trạng thái                                                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [cms-docs-cleanup](initiatives/cms-docs-cleanup/map.md)    | 01–04 `resolved`; kết quả đã merge ở #83                                    |
-| [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–03 `resolved`; 04–07 mở, 06 chờ 03, 04, 05, 07. Phía Backend đã xong ở be-demo task 24 |
+| [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
 
 ## Thứ tự tiếp tục
 
-Cập nhật ngày 30/11/2026. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
+Cập nhật ngày 01/12/2026. Phase 0 là Phase "Foundation" của kế hoạch release ở workspace: CMS xong nền móng rồi mới làm Feature. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
 
-1. **`06-cms-architecture-design` 01→15**, tuần tự theo `Blocked by`. 01–03 `done`; 04 tách thành 04a–04d, 04a–04b `done`, đang làm 04c; mỗi issue sau chỉ được làm khi người dùng chuyển nó sang `ready-for-agent`.
-2. **`01-ui-ux-hardening`**: các ticket còn mở làm sau slice chuyển cấu trúc của màn hình tương ứng. 07 cần người dùng duyệt Product list; việc duyệt không phụ thuộc migration và đang chặn 08.
-3. **`05-three-repo-restructure` 07** chờ Backend phát hành API Tier 1 (đơn hàng, tồn kho, khách hàng; be-demo task 29–36). Effort chuyển sang `done/` khi 07 xong.
+1. **`08-phase-0-foundation`**: 01 (pin `openapi-v0.7.1`) làm ngay và merge trước 06/06; 02 (call-site không có contract) và 03 (Node 24) độc lập.
+2. **`06-cms-architecture-design`**: 05a → 05b → 05c → 05d, rồi 06 (typed boundary), 07 (pilot products), 08. Sau pilot 07, 09–14 chạy track song song theo `Blocked by` (13 chờ 11), mỗi PR review riêng; 15 chờ 04d và 08–14. 04d độc lập. Quyết định ngày 01/12/2026 ghi ở mục Delivery của [spec](tasks/todo/06-cms-architecture-design/spec.md#delivery).
+3. **`07-mvp-api-integration`**: mỗi issue sau slice 06 của module tương ứng.
+4. **`01-ui-ux-hardening`**: các ticket còn mở làm sau slice chuyển cấu trúc của màn hình tương ứng. 07 cần người dùng duyệt Product list; việc duyệt không phụ thuộc migration và đang chặn 08.
+5. **`05-three-repo-restructure` 07** chờ Backend phát hành API Tier 1 (đơn hàng, tồn kho, khách hàng). Effort chuyển sang `done/` khi 07 xong.
 
 ## Quy tắc cập nhật
 

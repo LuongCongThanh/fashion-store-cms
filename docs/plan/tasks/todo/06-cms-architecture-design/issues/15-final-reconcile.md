@@ -2,7 +2,7 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 14
+Blocked by: 04d, 08, 09, 10, 11, 12, 13, 14
 
 ## Mục tiêu và owner
 
@@ -12,7 +12,7 @@ Không hoàn tác sửa đổi ngoài scope. Source migration chỉ bắt đầu
 
 ## Công việc
 
-Xoá alias/path/rule tạm; rà private import/cycle/dead exports; CONVENTIONS/FE_architecture/README khớp source; không sửa glossary nghiệp vụ thành spec kỹ thuật.
+Xoá alias `@features` (khi `src/features/` đã rỗng sau 08–14): `tsconfig.app.json`, `internalPattern` của perfectionist, `eslint.config.ts` (rule/feature rows đọc `src/features`), `eslint.config.spec.ts`, comment trong `scripts/GenApi.ts` và docs (`project-structure.md`, `module-boundaries.md`, `GLOSSARY.md`). Xoá alias/path/rule tạm còn lại; rà private import/cycle/dead exports; CONVENTIONS/FE_architecture/README khớp source; không sửa glossary nghiệp vụ thành spec kỹ thuật.
 
 ## Đối chiếu coverage API toàn repo
 
@@ -35,3 +35,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 30/11/2026 — alias cũ
 
 Theo quyết định ở issue 02: alias cũ được xoá trong slice làm rỗng thư mục (`@test`/`@locales` ở 04, `@features` ở slice nghiệp vụ cuối). Issue này chỉ kiểm tra không còn alias, import hay config nào trỏ tới `@features`, `@locales`, `@test`.
+
+### 01/12/2026 — nới `Blocked by` và nhận việc xoá `@features`
+
+Người dùng đồng ý chạy 08–14 song song sau pilot 07 (xem [spec](../spec.md#delivery)), nên không còn "slice nghiệp vụ cuối" cố định. Issue này chờ 04d và 08–14, và nhận việc xoá alias `@features` (trước đây giao cho slice nghiệp vụ cuối theo quyết định ở issue 02). `@test`, `@locales` đã xoá ở 04a/04b; issue này chỉ kiểm không còn sót.

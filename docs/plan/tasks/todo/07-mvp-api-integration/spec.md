@@ -23,5 +23,6 @@ Màn hình và API caller của CMS đã có, nhưng chưa được chứng minh
 | 02 | [Đăng nhập, session và quyền trên API thật](issues/02-identity-session.md) | P2-IDN-CMS | 2 |
 | 03 | [Xử lý đơn COD](issues/03-cod-orders.md) | P2-ORD-CMS | 2 |
 | 04 | [Tồn kho trên API thật](issues/04-inventory.md) | P2-INV-CMS | 2 |
+| 05 | [Nghiệm thu quản lý Voucher trên API thật](issues/05-voucher-acceptance.md) | P2-VCH-CMS | 2 |
 
 Phase sau thêm issue mới vào thư mục này khi workspace tách Work Item thành Ticket.

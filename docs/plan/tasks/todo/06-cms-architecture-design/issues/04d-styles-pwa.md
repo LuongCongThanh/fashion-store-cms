@@ -4,6 +4,8 @@ Type: task
 Status: needs-triage
 Blocked by: 04c
 
+Work Item: `P0-FND-CMS-04D` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
+
 ## Mục tiêu và owner
 
 `src/assets/styles/main.css` → `src/styles/main.css`, `src/shared/composables/UsePwa.ts` → `src/pwa/usePwa.ts`, cùng config CSS/logo/PWA/theme key, `index.html` và consumer.

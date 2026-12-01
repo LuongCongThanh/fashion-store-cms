@@ -3,6 +3,8 @@
 Status: ready-for-agent
 Blocked by: —
 
+Work Item: `P0-FND-CMS-UI02` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
+
 Tạo `shared/lib/format/`:
 
 - `formatMoney(value)` → `1.890.000 ₫` (vi) / `₫1,890,000` (en), theo `useLocale()`.

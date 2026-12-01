@@ -3,6 +3,8 @@
 Status: ready-for-agent
 Blocked by: —
 
+Work Item: `P0-FND-CMS-UI01` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
+
 Đối chiếu `docs/archive/cms-initial-build/catalog/README.md` với code. Mỗi mục được đánh dấu `implemented` / `partial` / `missing` / `backlog`; visual rule thì trỏ sang `DESIGN.md` thay vì chép lại.
 
 Đo baseline:

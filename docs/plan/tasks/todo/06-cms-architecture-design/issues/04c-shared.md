@@ -1,7 +1,7 @@
 # Đổi tên shared helpers và composables
 
 Type: task
-Status: ready-for-human
+Status: done
 Blocked by: 04b
 
 ## Mục tiêu và owner
@@ -61,3 +61,7 @@ Review hai trục (chuẩn code, spec). Đã sửa: `naming.md` liệt kê đún
 Nhánh được rebase lên `dev` (`39f7dcc`, gồm PR #97, #98) và đổi tên sang `chore/04c-shared-helpers` theo quy ước nhánh mới của `docs/agents/git-flow.md`.
 
 Gate mục 3 kết luận không áp dụng cho `shared/` theo đúng chữ của spec (chỉ module/integration); chưa có xác nhận riêng của người dùng.
+
+### 01/12/2026 — đã merge
+
+Merge vào `dev` qua PR #101 (squash commit `959315c`). Chuyển `Status: done`. Câu hỏi gate mục 3 cho `shared/` ở comment trên vẫn chờ người dùng xác nhận; không chặn issue sau.

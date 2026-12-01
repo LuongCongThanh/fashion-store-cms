@@ -2,7 +2,10 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 05
+Blocked by: 05a, 05b, 05c, 05d
+Cross-repo blocked by: cms#08/01
+
+Work Item: `P0-FND-CMS-06` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
 
 ## Mục tiêu và owner
 
@@ -31,3 +34,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 01/12/2026 — blocker sau khi tách 05
+
+Issue 05 tách thành 05a–05d; issue này chờ cả bốn. 05c bàn giao sáu dòng auth/session trong [checklist](../api-contract-checklist.md) ở trạng thái `legacy-untyped`, mọi path auth (kể cả refresh) nằm trong `src/integrations/backend/endpoints/auth.api.ts`. Chờ thêm cms#08/01 (pin `openapi-v0.7.1`) để proof typed trên Contract Version mới nhất.
