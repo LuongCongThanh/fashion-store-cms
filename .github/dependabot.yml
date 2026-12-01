@@ -23,6 +23,13 @@ updates:
         patterns: ['vitest', '@vitest/*', '@vue/test-utils', 'jsdom']
       minor-and-patch:
         update-types: [minor, patch]
+    # Majors move with the runtime (Node 24, TypeScript the Nest CLI supports, Postgres on CI/AWS); planned, not automatic.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
   - package-ecosystem: github-actions
     directory: /
     target-branch: dev
