@@ -28,3 +28,5 @@ Không issue nào đổi hành vi nhìn thấy được (Foundation Work Item th
 | 01 | [Pin API Contract `openapi-v0.7.1`](issues/01-contract-pin-v0-7-1.md) | P0-CON-CMS | 0 |
 | 02 | [Phân loại call-site không có contract](issues/02-no-contract-call-sites.md) | P0-FND-CMS-NOCON | 0 |
 | 03 | [Nâng Node 24](issues/03-node-24.md) | P0-FND-CMS-NODE | 0 |
+| 04 | [Làm ổn định test chậm và timeout](issues/04-test-timeouts.md) | P0-FND-CMS-TEST | 0 |
+| 05 | [Hướng dẫn chạy CMS local để kiểm tra giao diện](issues/05-local-ui-check-guide.md) | P0-FND-CMS-UICHECK | 0 |
