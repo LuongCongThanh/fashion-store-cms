@@ -1,7 +1,7 @@
 # Làm ổn định test chậm và timeout
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: none
 
 Work Item: `P0-FND-CMS-TEST` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Nguồn: retro workspace `docs/research/retros/2026-11-09-to-2026-12-01-earlier-sessions.md` mục 6.
@@ -29,3 +29,16 @@ Hai file test lúc xanh lúc đỏ vì chạm timeout mặc định 5 giây củ
 ## Tham chiếu
 
 - [Spec task 08](../spec.md)
+
+### 02/12/2026 — report
+
+Đo trên Linux (Node v24.22.2); máy Windows của người dùng chậm hơn nhiều (9,4 giây và 11 giây theo retro), nên con số tuyệt đối khác nhưng phần tốn thời gian là cùng một chỗ.
+
+| File | Case chậm nhất, trước (3 lần) | Case chậm nhất, sau (5 lần) | 5 lần liên tiếp |
+|---|---|---|---|
+| `eslint.config.spec.ts` | 289 / 291 / 288 ms, luôn là case đầu `src/layouts/AuthLayout.vue import @features/auth/stores/Auth.store` | 27 / 27 / 28 / 36 / 37 ms | xanh 5/5 (175 test) |
+| `ProductListView.spec.ts` | 266 / 287 / 287 ms, case `filters products using category options from the category feature` | 246 / 248 / 253 / 245 / 245 ms | xanh 5/5 (3 test) |
+
+- `eslint.config.spec.ts`: case đầu tiên gánh chi phí lần `lintText` đầu (nạp config và plugin), đúng case từng `Test timed out in 5000ms`. Nạp trước trong `beforeAll` (timeout riêng 60 giây cho hook, có comment); không đổi `testTimeout` chung, không đổi rule.
+- `ProductListView.spec.ts`: case chậm `await import('@testing/renderFeature')` ngay trong test, nên thời gian nạp và biến đổi module (store auth, factory) bị tính vào timeout của case. Đổi sang import tĩnh ở đầu file; không có debounce hay chờ thời gian thật nào khác. Case chậm nhất dưới 2 giây.
+- `npm run test`, `lint`, `typecheck`, `format:check` đạt.

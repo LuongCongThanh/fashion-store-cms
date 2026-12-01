@@ -5,12 +5,18 @@ import { existsSync, readdirSync } from 'node:fs'
 
 import { ESLint } from 'eslint'
 import tseslint from 'typescript-eslint'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 
 import { INTEGRATION_PUBLIC, MODULE_PUBLIC, MODULE_TECH_DIRS, MODULES } from './eslint.config.ts'
 
 // lintText() dùng đường dẫn giả không thuộc tsconfig → tắt lint có type, chỉ kiểm rule cú pháp.
 const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
+
+// Lần lintText đầu nạp toàn bộ config và plugin (vài giây trên máy chậm). Nạp trước ở đây để chi phí đó
+// không rơi vào một case ngẫu nhiên rồi chạm timeout 5 giây của case đó.
+beforeAll(async () => {
+  await eslint.lintText('', { filePath: 'src/main.ts' })
+}, 60_000)
 
 /** Trả true nếu dòng import này bị no-restricted-imports chặn khi đặt trong file `from`. */
 async function isBlocked(from: string, importPath: string) {
