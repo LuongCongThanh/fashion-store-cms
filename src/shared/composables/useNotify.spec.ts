@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ApiError } from '@integrations/backend/errors/apiError'
 
-import { createNotifier } from './UseNotify'
+import { createNotifier } from './useNotify'
 
 const MESSAGES: Record<string, string> = {
   'errors.SERVER_ERROR': 'Lỗi máy chủ',

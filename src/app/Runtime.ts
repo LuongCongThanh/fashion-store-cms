@@ -15,11 +15,11 @@ import { createAppI18n } from '@i18n/i18n'
 import { createHttpClient, HTTP_CLIENT_KEY } from '@integrations/backend/client/httpClient'
 import { ApiError } from '@integrations/backend/errors/apiError'
 import { ErrorCode } from '@integrations/backend/errors/errorCode'
-import { createNotifier, NOTIFIER_KEY } from '@shared/composables/UseNotify'
+import { createNotifier, NOTIFIER_KEY } from '@shared/composables/useNotify'
 import { createAppQueryClient } from '@shared/lib/query/QueryClient'
 import { createSession, SESSION_KEY } from '@shared/lib/session/Session'
 
-import type { Notifier } from '@shared/composables/UseNotify'
+import type { Notifier } from '@shared/composables/useNotify'
 import type { SessionSnapshot } from '@shared/lib/session/Session'
 
 /** Những thứ test được phép thay. Prod không truyền gì. */

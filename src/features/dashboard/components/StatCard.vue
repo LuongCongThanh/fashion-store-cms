@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
-import type { ValueFormat } from '@shared/lib/format/Format'
+import type { ValueFormat } from '@shared/formatting/format'
 
 const props = withDefaults(defineProps<{ value: number; format: ValueFormat; size?: 'hero' | 'secondary' }>(), {
   size: 'secondary',

@@ -11,8 +11,8 @@ import { renameInternalAccountSchema } from '@features/accounts/schemas/Internal
 import { useAuth } from '@features/auth/UseAuth'
 import { useRolesQuery } from '@features/roles/UseRoles'
 import { useT } from '@i18n/i18n'
-import { useConfirm } from '@shared/components/confirm/UseConfirm'
-import { useNotify } from '@shared/composables/UseNotify'
+import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useNotify } from '@shared/composables/useNotify'
 
 /**
  * Trang sửa Tài khoản nội bộ: đổi tên (nút Lưu), bật/tắt tài khoản và gán/gỡ Vai trò.

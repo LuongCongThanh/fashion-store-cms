@@ -6,7 +6,7 @@ import { movementListSchema } from '@features/inventory/schemas/Inventory.schema
 import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 const { t } = useT()
 const { params, setFilter, setPage, setSort } = useListState(movementListSchema)
 const query = useInventoryMovementsQuery(params)

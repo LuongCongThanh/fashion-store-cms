@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 import type { DashboardItem } from '@features/dashboard/types/Dashboard.types'
-import type { ValueFormat } from '@shared/lib/format/Format'
+import type { ValueFormat } from '@shared/formatting/format'
 
 /** Danh sách widget dashboard: nhãn là link, giá trị định dạng theo `format` của widget. */
 defineProps<{ items: DashboardItem[]; format: ValueFormat; linkTo: (item: DashboardItem) => string }>()

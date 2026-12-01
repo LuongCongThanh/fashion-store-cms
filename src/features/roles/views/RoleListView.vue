@@ -8,7 +8,7 @@ import { roleListSchema } from '@features/roles/schemas/Role.schema'
 import { useT } from '@i18n/i18n'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 const { t } = useT()
 const { can } = useAuth()
 const { params, setFilter, setPage } = useListState(roleListSchema)

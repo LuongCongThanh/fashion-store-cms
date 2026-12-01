@@ -5,9 +5,9 @@ import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
 import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
-import { sortHeader } from '@shared/components/table/SortHeader'
+import { sortHeader } from '@shared/components/table/sortHeader'
 import TableLink from '@shared/components/table/TableLink.vue'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 import type { Customer } from '@features/customers/types/Customer.types'
 defineProps<{ data: Customer[]; loading: boolean; error?: unknown; sort: string }>()

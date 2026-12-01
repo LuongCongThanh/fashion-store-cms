@@ -6,9 +6,9 @@ import { useCreateInternalAccountMutation } from '@features/accounts/api/Interna
 import { createInternalAccountSchema } from '@features/accounts/schemas/InternalAccount.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import { useNotify } from '@shared/composables/UseNotify'
-import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
+import { useNotify } from '@shared/composables/useNotify'
+import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
+import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { CreateInternalAccountInput } from '@features/accounts/schemas/InternalAccount.schema'
 

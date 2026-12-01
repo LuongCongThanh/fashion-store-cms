@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
 import type { Order } from '@features/orders/types/Order.types'
 defineProps<{ events: Order['timeline'] }>()

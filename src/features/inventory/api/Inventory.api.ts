@@ -6,7 +6,7 @@ import type { MaybeRefOrGetter } from 'vue'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
 
 import type { InventoryItem, InventoryMovement } from '@features/inventory/types/Inventory.types'
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 export function useInventoryQuery(params: MaybeRefOrGetter<Record<string, unknown>>) {
   const http = useHttpClient()
   return useQuery({

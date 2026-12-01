@@ -4,9 +4,9 @@ import { defineComponent, h, ref } from 'vue'
 
 import { renderWithPlugins } from '@testing/render'
 
-import { useConfirm } from './UseConfirm'
+import { useConfirm } from './useConfirm'
 
-import type { ConfirmOptions } from './UseConfirm'
+import type { ConfirmOptions } from './useConfirm'
 
 /** Nút "open" gọi confirm() và in kết quả ra text — test chỉ thấy cái người dùng thấy. */
 function renderHost(options: ConfirmOptions) {

@@ -10,7 +10,7 @@ import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import FilterBar from '@shared/components/list/FilterBar.vue'
 import ListSearch from '@shared/components/list/ListSearch.vue'
-import { useListState } from '@shared/composables/UseListState'
+import { useListState } from '@shared/composables/useListState'
 import { renderWithPlugins } from '@testing/render'
 import { chooseMenuItem } from '@testing/select'
 

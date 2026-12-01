@@ -7,10 +7,10 @@ import { useSaveSizeMutation, useSizesQuery } from '@features/sizes/api/Sizes.ap
 import { sizeSchema } from '@features/sizes/schemas/Size.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import { useHydrateForm } from '@shared/composables/UseHydrateForm'
-import { useNotify } from '@shared/composables/UseNotify'
-import { useUnsavedGuard } from '@shared/composables/UseUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/lib/form/ApplyApiErrorToForm'
+import { useHydrateForm } from '@shared/composables/useHydrateForm'
+import { useNotify } from '@shared/composables/useNotify'
+import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
+import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { SizeInput } from '@features/sizes/schemas/Size.schema'
 

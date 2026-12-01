@@ -82,7 +82,7 @@ Storage dùng XHR riêng để có byte progress và hủy, không gắn token/c
 
 Form dùng vee-validate quản lý values/errors/dirty; Zod 4 `safeParse` kiểm input. Quyết định tương thích lịch sử: adapter `@vee-validate/zod@4.15.1` yêu cầu Zod 3 nên repo không cài; không thêm adapter/hạ Zod chỉ theo ví dụ cũ.
 
-[`useHydrateForm`](../../src/shared/composables/UseHydrateForm.ts) chỉ hydrate khi pristine hoặc đổi route context/entity, không ghi đè dirty draft khi refetch. [`useUnsavedGuard`](../../src/shared/composables/UseUnsavedGuard.ts) xử lý rời route/đổi record. Lỗi field từ API qua helper theo [CONVENTIONS §O, §T](../conventions/README.md). Không đưa Store switching trở lại hydration.
+[`useHydrateForm`](../../src/shared/composables/useHydrateForm.ts) chỉ hydrate khi pristine hoặc đổi route context/entity, không ghi đè dirty draft khi refetch. [`useUnsavedGuard`](../../src/shared/composables/useUnsavedGuard.ts) xử lý rời route/đổi record. Lỗi field từ API qua helper theo [CONVENTIONS §O, §T](../conventions/README.md). Không đưa Store switching trở lại hydration.
 
 HTML rich text cần được xử lý an toàn ở boundary render; việc package Tiptap tồn tại không chứng minh mọi HTML đã sanitize. Không coi DOMPurify là dependency đã cài khi package.json không khai báo.
 

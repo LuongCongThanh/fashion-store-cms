@@ -3,9 +3,9 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import USelect from '@nuxt/ui/components/Select.vue'
 
 import { useT } from '@i18n/i18n'
-import { useFormat } from '@shared/lib/format/Format'
+import { useFormat } from '@shared/formatting/format'
 
-import type { Paginated } from '@shared/types/Pagination.types'
+import type { Paginated } from '@shared/types/pagination.types'
 defineProps<{ meta?: Paginated<unknown>['meta'] }>()
 const emit = defineEmits<{ page: [page: number]; pageSize: [size: number] }>()
 const { t, tn } = useT()

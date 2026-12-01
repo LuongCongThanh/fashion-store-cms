@@ -10,7 +10,7 @@ import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useNotify } from '@shared/composables/UseNotify'
+import { useNotify } from '@shared/composables/useNotify'
 
 import type { DashboardWidget } from '@features/dashboard/types/Dashboard.types'
 import type { MessageKey } from '@i18n/i18n'
