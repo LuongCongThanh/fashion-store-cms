@@ -1,7 +1,7 @@
 # Chuyển accounts và roles
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 07
 
 Work Item: `P0-IDN-CMS-09` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Đưa vào Phase 0 ngày 2026-12-01 vì API đã có trong `openapi-v0.7.1`.

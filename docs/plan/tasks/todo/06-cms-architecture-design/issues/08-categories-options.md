@@ -1,7 +1,7 @@
 # Chuyển categories, sizes và colors
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 07
 
 Work Item: `P0-CAT-CMS-OPT` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).

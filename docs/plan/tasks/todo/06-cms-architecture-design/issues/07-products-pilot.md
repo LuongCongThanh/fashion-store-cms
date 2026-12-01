@@ -1,7 +1,7 @@
 # Chuyển products làm mẫu theo chức năng
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 06
 
 Work Item: `P0-CAT-CMS-PILOT` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
