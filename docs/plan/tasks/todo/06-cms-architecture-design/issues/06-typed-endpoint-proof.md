@@ -1,7 +1,7 @@
 # Chứng minh endpoint typed theo API Contract
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 05a, 05b, 05c, 05d
 Cross-repo blocked by: cms#08/01
 

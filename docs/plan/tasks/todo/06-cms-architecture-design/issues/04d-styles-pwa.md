@@ -1,7 +1,7 @@
 # Chuyển styles và PWA
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 04c
 
 Work Item: `P0-FND-CMS-04D` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
