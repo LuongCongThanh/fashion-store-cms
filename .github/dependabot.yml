@@ -23,11 +23,9 @@ updates:
         patterns: ['vitest', '@vitest/*', '@vue/test-utils', 'jsdom']
       minor-and-patch:
         update-types: [minor, patch]
-    # Majors move with the runtime (Node 24, TypeScript the Nest CLI supports, Postgres on CI/AWS); planned, not automatic.
+    # Major versions are planned work with their own Ticket, never automatic (decided 2026-12-01).
     ignore:
-      - dependency-name: 'typescript'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@types/node'
+      - dependency-name: '*'
         update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
@@ -37,3 +35,7 @@ updates:
       interval: monthly
     commit-message:
       prefix: ci
+    # Major versions are planned work with their own Ticket, never automatic (decided 2026-12-01).
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
