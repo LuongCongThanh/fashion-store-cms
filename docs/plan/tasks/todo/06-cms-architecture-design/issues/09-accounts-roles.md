@@ -4,6 +4,8 @@ Type: task
 Status: needs-triage
 Blocked by: 07
 
+Work Item: `P0-IDN-CMS-09` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Đưa vào Phase 0 ngày 2026-12-01 vì API đã có trong `openapi-v0.7.1`.
+
 ## Mục tiêu và owner
 
 modules accounts/roles, endpoints/query/form/schema/types và public role consumers.

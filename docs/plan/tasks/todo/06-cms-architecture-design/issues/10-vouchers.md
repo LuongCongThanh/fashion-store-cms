@@ -4,6 +4,8 @@ Type: task
 Status: needs-triage
 Blocked by: 07
 
+Work Item: `P0-VCH-CMS-10` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Đưa vào Phase 0 ngày 2026-12-01 vì API đã có trong `openapi-v0.7.1`.
+
 ## Mục tiêu và owner
 
 Voucher list/editor, endpoint/query/schema/model/test.

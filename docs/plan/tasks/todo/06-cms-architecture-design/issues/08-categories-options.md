@@ -4,7 +4,7 @@ Type: task
 Status: needs-triage
 Blocked by: 07
 
-Work Item: `P0-CAT-CMS-08` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
+Work Item: `P0-CAT-CMS-OPT` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
 
 ## Mục tiêu và owner
 
