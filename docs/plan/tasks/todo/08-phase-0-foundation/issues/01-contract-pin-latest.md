@@ -1,7 +1,7 @@
 # Pin Contract Version mới nhất
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: none
 Cross-repo blocked by: none
 
@@ -38,3 +38,11 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Checklist operation](../../06-cms-architecture-design/api-contract-checklist.md)
 
 ## Comments
+
+### 02/12/2026 — report
+
+- Bản mới nhất lúc bắt đầu (`gh release list --repo LuongCongThanh/be-demo`): `openapi-v0.9.0` (v0.8.0 + header `X-Cart-Session` của be-demo#66, response `CartResponseDto`).
+- Lệnh: `DRY_RUN=1 bash scripts/contract-bump.sh` tạo nhánh `chore/contract-openapi-v0-9-0` và commit đổi pin ở `.env.development`, `.env.example` cùng `api.generated.ts` sinh lại.
+- `npm run typecheck`: không có lỗi compile, không phải sửa caller nào.
+- Checklist operation: Contract Version và tiêu đề cột sang `openapi-v0.9.0`; ghi chú 10 dòng không có path vẫn không có ở bản này (inventory phía Staff có ở `/admin/inventory/{variantId}`, khác path CMS đang gọi).
+- `npm run lint`, `npm run test` (374 pass), `npm run build`, `npm run knip`, `npm run docs:check`: đạt. E2E do CI chạy.

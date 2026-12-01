@@ -21,11 +21,11 @@ Nếu contract readiness không rõ thì giữ `unverified`; không tự phân `
 
 ## Bảng operation
 
-Quét `src/features/*/api/*.api.ts`, `src/app/Runtime.ts` và helper path trên `4f44bb7`, đối chiếu `paths` trong `src/shared/lib/api/Api.generated.ts` (Contract Version `openapi-v0.7.0` theo `OPENAPI_URL`). Tổng: 67 dòng = 56 call site có operation ứng viên (55 operation khác nhau, `AdminProductController_findAll_v1` có hai consumer), 10 call site không có path ở contract đã pin, 1 request external.
+Quét `src/features/*/api/*.api.ts`, `src/app/Runtime.ts` và helper path trên `4f44bb7`, đối chiếu `paths` trong `src/shared/lib/api/Api.generated.ts` (Contract Version `openapi-v0.9.0` theo `OPENAPI_URL`, pin ở cms#08/01 ngày 2026-12-02; bảng quét ban đầu làm trên `openapi-v0.7.0`). Tổng: 67 dòng = 56 call site có operation ứng viên (55 operation khác nhau, `AdminProductController_findAll_v1` có hai consumer), 10 call site không có path ở contract đã pin, 1 request external.
 
 Cột operation ứng viên chỉ khớp method + path trong generated; chưa chứng minh query/body/response của caller đúng, nên mọi dòng Backend vẫn `unverified`. Dòng "không có path ở v0.7.0" **không** tự chuyển `blocked-no-contract`: slice phụ trách phải xác nhận route/menu gating rồi mới đổi trạng thái. Path đã chuẩn hoá về dạng contract bỏ prefix `/api/v1`.
 
-| Method + path source hiện tại | Owner/call site | Generated operation ứng viên (openapi-v0.7.0) | Ghi chú checking hiện tại | Trạng thái | Slice |
+| Method + path source hiện tại | Owner/call site | Generated operation ứng viên (openapi-v0.9.0) | Ghi chú checking hiện tại | Trạng thái | Slice |
 |---|---|---|---|---|---|
 | POST /auth/login | src/features/auth/api/Auth.api.ts:createAuthApi.login | AuthController_login_v1 | Cast LoginResponseDto; giữ skipAuth | unverified | 06 |
 | GET /auth/me | src/features/auth/api/Auth.api.ts:createAuthApi.me | AuthController_getMe_v1 | Cast MeResponseDto; giữ AbortSignal | unverified | 06 |
@@ -102,6 +102,8 @@ Issue 01 xác nhận lại bảng trên source mới nhất (call site mới, wr
 **Call site.** `git log 4f44bb7..39bef9b -- src` rỗng. Quét lại mọi lời gọi `http.get|post|put|patch|delete`, `fetch(`, `XMLHttpRequest` và `axios` trong source production: chỉ có trong `src/features/*/api/*.api.ts`, `src/app/Runtime.ts:60` (refresh) và transport `src/shared/lib/api/client/HttpClient.ts`. Không có `fetch` hoặc wrapper HTTP nào khác. Mọi call site khớp các dòng trong bảng. **Denominator chốt: 67 dòng** (56 có operation ứng viên, 10 chưa có path, 1 external).
 
 **Contract.** `OPENAPI_URL` vẫn pin `openapi-v0.7.0`; tag mới nhất ở `be-demo` cũng là `openapi-v0.7.0`. `Api.generated.ts` không có path nào cho `/orders`, `/inventory`, `/customers`, `/settings`, `/dashboard` (kể cả dạng `/admin/…`).
+
+**Contract `openapi-v0.9.0` (cms#08/01, 2026-12-02).** 10 dòng không có path vẫn không có path ở bản này: không có `/orders`, `/customers`, `/settings`, `/dashboard` (kể cả `/admin/…`). Inventory phía Staff có ở `/api/v1/admin/inventory/{variantId}` (`/adjust`, `/counts`) và `/admin/inventory/counts/{countId}/confirm`, khác path CMS đang gọi; nối các path này thuộc cms#07/04.
 
 **Evidence gating cho 10 dòng chưa có path.** Các màn hình này vẫn có route và lệnh menu, nhưng bị chặn bằng quyền:
 
