@@ -13,6 +13,6 @@ Hai bộ hồ sơ có thể gộp thành một bộ archive chuẩn hóa như th
 
 ## Answer
 
-Người phụ trách đã xác nhận một bộ archive, nhiều file ngắn. Đã hợp nhất thành [Dựng CMS ban đầu](../../../../archive/cms-initial-build/README.md), phân biệt Foundation và Pages. Mỗi bước có một hồ sơ chứa đặc tả/kế hoạch và kết quả/review; không trộn trạng thái, ID hoặc số đo.
+Người phụ trách đã xác nhận một bộ archive, nhiều file ngắn. Đã hợp nhất thành [Dựng CMS ban đầu](../../../cms-initial-build/README.md), phân biệt Foundation và Pages. Mỗi bước có một hồ sơ chứa đặc tả/kế hoạch và kết quả/review; không trộn trạng thái, ID hoặc số đo.
 
 Hai bộ từ 100 còn 72 file; file dài nhất 174 dòng. [Hồ sơ hợp nhất](../archive-unification.md) ghi cây cuối, cách chuẩn hóa và bằng chứng kiểm tra. Không còn việc trong scope ticket đang chờ. Không commit/push/PR.

@@ -7,13 +7,14 @@
 ```text
 docs/plan/
 ├── README.md
-├── initiatives/<slug>/     # plan tổng và map Wayfinder (map.md + issues/): api-restructure, structure-migration, ui-hardening, cms-docs-cleanup, category-end-to-end
+├── initiatives/<slug>/     # map Wayfinder còn mở (map.md + issues/): category-end-to-end. Map đã đóng ở docs/archive/initiatives/
 └── tasks/
     ├── todo/               # effort còn ít nhất một issue mở
     ├── done/               # mọi issue đã done, resolved hoặc superseded
     └── wontfix/            # effort đã quyết định không làm, lý do ghi trong spec
         └── <NN>-<feature-slug>/
             ├── spec.md     # mục tiêu, phạm vi, trạng thái effort
+            ├── guide.md    # thiết kế đích của effort (khi có)
             └── issues/     # mỗi ticket một file <NN>-<slug>.md, có Status: và Blocked by:
 ```
 
@@ -22,15 +23,15 @@ docs/plan/
 | [tasks/todo/](tasks/todo)           | 5         | Còn issue mở.                               |
 | [tasks/done/](tasks/done)           | 2         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
-| [initiatives/](initiatives)          | 5         | Plan tổng và map Wayfinder; `resolved` không phải merge. |
+| [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
 ## Chưa hoàn tất (`tasks/todo/`)
 
-| Effort                                                                  | Plan tổng                                              | Issue còn mở                                                                                                   |
+| Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [06-cms-architecture-design](tasks/todo/06-cms-architecture-design/spec.md)   | [structure-migration](initiatives/structure-migration/map.md)   | 05a–05d `ready-for-agent` (tuần tự); 04d, 06–10 `ready-for-agent` (Phase 0, ngày 01/12/2026); 11–15 `needs-triage`. Đã xong 01–03, 04a–04c; 04, 05 `superseded`. Sau pilot 07 chạy track song song theo `Blocked by` |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [ui-hardening](initiatives/ui-hardening/map.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
-| [05-three-repo-restructure](tasks/todo/05-three-repo-restructure/issues/)     | [api-restructure](initiatives/api-restructure/map.md)           | 07 `ready-for-human` (nhu cầu API Tier 1). Đã xong 01–06 (#70–#74)                                             |
+| [06-cms-architecture-design](tasks/todo/06-cms-architecture-design/spec.md)   | [guide](tasks/todo/06-cms-architecture-design/guide.md)   | 05a–05d `ready-for-agent` (tuần tự); 04d, 06–10 `ready-for-agent` (Phase 0, ngày 01/12/2026); 11–15 `needs-triage`. Đã xong 01–03, 04a–04c; 04, 05 `superseded`. Sau pilot 07 chạy track song song theo `Blocked by` |
+| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [guide](tasks/todo/01-ui-ux-hardening/guide.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
+| [05-three-repo-restructure](tasks/todo/05-three-repo-restructure/issues/)     | [api-restructure (lưu trữ)](../archive/initiatives/api-restructure/map.md)           | 07 `ready-for-human` (nhu cầu API Tier 1). Đã xong 01–06 (#70–#74)                                             |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
 | [08-phase-0-foundation](tasks/todo/08-phase-0-foundation/spec.md) | Kế hoạch release ở workspace, Phase 0 (`docs/business-implementation/phases/phase-0.md`) | 01–05 `ready-for-agent`; 01 merge trước 06/06; 04, 05 từ retro 01/12/2026 |
 
@@ -51,7 +52,6 @@ docs/plan/
 
 | Map                                                       | Trạng thái                                                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [cms-docs-cleanup](initiatives/cms-docs-cleanup/map.md)    | 01–04 `resolved`; kết quả đã merge ở #83                                    |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
 
 ## Thứ tự thực hiện

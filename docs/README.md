@@ -32,9 +32,9 @@
 | Ownership và naming đích                            | [ADR 0001](adr/0001-domain-workflows-and-vue-naming.md)  |
 | State, runtime và Session đích                      | [ADR 0002](adr/0002-state-runtime-and-session.md)        |
 | Backend boundary và API typing đích                 | [ADR 0003](adr/0003-backend-api-boundary.md)             |
-| Migration cấu trúc đã duyệt, chưa triển khai source | [Mục lục migration](plan/initiatives/structure-migration/map.md) |
-| Nối API nghiệp vụ theo tier, quyết định C1–C17      | [Mục lục API-first](plan/initiatives/api-restructure/map.md)     |
-| UI/UX hardening còn tiếp tục; DESIGN đã có          | [Mục lục UI](plan/initiatives/ui-hardening/map.md)               |
+| Migration cấu trúc đã duyệt, chưa triển khai source | [Mục lục migration](plan/tasks/todo/06-cms-architecture-design/guide.md) |
+| Nối API nghiệp vụ theo tier, quyết định C1–C17      | [Mục lục API-first](archive/initiatives/api-restructure/map.md)     |
+| UI/UX hardening còn tiếp tục; DESIGN đã có          | [Mục lục UI](plan/tasks/todo/01-ui-ux-hardening/guide.md)               |
 | Tracker effort, trạng thái và thứ tự tiếp tục       | [Kế hoạch và tracker](plan/README.md)                   |
 | Nguồn và đánh đổi của thiết kế Vue                  | [Mục lục research](research/cms-architecture/README.md)  |
 
@@ -44,7 +44,7 @@ Source chưa chuyển theo guide hiện hành; source đã chuyển theo ADR và
 
 [Archive](archive/README.md) giữ quyết định, tiêu chí và bằng chứng còn giá trị của giai đoạn dựng CMS ban đầu, auth và research cũ. Tên quyền, API mẫu, số đo và trạng thái PR trong đó là snapshot của đợt tương ứng.
 
-Hồ sơ mới nhất: [bỏ file dư và chuẩn hóa cây](plan/initiatives/cms-docs-cleanup/tree-pruning.md). Các đợt trước: [audit cleanup](plan/initiatives/cms-docs-cleanup/audit.md), [chuẩn hóa theo chủ đề](plan/initiatives/cms-docs-cleanup/normalization.md).
+Hồ sơ mới nhất: [bỏ file dư và chuẩn hóa cây](archive/initiatives/cms-docs-cleanup/tree-pruning.md). Các đợt trước: [audit cleanup](archive/initiatives/cms-docs-cleanup/audit.md), [chuẩn hóa theo chủ đề](archive/initiatives/cms-docs-cleanup/normalization.md).
 
 ## Cây thư mục
 
@@ -63,7 +63,7 @@ docs/
 
 Cây thư mục theo [chuẩn tài liệu chung của workspace](agents/docs-structure.md). Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Initiative dùng `map.md`. Tài liệu hiện hành không trộn với lịch sử; archive mỗi bước ưu tiên một hồ sơ gồm đặc tả/kế hoạch và kết quả/review, không giữ bản plan lặp.
 
-Hồ sơ archive mới nhất: [hợp nhất nền tảng và màn hình CMS](plan/initiatives/cms-docs-cleanup/archive-unification.md).
+Hồ sơ archive mới nhất: [hợp nhất nền tảng và màn hình CMS](archive/initiatives/cms-docs-cleanup/archive-unification.md).
 
 ## Khác biệt của repo này
 

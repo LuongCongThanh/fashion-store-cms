@@ -255,7 +255,7 @@ Ngoài `src/` chỉ đổi docs, skill/guidance và: `package.json` thêm `docs:
 
 ## Mapping source → đích (issue 01, 30/11/2026)
 
-Mapping từng file theo [cây đã duyệt](../../../initiatives/structure-migration/overview.md), ADR 0001/0003 và các quyết định người dùng chốt ngày 30/11/2026:
+Mapping từng file theo [cây đã duyệt](guide.md), ADR 0001/0003 và các quyết định người dùng chốt ngày 30/11/2026:
 
 1. **Module không chia workflow:** view ở gốc module, cạnh `x.routes.ts`; `components/`, `composables/`, `queries/`, `schemas/`, `types/` chỉ tạo khi có file. Cùng quy tắc với một thư mục workflow như `product-list/`.
 2. **Tạo Sản phẩm** thuộc `product-editor/` (`useProductEditor` dùng `useProductCreate`, `ProductInfoForm` dùng chung).

@@ -45,7 +45,7 @@ ADR này và ADR 0002/0003 thay thế các mục sau của [CONVENTIONS](../conv
 
 Đã duyệt Q14/Q15 ngày 26/11/2026: route khai báo URL/meta/lazy view, view ghép màn hình, component nhận props/phát emits và local UI state, composable điều phối form/actions. Chuyển từng slice có inventory, naming/boundary và pilot products; kiểm lint/typecheck/test/build/E2E theo ảnh hưởng rồi mở rộng/cleanup. Giữ UI/URL/hành vi làm baseline.
 
-Cây tổng hợp và trách nhiệm từng file được trình bày tại [thiết kế migration CMS](../plan/initiatives/structure-migration/map.md); chi tiết ghi là đề xuất/còn mở chưa phải quyết định đã duyệt.
+Cây tổng hợp và trách nhiệm từng file được trình bày tại [thiết kế migration CMS](../plan/tasks/todo/06-cms-architecture-design/guide.md); chi tiết ghi là đề xuất/còn mở chưa phải quyết định đã duyệt.
 
 ## Trách nhiệm file, config và code dùng chung
 

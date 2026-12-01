@@ -63,7 +63,7 @@ Giữ C8: đơn hàng chỉ hiện hành động Backend trả qua `allowedActio
 C17: chưa có contract thì không đoán DTO, endpoint hoặc dựng mock để lấp chức năng.
 Thay đổi API xuyên repo phải theo flow contract của workspace tại thời điểm triển khai;
 research này không cập nhật tag generated, không tự xác nhận các tier API đã sẵn sàng.
-Nguồn: [plan CMS C8/C11/C17](../../plan/initiatives/api-restructure/map.md).
+Nguồn: [plan CMS C8/C11/C17](../initiatives/api-restructure/map.md).
 
 Các gate trên là đề xuất cho **implementation sau khi duyệt**, chưa được chạy trong nghiên cứu này.
 Không báo hiệu năng tốt hơn từ rename; chỉ đo bundle/request nếu thực sự đổi loading hoặc query behavior.

@@ -89,7 +89,7 @@ Policy **đang có hiệu lực** của CMS cụ thể hơn tài liệu framewor
 | Test                   | `Product.mapper.spec.ts`, `UseAuth.spec.ts` cạnh source          | Giữ basename và glob Vitest hiện hành                              |
 | Generated              | `Api.generated.ts`                                               | Generator sở hữu nội dung và output path                           |
 
-Nguồn: [CONVENTIONS §B](../../conventions/README.md), [plan C2](../../plan/initiatives/api-restructure/map.md),
+Nguồn: [CONVENTIONS §B](../../conventions/README.md), [plan C2](../initiatives/api-restructure/map.md),
 [eslint naming SUFFIX](../../../eslint.config.ts), [Pinia store conventions](https://pinia.vuejs.org/core-concepts/).
 C2 yêu cầu feature một từ; ví dụ tổng quát `AuditLogs/` trong CONVENTIONS không phải quyền
 thay feature `audit` đã được duyệt bằng tên mới.

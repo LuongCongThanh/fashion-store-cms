@@ -1,7 +1,7 @@
 # 02 — Remove prototype code and dev-only screens
 
 Status: resolved
-Spec: `docs/plan/initiatives/api-restructure/map.md` Tier 0, PR 0.1 (C5, C16)
+Spec: `docs/archive/initiatives/api-restructure/map.md` Tier 0, PR 0.1 (C5, C16)
 
 ## What to build
 

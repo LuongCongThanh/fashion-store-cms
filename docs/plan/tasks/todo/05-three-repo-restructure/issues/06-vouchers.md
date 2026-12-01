@@ -1,7 +1,7 @@
 # 06 — Voucher screens on the admin API (promotions → vouchers)
 
 Status: resolved
-Spec: `docs/plan/initiatives/api-restructure/map.md` Voucher, PR V.1 (C2, C6)
+Spec: `docs/archive/initiatives/api-restructure/map.md` Voucher, PR V.1 (C2, C6)
 
 ## What to build
 

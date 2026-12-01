@@ -1,7 +1,7 @@
 # 04 — Dissolve the media feature; drop logo and Localization settings
 
 Status: resolved
-Spec: `docs/plan/initiatives/api-restructure/map.md` Tier 0, PR 0.3 (C4, C10)
+Spec: `docs/archive/initiatives/api-restructure/map.md` Tier 0, PR 0.3 (C4, C10)
 
 ## What to build
 

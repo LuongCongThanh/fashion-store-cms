@@ -4,7 +4,7 @@ Status: design-approved — Q19 được người dùng xác nhận ngày 26/11/
 
 ## Nguồn quyết định
 
-- [Thiết kế đích](../../../initiatives/structure-migration/map.md)
+- [Thiết kế đích](guide.md)
 - [ADR](../../../../adr/0001-domain-workflows-and-vue-naming.md)
 - [Nhật ký Q1–Q19](map.md)
 - [Inventory tĩnh ban đầu](inventory.md)

@@ -23,7 +23,7 @@ Không cần đồng nhất từng tên folder giữa một Next.js storefront v
 5. Kiểm chính xác dependency và giới hạn lint; tránh hiểu whitelist theo tên file là danh sách public API đã duyệt.
 
 Nguồn sở hữu hiện hành: [CONVENTIONS](../../conventions/README.md), [kiến trúc CMS](../../architecture/README.md),
-[plan tái cấu trúc đã duyệt](../../plan/initiatives/api-restructure/map.md), [ESLint thực thi](../../../eslint.config.ts).
+[plan tái cấu trúc đã duyệt](../initiatives/api-restructure/map.md), [ESLint thực thi](../../../eslint.config.ts).
 Tài liệu này không ghi đè các nguồn đó.
 
 ## 2. Đầu vào và cách diễn giải tài liệu Storefront

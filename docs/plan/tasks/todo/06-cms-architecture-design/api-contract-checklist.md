@@ -121,4 +121,4 @@ Với evidence trên, slice 11–14 có thể đổi 10 dòng này sang `blocked
 
 `npm run gen:api` + generated diff chỉ chứng minh file contract đồng bộ, không chứng minh tất cả caller dùng typed boundary. `as DTO`, generic tuỳ ý do caller chọn hoặc disable typechecking không phải evidence đạt yêu cầu.
 
-Tham khảo [spec delivery](spec.md), [thiết kế đã duyệt](../../../initiatives/structure-migration/map.md), [issue 06](issues/06-typed-endpoint-proof.md), [issue 15](issues/15-final-reconcile.md).
+Tham khảo [spec delivery](spec.md), [thiết kế đã duyệt](guide.md), [issue 06](issues/06-typed-endpoint-proof.md), [issue 15](issues/15-final-reconcile.md).
