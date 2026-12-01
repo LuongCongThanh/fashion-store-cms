@@ -85,9 +85,9 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 
 - `products` sở hữu editor/list/variants/sale prices và upload ảnh theo màu; upload tại `api/ProductImages.api.ts`, không còn `features/media`.
 - `categories`, `sizes`, `colors`, `vouchers`, `accounts` và `roles` có route module riêng, quyền theo Generated API tại các phần đã nối contract.
-- `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../plan/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
+- `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
 
-Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Cây workflow đích và mapping triển khai thuộc [migration](../plan/initiatives/structure-migration/map.md), chỉ áp sau khi slice tương ứng chuyển source.
+Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Cây workflow đích và mapping triển khai thuộc [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md), chỉ áp sau khi slice tương ứng chuyển source.
 
 Tra cứu: [Mục lục chủ đề](README.md) · [Toàn bộ tài liệu](../README.md).

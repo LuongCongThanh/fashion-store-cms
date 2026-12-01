@@ -9,6 +9,8 @@ Archive giữ quyết định, tiêu chí và bằng chứng còn giá trị. N�
 | Dựng CMS ban đầu          | [Hồ sơ hợp nhất](cms-initial-build/README.md)                                           | Foundation và Pages: quyết định, acceptance, từng bước, review và metrics |
 | Tích hợp auth             | [Plan/chỉ mục](auth-integration/README.md), [quyết định](auth-integration/decisions.md) | Lưu phiên, Hết phiên và kết quả đợt auth                                  |
 | Research cấu trúc ban đầu | [Chỉ mục nghiên cứu](architecture-research/README.md)                                   | Phương án bị thay, nguồn và đánh đổi trước ADR                            |
+| Tái cấu trúc theo API (14/11/2026) | [Map](initiatives/api-restructure/map.md), [quyết định C1–C17](initiatives/api-restructure/decisions.md) | Phân loại feature, Tier 0–1 và readiness; Tier 1 còn lại ở map `phase-0-decisions` của workspace |
+| Rà soát tài liệu CMS (26/11/2026) | [Map](initiatives/cms-docs-cleanup/map.md) | Bảng phân loại file và cách gộp tài liệu đã làm ở #83 |
 
 ## Cách dùng
 

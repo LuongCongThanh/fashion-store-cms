@@ -22,7 +22,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 Source hiện hành: `app/Runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `features` sở hữu nghiệp vụ; `shared` chứa kỹ thuật/UI dùng chung. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts).
 
-Đích migration được duyệt và đang chuyển theo slice: đã có `integrations/backend`, `testing` và `i18n`; chưa có `modules`, `styles` và workflow colocated. Tiến độ từng slice nằm trong [tracker của task 06](../plan/tasks/todo/06-cms-architecture-design/spec.md). Xem [thiết kế migration](../plan/initiatives/structure-migration/map.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
+Đích migration được duyệt và đang chuyển theo slice: đã có `integrations/backend`, `testing` và `i18n`; chưa có `modules`, `styles` và workflow colocated. Tiến độ từng slice nằm trong [tracker của task 06](../plan/tasks/todo/06-cms-architecture-design/spec.md). Xem [thiết kế migration](../plan/tasks/todo/06-cms-architecture-design/guide.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
 
 ### API Layer
 
@@ -104,7 +104,7 @@ Dùng scripts của [package.json](../../package.json): `npm run dev`, `build`, 
 
 ### Trạng thái tài liệu và tích hợp — 2026-11-26
 
-Route/permission hiện tại ở [navigation-flow](navigation.md). Phạm vi nghiệp vụ và API readiness ở [restructure plan](../plan/initiatives/api-restructure/map.md). Thiết kế cấu trúc đã duyệt ở [migration](../plan/initiatives/structure-migration/map.md), chưa triển khai source.
+Route/permission hiện tại ở [navigation-flow](navigation.md). Phạm vi nghiệp vụ và API readiness ở [restructure plan](../archive/initiatives/api-restructure/map.md). Thiết kế cấu trúc đã duyệt ở [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md), chưa triển khai source.
 
 - `useListState` sở hữu URL state; Session xoá cache khi logout. Không có StoreScope hoặc Store ID trong query key.
 - Backend và Generated API đã tồn tại; mức độ nối API phải kiểm từng feature. Không dùng hợp đồng tạm từ prototype thay Contract Version đã pin.

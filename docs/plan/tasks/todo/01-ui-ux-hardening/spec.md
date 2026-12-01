@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 
-**Nguồn:** plan `docs/plan/initiatives/ui-hardening/map.md` (#41) · contract `DESIGN.md` (#43) · hướng thiết kế đã duyệt `mockup-decision.md` (prototype #42, screenshot #46) · audit `audit-hallmark.md`, `audit-break-ui.md` · skill `design-skills.md`.
+**Nguồn:** thiết kế đích [`guide.md`](guide.md) (gộp từ plan `initiatives/ui-hardening`, #41) · contract `DESIGN.md` (#43) · hướng thiết kế đã duyệt `mockup-decision.md` (prototype #42, screenshot #46) · audit `audit-hallmark.md`, `audit-break-ui.md` · skill `design-skills.md`.
 
 ## Problem Statement
 

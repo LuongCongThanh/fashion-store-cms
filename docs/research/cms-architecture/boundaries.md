@@ -93,7 +93,7 @@ Nguồn scope: [01 vision/scope](../../../../be-demo/docs/business/01-vision-sco
 Các hàng là **đề xuất ownership** suy từ business owner docs ở trên; không phải danh sách API đã tồn tại.
 Đề xuất chưa tạo sẵn mọi folder/domain: yêu cầu thiếu contract được ghi thành nhu cầu Backend.
 C17 hiện cấm đoán DTO/API/màn hình hoặc dùng mock để lấp contract thiếu.
-Nguồn: [plan CMS C17 và dependency](../../plan/initiatives/api-restructure/map.md).
+Nguồn: [plan CMS C17 và dependency](../../archive/initiatives/api-restructure/map.md).
 
 Có drift tài liệu cần giữ rõ: scope còn dòng “back-office Next.js”, trong khi source CMS dùng Vue/Vite;
 scope loại nội dung sản phẩm đa ngôn ngữ, nhưng rule category cụ thể có yêu cầu vi/en và bảo toàn bản dịch thủ công.

@@ -1,7 +1,7 @@
 # 03 — Move Api.generated.ts to shared/lib/api
 
 Status: resolved
-Spec: `docs/plan/initiatives/api-restructure/map.md` Tier 0, PR 0.2
+Spec: `docs/archive/initiatives/api-restructure/map.md` Tier 0, PR 0.2
 
 ## What to build
 

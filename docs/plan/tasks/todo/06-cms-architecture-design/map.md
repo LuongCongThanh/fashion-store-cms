@@ -109,7 +109,7 @@ Frontier tiếp: Q14 route/view/component ownership, Q15 migration từng slice 
 
 - Q14: Route khai báo URL/meta/quyền/lazy view; view ghép UI và gọi composable; component presentational props/emits và local UI state; composable sở hữu form/actions. Component dùng chung không gọi Backend/router.
 - Q15: Inventory → naming/boundary → pilot products → lint/typecheck/test/build/E2E theo ảnh hưởng → mở rộng và cleanup; giữ behavior/UI/URL, lỗi/feature mới có scope riêng.
-- Người dùng yêu cầu làm rõ clean code và chia file theo nhiệm vụ, kèm cây thư mục. Đã tổng hợp [thiết kế đích](../../../initiatives/structure-migration/map.md) với root tree, file-level products tree, sơ đồ lưu sản phẩm và các quyết định còn mở. Q16 cần xác nhận quy tắc trách nhiệm file minh hoạ; cây không thay inventory.
+- Người dùng yêu cầu làm rõ clean code và chia file theo nhiệm vụ, kèm cây thư mục. Đã tổng hợp [thiết kế đích](guide.md) với root tree, file-level products tree, sơ đồ lưu sản phẩm và các quyết định còn mở. Q16 cần xác nhận quy tắc trách nhiệm file minh hoạ; cây không thay inventory.
 
 ## Q16 clarification: all file roles, layouts and i18n
 

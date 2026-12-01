@@ -45,7 +45,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ## Tham chiếu
 
 - [Issue 05 gốc (đã tách)](05-runtime-layout-auth.md)
-- [Thiết kế đã duyệt](../../../../initiatives/structure-migration/map.md)
+- [Thiết kế đã duyệt](../guide.md)
 - [Inventory ban đầu](../inventory.md)
 - [Spec điều phối](../spec.md)
 
