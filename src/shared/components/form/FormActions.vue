@@ -11,8 +11,7 @@ const { t } = useT()
   <footer class="sticky bottom-0 flex justify-end gap-3 border-t border-default bg-default p-4">
     <UButton type="button" :disabled="pending" variant="outline" @click="emit('cancel')">{{
       t('common.cancel')
-    }}</UButton
-    ><UButton
+    }}</UButton><UButton
       v-if="draft"
       data-action="save-draft"
       type="button"
