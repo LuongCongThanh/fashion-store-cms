@@ -13,7 +13,7 @@
 | Component                         | PascalCase, ≥ 2 từ                                                                                                                                      | `ProductTable.vue`, `ProductStatusBadge.vue`                                                     |
 | View (gắn route)                  | PascalCase + hậu tố `View`                                                                                                                              | `ProductListView.vue`                                                                            |
 | Layout                            | PascalCase + hậu tố `Layout`                                                                                                                            | `DashboardLayout.vue`                                                                            |
-| Composable                        | `Use` + PascalCase (chỉ còn ở `features/`)                                                                                                                                      | `UseAuth.ts` (cây đích: `useAuth.ts`)                                                                  |
+| Composable                        | `Use` + PascalCase                                                                                                                                      | `UseAuth.ts`, `UseListState.ts`                                                                  |
 | Store                             | PascalCase + `.store.ts`                                                                                                                                | `Auth.store.ts`                                                                                  |
 | API                               | PascalCase + `.api.ts`                                                                                                                                  | `Products.api.ts`                                                                                |
 | Schema (Zod)                      | PascalCase + `.schema.ts`                                                                                                                               | `Product.schema.ts`                                                                              |
@@ -31,13 +31,13 @@
 
 Hậu tố hợp lệ (cấu hình cho `check-file`): `.api`, `.mapper`, `.routes`, `.store`, `.schema`, `.types`, `.config`, `.factory`, `.generated`, `.spec`, `.d`.
 
-Ngoại lệ (giữ tên do tool quy định): `main.ts`, `main.css`, `env.d.ts`, `locales/*.json`, mọi file config ở thư mục gốc (`vite.config.ts`, `eslint.config.ts`…), `scripts/`.
+Ngoại lệ (giữ tên do tool quy định): `main.ts`, `main.css`, `env.d.ts`, `locales/*.json`, mọi file config ở thư mục gốc (`vite.config.ts`, `eslint.config.ts`…), `scripts/`. File đồng bộ từ workspace (`scripts/git-policy.mjs`, `scripts/git-policy.test.mjs`, `scripts/check-pr-body.sh`, `commitlint.config.mjs`, `.husky/*`) giữ tên của bản gốc, vì ba repo dùng chung một bản (`docs/agents/git-flow.md`).
 
 Lưu ý: tên file `UseAuth.ts` khác hoa/thường với hàm `useAuth` là có chủ đích (D14). Khi đổi tên chỉ khác hoa/thường (VD file Vite sinh sẵn) phải dùng `git mv` — macOS/Windows không phân biệt hoa/thường nên git không nhận đổi tên.
 
 ## Cây đích trong giai đoạn migration
 
-Thư mục trong `NEW_ROOTS` của [`eslint.config.ts`](../../eslint.config.ts) (cây đích `modules/`, `integrations/`, `i18n/`, `testing/`, `pwa/`, `styles/` và các thư mục `shared/components`, `shared/composables`, `shared/form`, `shared/formatting`, `shared/types` đã đổi tên) đặt tên theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) ngay; bảng trên chỉ áp cho cây cũ. `app/`, `layouts/`, `shared/lib/`, `assets/` giữ bảng trên cho tới slice đổi tên chúng; slice đó thêm thư mục vào `NEW_ROOTS` cùng thay đổi.
+Thư mục chỉ có ở cây đích (`modules/`, `integrations/`, `i18n/`, `testing/`, `pwa/`, `styles/`) đặt tên theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) ngay; bảng trên chỉ áp cho cây cũ. `app/`, `layouts/`, `shared/`, `assets/` giữ bảng trên cho tới slice đổi tên chúng (issue 04, 05); slice đó chuyển thư mục vào `NEW_ROOTS` trong [`eslint.config.ts`](../../eslint.config.ts) cùng thay đổi.
 
 | Loại                    | Quy tắc ở cây đích                                                                                             | Ví dụ                                                     |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
