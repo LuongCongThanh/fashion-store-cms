@@ -58,7 +58,7 @@ docs/plan/
 
 Cập nhật ngày 01/12/2026. Phase 0 là Phase "Foundation" của kế hoạch release ở workspace: CMS xong nền móng rồi mới làm Feature. Chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần.
 
-1. **`08-phase-0-foundation`**: 01 (pin `openapi-v0.7.1`) làm ngay và merge trước 06/06; 02 (call-site không có contract) và 03 (Node 24) độc lập.
+1. **`08-phase-0-foundation`**: 01 (pin Contract Version mới nhất) làm ngay và merge trước 06/06; 02 (call-site không có contract) và 03 (Node 24) độc lập.
 2. **`06-cms-architecture-design`**: 05a → 05b → 05c → 05d, rồi 06 (typed boundary), 07 (pilot products), 08. Sau pilot 07, 09–14 chạy track song song theo `Blocked by` (13 chờ 11), mỗi PR review riêng; 15 chờ 04d và 08–14. 04d độc lập. Quyết định ngày 01/12/2026 ghi ở mục Delivery của [spec](tasks/todo/06-cms-architecture-design/spec.md#delivery).
 3. **`07-mvp-api-integration`**: mỗi issue sau slice 06 của module tương ứng.
 4. **`01-ui-ux-hardening`**: các ticket còn mở làm sau slice chuyển cấu trúc của màn hình tương ứng. 07 cần người dùng duyệt Product list; việc duyệt không phụ thuộc migration và đang chặn 08.
