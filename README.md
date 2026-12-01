@@ -4,7 +4,7 @@ Admin Dashboard (Vue 3 + Vite + TypeScript) cho hệ thống Fashion Store.
 
 ## Chạy dự án
 
-Cần Node 22 (`nvm use`).
+Cần Node 24 (`nvm use`).
 
 ```bash
 npm ci
