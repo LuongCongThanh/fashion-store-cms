@@ -2,7 +2,9 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 09
+Blocked by: 07
+
+Work Item: `P0-VCH-CMS-10` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Đưa vào Phase 0 ngày 2026-12-01 vì API đã có trong `openapi-v0.7.1`.
 
 ## Mục tiêu và owner
 
@@ -31,3 +33,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 01/12/2026 — nới `Blocked by`
+
+Người dùng đồng ý (01/12/2026): sau pilot 07, các issue 08–14 chạy song song theo track, mỗi PR vẫn được review riêng. Chỉ giữ phụ thuộc thật: 07 (mẫu module). Xem mục Delivery của [spec](../spec.md#delivery).

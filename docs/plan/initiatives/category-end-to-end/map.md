@@ -19,6 +19,7 @@ Chốt đặc tả và lộ trình hoàn thiện luồng category BE → CMS qu�
 - Đường dẫn CMS source trong Notes được tính từ map; tất cả facts là static inspection, chưa kiểm tra runtime hay chạy test.
 - Hướng bàn giao dự kiến sau khi chốt các ticket: BE contract/rules → CMS management → store integration → nghiệm thu xuyên suốt. Đây là thứ tự phối hợp, không phải delivery backlog đã được duyệt.
 
+- 2026-12-01: đóng 04, 05, 07 theo các quyết định đã ghi ngày 2026-11-19 trong "Implementation handoff" (ba ticket chỉ còn mở vì quy tắc một resolution mỗi phiên). 06 nay đã hết blocker và là frontier.
 - Kết quả phiên BE: [spec/contract](../../../../../be-demo/docs/plan/tasks/done/24-category-content/spec.md), [report kiểm chứng](../../../../../be-demo/docs/plan/tasks/done/24-category-content/report.md). Chưa nghiệm thu UI xuyên ba repo.
 
 ## Decisions so far
@@ -28,6 +29,12 @@ Chốt đặc tả và lộ trình hoàn thiện luồng category BE → CMS qu�
 - [Chốt trải nghiệm category trên store và nội dung CMS](issues/02-store-content-scope.md): gồm bản dịch tên category và hai ảnh tùy chọn trong bản hoàn thiện.
 
 - [Chốt vòng đời slug và URL category](issues/03-slug-lifecycle.md): slug chung vi/en ổn định sau tạo, không đổi khi rename/move.
+
+- [Chốt hợp đồng hiển thị category và lọc sản phẩm](issues/04-visibility-product-contract.md): ẩn cha thì cả nhánh 404 và không lọc được; Sản phẩm vẫn có thể hiện ở search/all-products. Quyết định 2026-11-19, đóng 2026-12-01.
+
+- [Chốt thao tác quản trị và sắp xếp category](issues/05-cms-management.md): giữ `sortOrder` và kéo đổi cha, không batch reorder. Quyết định 2026-11-19, đóng 2026-12-01.
+
+- [Chốt vận hành tự dịch tên category](issues/07-translation-lifecycle.md): Google Translation v2, `PENDING`/`FAILED`/`REVIEW`, backfill khi bật key. Quyết định 2026-11-19, đóng 2026-12-01; bật key khi ra mắt là Release Gate ở workspace.
 
 ## Not yet specified
 

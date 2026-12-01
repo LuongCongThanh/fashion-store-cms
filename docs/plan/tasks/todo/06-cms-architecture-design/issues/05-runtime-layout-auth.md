@@ -1,8 +1,8 @@
 # Chuyển runtime, layout, session và auth
 
 Type: task
-Status: needs-triage
-Blocked by: 04
+Status: superseded
+Blocked by: 04c
 
 ## Mục tiêu và owner
 
@@ -33,3 +33,15 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 01/12/2026 — triage và tách thành 05a–05d
+
+Người dùng đồng ý tách (01/12/2026) vì một PR cho cả issue vượt xa ~400 dòng: riêng việc chuyển `useAuth` sửa 21 consumer. Thay bằng [05a runtime/providers/QueryClient](05a-runtime-providers.md), [05b session](05b-session.md), [05c auth](05c-auth-module.md), [05d layouts/router](05d-layouts-router.md), làm tuần tự theo `Blocked by` vì cả bốn cùng sửa `app/runtime.ts` hoặc import của router.
+
+Câu hỏi triage đã chốt:
+
+- **Blocker:** 04c (`done`, PR #101). 04d độc lập với 05, không chặn và không bị chặn.
+- **Vị trí Session:** `src/integrations/backend/session/` (theo inventory). Session và QueryClient không import nhau: runtime truyền phụ thuộc qua tham số (factory QueryClient nhận callback, Session nhận `clearCache`); không file nào ngoài `app/` import `app/`.
+- **Typing:** 05 chỉ chuyển chỗ; các dòng auth/session trong [checklist](../api-contract-checklist.md) ghi `legacy-untyped` (05c) và issue 06 typed chúng.
+- **Test bắt buộc:** concurrent 401 chỉ một refresh, mạng/5xx không đăng xuất, logout xoá token và cache; thêm ca còn thiếu (05b).
+- **Gate:** mục 2–3 của [gate chung](../spec.md#gate-chung-cho-slice) áp dụng cho từng issue con.

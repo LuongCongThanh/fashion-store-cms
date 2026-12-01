@@ -4,6 +4,8 @@ Type: task
 Status: needs-triage
 Blocked by: 07
 
+Work Item: `P0-CAT-CMS-OPT` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
+
 ## Mục tiêu và owner
 
 Ba module owner, endpoints/query/schema/tests và products public consumers.

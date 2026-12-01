@@ -3,7 +3,7 @@
 Part of: [Hoàn thiện category xuyên suốt BE, CMS và store](../map.md)
 Type: grilling
 Labels: wayfinder:grilling
-Status: open
+Status: resolved
 Assignee:
 Blocked by:
 
@@ -24,3 +24,7 @@ Ticket còn mở cho nhà cung cấp, cấu hình vận hành và cách backfill
 ## Implementation handoff
 
 2026-11-19 — Người dùng chọn “Tự dịch rồi cho sửa (Google, cần key khi bật)”. BE tích hợp Google Cloud Translation Basic v2; không cấu hình key thì worker tắt, giữ PENDING và fallback Việt. Category cũ backfill từ PENDING theo batch khi bật key; lỗi FAILED, ADMIN retry. Ví dụ đã giải thích: name=Áo thun, nameEn=T-shirt; locale chọn tên trả về, slug không đổi. Bản Anh nhập tay được giữ khi đổi Việt và chuyển REVIEW. Cơ chế version/lease chống ghi đè kết quả cũ được ghi ở delivery spec BE; không gọi vendor thật trong phiên.
+
+## Answer
+
+2026-12-01 — Đóng theo quyết định ngày 2026-11-19 ở "Implementation handoff" (không có quyết định mới). Lưu tên Việt trước, dịch nền bằng Google Cloud Translation Basic v2; không có key thì worker tắt, bản dịch giữ `PENDING` và Storefront fallback tên Việt. Lỗi dịch là `FAILED`, ADMIN thử lại; bản Anh sửa tay được giữ khi đổi tên Việt và chuyển `REVIEW`. Category cũ được backfill từ `PENDING` theo batch khi bật key. Có bật key khi ra mắt hay không là câu hỏi Release Gate ở workspace, không thuộc ticket này.

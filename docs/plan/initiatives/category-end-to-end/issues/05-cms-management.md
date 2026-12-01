@@ -3,7 +3,7 @@
 Part of: [Hoàn thiện category xuyên suốt BE, CMS và store](../map.md)
 Type: grilling
 Labels: wayfinder:grilling
-Status: open
+Status: resolved
 Assignee:
 Blocked by: 01, 02
 
@@ -21,3 +21,7 @@ Hiện CategoryTree emit move(id,parentId), không persist thứ tự kéo. Ch�
 ## Implementation handoff
 
 2026-11-19 — Người dùng chọn “Đồng ý đề xuất”: tiếp tục nhập sortOrder và kéo đổi cha, chưa thêm batch reorder. BE giữ quyền hiện tại, chặn cycle và RESTRICT; bổ sung serialization cho move đồng thời. CMS/store cache và phản hồi UI cần nghiệm thu trong phần consumer; phiên này chỉ implement BE.
+
+## Answer
+
+2026-12-01 — Đóng theo quyết định ngày 2026-11-19 ở "Implementation handoff" (không có quyết định mới). CMS giữ nhập `sortOrder` và kéo để đổi cha, không thêm batch reorder. Backend giữ quyền hiện tại, chặn cycle, RESTRICT khi xoá và serialize thao tác move đồng thời. Cache CMS sau mutation và phản hồi UI (409, STAFF chỉ đọc) được nghiệm thu trong cms#07/01.
