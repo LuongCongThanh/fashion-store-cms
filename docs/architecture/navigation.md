@@ -28,9 +28,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 
 | URL                           | Permission route                         | View / redirect                                                                     |
 | ----------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| `/internal-accounts`          | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountListView](../../src/features/accounts/InternalAccounts.routes.ts)   |
-| `/internal-accounts/new`      | `ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE` | [InternalAccountCreateView](../../src/features/accounts/InternalAccounts.routes.ts) |
-| `/internal-accounts/:id/edit` | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountEditView](../../src/features/accounts/InternalAccounts.routes.ts)   |
+| `/internal-accounts`          | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountListView](../../src/modules/accounts/internalAccounts.routes.ts)   |
+| `/internal-accounts/new`      | `ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE` | [InternalAccountCreateView](../../src/modules/accounts/internalAccounts.routes.ts) |
+| `/internal-accounts/:id/edit` | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountEditView](../../src/modules/accounts/internalAccounts.routes.ts)   |
 | `/categories`                 | `CATALOG_CATEGORY_VIEW`                  | [CategoryListView](../../src/modules/categories/categories.routes.ts)              |
 | `/categories/new`             | `CATALOG_CATEGORY_MANAGE`                | [CategoryCreateView](../../src/modules/categories/categories.routes.ts)            |
 | `/categories/:id/edit`        | `CATALOG_CATEGORY_MANAGE`                | [CategoryEditView](../../src/modules/categories/categories.routes.ts)              |
@@ -47,9 +47,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/products`                   | `CATALOG_PRODUCT_VIEW`                   | [ProductListView](../../src/modules/products/products.routes.ts)                   |
 | `/products/new`               | `CATALOG_PRODUCT_MANAGE`                 | [ProductCreateView](../../src/modules/products/products.routes.ts)                 |
 | `/products/:id/edit`          | `CATALOG_PRODUCT_VIEW`                   | [ProductEditView](../../src/modules/products/products.routes.ts)                   |
-| `/roles`                      | `ADMINISTRATION_ROLE_VIEW`               | [RoleListView](../../src/features/roles/Roles.routes.ts)                            |
-| `/roles/new`                  | `ADMINISTRATION_ROLE_MANAGE`             | [RoleCreateView](../../src/features/roles/Roles.routes.ts)                          |
-| `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../src/features/roles/Roles.routes.ts)                            |
+| `/roles`                      | `ADMINISTRATION_ROLE_VIEW`               | [RoleListView](../../src/modules/roles/roles.routes.ts)                            |
+| `/roles/new`                  | `ADMINISTRATION_ROLE_MANAGE`             | [RoleCreateView](../../src/modules/roles/roles.routes.ts)                          |
+| `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../src/modules/roles/roles.routes.ts)                            |
 | `/settings`                   | `settings:read`                          | [Redirect /settings/store](../../src/features/settings/Settings.routes.ts)          |
 | `/settings/store`             | `settings:write`                         | [StoreSettingsView](../../src/features/settings/Settings.routes.ts)                 |
 | `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../src/modules/sizes/sizes.routes.ts)                            |

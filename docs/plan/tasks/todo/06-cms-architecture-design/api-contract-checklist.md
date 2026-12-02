@@ -63,20 +63,20 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 | GET /admin/colors | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.listColors (colors/queries/useColorsQuery) | AdminProductOptionController_listColors_v1 | Response `ColorResponseDto[]` | typed | 08 |
 | POST /admin/colors | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.createColor (useSaveColorMutation) | AdminProductOptionController_createColor_v1 | Body `CreateColorDto` | typed | 08 |
 | PATCH /admin/colors/{id} | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.updateColor (useSaveColorMutation) | AdminProductOptionController_updateColor_v1 | Path `id`, body `UpdateColorDto` | typed | 08 |
-| GET /admin/staff | src/features/accounts/api/InternalAccounts.api.ts:useInternalAccountsQuery | AdminStaffController_findAll_v1 | Cast response | unverified | 09 |
-| GET /admin/staff/{id} | InternalAccounts.api.ts:useInternalAccountQuery | AdminStaffController_findOne_v1 | Cast StaffResponseDto | unverified | 09 |
-| POST /admin/staff | InternalAccounts.api.ts:useCreateInternalAccountMutation | AdminStaffController_create_v1 |  | unverified | 09 |
-| PATCH /admin/staff/{id} | InternalAccounts.api.ts:useRenameInternalAccountMutation | AdminStaffController_rename_v1 |  | unverified | 09 |
-| POST /admin/staff/{id}/enable | InternalAccounts.api.ts:useSetInternalAccountStatusMutation | AdminStaffController_enable_v1 | Path ghép động enable/disable | unverified | 09 |
-| POST /admin/staff/{id}/disable | InternalAccounts.api.ts:useSetInternalAccountStatusMutation | AdminStaffController_disable_v1 | Path ghép động enable/disable | unverified | 09 |
-| PUT /admin/internal-accounts/{accountId}/roles/{roleId} | InternalAccounts.api.ts:useToggleInternalAccountRoleMutation | AdminRoleController_assignRole_v1 | Chọn method theo cờ assigned | unverified | 09 |
-| DELETE /admin/internal-accounts/{accountId}/roles/{roleId} | InternalAccounts.api.ts:useToggleInternalAccountRoleMutation | AdminRoleController_removeRoleFromAccount_v1 | Chọn method theo cờ assigned | unverified | 09 |
-| GET /admin/roles | src/features/roles/api/Roles.api.ts | AdminRoleController_findAllRoles_v1 | Cast response | unverified | 09 |
-| GET /admin/permissions | Roles.api.ts | AdminRoleController_listPermissions_v1 | Cast PermissionGroupResponseDto[] | unverified | 09 |
-| GET /admin/roles/{id} | Roles.api.ts | AdminRoleController_findOneRole_v1 | Cast RoleResponseDto | unverified | 09 |
-| POST /admin/roles | Roles.api.ts | AdminRoleController_createRole_v1 |  | unverified | 09 |
-| PATCH /admin/roles/{id} | Roles.api.ts | AdminRoleController_updateRole_v1 |  | unverified | 09 |
-| DELETE /admin/roles/{id} | Roles.api.ts | AdminRoleController_removeRole_v1 |  | unverified | 09 |
+| GET /admin/staff | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.list (accounts/queries/useInternalAccounts) | AdminStaffController_findAll_v1 | Query `page`, `limit`; response `PaginatedStaffResponseDto` | typed | 09 |
+| GET /admin/staff/{id} | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.detail (useInternalAccountQuery) | AdminStaffController_findOne_v1 | Path `id`; response `StaffResponseDto` | typed | 09 |
+| POST /admin/staff | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.create (useCreateInternalAccountMutation) | AdminStaffController_create_v1 | Body `CreateStaffDto`, response `StaffResponseDto` | typed | 09 |
+| PATCH /admin/staff/{id} | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.rename (useRenameInternalAccountMutation) | AdminStaffController_rename_v1 | Path `id`, body `UpdateStaffDto` | typed | 09 |
+| POST /admin/staff/{id}/enable | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.enable (useSetInternalAccountStatusMutation) | AdminStaffController_enable_v1 | Path cố định theo contract, không ghép động | typed | 09 |
+| POST /admin/staff/{id}/disable | src/integrations/backend/endpoints/staff.api.ts:createStaffApi.disable (useSetInternalAccountStatusMutation) | AdminStaffController_disable_v1 | Path cố định theo contract, không ghép động | typed | 09 |
+| PUT /admin/internal-accounts/{accountId}/roles/{roleId} | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.assignToAccount (useToggleInternalAccountRoleMutation) | AdminRoleController_assignRole_v1 | Path `accountId`, `roleId`; PUT không body | typed | 09 |
+| DELETE /admin/internal-accounts/{accountId}/roles/{roleId} | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.removeFromAccount (useToggleInternalAccountRoleMutation) | AdminRoleController_removeRoleFromAccount_v1 | Path `accountId`, `roleId` | typed | 09 |
+| GET /admin/roles | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.list (roles/queries/useRolesQuery) | AdminRoleController_findAllRoles_v1 | Query `page`, `limit`; response `PaginatedRoleResponseDto` | typed | 09 |
+| GET /admin/permissions | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.permissions (usePermissionGroupsQuery) | AdminRoleController_listPermissions_v1 | Response `PermissionGroupResponseDto[]` dùng nguyên dạng | typed | 09 |
+| GET /admin/roles/{id} | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.detail (useRoleQuery) | AdminRoleController_findOneRole_v1 | Path `id`; response `RoleResponseDto` | typed | 09 |
+| POST /admin/roles | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.create (useSaveRoleMutation) | AdminRoleController_createRole_v1 | Body `CreateRoleDto` | typed | 09 |
+| PATCH /admin/roles/{id} | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.update (useSaveRoleMutation) | AdminRoleController_updateRole_v1 | Path `id`, body `UpdateRoleDto` | typed | 09 |
+| DELETE /admin/roles/{id} | src/integrations/backend/endpoints/roles.api.ts:createRolesApi.remove (useDeleteRoleMutation) | AdminRoleController_removeRole_v1 | Path `id` | typed | 09 |
 | GET /admin/vouchers | src/features/vouchers/api/Vouchers.api.ts:useVouchersQuery | AdminVoucherController_findAll_v1 | Cast response | unverified | 10 |
 | GET /admin/vouchers/{id} | Vouchers.api.ts:useVoucherQuery | AdminVoucherController_findOne_v1 | Cast VoucherResponseDto | unverified | 10 |
 | POST /admin/vouchers | Vouchers.api.ts:useSaveVoucherMutation | AdminVoucherController_create_v1 |  | unverified | 10 |

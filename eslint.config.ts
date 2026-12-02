@@ -74,7 +74,7 @@ export const MODULE_PUBLIC: Record<string, string[]> = {
   categories: ['queries/useCategoriesQuery'],
   colors: ['queries/useColorsQuery'],
   orders: ['queries/useOrdersQuery', 'types/order.types'],
-  roles: ['queries/useRolesQuery', 'types/role.types'],
+  roles: ['queries/useRolesQuery'],
   sizes: ['queries/useSizesQuery'],
 }
 
