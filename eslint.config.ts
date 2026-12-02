@@ -71,11 +71,11 @@ export const MODULE_TECH_DIRS = [
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
   auth: ['composables/useAuth', 'types/permission.types'],
-  categories: ['queries/useCategoriesQuery', 'types/category.types'],
-  colors: ['queries/useColorsQuery', 'types/color.types'],
+  categories: ['queries/useCategoriesQuery'],
+  colors: ['queries/useColorsQuery'],
   orders: ['queries/useOrdersQuery', 'types/order.types'],
   roles: ['queries/useRolesQuery', 'types/role.types'],
-  sizes: ['queries/useSizesQuery', 'types/size.types'],
+  sizes: ['queries/useSizesQuery'],
 }
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)

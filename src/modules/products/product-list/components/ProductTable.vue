@@ -9,7 +9,7 @@ import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Category } from '@features/categories/types/Category.types'
+import type { Category } from '@integrations/backend/endpoints/categories.api'
 import type { ProductListItem } from '@integrations/backend/endpoints/products.api'
 
 const props = defineProps<{ data: ProductListItem[]; loading: boolean; error?: unknown; categories: Category[] }>()

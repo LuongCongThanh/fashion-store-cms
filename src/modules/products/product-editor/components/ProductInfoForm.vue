@@ -11,7 +11,7 @@ import { PRODUCT_GENDERS } from '@modules/products/types/product.types'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 
-import type { Category } from '@features/categories/types/Category.types'
+import type { Category } from '@integrations/backend/endpoints/categories.api'
 import type { ProductGender } from '@integrations/backend/endpoints/products.api'
 import type { ProductInfoInput } from '@modules/products/schemas/product.schema'
 

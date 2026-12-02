@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useCategoriesQuery } from '@features/categories/UseCategories'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/composables/useAuth'
+import { useCategoriesQuery } from '@modules/categories/queries/useCategoriesQuery'
 import ProductFilters from '@modules/products/product-list/components/ProductFilters.vue'
 import ProductTable from '@modules/products/product-list/components/ProductTable.vue'
 import { useProductsQuery } from '@modules/products/product-list/queries/useProductsQuery'

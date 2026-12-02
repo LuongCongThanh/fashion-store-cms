@@ -31,12 +31,12 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/internal-accounts`          | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountListView](../../src/features/accounts/InternalAccounts.routes.ts)   |
 | `/internal-accounts/new`      | `ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE` | [InternalAccountCreateView](../../src/features/accounts/InternalAccounts.routes.ts) |
 | `/internal-accounts/:id/edit` | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountEditView](../../src/features/accounts/InternalAccounts.routes.ts)   |
-| `/categories`                 | `CATALOG_CATEGORY_VIEW`                  | [CategoryListView](../../src/features/categories/Categories.routes.ts)              |
-| `/categories/new`             | `CATALOG_CATEGORY_MANAGE`                | [CategoryCreateView](../../src/features/categories/Categories.routes.ts)            |
-| `/categories/:id/edit`        | `CATALOG_CATEGORY_MANAGE`                | [CategoryEditView](../../src/features/categories/Categories.routes.ts)              |
-| `/colors`                     | `CATALOG_PRODUCT_OPTION_VIEW`            | [ColorListView](../../src/features/colors/Colors.routes.ts)                         |
-| `/colors/new`                 | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/features/colors/Colors.routes.ts)                         |
-| `/colors/:id/edit`            | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/features/colors/Colors.routes.ts)                         |
+| `/categories`                 | `CATALOG_CATEGORY_VIEW`                  | [CategoryListView](../../src/modules/categories/categories.routes.ts)              |
+| `/categories/new`             | `CATALOG_CATEGORY_MANAGE`                | [CategoryCreateView](../../src/modules/categories/categories.routes.ts)            |
+| `/categories/:id/edit`        | `CATALOG_CATEGORY_MANAGE`                | [CategoryEditView](../../src/modules/categories/categories.routes.ts)              |
+| `/colors`                     | `CATALOG_PRODUCT_OPTION_VIEW`            | [ColorListView](../../src/modules/colors/colors.routes.ts)                         |
+| `/colors/new`                 | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/modules/colors/colors.routes.ts)                         |
+| `/colors/:id/edit`            | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/modules/colors/colors.routes.ts)                         |
 | `/customers`                  | `customer:read`                          | [CustomerListView](../../src/features/customers/Customers.routes.ts)                |
 | `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../src/features/customers/Customers.routes.ts)              |
 | `/`                           | `—`                                      | [DashboardView](../../src/features/dashboard/Dashboard.routes.ts)                   |
@@ -52,9 +52,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../src/features/roles/Roles.routes.ts)                            |
 | `/settings`                   | `settings:read`                          | [Redirect /settings/store](../../src/features/settings/Settings.routes.ts)          |
 | `/settings/store`             | `settings:write`                         | [StoreSettingsView](../../src/features/settings/Settings.routes.ts)                 |
-| `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../src/features/sizes/Sizes.routes.ts)                            |
-| `/sizes/new`                  | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/features/sizes/Sizes.routes.ts)                            |
-| `/sizes/:id/edit`             | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/features/sizes/Sizes.routes.ts)                            |
+| `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../src/modules/sizes/sizes.routes.ts)                            |
+| `/sizes/new`                  | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |
+| `/sizes/:id/edit`             | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |
 | `/vouchers`                   | `PRICING_VOUCHER_VIEW`                   | [VoucherListView](../../src/features/vouchers/Vouchers.routes.ts)                   |
 | `/vouchers/new`               | `PRICING_VOUCHER_MANAGE`                 | [VoucherCreateView](../../src/features/vouchers/Vouchers.routes.ts)                 |
 | `/vouchers/:id/edit`          | `PRICING_VOUCHER_VIEW`                   | [VoucherEditView](../../src/features/vouchers/Vouchers.routes.ts)                   |

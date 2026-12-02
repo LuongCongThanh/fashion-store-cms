@@ -2,9 +2,9 @@ import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useCategoriesQuery } from '@features/categories/UseCategories'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/composables/useAuth'
+import { useCategoriesQuery } from '@modules/categories/queries/useCategoriesQuery'
 import {
   useProductStatusMutation,
   useUnarchiveProductMutation,
