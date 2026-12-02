@@ -13,7 +13,7 @@
 | Component                         | PascalCase, ≥ 2 từ                                                                                                                                      | `ProductTable.vue`, `ProductStatusBadge.vue`                                                     |
 | View (gắn route)                  | PascalCase + hậu tố `View`                                                                                                                              | `ProductListView.vue`                                                                            |
 | Layout                            | PascalCase + hậu tố `Layout`                                                                                                                            | `DashboardLayout.vue`                                                                            |
-| Composable                        | `Use` + PascalCase                                                                                                                                      | `UseRoles.ts`, `UseListState.ts`                                                                   |
+| Composable                        | `Use` + PascalCase                                                                                                                                      | `UseOrders.ts`, `UseListState.ts`                                                                  |
 | Store                             | PascalCase + `.store.ts`                                                                                                                                | `Category.store.ts`                                                                                |
 | API                               | PascalCase + `.api.ts`                                                                                                                                  | `Products.api.ts`                                                                                |
 | Schema (Zod)                      | PascalCase + `.schema.ts`                                                                                                                               | `Product.schema.ts`                                                                              |
@@ -33,7 +33,7 @@ Hậu tố hợp lệ (cấu hình cho `check-file`): `.api`, `.mapper`, `.route
 
 Ngoại lệ (giữ tên do tool quy định): `main.ts`, `main.css`, `env.d.ts`, `locales/*.json`, mọi file config ở thư mục gốc (`vite.config.ts`, `eslint.config.ts`…), `scripts/`. File đồng bộ từ workspace (`scripts/git-policy.mjs`, `scripts/git-policy.test.mjs`, `scripts/check-pr-body.sh`, `commitlint.config.mjs`, `.husky/*`) giữ tên của bản gốc, vì ba repo dùng chung một bản (`docs/agents/git-flow.md`).
 
-Lưu ý: ở cây cũ tên file `UseRoles.ts` khác hoa/thường với hàm `useRoles` là có chủ đích (D14). Khi đổi tên chỉ khác hoa/thường (VD file Vite sinh sẵn) phải dùng `git mv` — macOS/Windows không phân biệt hoa/thường nên git không nhận đổi tên.
+Lưu ý: ở cây cũ tên file `UseOrders.ts` khác hoa/thường với hàm `useOrders` là có chủ đích (D14). Khi đổi tên chỉ khác hoa/thường (VD file Vite sinh sẵn) phải dùng `git mv` — macOS/Windows không phân biệt hoa/thường nên git không nhận đổi tên.
 
 ## Cây đích trong giai đoạn migration
 

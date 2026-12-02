@@ -18,9 +18,9 @@ Component mẫu:
 
 ```vue
 <script setup lang="ts">
-import type { Role } from '@features/roles/types/Role.types'
+import type { Order } from '@features/orders/types/Order.types'
 
-const props = defineProps<{ items: Role[]; loading?: boolean }>()
+const props = defineProps<{ items: Order[]; loading?: boolean }>()
 const emit = defineEmits<{ select: [id: string] }>()
 </script>
 
@@ -85,7 +85,8 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 
 - `products` đã chuyển sang `src/modules/products` (issue 06/07, mẫu cho các module khác): workflow `product-list`, `product-editor`, `variants`, `images`, `sale-prices`; endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
 - `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `integrations/backend/endpoints/categories.api.ts`, `productOptions.api.ts`.
-- `vouchers`, `accounts` và `roles` có route module riêng, quyền theo Generated API tại các phần đã nối contract.
+- `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `integrations/backend/endpoints/staff.api.ts`, `roles.api.ts` (gồm gán Vai trò cho tài khoản).
+- `vouchers` có route module riêng, quyền theo Generated API tại các phần đã nối contract.
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
 
