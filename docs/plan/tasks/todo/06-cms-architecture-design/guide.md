@@ -360,7 +360,7 @@ modules/auth/
 
 Runtime nối session/HTTP/router/query cache; auth điều phối logout qua session để xoá token/cache và thu hồi phiên theo behavior hiện có. Giữ refresh single-flight, phân biệt 401 với lỗi mạng/5xx và cache isolation trong test.
 
-Endpoint phải kiểm kiểu method/path/path params/query/body/response từ generated API Contract. Giữ Axios và lifecycle hiện tại; xác minh cách nối kiểu ở issue 06 (proof `POST /auth/login`, trước pilot products) bằng request hợp lệ và ca compile-time sai tương ứng, không chỉ đổi HasPaths rồi tuyên bố đã type-safe. Tách việc củng cố typing khỏi rename nếu cần để review và rollback rõ. Schema runtime chỉ thêm tại boundary có nhu cầu; cast as DTO không kiểm JSON. Không đoán endpoint hoặc DTO cho chức năng chưa có contract.
+Endpoint phải kiểm kiểu method/path/path params/query/body/response từ generated API Contract. Giữ Axios và lifecycle hiện tại; xác minh cách nối kiểu ở issue 06 (proof `POST /auth/login`, trước pilot products) bằng request hợp lệ và ca compile-time sai tương ứng, không chỉ đổi HasPaths rồi tuyên bố đã type-safe. Kết quả issue 06: `integrations/backend/client/contractClient.ts` (`createContractClient`), auth là endpoint typed đầu tiên. Tách việc củng cố typing khỏi rename nếu cần để review và rollback rõ. Schema runtime chỉ thêm tại boundary có nhu cầu; cast as DTO không kiểm JSON. Không đoán endpoint hoặc DTO cho chức năng chưa có contract.
 
 ### Coverage kiểm kiểu API trong delivery
 

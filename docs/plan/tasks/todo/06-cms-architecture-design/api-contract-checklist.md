@@ -27,12 +27,12 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 
 | Method + path source hiện tại | Owner/call site | Generated operation ứng viên (openapi-v0.9.0) | Ghi chú checking hiện tại | Trạng thái | Slice |
 |---|---|---|---|---|---|
-| POST /auth/login | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.login | AuthController_login_v1 | Cast LoginResponseDto; giữ skipAuth | legacy-untyped | 06 |
-| GET /auth/me | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.me | AuthController_getMe_v1 | Cast MeResponseDto; giữ AbortSignal | legacy-untyped | 06 |
-| POST /auth/forgot-password | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.forgotPassword | AuthController_forgotPassword_v1 | Response unknown; giữ skipAuth, không tiết lộ email | legacy-untyped | 06 |
-| POST /auth/reset-password | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.resetPassword | AuthController_resetPassword_v1 | Body có annotation, path/response chưa checked | legacy-untyped | 06 |
-| POST /auth/logout | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.logout | AuthController_logout_v1 | Response unknown; giữ noRefresh, best-effort cleanup | legacy-untyped | 06 |
-| POST /auth/refresh | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.refresh (runtime nối vào `callRefresh` của Session) | AuthController_refresh_v1 | Cast RefreshResponseDto; giữ single-flight ở Session, skipAuth | legacy-untyped | 06 |
+| POST /auth/login | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.login | AuthController_login_v1 | Body `LoginDto`, response `LoginResponseDto` qua ContractClient; giữ skipAuth | typed | 06 |
+| GET /auth/me | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.me | AuthController_getMe_v1 | Response `MeResponseDto` qua ContractClient; giữ AbortSignal | typed | 06 |
+| POST /auth/forgot-password | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.forgotPassword | AuthController_forgotPassword_v1 | Body `ForgotPasswordDto`, response `MessageResponseDto` (bỏ qua); giữ skipAuth, không tiết lộ email | typed | 06 |
+| POST /auth/reset-password | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.resetPassword | AuthController_resetPassword_v1 | Body `ResetPasswordDto` (= `ResetPasswordPayload`), response `MessageResponseDto`; giữ skipAuth | typed | 06 |
+| POST /auth/logout | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.logout | AuthController_logout_v1 | Không body, response `MessageResponseDto`; giữ noRefresh, best-effort cleanup | typed | 06 |
+| POST /auth/refresh | src/integrations/backend/endpoints/auth.api.ts:createAuthApi.refresh (runtime nối vào `callRefresh` của Session) | AuthController_refresh_v1 | Không body, response `RefreshResponseDto`; giữ single-flight ở Session, skipAuth | typed | 06 |
 | GET /admin/products | src/features/products/api/Products.api.ts:useProductsQuery | AdminProductController_findAll_v1 | Cast PaginatedProductResponseDto | unverified | 07 |
 | GET /admin/products/{id} | src/features/products/api/ProductEditor.api.ts:useProductQuery | AdminProductController_findOne_v1 | Cast ProductDetailResponseDto | unverified | 07 |
 | POST /admin/products | src/features/products/api/ProductEditor.api.ts:useCreateProductMutation | AdminProductController_create_v1 | Body annotation, cast ProductResponseDto | unverified | 07 |

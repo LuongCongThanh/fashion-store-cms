@@ -1,7 +1,7 @@
 # Chứng minh endpoint typed theo API Contract
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 05a, 05b, 05c, 05d
 Cross-repo blocked by: cms#08/01
 
@@ -38,3 +38,16 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 01/12/2026 — blocker sau khi tách 05
 
 Issue 05 tách thành 05a–05d; issue này chờ cả bốn. 05c bàn giao sáu dòng auth/session trong [checklist](../api-contract-checklist.md) ở trạng thái `legacy-untyped`, mọi path auth (kể cả refresh) nằm trong `src/integrations/backend/endpoints/auth.api.ts`. Chờ thêm cms#08/01 (pin `openapi-v0.7.1`) để proof typed trên Contract Version mới nhất.
+
+### 02/12/2026 — report
+
+- **Cách nối kiểu:** `src/integrations/backend/client/contractClient.ts` (`createContractClient(http)`) là lớp mỏng trên HttpClient. Path là key của `paths` trong `generated/api.generated.ts` bỏ tiền tố `/api/v1` (`baseURL` đã chứa nó); `ContractPath<M>` chỉ nhận path có operation cho method đó. Từ operation suy ra: path params (bắt buộc khi có), query (tuỳ chọn, đúng field và kiểu), body (bắt buộc khi contract bắt buộc, cấm khi không có), response = union các body 2xx (204 không body là `undefined`). `NoInfer` giữ cho `init` không kéo `P` sang path khác. Giữ Axios; transport, refresh 401, `ApiError`, `signal`, `skipAuth`, `noRefresh` vẫn của HttpClient. `HasPaths = false` không đổi, để endpoint chưa chuyển vẫn chạy tới slice của nó.
+- **Ép kiểu:** mỗi method một chỗ trong `createContractClient` (HttpClient trả `unknown`, kiểu response đã do chữ ký suy từ contract). Endpoint auth không còn `as DTO`.
+- **Proof `POST /auth/login`** và toàn bộ auth/session: `createAuthApi` (`login`, `refresh`, `me`, `forgotPassword`, `resetPassword`, `logout`) gọi qua ContractClient; runtime `callRefresh` dùng `createAuthApi.refresh` (từ 05c). `LoginPayload`, `ResetPasswordPayload` đổi thành alias `ContractBody<…>` (trước là interface trùng DTO). Không còn lời gọi `/auth/*` nào ngoài `endpoints/auth.api.ts` (`git grep "'/auth"` trong `src/` trừ spec và generated).
+- **Ca compile-time** (`contractClient.spec.ts`, kiểm bằng `npm run typecheck`, `@ts-expect-error` không dùng thì lỗi): chấp nhận login có body + `skipAuth`, `GET /auth/me`, refresh không body, `GET /admin/products` có query, `GET /admin/products/{id}` có path; từ chối path không có trong contract, method sai (`GET /auth/login`), thiếu body, body thiếu field, field lạ, body cho operation không nhận body, thiếu path param, query lạ, kiểu query sai. `expectTypeOf`: body/response của login, refresh, me, và `DELETE …/images/{imageId}` (204) là `undefined`.
+- **Ca runtime:** `contractClient.spec.ts` (gửi body, fill path param có mã hoá, query, refresh một lần khi 401, `ApiError`, huỷ bằng `signal`); `endpoints/auth.api.spec.ts` mới (6 operation: path, body, có/không `Authorization`, logout 401 không refresh). Test của `httpClient`, Session, runtime, `useAuth`, ba view giữ nguyên và đạt.
+- **Checklist operation:** sáu dòng auth/session `typed`, ghi DTO của từng dòng.
+- **Docs:** `docs/architecture/http-session.md` (cách endpoint đã chuyển dùng ContractClient, endpoint cũ giữ `HasPaths = false` tới slice của nó), `guide.md` (ghi kết quả issue 06).
+- **Bàn giao slice 07–14:** đổi endpoint của module sang `createContractClient(http)` trong `integrations/backend/endpoints/<x>.api.ts`; type body/response lấy bằng `ContractBody`/`ContractResponse` thay vì `components['schemas'][…]` + `as`; đánh dấu dòng checklist `typed`. Operation chưa có contract giữ `blocked-no-contract`, không thêm path đoán (ContractClient không cho gọi path ngoài contract). Header param (ví dụ `X-Cart-Session` của Storefront) chưa có slot; CMS hiện không dùng operation nào có header param.
+- C11 của plan cũ: không áp dụng thêm; proof regression nằm ở các ca trên.
+- Lệnh: `npm run lint`, `typecheck`, `test` (47 file, 401 test), `build`, `knip`, `docs:check`, `format:check`, `git diff --check` đạt.
