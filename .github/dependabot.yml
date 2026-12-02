@@ -1,29 +1,24 @@
+# Synced from the fashion-store workspace (shared/git/github/). Edit it there, not here.
+# Workspace ADR 0006: security updates open as soon as an advisory is published (repository
+# setting, not this file). Version updates run once a month, one PR per ecosystem for every
+# minor and patch update. A major version is planned work with its own Ticket, never automatic.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     target-branch: dev
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
       prefix-development: chore
       include: scope
+    labels: [dependencies]
     groups:
-      vue:
-        patterns:
-          ['vue', 'vue-*', '@vue/*', 'vue-router', 'vue-i18n', 'pinia', '@pinia/*', '@vueuse/*']
-      nuxt-ui:
-        patterns: ['@nuxt/ui', 'tailwindcss', '@iconify-json/*']
-      eslint:
-        patterns: ['eslint', 'eslint-*', 'typescript-eslint', '@typescript-eslint/*']
-      vitest:
-        patterns: ['vitest', '@vitest/*', '@vue/test-utils', 'jsdom']
-      minor-and-patch:
+      npm-minor-patch:
+        patterns: ['*']
         update-types: [minor, patch]
-    # Major versions are planned work with their own Ticket, never automatic (decided 2026-12-01).
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
@@ -33,9 +28,15 @@ updates:
     target-branch: dev
     schedule:
       interval: monthly
+    open-pull-requests-limit: 5
     commit-message:
       prefix: ci
-    # Major versions are planned work with their own Ticket, never automatic (decided 2026-12-01).
+      include: scope
+    labels: [dependencies]
+    groups:
+      actions-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']

@@ -22,3 +22,4 @@ commitlint.config.mjs
 .github/workflows/pr-body.yml
 docs/agents/ticket-flow.md
 .github/workflows/pr-metadata.yml
+.github/dependabot.yml
