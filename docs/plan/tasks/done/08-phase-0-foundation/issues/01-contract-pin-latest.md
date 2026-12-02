@@ -19,7 +19,7 @@ Pin Contract Version mới nhất lúc bắt đầu Ticket (ngày 2026-12-01 là
 2. Đổi pin theo đúng cách script làm: `DRY_RUN=1 bash scripts/contract-bump.sh` (cần `gh` đăng nhập; dừng trước push, in body PR), hoặc sửa tay `releases/download/openapi-v0.7.0/` sang bản mới nhất trong hai file pin rồi `npm run gen:api`.
 3. `npm run typecheck`. Nếu có lỗi compile do schema đổi: sửa tối thiểu ở caller hiện có (endpoint cũ `src/features/*/api/`, mapper) để giữ nguyên payload và hành vi; không thêm `as` để che lỗi, không đổi trạng thái checklist. Ghi từng lỗi và cách sửa vào report.
 4. Body PR theo `.github/pull_request_template.md` (script đã sinh sẵn khi chạy `DRY_RUN`); kiểm bằng `bash scripts/check-pr-body.sh`.
-5. Cập nhật Contract Version ở [checklist operation](../../06-cms-architecture-design/api-contract-checklist.md) (câu "Contract Version `openapi-v0.7.0` theo `OPENAPI_URL`" và tiêu đề cột "Generated operation ứng viên") sang bản vừa pin, kèm ghi chú: 10 dòng không có path vẫn không có path ở bản đó (inventory phía Staff có ở `/admin/inventory/{variantId}/adjust`, khác path CMS đang gọi).
+5. Cập nhật Contract Version ở [checklist operation](../../../todo/06-cms-architecture-design/api-contract-checklist.md) (câu "Contract Version `openapi-v0.7.0` theo `OPENAPI_URL`" và tiêu đề cột "Generated operation ứng viên") sang bản vừa pin, kèm ghi chú: 10 dòng không có path vẫn không có path ở bản đó (inventory phía Staff có ở `/admin/inventory/{variantId}/adjust`, khác path CMS đang gọi).
 
 ## Tiêu chí hoàn tất
 
@@ -35,7 +35,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec](../spec.md)
 - [Quy trình API Contract](../../../../../agents/workspace.md)
 - `scripts/contract-bump.sh`, `scripts/GenApi.ts`, `.github/workflows/contract-bump.yml`
-- [Checklist operation](../../06-cms-architecture-design/api-contract-checklist.md)
+- [Checklist operation](../../../todo/06-cms-architecture-design/api-contract-checklist.md)
 
 ## Comments
 
