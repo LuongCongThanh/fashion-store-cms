@@ -9,7 +9,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
-import { uiConfig } from './src/app/config/Ui.config.ts'
+import { uiConfig } from './src/app/config/ui.config.ts'
 
 export default defineConfig(({ command, mode }) => ({
   plugins: [

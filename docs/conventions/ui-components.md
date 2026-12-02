@@ -6,7 +6,7 @@
 
 - Một entry duy nhất `src/styles/main.css`, import trong `main.ts`. Không dùng SCSS, không CSS-in-JS.
 - Tailwind v4 cấu hình bằng CSS (`@theme`), **không có** `tailwind.config.js`.
-- Palette brand khai báo bằng `@theme` trong `main.css`; map màu ngữ nghĩa nằm duy nhất trong `Ui.config.ts` (D26, [§L.9](#cấu-hình)); component chỉ dùng màu ngữ nghĩa (`primary`, `neutral`, `error`…), không dùng mã màu cứng.
+- Palette brand khai báo bằng `@theme` trong `main.css`; map màu ngữ nghĩa nằm duy nhất trong `ui.config.ts` (D26, [§L.9](#cấu-hình)); component chỉ dùng màu ngữ nghĩa (`primary`, `neutral`, `error`…), không dùng mã màu cứng.
 - Dark mode: class `dark` trên `<html>` do `useTheme()` gắn, mặc định theo hệ thống.
 - Ưu tiên utility class trong template; `<style scoped>` chỉ khi không làm được bằng utility; cấm `<style>` không scoped (trừ `main.css`).
 - Thứ tự class tự sắp xếp bằng `prettier-plugin-tailwindcss`.
@@ -25,7 +25,7 @@ Nội dung `main.css` đầy đủ: xem [§L.9](#cấu-hình).
 
 ## Design system (token CSS)
 
-**Luật thiết kế nằm ở [`DESIGN.md`](../../DESIGN.md)**: màu, typography, spacing, component, layout, archetype màn hình, do/don't. File này chỉ giữ phần cài đặt token trong code (L.9–L.11). Thứ tự khi đổi token: `DESIGN.md` → `main.css` / `Ui.config.ts`, trong cùng một PR.
+**Luật thiết kế nằm ở [`DESIGN.md`](../../DESIGN.md)**: màu, typography, spacing, component, layout, archetype màn hình, do/don't. File này chỉ giữ phần cài đặt token trong code (L.9–L.11). Thứ tự khi đổi token: `DESIGN.md` → `main.css` / `ui.config.ts`, trong cùng một PR.
 
 Phần visual rules cũ đã chuyển sang `DESIGN.md`; bảng ký hiệu cũ trong CONVENTIONS chỉ giúp tra owner, không duy trì bản sao token.
 
@@ -33,7 +33,7 @@ Phần visual rules cũ đã chuyển sang `DESIGN.md`; bảng ký hiệu cũ tr
 
 > Nguồn: [`src/styles/main.css`](../../src/styles/main.css) — tài liệu không chép lại code, đọc file.
 
-Map màu ngữ nghĩa khai báo một lần trong `src/app/config/Ui.config.ts`; `vite.config.ts` chỉ import. Định nghĩa ý nghĩa màu thuộc DESIGN; phần Theme dưới đây mô tả cách nối vào source.
+Map màu ngữ nghĩa khai báo một lần trong `src/app/config/ui.config.ts`; `vite.config.ts` chỉ import. Định nghĩa ý nghĩa màu thuộc DESIGN; phần Theme dưới đây mô tả cách nối vào source.
 
 ## Kiểm soát
 
@@ -58,11 +58,11 @@ Map màu ngữ nghĩa khai báo một lần trong `src/app/config/Ui.config.ts`;
 
 **Mặc định component**
 
-Chỉnh tập trung trong `src/app/config/Ui.config.ts`, import vào `vite.config.ts` (thêm file này vào `tsconfig.node.json`). Không truyền lặp props size/variant ở từng chỗ dùng.
+Chỉnh tập trung trong `src/app/config/ui.config.ts`, import vào `vite.config.ts` (thêm file này vào `tsconfig.node.json`). Không truyền lặp props size/variant ở từng chỗ dùng.
 
-> Nguồn: [`src/app/config/Ui.config.ts`](../../src/app/config/Ui.config.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/app/config/ui.config.ts`](../../src/app/config/ui.config.ts) — tài liệu không chép lại code, đọc file.
 
-`vite.config.ts` import `uiConfig` như [§J](#cấu-hình-css-tailwind-v4--nuxt-ui). `Ui.config.ts` không được import gì từ `src/` (chạy trong Node lúc build).
+`vite.config.ts` import `uiConfig` như [§J](#cấu-hình-css-tailwind-v4--nuxt-ui). `ui.config.ts` không được import gì từ `src/` (chạy trong Node lúc build).
 
 **Không làm (giai đoạn này)**
 

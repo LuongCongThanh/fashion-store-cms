@@ -2,7 +2,7 @@
 
 Đây là design contract của CMS và là nguồn chuẩn duy nhất cho giao diện. Thứ tự quyền lực như sau:
 
-`DESIGN.md` → token trong code (`main.css`, `Ui.config.ts`) → inventory page/component → code → công cụ audit bên ngoài.
+`DESIGN.md` → token trong code (`main.css`, `ui.config.ts`) → inventory page/component → code → công cụ audit bên ngoài.
 
 Khi đổi token, sửa file này trước, rồi sửa code **trong cùng PR**.
 
@@ -19,11 +19,11 @@ Có ba tầng token. Component chỉ được dùng **tầng 2**.
 
 | Tầng           | Ví dụ                                                          | Ai dùng                                 |
 | -------------- | -------------------------------------------------------------- | --------------------------------------- |
-| 1. Palette thô | `--color-brand-600`, `slate-200`                               | Chỉ `main.css`, `Ui.config.ts`          |
+| 1. Palette thô | `--color-brand-600`, `slate-200`                               | Chỉ `main.css`, `ui.config.ts`          |
 | 2. Ngữ nghĩa   | `primary`, `error`, `bg-default`, `text-muted`                 | Mọi component, layout                   |
 | 3. Nghiệp vụ   | `OrderStatus → color`                                          | Badge component của feature             |
 
-**Màu ngữ nghĩa** được khai báo trong `src/app/config/Ui.config.ts`:
+**Màu ngữ nghĩa** được khai báo trong `src/app/config/ui.config.ts`:
 
 | Token       | Palette   | Light / Dark   | Dùng cho                                                     |
 | ----------- | --------- | -------------- | ------------------------------------------------------------ |
@@ -60,7 +60,7 @@ Có ba tầng token. Component chỉ được dùng **tầng 2**.
 - Màu trạng thái chỉ dùng làm nền, viền hoặc badge `subtle`/`soft`. Chữ của các badge này dùng bước đậm, nên đạt AA.
 - Delta (▲/▼ %), tồn kho và số đếm phải hiển thị **qua badge `subtle`**, hoặc dùng chữ `text-default` kèm ký hiệu ▲/▼.
 - Ngoại lệ là `text-primary` (đã đẩy lên bước 600, ≈ 4.7:1). Chỉ dùng nó cho link và chữ ≥ `text-sm`.
-- Chữ lỗi dưới field (`UFormField :error`) dùng bước đậm `red-700` / dark `red-400` (≈ 6.5:1), khai báo một lần ở slot `formField.error` trong `Ui.config.ts`. Trong `.vue` vẫn không viết class màu lỗi trực tiếp.
+- Chữ lỗi dưới field (`UFormField :error`) dùng bước đậm `red-700` / dark `red-400` (≈ 6.5:1), khai báo một lần ở slot `formField.error` trong `ui.config.ts`. Trong `.vue` vẫn không viết class màu lỗi trực tiếp.
 
 | Đối tượng | Map                                                                                                                         |
 | --------- | --------------------------------------------------------------------------------------------------------------------------- |

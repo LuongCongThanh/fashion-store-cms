@@ -5,7 +5,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { createFakeNotifier } from '@testing/render'
 
-import { createAppRuntime } from './Runtime'
+import { createAppRuntime } from './runtime'
 
 const Blank = { render: () => null }
 

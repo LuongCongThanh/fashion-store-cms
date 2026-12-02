@@ -52,14 +52,14 @@ Cây đích phía dưới là **đề xuất CMS**, không tự nhận tuân Ful
 
 | Source owner                                                                    | Hiện trạng quan sát                                            | Giá trị cần giữ                           |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------- |
-| [Runtime.ts](../../../src/app/Runtime.ts)                                       | Một composition root, overrides cho test                       | Không thêm singleton runtime thứ hai      |
+| [runtime.ts](../../../src/app/runtime.ts)                                       | Một composition root, overrides cho test                       | Không thêm singleton runtime thứ hai      |
 | [Products.api.ts](../../../src/features/products/api/Products.api.ts)           | Query key reactive, request có AbortSignal, mapping phân trang | Hành vi list và cancellation              |
 | [ProductEditor.api.ts](../../../src/features/products/api/ProductEditor.api.ts) | Detail/query, mutations, invalidation, payload typed           | Không đổi endpoint/payload khi đổi folder |
 | [Product.mapper.ts](../../../src/features/products/api/Product.mapper.ts)       | DTO → model trong domain products                              | DTO không rò vào mọi view                 |
 | [UseCategories.ts](../../../src/features/categories/UseCategories.ts)           | Public facade dùng qua domain                                  | Boundary theo consumer thật               |
 | [UseListState.ts](../../../src/shared/composables/useListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
 | [Session.ts](../../../src/shared/lib/session/Session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
-| [QueryClient.ts](../../../src/shared/lib/query/QueryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |
+| [queryClient.ts](../../../src/app/providers/queryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |
 | [Routes.ts](../../../src/app/router/Routes.ts)                                  | Composition routes/layout/fallback                             | URL và quyền truy cập                     |
 | [vite.config.ts](../../../vite.config.ts)                                       | Explicit UI imports, PWA config                                | Giữ loading/privacy behavior              |
 

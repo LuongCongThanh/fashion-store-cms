@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseEnv } from './Env.config'
+import { parseEnv } from './env.config'
 
 describe('parseEnv', () => {
   it('returns the API base URL when env is valid', () => {

@@ -29,6 +29,6 @@
     "e2e/**/*.ts",
     "scripts/**/*.ts",
     "pwa-assets.config.ts",
-    "src/app/config/Ui.config.ts"
+    "src/app/config/ui.config.ts"
   ]
 }

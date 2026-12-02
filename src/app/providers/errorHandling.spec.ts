@@ -6,7 +6,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { createFakeNotifier } from '@testing/render'
 
-import { installErrorHandling } from './ErrorHandling'
+import { installErrorHandling } from './errorHandling'
 
 function setup() {
   const notifier = createFakeNotifier()
