@@ -4,7 +4,7 @@
 
 ## Cấu hình CSS (Tailwind v4 + Nuxt UI)
 
-- Một entry duy nhất `src/assets/styles/main.css`, import trong `main.ts`. Không dùng SCSS, không CSS-in-JS.
+- Một entry duy nhất `src/styles/main.css`, import trong `main.ts`. Không dùng SCSS, không CSS-in-JS.
 - Tailwind v4 cấu hình bằng CSS (`@theme`), **không có** `tailwind.config.js`.
 - Palette brand khai báo bằng `@theme` trong `main.css`; map màu ngữ nghĩa nằm duy nhất trong `Ui.config.ts` (D26, [§L.9](#cấu-hình)); component chỉ dùng màu ngữ nghĩa (`primary`, `neutral`, `error`…), không dùng mã màu cứng.
 - Dark mode: class `dark` trên `<html>` do `useTheme()` gắn, mặc định theo hệ thống.
@@ -31,7 +31,7 @@ Phần visual rules cũ đã chuyển sang `DESIGN.md`; bảng ký hiệu cũ tr
 
 ## Cấu hình
 
-> Nguồn: [`src/assets/styles/main.css`](../../src/assets/styles/main.css) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/styles/main.css`](../../src/styles/main.css) — tài liệu không chép lại code, đọc file.
 
 Map màu ngữ nghĩa khai báo một lần trong `src/app/config/Ui.config.ts`; `vite.config.ts` chỉ import. Định nghĩa ý nghĩa màu thuộc DESIGN; phần Theme dưới đây mô tả cách nối vào source.
 

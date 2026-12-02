@@ -1,7 +1,7 @@
 # Chuyển styles và PWA
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 04c
 
 Work Item: `P0-FND-CMS-04D` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
@@ -36,3 +36,13 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 30/11/2026 — việc chuyển từ 04c
 
 04c tạm bỏ qua `src/shared/composables/UsePwa.ts` trong block đặt tên cây đích của `eslint.config.ts`. Khi chuyển file sang `src/pwa/usePwa.ts`, xoá dòng `ignores` đó cùng thay đổi.
+
+### 02/12/2026 — report
+
+- File chuyển (theo cột đích của inventory): `src/assets/styles/main.css` → `src/styles/main.css`; `src/shared/composables/UsePwa.ts` → `src/pwa/usePwa.ts`. `src/testing/pwaRegisterStub.ts` đã ở đích từ 04c.
+- Consumer: `src/main.ts` (import CSS), `.prettierrc.json` (`tailwindStylesheet`), `src/layouts/DashboardLayout.vue` (`@pwa/usePwa`), comment `injectRegister` trong `vite.config.ts`. Alias mới `@pwa/*` trong `tsconfig.app.json` (vite và vitest đọc qua `vite-tsconfig-paths`); `@pwa` thêm vào `internalPattern` của ESLint; bỏ dòng `ignores` cho `UsePwa.ts` mà 04c để lại. `index.html` và script chống nháy theme không đọc đường dẫn nào trong số này, không phải sửa.
+- `src/assets/` chỉ còn `images/`: giữ PascalCase theo naming.md cho tới khi có quyết định, không đổi.
+- Gate mục 2–3: `docs/architecture/README.md` (đã có `styles`, `pwa`, public entry `usePwa`), `docs/conventions/module-boundaries.md` (dòng `pwa/usePwa.ts`), `docs/conventions/ui-components.md`, `docs/architecture/pwa.md` trỏ đường dẫn mới; `styles` và `pwa` đã nằm trong `NEW_ROOTS` của ESLint (lint tên file theo cây mới).
+- Test mới `src/pwa/usePwa.spec.ts` (3 case): `needRefresh` và `reload` gọi `updateServiceWorker(true)`; kiểm bản mới mỗi 60 phút và khi tab hiện lại; không lỗi khi không có registration.
+- "Không cache API sau logout": workbox chỉ precache asset build, `navigateFallbackDenylist: [/^\/api\//]`, không có `runtimeCaching` cho API: không đổi trong issue này.
+- Lệnh đã chạy: `npm run lint`, `typecheck`, `test`, `build` (có `sw.js`, `manifest.webmanifest`), `knip`, `docs:check`, `format:check`, `npx playwright test` (6 pass) đạt.

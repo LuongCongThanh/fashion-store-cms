@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 
+import { usePwa } from '@pwa/usePwa'
 import OfflineBanner from '@shared/components/feedback/OfflineBanner.vue'
 import PageContainer from '@shared/components/page/PageContainer.vue'
 import { useNotify } from '@shared/composables/useNotify'
-import { usePwa } from '@shared/composables/UsePwa'
 
 import AppShell from './components/AppShell.vue'
 

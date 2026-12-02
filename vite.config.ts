@@ -23,7 +23,7 @@ export default defineConfig(({ command, mode }) => ({
     }),
     VitePWA({
       registerType: 'prompt',
-      injectRegister: false, // tự đăng ký trong UsePwa.ts
+      injectRegister: false, // tự đăng ký trong src/pwa/usePwa.ts
       manifest: {
         name: 'Fashion Store CMS',
         short_name: 'CMS',
