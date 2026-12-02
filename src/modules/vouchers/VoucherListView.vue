@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useVouchersQuery } from '@features/vouchers/api/Vouchers.api'
-import VoucherFilters from '@features/vouchers/components/VoucherFilters.vue'
-import VoucherTable from '@features/vouchers/components/VoucherTable.vue'
-import { voucherListSchema } from '@features/vouchers/schemas/Voucher.schema'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/composables/useAuth'
+import VoucherFilters from '@modules/vouchers/components/VoucherFilters.vue'
+import VoucherTable from '@modules/vouchers/components/VoucherTable.vue'
+import { useVouchersQuery } from '@modules/vouchers/queries/useVouchers'
+import { voucherListSchema } from '@modules/vouchers/schemas/voucher.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'

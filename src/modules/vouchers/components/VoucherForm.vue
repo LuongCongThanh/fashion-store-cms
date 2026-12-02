@@ -10,7 +10,7 @@ import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 
-import type { VoucherInput } from '@features/vouchers/schemas/Voucher.schema'
+import type { VoucherInput } from '@modules/vouchers/schemas/voucher.schema'
 const props = defineProps<{
   modelValue: VoucherInput
   errors: Record<string, string | undefined>

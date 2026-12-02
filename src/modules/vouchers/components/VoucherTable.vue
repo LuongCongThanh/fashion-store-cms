@@ -8,7 +8,7 @@ import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Voucher } from '@features/vouchers/types/Voucher.types'
+import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
 
 import VoucherStatusBadge from './VoucherStatusBadge.vue'
 defineProps<{ data: Voucher[]; loading: boolean; error?: unknown }>()
