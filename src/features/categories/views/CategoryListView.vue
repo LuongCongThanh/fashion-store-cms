@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useAuth } from '@features/auth/UseAuth'
 import { useCategoriesQuery, useMoveCategoryMutation } from '@features/categories/api/Categories.api'
 import CategoryTree from '@features/categories/components/CategoryTree.vue'
 import CategoryTreeToolbar from '@features/categories/components/CategoryTreeToolbar.vue'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'

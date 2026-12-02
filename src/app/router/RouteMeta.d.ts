@@ -1,6 +1,6 @@
 import 'vue-router'
 
-import type { RequiredPermission } from '@shared/lib/api/Permission'
+import type { RequiredPermission } from '@modules/auth/types/permission.types'
 
 declare module 'vue-router' {
   interface RouteMeta {

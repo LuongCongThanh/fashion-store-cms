@@ -1,21 +1,30 @@
 import { computed, readonly } from 'vue'
 
-import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuthApi } from '@integrations/backend/endpoints/auth.api'
+import { ApiError, isApiError } from '@integrations/backend/errors/apiError'
+import { ErrorCode } from '@integrations/backend/errors/errorCode'
 import { useSession } from '@integrations/backend/session/session'
+import { useAuthMutations } from '@modules/auth/queries/useAuthMutations'
+import { useAuthStore } from '@modules/auth/stores/auth.store'
 
-import type { RequiredPermission } from '@shared/lib/api/Permission'
+import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@integrations/backend/endpoints/auth.api'
+import type { RequiredPermission } from '@modules/auth/types/permission.types'
 
-import { useAuthApi, useAuthMutations } from './api/Auth.api'
-import { useAuthStore } from './stores/Auth.store'
+/** Chính sách CMS: tài khoản CUSTOMER không vào CMS (403 như BE từ chối quyền). */
+function assertCmsUser(user: CurrentUser) {
+  if (user.role === 'CUSTOMER') {
+    throw new ApiError(403, ErrorCode.FORBIDDEN, 'Customer accounts cannot access the CMS.')
+  }
+  return user
+}
 
-import type { LoginPayload, ResetPasswordPayload } from './types/Auth.types'
-
-/** Interface công khai DUY NHẤT của feature auth (§8.1). Bọc Session (§M.2). */
+/** Interface công khai chính của module auth (public entry, ADR 0003). Bọc Session (§M.2). */
 export function useAuth() {
   const session = useSession()
   const store = useAuthStore()
   const api = useAuthApi()
   const mutations = useAuthMutations(api)
+  const fetchCmsUser = async () => assertCmsUser(await api.me())
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -29,8 +38,8 @@ export function useAuth() {
     const result = await mutations.login.mutateAsync(payload)
     session.signIn({ accessToken: result.accessToken })
     try {
-      // `me()` từ chối tài khoản CUSTOMER và trả Quyền của tài khoản.
-      await store.loadUser(() => api.me())
+      // Nạp Quyền của tài khoản; tài khoản CUSTOMER bị từ chối (assertCmsUser).
+      await store.loadUser(fetchCmsUser)
     } catch (error) {
       // BE đã cấp refresh cookie → thu hồi ngay để F5 không tự đăng nhập lại.
       await endSession({ revoke: true })
@@ -51,7 +60,7 @@ export function useAuth() {
    */
   async function loadUserOrEndSession() {
     try {
-      await store.loadUser(() => api.me())
+      await store.loadUser(fetchCmsUser)
       return true
     } catch (error) {
       if (!isApiError(error) || (error.status !== 401 && error.status !== 403)) throw error

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useColorsQuery } from '@features/colors/api/Colors.api'
 import ColorTable from '@features/colors/components/ColorTable.vue'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const { t } = useT()
 const { can } = useAuth()

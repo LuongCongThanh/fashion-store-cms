@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
 import type { Component } from 'vue'
 
-import { useAuth } from '@features/auth/UseAuth'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { buildUser } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 

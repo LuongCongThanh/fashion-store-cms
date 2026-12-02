@@ -12,7 +12,7 @@ import type { Router } from 'vue-router'
 import { createAppRuntime } from '@app/runtime'
 import { useLocale } from '@i18n/i18n'
 
-import type { CurrentUser } from '@features/auth/types/Auth.types'
+import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
 import type { SessionSnapshot } from '@integrations/backend/session/session'
 import type { Notifier } from '@shared/composables/useNotify'
 

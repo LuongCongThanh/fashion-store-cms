@@ -1,4 +1,4 @@
-import type { CurrentUser } from '@features/auth/types/Auth.types'
+import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
 import type { components } from '@integrations/backend/generated/api.generated'
 
 export type MeResponseDto = components['schemas']['MeResponseDto']

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useSizesQuery } from '@features/sizes/api/Sizes.api'
 import SizeTable from '@features/sizes/components/SizeTable.vue'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const { t } = useT()
 const { can } = useAuth()

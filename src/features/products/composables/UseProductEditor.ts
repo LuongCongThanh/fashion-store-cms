@@ -2,7 +2,6 @@ import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useCategoriesQuery } from '@features/categories/UseCategories'
 import {
   useProductQuery,
@@ -12,6 +11,7 @@ import {
 } from '@features/products/api/ProductEditor.api'
 import { productInfoSchema } from '@features/products/schemas/Product.schema'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'

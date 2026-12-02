@@ -2,7 +2,6 @@ import { computed, reactive, ref, toValue, watch } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import {
   useCreateSalePriceMutation,
   useDeleteSalePriceMutation,
@@ -13,6 +12,7 @@ import {
 import { discountPercent, salePriceFormSchema } from '@features/products/schemas/SalePrice.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useNotify } from '@shared/composables/useNotify'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'

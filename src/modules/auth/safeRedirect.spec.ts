@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { safeRedirect } from './SafeRedirect'
+import { safeRedirect } from './safeRedirect'
 
 describe('safeRedirect', () => {
   it.each([

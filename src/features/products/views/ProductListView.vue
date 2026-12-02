@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useCategoriesQuery } from '@features/categories/UseCategories'
 import { useProductsQuery } from '@features/products/api/Products.api'
 import ProductFilters from '@features/products/components/ProductFilters.vue'
 import ProductTable from '@features/products/components/ProductTable.vue'
 import { productListSchema } from '@features/products/schemas/ProductList.schema'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'

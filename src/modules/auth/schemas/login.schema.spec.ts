@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { forgotPasswordSchema, loginSchema, resetPasswordSchema } from './Login.schema'
+import { forgotPasswordSchema, loginSchema, resetPasswordSchema } from './login.schema'
 
 const t = (key: string) => key
 

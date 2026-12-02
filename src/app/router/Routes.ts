@@ -1,7 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 import { internalAccountRoutes } from '@features/accounts/InternalAccounts.routes'
-import { authRoutes } from '@features/auth/Auth.routes'
 import { categoryRoutes } from '@features/categories/Categories.routes'
 import { colorRoutes } from '@features/colors/Colors.routes'
 import { customerRoutes } from '@features/customers/Customers.routes'
@@ -14,6 +13,7 @@ import { roleRoutes } from '@features/roles/Roles.routes'
 import { settingsRoutes } from '@features/settings/Settings.routes'
 import { sizeRoutes } from '@features/sizes/Sizes.routes'
 import { voucherRoutes } from '@features/vouchers/Vouchers.routes'
+import { authRoutes } from '@modules/auth/auth.routes'
 
 export const routes: RouteRecordRaw[] = [
   {

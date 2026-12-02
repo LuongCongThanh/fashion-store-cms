@@ -1,10 +1,10 @@
 import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useSaveStoreSettingsMutation, useStoreSettingsQuery } from '@features/settings/api/Settings.api'
 import { storeSettingsSchema } from '@features/settings/schemas/Settings.schema'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'

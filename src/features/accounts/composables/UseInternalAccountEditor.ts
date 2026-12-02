@@ -8,9 +8,9 @@ import {
   useToggleInternalAccountRoleMutation,
 } from '@features/accounts/api/InternalAccounts.api'
 import { renameInternalAccountSchema } from '@features/accounts/schemas/InternalAccount.schema'
-import { useAuth } from '@features/auth/UseAuth'
 import { useRolesQuery } from '@features/roles/UseRoles'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useNotify } from '@shared/composables/useNotify'
 

@@ -9,10 +9,10 @@ import { computed, reactive, ref } from 'vue'
 
 import type { FormSubmitEvent } from '@nuxt/ui'
 
-import { loginSchema } from '@features/auth/schemas/Login.schema'
 import { useT } from '@i18n/i18n'
+import { loginSchema } from '@modules/auth/schemas/login.schema'
 
-import type { LoginInput } from '@features/auth/schemas/Login.schema'
+import type { LoginInput } from '@modules/auth/schemas/login.schema'
 
 defineProps<{ submitting: boolean }>()
 const emit = defineEmits<{ submit: [credentials: LoginInput] }>()

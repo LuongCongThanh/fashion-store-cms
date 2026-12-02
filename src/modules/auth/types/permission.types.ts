@@ -1,7 +1,6 @@
 import type { Permission } from '@integrations/backend/permission'
 
-// Chính sách chặn màn hình chưa có API. Issue 05 chuyển file này sang `modules/auth/types/permission.types.ts`;
-// kiểu `Permission` của API Contract đã ở `integrations/backend/permission.ts` (issue 03).
+// Chính sách chặn màn hình chưa có API. Kiểu `Permission` của API Contract ở `integrations/backend/permission.ts`.
 
 /**
  * Quyền của màn hình chưa có hợp đồng API (đơn hàng, tồn kho, khách hàng, cài đặt).
