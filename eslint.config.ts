@@ -351,7 +351,7 @@ export const BOUNDARIES: Boundary[] = [
   },
   {
     name: 'router routes',
-    files: ['src/app/router/Routes.ts', 'src/app/router/routes.ts'],
+    files: ['src/app/router/routes.ts'],
     forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noGenerated, integrationPublic],
   },
 ]
@@ -381,10 +381,11 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
 
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
-// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại của app/, layouts/
-// và assets/ giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
+// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại (features/, assets/)
+// giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
 const NEW_ROOTS = [
   'app',
+  'layouts',
   'modules',
   'integrations',
   'i18n',
@@ -531,8 +532,6 @@ export default defineConfig(
   {
     // Cây mới (ADR 0001): folder kebab-case; .vue PascalCase; .ts camelCase + hậu tố vai trò; composable useXxx.
     files: NEW_ROOT_GLOBS,
-    // router/ và views/*.spec.ts của app/ chưa đổi tên: issue 05d xoá dòng này.
-    ignores: ['src/app/router/**', 'src/app/views/*.spec.ts'],
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/folder-naming-convention': ['error', { 'src/**/': 'KEBAB_CASE' }],

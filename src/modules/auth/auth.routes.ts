@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-/** Route của module auth; app/router/Routes.ts gộp lại và bọc layout. */
+/** Route của module auth; app/router/routes.ts gộp lại và bọc layout. */
 export const authRoutes: RouteRecordRaw[] = [
   {
     path: 'login',

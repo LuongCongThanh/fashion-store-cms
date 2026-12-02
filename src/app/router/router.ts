@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import { buildNavigation } from '@layouts/Navigation'
+import { buildNavigation } from '@layouts/navigation'
 
-import { authGuard } from './Guards'
-import { routes } from './Routes'
+import { authGuard } from './guards'
+import { routes } from './routes'
 
 /** Router của app: routes từ Routes.ts + guard đăng nhập/quyền + document.title. */
 export function createAppRouter(deps: { translate: (key: string) => string }) {

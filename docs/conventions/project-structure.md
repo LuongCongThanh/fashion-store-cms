@@ -42,7 +42,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 
 | Alias         | Trỏ tới          | Ví dụ                                                                                                            |
 | ------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `@app/*`      | `src/app/*`      | `@app/router/Router` (chỉ `main.ts`)                                                                             |
+| `@app/*`      | `src/app/*`      | `@app/router/router` (chỉ `app/runtime.ts`)                                                                      |
 | `@assets/*`   | `src/assets/*`   | `@assets/images/Logo.svg`                                                                                        |
 | `@features/*` | `src/features/*` | `@features/products/UseProducts`                                                                                 |
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
