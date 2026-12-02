@@ -2,11 +2,15 @@ import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useDeleteVoucherMutation, useSaveVoucherMutation, useVoucherQuery } from '@features/vouchers/api/Vouchers.api'
-import { voucherSchema } from '@features/vouchers/schemas/Voucher.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useAuth } from '@modules/auth/composables/useAuth'
+import {
+  useDeleteVoucherMutation,
+  useSaveVoucherMutation,
+  useVoucherQuery,
+} from '@modules/vouchers/queries/useVouchers'
+import { voucherSchema } from '@modules/vouchers/schemas/voucher.schema'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
@@ -14,9 +18,9 @@ import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
 import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'
 
-import type { VoucherInput } from '@features/vouchers/schemas/Voucher.schema'
-import type { Voucher } from '@features/vouchers/types/Voucher.types'
 import type { MessageKey } from '@i18n/i18n'
+import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
+import type { VoucherInput } from '@modules/vouchers/schemas/voucher.schema'
 
 const ISSUE_KEYS: Record<string, MessageKey> = {
   percent: 'vouchers.invalid.percent',

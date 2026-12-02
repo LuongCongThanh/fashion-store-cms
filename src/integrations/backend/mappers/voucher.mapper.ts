@@ -1,8 +1,7 @@
-import type { Voucher } from '@features/vouchers/types/Voucher.types'
+import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
 import type { components } from '@integrations/backend/generated/api.generated'
 
-export type VoucherResponseDto = components['schemas']['VoucherResponseDto']
-export type PaginatedVoucherResponseDto = components['schemas']['PaginatedVoucherResponseDto']
+type VoucherResponseDto = components['schemas']['VoucherResponseDto']
 
 export function toVoucher(dto: VoucherResponseDto): Voucher {
   return {

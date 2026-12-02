@@ -1,0 +1,62 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+import { computed, toValue } from 'vue'
+
+import type { MaybeRefOrGetter } from 'vue'
+
+import { useVouchersApi } from '@integrations/backend/endpoints/vouchers.api'
+
+import type {
+  CreateVoucherBody,
+  UpdateVoucherBody,
+  VoucherListQuery,
+} from '@integrations/backend/endpoints/vouchers.api'
+
+/** Mới nhất trước; tìm theo mã, lọc theo trạng thái hiện tại. */
+export function useVouchersQuery(params: MaybeRefOrGetter<VoucherListQuery>) {
+  const api = useVouchersApi()
+  return useQuery({
+    queryKey: computed(() => ['vouchers', 'list', toValue(params)]),
+    queryFn: ({ signal }) => api.list(toValue(params), signal),
+  })
+}
+
+export function useVoucherQuery(id: MaybeRefOrGetter<string>) {
+  const api = useVouchersApi()
+  return useQuery({
+    queryKey: computed(() => ['vouchers', 'detail', toValue(id)]),
+    enabled: computed(() => !!toValue(id)),
+    queryFn: ({ signal }) => api.detail(toValue(id), signal),
+  })
+}
+
+/** Tạo (không có id) hoặc sửa. Voucher đã dùng chỉ đổi được thời gian kết thúc, giới hạn và trạng thái kích hoạt. */
+export function useSaveVoucherMutation(id: MaybeRefOrGetter<string>) {
+  const api = useVouchersApi()
+  const client = useQueryClient()
+  return useMutation({
+    meta: { errorHandling: 'local' },
+    mutationFn: (body: CreateVoucherBody | UpdateVoucherBody) => {
+      const voucherId = toValue(id)
+      if (voucherId) return api.update(voucherId, body)
+      // Body tạo luôn có `code` (editor thêm khi chưa có id); thiếu là lỗi lập trình, không gửi request.
+      if (!('code' in body)) throw new Error('Creating a voucher needs its code')
+      return api.create(body)
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: ['vouchers'] }),
+  })
+}
+
+/** Chỉ xoá được Voucher chưa dùng; đã dùng thì chỉ vô hiệu hoá (API trả 409). */
+export function useDeleteVoucherMutation() {
+  const api = useVouchersApi()
+  const client = useQueryClient()
+  return useMutation({
+    meta: { errorHandling: 'local' },
+    mutationFn: (id: string) => api.remove(id),
+    // Bỏ cache chi tiết thay vì refetch (Voucher đã xoá → 404), rồi làm mới danh sách.
+    onSuccess: (_data, id) => {
+      client.removeQueries({ queryKey: ['vouchers', 'detail', id] })
+      return client.invalidateQueries({ queryKey: ['vouchers', 'list'] })
+    },
+  })
+}

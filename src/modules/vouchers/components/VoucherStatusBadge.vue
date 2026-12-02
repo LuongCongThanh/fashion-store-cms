@@ -2,7 +2,7 @@
 import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 
-import type { VoucherStatus } from '@features/vouchers/types/Voucher.types'
+import type { VoucherStatus } from '@integrations/backend/endpoints/vouchers.api'
 defineProps<{ status: VoucherStatus }>()
 const { t } = useT()
 const colors = {

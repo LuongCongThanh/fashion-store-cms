@@ -55,9 +55,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../src/modules/sizes/sizes.routes.ts)                            |
 | `/sizes/new`                  | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |
 | `/sizes/:id/edit`             | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |
-| `/vouchers`                   | `PRICING_VOUCHER_VIEW`                   | [VoucherListView](../../src/features/vouchers/Vouchers.routes.ts)                   |
-| `/vouchers/new`               | `PRICING_VOUCHER_MANAGE`                 | [VoucherCreateView](../../src/features/vouchers/Vouchers.routes.ts)                 |
-| `/vouchers/:id/edit`          | `PRICING_VOUCHER_VIEW`                   | [VoucherEditView](../../src/features/vouchers/Vouchers.routes.ts)                   |
+| `/vouchers`                   | `PRICING_VOUCHER_VIEW`                   | [VoucherListView](../../src/modules/vouchers/vouchers.routes.ts)                   |
+| `/vouchers/new`               | `PRICING_VOUCHER_MANAGE`                 | [VoucherCreateView](../../src/modules/vouchers/vouchers.routes.ts)                 |
+| `/vouchers/:id/edit`          | `PRICING_VOUCHER_VIEW`                   | [VoucherEditView](../../src/modules/vouchers/vouchers.routes.ts)                   |
 | `/products/:id`               | Kiểm tại route đích                      | Redirect `/products/:id/edit`                                                       |
 
 Editor products, internal accounts, roles và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
