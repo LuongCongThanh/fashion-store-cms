@@ -8,12 +8,12 @@ import { customerRoutes } from '@features/customers/Customers.routes'
 import { dashboardRoutes } from '@features/dashboard/Dashboard.routes'
 import { inventoryRoutes } from '@features/inventory/Inventory.routes'
 import { orderRoutes } from '@features/orders/Orders.routes'
-import { productRoutes } from '@features/products/Products.routes'
 import { roleRoutes } from '@features/roles/Roles.routes'
 import { settingsRoutes } from '@features/settings/Settings.routes'
 import { sizeRoutes } from '@features/sizes/Sizes.routes'
 import { voucherRoutes } from '@features/vouchers/Vouchers.routes'
 import { authRoutes } from '@modules/auth/auth.routes'
+import { productRoutes } from '@modules/products/products.routes'
 
 export const routes: RouteRecordRaw[] = [
   {

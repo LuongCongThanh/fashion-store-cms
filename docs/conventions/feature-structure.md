@@ -18,9 +18,9 @@ Component mẫu:
 
 ```vue
 <script setup lang="ts">
-import type { Product } from '@features/products/types/Product.types'
+import type { Role } from '@features/roles/types/Role.types'
 
-const props = defineProps<{ items: Product[]; loading?: boolean }>()
+const props = defineProps<{ items: Role[]; loading?: boolean }>()
 const emit = defineEmits<{ select: [id: string] }>()
 </script>
 
@@ -83,7 +83,7 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 
 Đọc inventory trực tiếp ở [`src/features`](../../src/features). Cây module mẫu dưới đây không phải danh sách file bắt buộc:
 
-- `products` sở hữu editor/list/variants/sale prices và upload ảnh theo màu; upload tại `api/ProductImages.api.ts`, không còn `features/media`.
+- `products` đã chuyển sang `src/modules/products` (issue 06/07, mẫu cho các module khác): workflow `product-list`, `product-editor`, `variants`, `images`, `sale-prices`; endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
 - `categories`, `sizes`, `colors`, `vouchers`, `accounts` và `roles` có route module riêng, quyền theo Generated API tại các phần đã nối contract.
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).

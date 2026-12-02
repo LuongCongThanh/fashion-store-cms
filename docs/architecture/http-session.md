@@ -20,7 +20,7 @@
 - `OPENAPI_URL` trong `.env.development` pin asset `openapi.json` của một tag `openapi-v*` của be-demo. Đổi hợp đồng = đổi tag ở đây rồi chạy `npm run gen:api`; job CI `openapi-contract` sinh lại và fail khi `api.generated.ts` lệch. Muốn sinh từ BE local thì ghi đè `OPENAPI_URL` trong `.env.local`.
 - Flow Contract Version/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Automation thực thi ở [contract-bump.yml](../../.github/workflows/contract-bump.yml) và [contract-bump.sh](../../scripts/contract-bump.sh); không chép thêm một policy bump tag khác ở đây.
 - Quyền: `Permission` là enum của API (`integrations/backend/permission.ts`). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
-- Upload ảnh trực tiếp lên storage không qua HttpClient: [ProductImages.api.ts](../../src/features/products/api/ProductImages.api.ts) dùng XHR POST với fields/file, có progress và hủy, không gắn token/credentials. [Form và ảnh](README.md) giữ mô tả lifecycle.
+- Upload ảnh trực tiếp lên storage không qua HttpClient: [storageUpload.service.ts](../../src/modules/products/images/services/storageUpload.service.ts) dùng XHR POST với fields/file, có progress và hủy, không gắn token/credentials. [Form và ảnh](README.md) giữ mô tả lifecycle.
 
 ## Session và composition root
 

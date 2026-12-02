@@ -28,44 +28,44 @@ async function isBlocked(from: string, importPath: string) {
 
 // [file đặt code, đường import, có bị chặn không] — mỗi dòng là một ca ở Step 2
 const CASES: [string, string, boolean][] = [
-  ['src/layouts/AuthLayout.vue', '@features/products/composables/UseProductEditor', true],
-  ['src/layouts/AuthLayout.vue', '@features/products/schemas/X', true],
-  ['src/layouts/AuthLayout.vue', '@features/products/UseProducts', false],
-  ['src/layouts/AuthLayout.vue', '@features/products/types/Product.types', false],
-  ['src/layouts/AuthLayout.vue', '@features/products/views/ProductListView.vue', true],
-  ['src/features/products/views/ProductListView.vue', '../../colors/api/X', true],
-  ['src/features/products/views/ProductListView.vue', '../composables/UseProductEditor', true],
-  ['src/features/products/views/ProductListView.vue', '..', true],
-  ['src/features/products/views/ProductListView.vue', '@features/products/composables/UseProductEditor', false],
-  ['src/features/products/views/ProductListView.vue', '@features/colors/api/Colors.api', true],
-  ['src/features/products/views/ProductListView.vue', '@features/colors/UseColors', false],
-  ['src/features/products/components/ProductTable.vue', '@features/products/api/Products.api', true],
-  ['src/features/products/components/ProductTable.vue', '@features/products/composables', true],
-  ['src/features/products/components/ProductTable.vue', '@features/products/schemas/Product.schema', false],
+  ['src/layouts/AuthLayout.vue', '@features/roles/composables/UseRoleEditor', true],
+  ['src/layouts/AuthLayout.vue', '@features/roles/schemas/X', true],
+  ['src/layouts/AuthLayout.vue', '@features/roles/UseRoles', false],
+  ['src/layouts/AuthLayout.vue', '@features/roles/types/Role.types', false],
+  ['src/layouts/AuthLayout.vue', '@features/roles/views/RoleListView.vue', true],
+  ['src/features/roles/views/RoleListView.vue', '../../colors/api/X', true],
+  ['src/features/roles/views/RoleListView.vue', '../composables/UseRoleEditor', true],
+  ['src/features/roles/views/RoleListView.vue', '..', true],
+  ['src/features/roles/views/RoleListView.vue', '@features/roles/composables/UseRoleEditor', false],
+  ['src/features/roles/views/RoleListView.vue', '@features/colors/api/Colors.api', true],
+  ['src/features/roles/views/RoleListView.vue', '@features/colors/UseColors', false],
+  ['src/features/roles/components/RoleTable.vue', '@features/roles/api/Roles.api', true],
+  ['src/features/roles/components/RoleTable.vue', '@features/roles/composables', true],
+  ['src/features/roles/components/RoleTable.vue', '@features/roles/schemas/Role.schema', false],
   ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
-  ['src/app/router/routes.ts', '@features/products/views/ProductListView.vue', false],
+  ['src/app/router/routes.ts', '@features/roles/views/RoleListView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
   ['src/testing/render.ts', '@app/runtime', false],
-  ['src/features/products/api/Products.api.ts', '@app/runtime', true],
+  ['src/features/roles/api/Roles.api.ts', '@app/runtime', true],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
   ['src/layouts/components/UserMenu.vue', '@app/runtime', true],
   ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
-  ['src/features/products/composables/UseProductEditor.ts', '@layouts/DashboardLayout.vue', true],
-  ['src/shared/composables/useNotify.ts', '@features/products/UseProducts', true],
+  ['src/features/roles/composables/UseRoleEditor.ts', '@layouts/DashboardLayout.vue', true],
+  ['src/shared/composables/useNotify.ts', '@features/roles/UseRoles', true],
   ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
   ['src/app/providers/queryClient.ts', '@integrations/backend/errors/errorPolicy', false],
   // Provider không import ngược composition root (issue 05a).
   ['src/app/providers/queryClient.ts', '@app/runtime', true],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
-  ['src/features/products/components/ProductTable.vue', '../api/Products.api', true],
-  ['src/features/products/components/ProductTable.vue', 'vue-router', true],
-  ['src/features/products/views/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
-  ['src/features/products/api/Products.api.ts', '@integrations/backend/generated/api.generated', false],
-  ['src/features/products/views/ProductListView.vue', '@testing/render', true],
-  ['src/features/products/views/ProductListView.spec.ts', '@testing/render', false],
+  ['src/features/roles/components/RoleTable.vue', '../api/Roles.api', true],
+  ['src/features/roles/components/RoleTable.vue', 'vue-router', true],
+  ['src/features/roles/views/RoleListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/roles/api/Roles.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/features/roles/views/RoleListView.vue', '@testing/render', true],
+  ['src/features/roles/views/RoleListView.spec.ts', '@testing/render', false],
 ]
 
 // Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, integrations, testing và cũ/mới cùng chạy.
@@ -109,14 +109,14 @@ const MODULE_CASES: [string, string, boolean][] = [
   // Generated API chỉ trong integrations/backend (và endpoint cũ còn ở features/*/api)
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
-  ['src/features/products/views/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
-  ['src/features/products/api/Products.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/features/roles/views/RoleListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/roles/api/Roles.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/integrations/storage/storageUpload.ts', '@integrations/backend/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
   // integrations/ không phụ thuộc ngược
   ['src/integrations/backend/client/httpClient.ts', '@modules/auth/composables/useAuth', true],
-  ['src/integrations/backend/client/httpClient.ts', '@features/products/UseProducts', true],
+  ['src/integrations/backend/client/httpClient.ts', '@features/roles/UseRoles', true],
   ['src/integrations/backend/client/httpClient.ts', '@app/runtime', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
@@ -138,8 +138,8 @@ const MODULE_CASES: [string, string, boolean][] = [
   // Cũ/mới cùng chạy: module mới dùng feature cũ qua whitelist cũ, feature cũ dùng module mới qua allowlist
   ['src/modules/products/product-editor/composables/useProductEditor.ts', '@features/categories/UseCategories', false],
   ['src/modules/products/product-editor/composables/useProductEditor.ts', '@features/categories/api/Categories.api', true],
-  ['src/features/products/views/ProductListView.vue', '@modules/auth/composables/useAuth', false],
-  ['src/features/products/views/ProductListView.vue', '@modules/auth/stores/auth.store', true],
+  ['src/features/roles/views/RoleListView.vue', '@modules/auth/composables/useAuth', false],
+  ['src/features/roles/views/RoleListView.vue', '@modules/auth/stores/auth.store', true],
 ]
 
 describe('ranh giới import (BOUNDARIES)', () => {
@@ -157,12 +157,12 @@ describe('ranh giới import của cây đích (modules/integrations/testing)', 
 // Public entry của integrations/backend (issue 03): allowlist chung và quyền riêng theo nơi import.
 const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
-  ['src/features/products/views/ProductListView.vue', '@integrations/backend/errors/apiError', false],
+  ['src/features/roles/views/RoleListView.vue', '@integrations/backend/errors/apiError', false],
   ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/errors/errorCode', false],
   // Phần riêng tư
-  ['src/features/products/views/ProductListView.vue', '@integrations/backend/client/httpClient', true],
+  ['src/features/roles/views/RoleListView.vue', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/session/session', true],
   ['src/layouts/navigation.ts', '@integrations/backend/errors/errorPolicy', true],
@@ -178,7 +178,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
   ['src/i18n/i18n.ts', '@app/runtime', true],
   ['src/i18n/i18n.ts', '@modules/auth/composables/useAuth', true],
-  ['src/i18n/i18n.ts', '@features/products/UseProducts', true],
+  ['src/i18n/i18n.ts', '@features/roles/UseRoles', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
   ['src/i18n/i18n.ts', '@shared/composables/useNotify', true],
   ['src/i18n/i18n.ts', '@shared/formatting/format', false],
@@ -197,15 +197,15 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session.store', true],
   // Endpoint cũ gọi HTTP client
-  ['src/features/products/api/Products.api.ts', '@integrations/backend/client/httpClient', false],
-  ['src/features/products/api/Products.api.ts', '@integrations/backend/session/session', true],
+  ['src/features/roles/api/Roles.api.ts', '@integrations/backend/client/httpClient', false],
+  ['src/features/roles/api/Roles.api.ts', '@integrations/backend/session/session', true],
   // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
   ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
   ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
   ['src/testing/render.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/components/LoginForm.vue', '@integrations/backend/session/session', true],
-  ['src/features/products/Products.routes.ts', '@integrations/backend/session/session', true],
+  ['src/features/roles/Roles.routes.ts', '@integrations/backend/session/session', true],
   ['src/testing/render.ts', '@integrations/backend/session/session.store', true],
   ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/product-list/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
@@ -258,17 +258,37 @@ describe('MODULES và MODULE_PUBLIC khớp thư mục thật', () => {
   })
 })
 
+describe('components/ lấy type của endpoint nhưng không gọi Backend', () => {
+  const blocked = async (line: string) => {
+    const [result] = await eslint.lintText(`<script setup lang="ts">\n${line}\n</script>\n`, {
+      filePath: 'src/modules/products/components/ProductStatusBadge.vue',
+    })
+    return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-imports')
+  }
+
+  it.each([
+    ["import type { ProductStatus } from '@integrations/backend/endpoints/products.api'", false],
+    ["import { useProductsApi } from '@integrations/backend/endpoints/products.api'", true],
+    // client/ không phải public entry của integrations/backend, kể cả type
+    ["import type { HttpClient } from '@integrations/backend/client/httpClient'", true],
+    ["import { useHttpClient } from '@integrations/backend/client/httpClient'", true],
+    ["import type { X } from '@modules/products/queries/useProductQuery'", true],
+  ])('%s → chặn=%s', async (line, isBlocked) => {
+    expect(await blocked(line)).toBe(isBlocked)
+  })
+})
+
 describe('import động / vi.* không dùng ../', () => {
   const lint = async (code: string) => {
-    const [result] = await eslint.lintText(code, { filePath: 'src/features/products/views/X.spec.ts' })
+    const [result] = await eslint.lintText(code, { filePath: 'src/features/roles/views/X.spec.ts' })
     return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-syntax')
   }
 
   it.each([
-    ["void import('../api/Products.api')\n", true],
-    ["vi.mock('../api/Products.api')\n", true],
-    ["void import('@features/products/api/Products.api')\n", false],
-    ["vi.mock('@features/products/api/Products.api')\n", false],
+    ["void import('../api/Roles.api')\n", true],
+    ["vi.mock('../api/Roles.api')\n", true],
+    ["void import('@features/roles/api/Roles.api')\n", false],
+    ["vi.mock('@features/roles/api/Roles.api')\n", false],
   ])('%s → chặn=%s', async (code, blocked) => {
     expect(await lint(code)).toBe(blocked)
   })
@@ -280,7 +300,7 @@ describe('hook use* trong components/', () => {
       `<script setup lang="ts">\nimport { ${name} } from '@features/categories/UseCategories'\n</script>\n`
     const blocked = async (name: string) => {
       const [result] = await eslint.lintText(code(name), {
-        filePath: 'src/features/products/components/ProductForm.vue',
+        filePath: 'src/features/roles/components/RoleForm.vue',
       })
       return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-imports')
     }
@@ -297,7 +317,7 @@ describe('đặt tên file', () => {
 
   it('chấp nhận PascalCase kèm hậu tố hợp lệ', async () => {
     const [result] = await eslint.lintText('export {}\n', {
-      filePath: 'src/features/products/api/Product.mapper.ts',
+      filePath: 'src/features/roles/api/Role.mapper.ts',
     })
     expect(result?.messages.some((m) => m.ruleId?.startsWith('check-file/'))).toBe(false)
   })
@@ -353,13 +373,13 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
   })
 
   it('cây cũ giữ quy ước hiện hành trong giai đoạn migration', async () => {
-    expect(await namingErrors('src/features/products/api/product.mapper.ts')).toContain(
+    expect(await namingErrors('src/features/roles/api/role.mapper.ts')).toContain(
       'check-file/filename-naming-convention',
     )
     expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
       'check-file/folder-naming-convention',
     )
-    expect(await namingErrors('src/features/products/api/Product.mapper.ts')).toEqual([])
+    expect(await namingErrors('src/features/roles/api/Role.mapper.ts')).toEqual([])
   })
 
   it('thư mục shared đã đổi tên theo quy ước cây đích', async () => {

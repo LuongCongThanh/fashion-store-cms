@@ -44,9 +44,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../src/features/inventory/Inventory.routes.ts)       |
 | `/orders`                     | `order:read`                             | [OrderListView](../../src/features/orders/Orders.routes.ts)                         |
 | `/orders/:id`                 | `order:read`                             | [OrderDetailView](../../src/features/orders/Orders.routes.ts)                       |
-| `/products`                   | `CATALOG_PRODUCT_VIEW`                   | [ProductListView](../../src/features/products/Products.routes.ts)                   |
-| `/products/new`               | `CATALOG_PRODUCT_MANAGE`                 | [ProductCreateView](../../src/features/products/Products.routes.ts)                 |
-| `/products/:id/edit`          | `CATALOG_PRODUCT_VIEW`                   | [ProductEditView](../../src/features/products/Products.routes.ts)                   |
+| `/products`                   | `CATALOG_PRODUCT_VIEW`                   | [ProductListView](../../src/modules/products/products.routes.ts)                   |
+| `/products/new`               | `CATALOG_PRODUCT_MANAGE`                 | [ProductCreateView](../../src/modules/products/products.routes.ts)                 |
+| `/products/:id/edit`          | `CATALOG_PRODUCT_VIEW`                   | [ProductEditView](../../src/modules/products/products.routes.ts)                   |
 | `/roles`                      | `ADMINISTRATION_ROLE_VIEW`               | [RoleListView](../../src/features/roles/Roles.routes.ts)                            |
 | `/roles/new`                  | `ADMINISTRATION_ROLE_MANAGE`             | [RoleCreateView](../../src/features/roles/Roles.routes.ts)                          |
 | `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../src/features/roles/Roles.routes.ts)                            |
