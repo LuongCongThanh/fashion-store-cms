@@ -37,14 +37,14 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ `@features` chạy song song với `@modules` và bị xoá ở slice nghiệp vụ cuối, khi thư mục `features/` rỗng. Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
 - Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
-- Import nội bộ của một feature/module dùng alias của chính nó (`@features/products/composables/UseProductEditor`, `@modules/products/product-editor/composables/useProductEditor`).
+- Import nội bộ của một feature/module dùng alias của chính nó (`@features/roles/composables/UseRoleEditor`, `@modules/products/product-editor/composables/useProductEditor`).
 - Còn lại luôn dùng alias.
 
 | Alias         | Trỏ tới          | Ví dụ                                                                                                            |
 | ------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `@app/*`      | `src/app/*`      | `@app/router/router` (chỉ `app/runtime.ts`)                                                                      |
 | `@assets/*`   | `src/assets/*`   | `@assets/images/Logo.svg`                                                                                        |
-| `@features/*` | `src/features/*` | `@features/products/UseProducts`                                                                                 |
+| `@features/*` | `src/features/*` | `@features/roles/UseRoles`                                                                                       |
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/form/applyApiErrorToForm` |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |

@@ -19,7 +19,7 @@ Có độ lệch nhỏ giữa lời văn và thực thi: CONVENTIONS nói views 
 `app/router/Routes.ts`, trong khi `Products.routes.ts` thực tế lazy-import view của chính nó,
 và lint cho phép nội bộ feature. Nên làm rõ ngoại lệ **route module sở hữu feature** trong đợt docs/rules riêng;
 không từ đó dời mọi view vào `app` hoặc đổi URL. Vue Router chính thức hỗ trợ route component bằng dynamic import.
-Nguồn: [Products.routes.ts](../../../src/features/products/Products.routes.ts),
+Nguồn: [Products.routes.ts](../../../src/modules/products/products.routes.ts),
 [Vue Router lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.html).
 
 Giữ HTTP dùng chung ở `shared/lib/api/client`, endpoint/query/mapper tại feature hiện hành.

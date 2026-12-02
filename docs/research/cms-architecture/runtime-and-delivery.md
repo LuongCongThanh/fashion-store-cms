@@ -16,7 +16,7 @@
 
 **Hai phương án API:** (A) query composable gọi HTTP + mapper trong một module nhỏ;
 (B) endpoint function riêng, query composable gọi endpoint khi có nhiều caller hoặc orchestration phức tạp.
-Đề xuất bắt đầu A như [Products.api.ts](../../../src/features/products/api/Products.api.ts);
+Đề xuất bắt đầu A như [Products.api.ts](../../../src/integrations/backend/endpoints/products.api.ts);
 chọn B khi có lý do cụ thể, không tạo service/repository 1:1 cho mọi endpoint.
 Central `integrations/backend/endpoints` là lựa chọn khác nếu cần SDK dùng độc lập nhiều consumer;
 đối với CMS hiện tại, đề xuất transport chung và endpoint/mapper theo domain để giữ ownership gần workflow.
@@ -24,9 +24,9 @@ Central `integrations/backend/endpoints` là lựa chọn khác nếu cần SDK 
 Pure function nhận dữ liệu và trả kết quả; use case có I/O nhận dependency nhỏ do consumer định nghĩa.
 Ví dụ đề xuất `saveProductDraft(input, { save, notify })` chỉ hữu ích nếu có policy/điều phối độc lập;
 không bọc một lệnh `save(input)` chỉ để có tên use case.
-Một seam thực tế đáng cân nhắc là upload ảnh: [ProductImages.api.ts](../../../src/features/products/api/ProductImages.api.ts)
+Một seam thực tế đáng cân nhắc là upload ảnh: [ProductImages.api.ts](../../../src/modules/products/images/queries/useProductImageMutations.ts)
 điều phối presign → POST trực tiếp lên storage → gắn metadata, còn
-[UseProductImages.ts](../../../src/features/products/composables/UseProductImages.ts) giữ progress/cancel/retry và UI state.
+[UseProductImages.ts](../../../src/modules/products/images/composables/useProductImages.ts) giữ progress/cancel/retry và UI state.
 Nếu cần test/quản lý workflow độc lập Vue, có thể inject các hàm nhỏ cho ba bước;
 không tạo service mới chỉ để chuyển tiếp. Giữ storage request tách Backend transport, không gắn token/credentials.
 Đây là cơ hội thiết kế, không phải kết luận đã phát hiện hoặc sửa lỗi upload.
@@ -69,7 +69,7 @@ Nguồn: [query invalidation](https://tanstack.com/query/v5/docs/framework/vue/g
 Đề xuất form validate shape/input tại CMS; Backend vẫn có thẩm quyền business và concurrency.
 Giữ dirty draft khi refresh; đổi id phải reset có chủ đích; khóa submit trùng và xử lý lỗi field/local rõ.
 Không hứa multi-request editor atomic nếu contract Backend chỉ cung cấp mutation rời.
-Nguồn baseline: [ProductEditor.api.ts](../../../src/features/products/api/ProductEditor.api.ts),
+Nguồn baseline: [ProductEditor.api.ts](../../../src/integrations/backend/endpoints/products.api.ts),
 [quy tắc Backend](../../../../be-demo/docs/business/04-business-rules.md).
 Đề xuất mỗi lỗi có một owner hiển thị: field/form hoặc global toast, không cả hai.
 Giữ retry classification, local mutation meta và session handling hiện có.

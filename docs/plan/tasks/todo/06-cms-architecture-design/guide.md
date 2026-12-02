@@ -151,7 +151,7 @@ integrations/backend/
     └── product.mapper.spec.ts
 ```
 
-Variants/images/sale-prices có thể thêm components/composables/queries/schemas/services/types khi cần. Nếu nhiều file trong một nhóm khác lý do thay đổi thì tách tiếp theo chức năng; không chia chỉ vì vượt một số dòng cố định. Product detail/query dùng nhiều phần đặt ở owner chung gần nhất; không cho sibling import private file lẫn nhau. Product create, các action publish/archive và consumer thực tế phải được inventory đầy đủ; cây minh hoạ không phải quyền bỏ các file/flow không liệt kê.
+Khi triển khai (issue 07), `ProductEditView.vue` đặt ở gốc `modules/products/` chứ không trong `product-editor/`: view ghép component của bốn workflow, mà lint cấm workflow import file riêng của workflow anh em. Model trả về (`ProductDetail`…) nằm ở endpoint `products.api.ts` vì `integrations/` không import `modules/`. Variants/images/sale-prices có thể thêm components/composables/queries/schemas/services/types khi cần. Nếu nhiều file trong một nhóm khác lý do thay đổi thì tách tiếp theo chức năng; không chia chỉ vì vượt một số dòng cố định. Product detail/query dùng nhiều phần đặt ở owner chung gần nhất; không cho sibling import private file lẫn nhau. Product create, các action publish/archive và consumer thực tế phải được inventory đầy đủ; cây minh hoạ không phải quyền bỏ các file/flow không liệt kê.
 
 ### Các loại file và cấu trúc chi tiết bổ sung
 

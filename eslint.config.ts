@@ -11,6 +11,7 @@ import tseslint from 'typescript-eslint'
 import type { Linter } from 'eslint'
 
 type Restriction = ({ group: string[]; message: string } | { message: string; regex: string }) & {
+  allowTypeImports?: boolean
   importNamePattern?: string
 }
 
@@ -168,11 +169,16 @@ const modulePresentational: Restriction = {
     '@modules/**/queries/**',
     '@modules/**/stores',
     '@modules/**/stores/**',
-    ...BACKEND_CALLS,
     'vue-router',
   ],
   message:
     'components/ are presentational: props/emits only, no query/store/composable/router/Backend calls (ADR 0001).',
+}
+// Component được lấy type của endpoint (model trả về), không được gọi endpoint/client/session.
+const modulePresentationalBackend: Restriction = {
+  group: BACKEND_CALLS,
+  allowTypeImports: true,
+  message: 'components/ are presentational: no Backend calls; `import type` from an endpoint is fine (ADR 0001, 0003).',
 }
 
 // Cấm MỌI import lên thư mục cha (../ hoặc ..) ở toàn bộ src/; chỉ cho ./ cùng thư mục.
@@ -277,7 +283,7 @@ const moduleScopeRows = (module: string, scope: string, extra: Restriction[]): B
     {
       name: `modules/${scope}/components`,
       files: [`src/modules/${scope}/components/**/*.{ts,vue}`],
-      forbid: [...base, modulePresentational, noFeatureComposable],
+      forbid: [...base, modulePresentational, modulePresentationalBackend, noFeatureComposable],
     },
   ]
 }

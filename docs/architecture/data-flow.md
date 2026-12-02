@@ -50,9 +50,10 @@
 
 Không dùng lại DTO hoặc endpoint giả của scaffold. Các ví dụ đã có owner trong source:
 
-- [Products.api.ts](../../src/features/products/api/Products.api.ts): request, query key và list composable.
-- [Product mapper](../../src/features/products/api/Product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
-- [ProductListView.vue](../../src/features/products/views/ProductListView.vue): container nối query, list state và component.
+- [products.api.ts](../../src/integrations/backend/endpoints/products.api.ts): endpoint typed theo API Contract (ContractClient), model trả về.
+- [Product mapper](../../src/integrations/backend/mappers/product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
+- [useProductsQuery.ts](../../src/modules/products/product-list/queries/useProductsQuery.ts) và [productKeys.ts](../../src/modules/products/queries/productKeys.ts): query, key, cache của module.
+- [ProductListView.vue](../../src/modules/products/product-list/ProductListView.vue): container nối query, list state và component.
 - [httpClient.ts](../../src/integrations/backend/client/httpClient.ts): transport được runtime inject, không singleton.
 
 Khi viết mới, lấy operation/type thực tế từ Generated API và dùng alias theo [import boundary](../conventions/module-boundaries.md); không sao chép import `../` trái rule của repo. Form làm việc trên draft, không sửa trực tiếp query result.
@@ -71,7 +72,7 @@ Khi viết mới, lấy operation/type thực tế từ Generated API và dùng 
 
 **Không làm (tránh over-engineering):**
 
-- Không tạo `IProductRepository` + class `ProductRepository` — `Products.api.ts` đã là seam; test đi qua HTTP ([§I](../testing/runtime.md)).
+- Không tạo `IProductRepository` + class `ProductRepository` — endpoint `products.api.ts` đã là seam; test đi qua HTTP ([§I](../testing/runtime.md)).
 - Không DI container (inversify…) — `provide/inject` của Vue + composition root là đủ.
 - Không base class cho component/store; tái sử dụng bằng composable và composition.
 - Không tách interface khi chỉ có một adapter và không có test cần thay thế.
