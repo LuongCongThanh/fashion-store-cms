@@ -162,7 +162,7 @@ User CMS (nhân viên vận hành, quản lý Store) đang làm việc trên m�
 - **Order detail:** nút tiếp theo lấy từ luồng trạng thái hợp lệ hiện có (`nextOrderStatuses`). Huỷ dùng confirm dùng chung (`useConfirm`).
 - **Dashboard hàng đợi:** cần endpoint backend; nếu chưa có thì tạm đếm từ list API và ghi vào Gap. Không đổi API contract trong spec này.
 - **Fixture xấu nhất:** tái dùng fixture của prototype (tên/email/địa chỉ dài, giá 15.500.000 ₫, thiếu ảnh, tồn 0) làm fixture test và fixture screenshot.
-- **Phase 0 baseline:** inventory trang/component được đánh dấu `implemented`/`partial`/`missing`/`backlog`, và có `baseline.md` (route → chunk KB; danh sách lệch phân loại design-system gap / shared-pattern gap / feature gap). Đây là mốc cho performance budget.
+- **Phase 0 baseline** ([inventory](inventory.md), [baseline](baseline.md), 02/12/2026): inventory trang/component được đánh dấu `implemented`/`partial`/`missing`/`backlog`, và có `baseline.md` (route → chunk KB; danh sách lệch phân loại design-system gap / shared-pattern gap / feature gap). Đây là mốc cho performance budget.
 - **Cổng chất lượng:** Playwright screenshot (Login, Dashboard, Product list, Product edit, Category tree, Order detail, Design system, App shell mobile) + `@axe-core/playwright` + performance budget. Ban đầu chỉ báo cáo.
 - **Motion:** CSS/Vue transition trước; GSAP chỉ khi đã chứng minh cần. Ticket ở `needs-triage` cho tới khi có đề xuất cụ thể.
 
