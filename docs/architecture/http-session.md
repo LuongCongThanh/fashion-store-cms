@@ -4,7 +4,7 @@
 
 ## HTTP client và seam với auth
 
-`shared/lib/` không được import `features/`. HttpClient nhận auth qua một collaborator `Session` (`shared/lib/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
+`shared/lib/` không được import `features/`. HttpClient nhận auth qua một collaborator `Session` (`integrations/backend/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
 
 ## Interface hẹp, không lộ axios
 
@@ -23,13 +23,13 @@
 
 ## Session và composition root
 
-**Session** = ai đang đăng nhập (token) và điều xảy ra khi token đổi. Một module sâu ở `shared/lib/session/Session.ts`, không phụ thuộc Vue context (interceptor gọi nó ngoài `setup`):
+**Session** = ai đang đăng nhập (token) và điều xảy ra khi token đổi. Một module sâu ở `integrations/backend/session/session.ts`, không phụ thuộc Vue context (interceptor gọi nó ngoài `setup`) và không import Vue Query hay `app/`: nó chỉ biết token và các callback runtime truyền vào (`callRefresh`, `clearCache`, `onAuthFailure`, `onLoggedOut`):
 
-> Nguồn: [`src/shared/lib/session/Session.ts`](../../src/shared/lib/session/Session.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/integrations/backend/session/session.ts`](../../src/integrations/backend/session/session.ts) — tài liệu không chép lại code, đọc file.
 
-- State nằm trong `useSessionStore` (Pinia, nội bộ `session/`), chỉ gồm token. Thông tin user nằm ở `features/auth`.
+- State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `features/auth`.
 - `features/auth` **bọc** Session: `useAuth().login()` gọi API rồi `session.signIn()`; `useAuth().logout()` thu hồi refresh cookie theo best-effort, xóa user rồi gọi `session.logout()`. Không còn `createAuthAdapter`.
-- Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất.
+- Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất: `logout()` gọi `clearCache`, runtime nối nó với `queryClient.clear()`.
 - Composable lấy Session qua `useSession()` (inject); Vue component không gọi `useSessionStore` trực tiếp.
 
 **Composition root — `createAppRuntime()` (D37):**

@@ -10,7 +10,7 @@ import { ApiError } from '@integrations/backend/errors/apiError'
 import { codeFromStatus, ErrorCode } from '@integrations/backend/errors/errorCode'
 
 import type { paths } from '@integrations/backend/generated/api.generated'
-import type { Session } from '@shared/lib/session/Session'
+import type { Session } from '@integrations/backend/session/session'
 
 type Method = 'delete' | 'get' | 'patch' | 'post' | 'put'
 // CMS còn có nhiều feature chưa tồn tại trong BE hiện tại. Chỉ feature đã có contract

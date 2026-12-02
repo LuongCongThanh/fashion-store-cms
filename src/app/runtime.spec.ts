@@ -66,6 +66,15 @@ describe('createAppRuntime', () => {
     expect(router.currentRoute.value.name).toBe('auth.login')
   })
 
+  it('clears the query cache on logout', async () => {
+    const runtime = createAppRuntime({ router: memoryRouter(), session: { accessToken: 't' } })
+    runtime.queryClient.setQueryData(['products'], ['cached'])
+
+    await runtime.session.logout()
+
+    expect(runtime.queryClient.getQueryData(['products'])).toBeUndefined()
+  })
+
   it('toasts mutation errors globally unless the mutation handles them locally', async () => {
     const mock = new MockAdapter(axios.create())
     const notifier = createFakeNotifier()

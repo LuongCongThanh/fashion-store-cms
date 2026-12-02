@@ -248,11 +248,13 @@ type Boundary = { files: string[]; forbid: Restriction[]; name: string }
 /** Ba dòng ranh giới cho một feature: chung, components/ (presentational), api/ (DTO ok). */
 const featureRows = (feature: string): Boundary[] => {
   const base = [featureBoundaryFor(feature), moduleBoundary, noApp, noLayouts]
+  // Cây cũ giữ quyền riêng của module cùng tên (features/auth dùng session) cho tới khi chuyển sang modules/.
+  const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[feature] ?? [])
   return [
     {
       name: `features/${feature}`,
       files: [`src/features/${feature}/**/*.{ts,vue}`],
-      forbid: [...base, noGenerated, integrationPublic],
+      forbid: [...base, noGenerated, integration],
     },
     {
       name: `features/${feature}/components`,
