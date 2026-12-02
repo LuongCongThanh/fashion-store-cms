@@ -4,7 +4,7 @@
 
 ## HTTP client và seam với auth
 
-`shared/lib/` không được import `features/`. HttpClient nhận auth qua một collaborator `Session` (`shared/lib/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/Runtime.ts`, D37).
+`shared/lib/` không được import `features/`. HttpClient nhận auth qua một collaborator `Session` (`shared/lib/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
 
 ## Interface hẹp, không lộ axios
 
@@ -34,7 +34,7 @@
 
 **Composition root — `createAppRuntime()` (D37):**
 
-> Nguồn: [`src/app/Runtime.ts`](../../src/app/Runtime.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/app/runtime.ts`](../../src/app/runtime.ts) — tài liệu không chép lại code, đọc file.
 
 > Nguồn: [`src/main.ts`](../../src/main.ts) — tài liệu không chép lại code, đọc file.
 

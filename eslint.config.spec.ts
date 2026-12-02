@@ -42,21 +42,22 @@ const CASES: [string, string, boolean][] = [
   ['src/features/auth/components/LoginForm.vue', '@features/auth/api/Auth.api', true],
   ['src/features/auth/components/LoginForm.vue', '@features/auth/stores', true],
   ['src/features/auth/components/LoginForm.vue', '@features/auth/schemas/Login.schema', false],
-  ['src/shared/lib/query/QueryClient.ts', '../api/errors/ErrorPolicy', true],
+  ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
   ['src/app/router/Routes.ts', '@features/auth/views/LoginView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
-  ['src/testing/render.ts', '@app/Runtime', false],
-  ['src/features/auth/api/Auth.api.ts', '@app/Runtime', true],
+  ['src/testing/render.ts', '@app/runtime', false],
+  ['src/features/auth/api/Auth.api.ts', '@app/runtime', true],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
-  ['src/layouts/components/UserMenu.vue', '@app/Runtime', true],
+  ['src/layouts/components/UserMenu.vue', '@app/runtime', true],
   ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
   ['src/features/auth/UseAuth.ts', '@layouts/DashboardLayout.vue', true],
   ['src/shared/composables/useNotify.ts', '@features/auth/UseAuth', true],
-  ['src/shared/lib/query/QueryClient.ts', '@shared/composables/useNotify', true],
   ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
-  ['src/shared/lib/query/QueryClient.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/app/providers/queryClient.ts', '@integrations/backend/errors/errorPolicy', false],
+  // Provider không import ngược composition root (issue 05a).
+  ['src/app/providers/queryClient.ts', '@app/runtime', true],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
   ['src/features/auth/components/LoginForm.vue', '../api/Auth.api', true],
@@ -166,16 +167,16 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/session/session', true],
   ['src/layouts/Navigation.ts', '@integrations/backend/errors/errorPolicy', true],
   // app/ dựng runtime
-  ['src/app/Runtime.ts', '@integrations/backend/client/httpClient', false],
-  ['src/app/Runtime.ts', '@integrations/backend/session/session', false],
-  ['src/app/providers/ErrorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
-  ['src/app/Runtime.ts', '@integrations/backend/session/session.store', true],
+  ['src/app/runtime.ts', '@integrations/backend/client/httpClient', false],
+  ['src/app/runtime.ts', '@integrations/backend/session/session', false],
+  ['src/app/providers/errorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/app/runtime.ts', '@integrations/backend/session/session.store', true],
   ['src/app/router/Routes.ts', '@integrations/backend/client/httpClient', true],
   ['src/app/router/Guards.ts', '@integrations/backend/session/session', true],
-  ['src/app/Runtime.ts', '@integrations/backend/errors/errorPolicy', true],
-  ['src/app/providers/ErrorHandling.ts', '@integrations/backend/client/httpClient', true],
+  ['src/app/runtime.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/app/providers/errorHandling.ts', '@integrations/backend/client/httpClient', true],
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
-  ['src/i18n/i18n.ts', '@app/Runtime', true],
+  ['src/i18n/i18n.ts', '@app/runtime', true],
   ['src/i18n/i18n.ts', '@modules/auth/composables/useAuth', true],
   ['src/i18n/i18n.ts', '@features/auth/UseAuth', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
@@ -349,7 +350,7 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
       'check-file/folder-naming-convention',
     )
-    expect(await namingErrors('src/shared/lib/query/QueryClient.ts')).toEqual([])
+    expect(await namingErrors('src/shared/lib/api/Permission.ts')).toEqual([])
   })
 
   it('thư mục shared đã đổi tên theo quy ước cây đích', async () => {

@@ -59,7 +59,7 @@ Các đường dẫn dưới đây là bằng chứng source, không phải cây
 
 | Owner/source đã đọc                                                                                          | Quan sát                                                                                | Hệ quả                                                             |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`src/app/Runtime.ts`](../../../src/app/Runtime.ts)                                                          | Dựng Pinia, i18n, router, notifier, QueryClient, Session, HttpClient; test có overrides | Giữ một composition root, tránh runtime/test wiring riêng          |
+| [`src/app/Runtime.ts`](../../../src/app/runtime.ts)                                                          | Dựng Pinia, i18n, router, notifier, QueryClient, Session, HttpClient; test có overrides | Giữ một composition root, tránh runtime/test wiring riêng          |
 | [`src/app/router/Routes.ts`](../../../src/app/router/Routes.ts)                                              | Gom routes feature, gắn layout và fallback                                              | `app` là orchestration; không là kho nghiệp vụ                     |
 | [`Products.routes.ts`](../../../src/features/products/Products.routes.ts)                                    | Lazy import view ngay trong route module feature                                        | Framework route thực tế không chỉ lazy-import view tại `Routes.ts` |
 | [`ProductListView.vue`](../../../src/features/products/views/ProductListView.vue)                            | Compose query, URL list state, public auth/categories và UI con                         | View là boundary điều phối hợp lý                                  |
@@ -70,7 +70,7 @@ Các đường dẫn dưới đây là bằng chứng source, không phải cây
 | [`UseAuth.ts`](../../../src/features/auth/UseAuth.ts)                                                        | Điều phối auth API, store user, Session, quyền                                          | Auth nghiệp vụ không đồng nhất với token/session transport         |
 | [`UseListState.ts`](../../../src/shared/composables/useListState.ts)                                         | URL là nguồn list state; parse schema, debounce search, reset page                      | Không thêm Pinia copy của filter/page                              |
 | [`Session.ts`](../../../src/shared/lib/session/Session.ts)                                                   | Refresh lifecycle, token bộ nhớ, logout clear query cache                               | Không chuyển token vào persistent store khi đổi cấu trúc           |
-| [`QueryClient.ts`](../../../src/shared/lib/query/QueryClient.ts)                                             | Retry policy, staleTime, routing mutation error tập trung                               | Query ownership riêng với global error policy                      |
+| [`QueryClient.ts`](../../../src/app/providers/queryClient.ts)                                             | Retry policy, staleTime, routing mutation error tập trung                               | Query ownership riêng với global error policy                      |
 | [`vite.config.ts`](../../../vite.config.ts)                                                                  | Nuxt UI explicit import; PWA không cache API; Vite proxy                                | Di chuyển folder phải kiểm build/config và privacy behavior        |
 | [`eslint.config.ts`](../../../eslint.config.ts) và [`eslint.config.spec.ts`](../../../eslint.config.spec.ts) | Naming, import boundaries, test boundary cases                                          | Convention cần executable enforcement, không chỉ cây thư mục       |
 
@@ -103,7 +103,7 @@ Nguồn: [FSD layers](https://feature-sliced.design/docs/reference/layers),
 Dependency inversion nên dùng interface nhỏ khi thực sự có boundary cần thay adapter hoặc test độc lập.
 CMS đã có ví dụ thực tế: `Session` nhận `callRefresh`, HttpClient nhận session/locale/transport;
 không cần nhân bản dạng `ProductRepository → ProductService → Products.api` cho request đơn giản.
-Đây là đánh giá thiết kế theo [Runtime](../../../src/app/Runtime.ts) và [CONVENTIONS §M](../../conventions/README.md),
+Đây là đánh giá thiết kế theo [Runtime](../../../src/app/runtime.ts) và [CONVENTIONS §M](../../conventions/README.md),
 không tuyên bố Vue bắt buộc hoặc cấm class/repository.
 
 Tra cứu: [Mục lục chủ đề](README.md) · [Toàn bộ tài liệu](../../README.md).

@@ -9,7 +9,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import type { Component } from 'vue'
 import type { Router } from 'vue-router'
 
-import { createAppRuntime } from '@app/Runtime'
+import { createAppRuntime } from '@app/runtime'
 import { useLocale } from '@i18n/i18n'
 
 import type { CurrentUser } from '@features/auth/types/Auth.types'

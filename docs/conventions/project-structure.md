@@ -8,7 +8,7 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 
 | Vị trí                                           | Trách nhiệm                                     |
 | ------------------------------------------------ | ----------------------------------------------- |
-| [`src/app`](../../src/app)                       | Runtime, providers, cấu hình và router          |
+| [`src/app`](../../src/app)                       | `runtime.ts` (composition root), `providers/` (`queryClient.ts`, `errorHandling.ts`), `config/` và router |
 | [`src/features`](../../src/features)             | Nghiệp vụ, API/query/mapper, routes và màn hình |
 | [`src/layouts`](../../src/layouts)               | Shell và navigation suy từ route meta           |
 | [`src/shared`](../../src/shared)                 | UI và kỹ thuật dùng chung, không biết nghiệp vụ |
@@ -18,7 +18,7 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 
 Cây đích được duyệt nhưng chưa triển khai nằm ở [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md). Cây Phase ban đầu được giữ trong [scaffold plan](../archive/cms-initial-build/README.md), chỉ dùng tra lịch sử.
 
-- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `Ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme và PWA ở `shared/`.
+- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme và PWA ở `shared/`.
 - `layouts/` không import `app/`; `features/` không import `app/`, `layouts/`.
 - `shared/` không import `app/`, `layouts/`, `features/` — điều kiện để tái sử dụng được (ESLint, [§E](module-boundaries.md)).
 - Code đưa vào `shared/` khi có **≥ 2 nơi** dùng thật; trước đó để trong feature. Không đưa code nghiệp vụ (biết `Product`, `Order`, endpoint riêng…) vào `shared/` — VD upload ảnh nằm trong `features/products/` vì products là consumer nghiệp vụ hiện tại duy nhất.

@@ -2,7 +2,7 @@ import './styles/main.css'
 
 import { createApp } from 'vue'
 
-import { createAppRuntime } from '@app/Runtime'
+import { createAppRuntime } from '@app/runtime'
 
 import App from './App.vue'
 

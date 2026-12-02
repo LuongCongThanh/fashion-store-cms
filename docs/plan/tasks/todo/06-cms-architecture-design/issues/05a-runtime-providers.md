@@ -1,7 +1,7 @@
 # Chuyển runtime, providers và QueryClient factory
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 04c
 
 Work Item: `P0-FND-CMS-05A` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
@@ -50,3 +50,14 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 02/12/2026 — report
+
+- `git mv` theo bảng (đổi hoa thường qua tên tạm, vì hệ thống file không phân biệt hoa thường làm `git mv` thẳng bị bỏ qua): `app/runtime.ts`, `runtime.spec.ts`, `config/env.config.ts`, `env.config.spec.ts`, `ui.config.ts`, `providers/errorHandling.ts`, `errorHandling.spec.ts`, `providers/queryClient.ts`, `providers/vueQuery.d.ts`. `src/shared/lib/query/` không còn. Nội dung chỉ đổi đường dẫn import.
+- Consumer: `src/main.ts`, `src/testing/render.ts`, `src/app/runtime.ts` (import env, error handling, query client), `vite.config.ts` và `tsconfig.node.json` (`ui.config.ts`).
+- `createAppQueryClient` vốn chỉ import `@tanstack/vue-query` và `errors/errorPolicy`; không import runtime, router hay Session: giữ nguyên.
+- `eslint.config.ts`: `app` vào `NEW_ROOTS`, `ignores` tạm cho `src/app/router/**` và `src/app/views/*.spec.ts` (comment "issue 05d xoá"); dòng `app/runtime` chỉ còn `src/app/runtime.ts`; dòng `app/providers` thêm restriction `noRuntime` cấm `@app/runtime`.
+- `eslint.config.spec.ts`: ca `@app/Runtime` → `@app/runtime`, đường dẫn file đổi theo; thêm ca `src/app/providers/queryClient.ts` import `@app/runtime` bị chặn (ca `errorPolicy` được phép đã có). Bỏ ca `queryClient` import `@shared/composables/useNotify` bị chặn: ca đó bảo vệ quy tắc tầng của `shared/lib` (không import `shared/composables`); file nay ở `app/providers`, nơi §A cho phép import `shared/`, nên ca không còn mô tả quy tắc nào. Ca "cây cũ giữ quy ước" đổi sang `src/shared/lib/api/Permission.ts` (vẫn ở cây cũ).
+- Docs (gate mục 2): `project-structure.md`, `naming.md` (danh sách thư mục cây đích, ví dụ Config), `module-boundaries.md`, `ui-components.md`, `api-errors.md`, `http-session.md`, `data-flow.md`, `docs/architecture/README.md`, `GLOSSARY.md` (**App runtime**: vị trí thật), `DESIGN.md`; link trong `docs/research` và `docs/archive` trỏ file mới. Kiểm bằng `git grep` (phân biệt hoa thường) và `docs:check`.
+- Gate mục 3 (public entry): không áp dụng, `app/` không phải module hay integration.
+- Các ca của `runtime.spec.ts`, `errorHandling.spec.ts`, `env.config.spec.ts` giữ nguyên. Lệnh: `npm run lint`, `typecheck`, `test`, `build`, `knip`, `docs:check`, `format:check`, `git diff --check` đạt. Khoảng 136 dòng đổi, không tính rename.

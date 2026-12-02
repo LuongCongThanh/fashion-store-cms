@@ -144,7 +144,7 @@ const integrationBoundary = (extra: string[] = []): Restriction => {
   return rule
 }
 const integrationPublic = integrationBoundary()
-// app/Runtime.ts dựng runtime: tạo HTTP client, nối session (ADR 0002, Q13/Q17).
+// app/runtime.ts dựng runtime: tạo HTTP client, nối session (ADR 0002, Q13/Q17).
 const integrationForRuntime = integrationBoundary(['client/httpClient', 'session/session'])
 // app/providers và shared/ hiển thị/xử lý lỗi theo policy; module thì không đọc policy.
 const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
@@ -186,6 +186,11 @@ const noParentImport: Restriction = {
 const noApp: Restriction = {
   group: ['@app/*', '@app/**'],
   message: 'Only main.ts and src/testing/ may import @app/* (§A, D37).',
+}
+// Provider không import ngược composition root: runtime là nơi duy nhất nối các object (issue 05a).
+const noRuntime: Restriction = {
+  group: ['@app/runtime'],
+  message: 'app/providers must not import the composition root @app/runtime; app/runtime.ts wires providers (issue 05a).',
 }
 const noTest: Restriction = {
   group: ['@testing/*', '@testing/**'],
@@ -303,13 +308,13 @@ export const BOUNDARIES: Boundary[] = [
   },
   {
     name: 'app/runtime',
-    files: ['src/app/Runtime.ts', 'src/app/runtime.ts'],
+    files: ['src/app/runtime.ts'],
     forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForRuntime],
   },
   {
     name: 'app/providers',
     files: ['src/app/providers/**/*.ts'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForErrorPolicy],
+    forbid: [featureBoundary, moduleBoundary, noGenerated, noRuntime, integrationForErrorPolicy],
   },
   {
     name: 'layouts',
@@ -379,6 +384,7 @@ const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.g
 // Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại của app/, layouts/,
 // shared/lib và assets/ giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
 const NEW_ROOTS = [
+  'app',
   'modules',
   'integrations',
   'i18n',
@@ -525,6 +531,8 @@ export default defineConfig(
   {
     // Cây mới (ADR 0001): folder kebab-case; .vue PascalCase; .ts camelCase + hậu tố vai trò; composable useXxx.
     files: NEW_ROOT_GLOBS,
+    // router/ và views/*.spec.ts của app/ chưa đổi tên: issue 05d xoá dòng này.
+    ignores: ['src/app/router/**', 'src/app/views/*.spec.ts'],
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/folder-naming-convention': ['error', { 'src/**/': 'KEBAB_CASE' }],

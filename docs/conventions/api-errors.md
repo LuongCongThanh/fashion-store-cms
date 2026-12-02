@@ -55,10 +55,10 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 
 Các module tiêu thụ chỉ là adapter mỏng:
 
-- `shared/lib/query/QueryClient.ts` — `retry` dùng `isRetryable`; `MutationCache.onError` dùng `routeMutationError` (`'toast'` → `onMutationError`).
+- `app/providers/queryClient.ts` — `retry` dùng `isRetryable`; `MutationCache.onError` dùng `routeMutationError` (`'toast'` → `onMutationError`).
 - `shared/composables/useNotify.ts` — chỉ hiển thị: `error(e)` = toast `t(messageKeyOf(e, te))`; bỏ qua nếu `isSilent(e)`.
 - `shared/form/applyApiErrorToForm.ts` — được gọi khi `routeMutationError` trả `'form'`.
-- `app/providers/ErrorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
+- `app/providers/errorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
 - `toApiError` trong `httpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
 
 Nguyên tắc: **lỗi đọc dữ liệu (query) hiển thị tại chỗ; lỗi hành động (mutation) mặc định toast global**, trừ khi màn hình tự xử lý được tốt hơn.
@@ -75,11 +75,11 @@ Nguyên tắc: **lỗi đọc dữ liệu (query) hiển thị tại chỗ; lỗ
 | Lỗi JS không bắt (render, watcher, promise)            | Global — `app.config.errorHandler`, `unhandledrejection`            | Toast `errors.UNKNOWN` + `console.error` (sau này gửi Sentry)                                            |
 | Lỗi tải chunk khi đổi route                            | Global — `router.onError`                                           | Reload trang một lần                                                                                     |
 
-> Nguồn: [`src/shared/lib/query/QueryClient.ts`](../../src/shared/lib/query/QueryClient.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/app/providers/queryClient.ts`](../../src/app/providers/queryClient.ts) — tài liệu không chép lại code, đọc file.
 
-> Nguồn: [`src/shared/lib/query/VueQuery.d.ts`](../../src/shared/lib/query/VueQuery.d.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/app/providers/vueQuery.d.ts`](../../src/app/providers/vueQuery.d.ts) — tài liệu không chép lại code, đọc file.
 
-`ErrorHandling.ts` có một interface: `installErrorHandling(app, { router, notifier })` — gắn `app.config.errorHandler`, `unhandledrejection`, `router.onError`. `main.ts` gọi một lần.
+`errorHandling.ts` có một interface: `installErrorHandling(app, { router, notifier })` — gắn `app.config.errorHandler`, `unhandledrejection`, `router.onError`. `main.ts` gọi một lần.
 
 `notifier` tạo bằng `createNotifier({ toast, t, te })` trong `useNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/testing/render.ts`). `useNotify()` inject đúng instance đó.
 
