@@ -6,10 +6,10 @@ Status: ready-for-agent
 
 ## Vấn đề
 
-Mỗi repo phải xong nền móng trước khi làm Feature. Ngoài chuỗi chuyển cấu trúc ([06-cms-architecture-design](../06-cms-architecture-design/spec.md)), CMS còn ba việc nền móng chưa có Ticket, phát hiện ngày 01/12/2026:
+Mỗi repo phải xong nền móng trước khi làm Feature. Ngoài chuỗi chuyển cấu trúc ([06-cms-architecture-design](../../todo/06-cms-architecture-design/spec.md)), CMS còn ba việc nền móng chưa có Ticket, phát hiện ngày 01/12/2026:
 
 - CMS pin `openapi-v0.7.0` (`.env.development`, `.env.example`) trong khi Backend đã phát hành `openapi-v0.8.0` (2026-12-01); workflow `contract-bump.yml` chưa chạy vì chưa có secret `CONTRACT_BUMP_TOKEN`.
-- 10 call-site gọi endpoint không có trong contract (orders, inventory, customers, settings, dashboard) vẫn ở `unverified` trong [checklist operation](../06-cms-architecture-design/api-contract-checklist.md); checklist còn trích đường dẫn từ trước khi chuyển client sang `src/integrations/backend/` (PR #94).
+- 10 call-site gọi endpoint không có trong contract (orders, inventory, customers, settings, dashboard) vẫn ở `unverified` trong [checklist operation](../../todo/06-cms-architecture-design/api-contract-checklist.md); checklist còn trích đường dẫn từ trước khi chuyển client sang `src/integrations/backend/` (PR #94).
 - `.nvmrc` ghim Node 22; Backend và Storefront dùng Node 24.
 
 Không issue nào đổi hành vi nhìn thấy được (Foundation Work Item theo workspace).
