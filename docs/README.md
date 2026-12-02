@@ -12,7 +12,7 @@
 | Sửa form hoặc upload ảnh         | [Form và ảnh](architecture/README.md#form-và-ảnh-sản-phẩm), [luồng dữ liệu](architecture/data-flow.md)                  |
 | Sửa route hoặc quyền truy cập    | [Navigation flow](architecture/navigation.md), [auth và state](architecture/README.md#auth-permission-và-state)   |
 | Sửa giao diện                    | [DESIGN.md](../DESIGN.md), [UI/token/theme](conventions/ui-components.md)                                              |
-| Viết test hoặc kiểm tra thay đổi | [Testing](testing/runtime.md), [scripts và CI](architecture/README.md#môi-trường-scripts-và-xác-minh)              |
+| Viết test hoặc kiểm tra thay đổi | [Testing](testing/runtime.md), [kiểm giao diện ở máy local](testing/local-ui-check.md), [scripts và CI](architecture/README.md#môi-trường-scripts-và-xác-minh)              |
 | Chuẩn bị commit hoặc PR          | [Git workflow](../CONTRIBUTING.md), [CLAUDE.md](../CLAUDE.md)                                                 |
 | Sửa hoặc thêm tài liệu           | [Quy chuẩn tài liệu](conventions/documentation.md)                                                                     |
 
@@ -53,7 +53,7 @@ docs/
 ├── README.md
 ├── architecture/       # README, navigation, data-flow, http-session, app-capabilities, pwa
 ├── conventions/        # README + quy ước viết code theo chủ đề
-├── testing/            # strategy, traceability, runtime
+├── testing/            # strategy, traceability, runtime, local-ui-check
 ├── adr/                # quyết định đã chấp nhận
 ├── plan/               # README, tasks/{todo,done,wontfix}, initiatives/<slug>/map.md
 ├── research/           # cms-architecture
@@ -68,6 +68,6 @@ Hồ sơ archive mới nhất: [hợp nhất nền tảng và màn hình CMS](ar
 ## Khác biệt của repo này
 
 - Một ticket có thể có `audit.md` cho kết quả rà soát, và `issues/` chứa ticket con `<NN>-<slug>.md` đánh số riêng trong effort.
-- `testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`.
+- `testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`. `testing/local-ui-check.md` hướng dẫn mở CMS thật trong trình duyệt, đăng nhập và chụp màn hình.
 - Có `archive/` cho giai đoạn dựng CMS ban đầu; chưa có `business/` vì luật nghiệp vụ thuộc Backend.
 - `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.

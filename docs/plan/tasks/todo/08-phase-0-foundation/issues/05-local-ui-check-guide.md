@@ -1,7 +1,7 @@
 # Hướng dẫn chạy CMS local để kiểm tra giao diện
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: none
 
 Work Item: `P0-FND-CMS-UICHECK` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`). Nguồn: retro workspace `docs/research/retros/2026-11-09-to-2026-12-01-earlier-sessions.md` mục 7.
@@ -29,3 +29,11 @@ Agent kiểm tra giao diện CMS bằng trình duyệt (Playwright MCP) phải �
 ## Tham chiếu
 
 - [Spec task 08](../spec.md)
+
+### 02/12/2026 — report
+
+- Tài liệu mới `docs/testing/local-ui-check.md`: khởi động (`mprocs`, hoặc `npm run dev` khi Backend đã chạy), tài khoản (`npm run db:seed` của Backend tạo Admin từ `ADMIN_BOOTSTRAP_*`; `npm run cli -- create-admin --email --name` hỏi mật khẩu trên terminal), trang `/login` với selector theo label và role lấy từ `LoginForm.vue` và `vi.json`, ảnh chụp và log trong `.playwright-mcp/`.
+- `.gitignore`: thêm `.playwright-mcp/`. `docs/README.md` liệt kê file mới.
+- Pointer đặt ở `CLAUDE.md` (mục Repository workflow), không ở `AGENTS.md`: `AGENTS.md` của repo chỉ trỏ sang `CLAUDE.md` và `CLAUDE.md` ghi "Keep repository-wide instructions in this file", nên thêm dòng vào `AGENTS.md` sẽ trái quy ước đó.
+- Làm theo tài liệu (02/12/2026): Backend `dev` build bằng `npm run build`, chạy `node dist/main` trên PostgreSQL tạm đã migrate và seed (Admin test), Redis và Mailpit bằng `docker compose`; CMS `npm run dev`. `curl http://localhost:3001/login` trả 200. Script Playwright (`chromium`) điền `getByLabel('Email')`, `getByLabel('Mật khẩu', { exact: true })`, bấm `getByRole('button', { name: 'Đăng nhập', exact: true })`: chuyển sang `/` (Tổng quan, menu Admin), lưu `.playwright-mcp/cms-after-login.png`. Phiên này không có Playwright MCP nên dùng Playwright của repo với đúng các selector đó; selector giống nhau cho MCP.
+- `npm run docs:check`, `format:check` đạt. Không đổi code ứng dụng.
