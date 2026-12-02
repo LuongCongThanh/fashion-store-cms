@@ -1,7 +1,7 @@
 # Phân loại call-site không có contract và làm mới checklist
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: none
 
 Work Item: `P0-FND-CMS-NOCON` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
@@ -46,3 +46,12 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [cms#05/07 nhu cầu API Tier 1](../../05-three-repo-restructure/issues/07-tier1-contract-needs.md)
 
 ## Comments
+
+### 02/12/2026 — report
+
+- Contract đang pin `openapi-v0.9.0` (sau cms#08/01). `grep -oE '"/api/v1/(admin/)?(orders|inventory|customers|settings|dashboard)[^"]*"' src/integrations/backend/generated/api.generated.ts`: chỉ có bốn path `/admin/inventory/...` khác path CMS gọi; không path nào khớp 10 call site.
+- Checklist: 10 dòng sang `blocked-no-contract`, mỗi dòng có quyền chặn (`PendingPermission`, `src/shared/lib/api/Permission.ts:11`), route (`*.routes.ts` kèm số dòng) hoặc lọc widget `can()` của dashboard, và Ticket Backend (cms#05/07; be-demo#53, P2-INV-BE, P4-CUS-BE); dòng `POST /inventory/{id}/adjustments` ghi contract có `POST /admin/inventory/{variantId}/adjust`, cms#07/04 viết lại caller. Không dòng nào khác đổi trạng thái. Denominator 67 = 56 + 10 + 1.
+- Thêm mục "Xác nhận cms#08/02 (02/12/2026)" (module ẩn, danh sách file test), cập nhật dòng `Status:` đầu checklist; đoạn xác nhận cũ giữ nguyên.
+- Dòng đánh dấu ở đầu 9 file spec của năm module. E2E không stub endpoint nào của năm module; `docs/testing/traceability.md` không có dòng cho chúng.
+- Đường dẫn cũ `src/shared/lib/api/Api.generated.ts` và `src/shared/lib/api/client/HttpClient.ts` đổi sang `src/integrations/backend/...`; mọi đường dẫn `src/...` của checklist có trong `git ls-files` (phân biệt hoa thường).
+- `npm run lint`, `npm run test`, `npm run docs:check`, `format:check`, `git diff --check` đạt.

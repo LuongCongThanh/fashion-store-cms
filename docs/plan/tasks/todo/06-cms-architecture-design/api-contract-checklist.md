@@ -1,6 +1,6 @@
 # Checklist coverage API Contract của CMS
 
-Status: initial-inventory — đã liệt kê mọi call site trong source tại `4f44bb7` và operation ứng viên ở Contract Version đã pin; chưa triển khai typed boundary. Issue 01 xác nhận lại ngày 30/11/2026 tại `39bef9b` (xem [mục xác nhận](#xác-nhận-issue-01-30112026)).
+Status: initial-inventory — đã liệt kê mọi call site trong source tại `4f44bb7` và operation ứng viên ở Contract Version đã pin; chưa triển khai typed boundary. Issue 01 xác nhận lại ngày 30/11/2026 tại `39bef9b` (xem [mục xác nhận](#xác-nhận-issue-01-30112026)); cms#08/02 đổi 10 dòng không có path sang `blocked-no-contract` ngày 02/12/2026 (xem [mục cms#08/02](#xác-nhận-cms0802-02122026)).
 
 ## Phạm vi và cách hoàn thiện
 
@@ -21,7 +21,7 @@ Nếu contract readiness không rõ thì giữ `unverified`; không tự phân `
 
 ## Bảng operation
 
-Quét `src/features/*/api/*.api.ts`, `src/app/Runtime.ts` và helper path trên `4f44bb7`, đối chiếu `paths` trong `src/shared/lib/api/Api.generated.ts` (Contract Version `openapi-v0.9.0` theo `OPENAPI_URL`, pin ở cms#08/01 ngày 2026-12-02; bảng quét ban đầu làm trên `openapi-v0.7.0`). Tổng: 67 dòng = 56 call site có operation ứng viên (55 operation khác nhau, `AdminProductController_findAll_v1` có hai consumer), 10 call site không có path ở contract đã pin, 1 request external.
+Quét `src/features/*/api/*.api.ts`, `src/app/Runtime.ts` và helper path trên `4f44bb7`, đối chiếu `paths` trong `src/integrations/backend/generated/api.generated.ts` (Contract Version `openapi-v0.9.0` theo `OPENAPI_URL`, pin ở cms#08/01 ngày 2026-12-02; bảng quét ban đầu làm trên `openapi-v0.7.0`). Tổng: 67 dòng = 56 call site có operation ứng viên (55 operation khác nhau, `AdminProductController_findAll_v1` có hai consumer), 10 call site không có path ở contract đã pin, 1 request external.
 
 Cột operation ứng viên chỉ khớp method + path trong generated; chưa chứng minh query/body/response của caller đúng, nên mọi dòng Backend vẫn `unverified`. Dòng "không có path ở v0.7.0" **không** tự chuyển `blocked-no-contract`: slice phụ trách phải xác nhận route/menu gating rồi mới đổi trạng thái. Path đã chuẩn hoá về dạng contract bỏ prefix `/api/v1`.
 
@@ -82,24 +82,24 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 | POST /admin/vouchers | Vouchers.api.ts:useSaveVoucherMutation | AdminVoucherController_create_v1 |  | unverified | 10 |
 | PATCH /admin/vouchers/{id} | Vouchers.api.ts:useSaveVoucherMutation | AdminVoucherController_update_v1 |  | unverified | 10 |
 | DELETE /admin/vouchers/{id} | Vouchers.api.ts:useDeleteVoucherMutation | AdminVoucherController_remove_v1 |  | unverified | 10 |
-| GET /orders | src/features/orders/api/Orders.api.ts:useOrdersQuery | — (không có path ở v0.7.0) | Cast Paginated<Order>; cần bằng chứng gating | unverified | 11 |
-| GET /orders/{id} | Orders.api.ts:useOrderQuery | — (không có path ở v0.7.0) | Cast Order; cần bằng chứng gating | unverified | 11 |
-| GET /inventory | src/features/inventory/api/Inventory.api.ts | — (không có path ở v0.7.0) | Cast Paginated<InventoryItem> | unverified | 12 |
-| GET /inventory/movements | Inventory.api.ts | — (không có path ở v0.7.0) | Cast Paginated<InventoryMovement> | unverified | 12 |
-| POST /inventory/{id}/adjustments | Inventory.api.ts | — (không có path ở v0.7.0) | Body tự do | unverified | 12 |
-| GET /customers | src/features/customers/api/Customers.api.ts | — (không có path ở v0.7.0) | Cast Paginated<Customer> | unverified | 13 |
-| GET /customers/{id} | Customers.api.ts | — (không có path ở v0.7.0) | Cast Customer | unverified | 13 |
-| GET /settings/store | src/features/settings/api/Settings.api.ts | — (không có path ở v0.7.0) | Cast StoreSettingsInput | unverified | 14 |
-| PUT /settings/store | Settings.api.ts | — (không có path ở v0.7.0) | Body StoreSettingsInput | unverified | 14 |
+| GET /orders | src/features/orders/api/Orders.api.ts:useOrdersQuery | — (không có path ở v0.9.0) | Chặn bằng `order:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/orders/Orders.routes.ts:9`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), be-demo#53 | blocked-no-contract | 11 |
+| GET /orders/{id} | Orders.api.ts:useOrderQuery | — (không có path ở v0.9.0) | Chặn bằng `order:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/orders/Orders.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), be-demo#53 | blocked-no-contract | 11 |
+| GET /inventory | src/features/inventory/api/Inventory.api.ts | — (không có path ở v0.9.0) | Chặn bằng `inventory:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/inventory/Inventory.routes.ts:9`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P2-INV-BE | blocked-no-contract | 12 |
+| GET /inventory/movements | Inventory.api.ts | — (không có path ở v0.9.0) | Chặn bằng `inventory:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/inventory/Inventory.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P2-INV-BE | blocked-no-contract | 12 |
+| POST /inventory/{id}/adjustments | Inventory.api.ts | — (không có path ở v0.9.0) | Chặn bằng `inventory:write` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)); contract có `POST /admin/inventory/{variantId}/adjust`, cms#07/04 viết lại caller; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 12 |
+| GET /customers | src/features/customers/api/Customers.api.ts | — (không có path ở v0.9.0) | Chặn bằng `customer:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/customers/Customers.routes.ts:8`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P4-CUS-BE | blocked-no-contract | 13 |
+| GET /customers/{id} | Customers.api.ts | — (không có path ở v0.9.0) | Chặn bằng `customer:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/customers/Customers.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P4-CUS-BE | blocked-no-contract | 13 |
+| GET /settings/store | src/features/settings/api/Settings.api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/settings/Settings.routes.ts:8`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
+| PUT /settings/store | Settings.api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:write` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/settings/Settings.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
 | GET /admin/products (dashboard) | src/features/dashboard/api/Dashboard.api.ts:useDashboardQuery | AdminProductController_findAll_v1 | Consumer thứ hai của operation products; widget `products` | unverified | 14 |
-| GET /dashboard/{key} | Dashboard.api.ts:useDashboardQuery | — (không có path ở v0.7.0) | Path ghép theo widget key | unverified | 14 |
+| GET /dashboard/{key} | Dashboard.api.ts:useDashboardQuery | — (không có path ở v0.9.0) | Widget lọc bằng `can(widget.permission)` (`src/features/dashboard/views/DashboardView.vue`); mọi widget gọi path này cần `order:read`, `customer:read` hoặc `inventory:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)); Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
 | POST {signed.uploadUrl} (storage) | ProductImages.api.ts:postToStorage (XHR presigned POST) | — external | Byte upload, progress/cancel; không gắn auth Backend | external | 07 |
 
 Issue 01 xác nhận lại bảng trên source mới nhất (call site mới, wrapper, consumer trực tiếp), bổ sung evidence gating cho các dòng không có path, rồi chốt denominator. Mỗi slice 06–14 chỉ đóng khi mọi dòng có cột Slice trùng số issue đạt trạng thái đích.
 
 ## Xác nhận issue 01 (30/11/2026)
 
-**Call site.** `git log 4f44bb7..39bef9b -- src` rỗng. Quét lại mọi lời gọi `http.get|post|put|patch|delete`, `fetch(`, `XMLHttpRequest` và `axios` trong source production: chỉ có trong `src/features/*/api/*.api.ts`, `src/app/Runtime.ts:60` (refresh) và transport `src/shared/lib/api/client/HttpClient.ts`. Không có `fetch` hoặc wrapper HTTP nào khác. Mọi call site khớp các dòng trong bảng. **Denominator chốt: 67 dòng** (56 có operation ứng viên, 10 chưa có path, 1 external).
+**Call site.** `git log 4f44bb7..39bef9b -- src` rỗng. Quét lại mọi lời gọi `http.get|post|put|patch|delete`, `fetch(`, `XMLHttpRequest` và `axios` trong source production: chỉ có trong `src/features/*/api/*.api.ts`, `src/app/Runtime.ts:60` (refresh) và transport `src/integrations/backend/client/httpClient.ts`. Không có `fetch` hoặc wrapper HTTP nào khác. Mọi call site khớp các dòng trong bảng. **Denominator chốt: 67 dòng** (56 có operation ứng viên, 10 chưa có path, 1 external).
 
 **Contract.** `OPENAPI_URL` vẫn pin `openapi-v0.7.0`; tag mới nhất ở `be-demo` cũng là `openapi-v0.7.0`. `Api.generated.ts` không có path nào cho `/orders`, `/inventory`, `/customers`, `/settings`, `/dashboard` (kể cả dạng `/admin/…`).
 
@@ -124,3 +124,23 @@ Với evidence trên, slice 11–14 có thể đổi 10 dòng này sang `blocked
 `npm run gen:api` + generated diff chỉ chứng minh file contract đồng bộ, không chứng minh tất cả caller dùng typed boundary. `as DTO`, generic tuỳ ý do caller chọn hoặc disable typechecking không phải evidence đạt yêu cầu.
 
 Tham khảo [spec delivery](spec.md), [thiết kế đã duyệt](guide.md), [issue 06](issues/06-typed-endpoint-proof.md), [issue 15](issues/15-final-reconcile.md).
+
+## Xác nhận cms#08/02 (02/12/2026)
+
+Tại `ec1b64c` (`dev`), Contract Version `openapi-v0.9.0`. Lệnh tìm: `grep -oE '"/api/v1/(admin/)?(orders|inventory|customers|settings|dashboard)[^"]*"' src/integrations/backend/generated/api.generated.ts`: không có `/orders`, `/customers`, `/settings`, `/dashboard`; chỉ có `/api/v1/admin/inventory/{variantId}` (`/adjust`, `/counts`) và `/admin/inventory/counts/{countId}/confirm`, khác path CMS đang gọi. Không path nào khớp 10 call site.
+
+**Denominator: 67 dòng** = 56 có operation ứng viên, 10 `blocked-no-contract`, 1 `external`. Không dòng nào khác đổi trạng thái.
+
+**Module ẩn.** Orders, Inventory, Customers, Store Settings và các widget dashboard ngoài `products` ẩn tới khi Ticket Feature tương ứng nối API thật (cms#07/03, cms#07/04 và các Ticket Phase 4): route và menu cần một `PendingPermission` mà API không bao giờ cấp, nên `can()` luôn trả false. Issue này không đổi `PendingPermission`, route hay menu.
+
+**Test chạy trên mock của endpoint không tồn tại.** Mỗi file dưới đây có dòng đầu `// Không phủ endpoint thật: path chưa có trong API Contract (checklist: blocked-no-contract).`; không file nào bị xoá hay tắt. E2E (`e2e/Smoke.spec.ts`, `e2e/UiAudit.spec.ts`) không stub endpoint nào của năm module. `docs/testing/traceability.md` không có dòng cho các module này.
+
+- `src/features/customers/views/CustomerDetailView.spec.ts`
+- `src/features/customers/views/CustomerListView.spec.ts`
+- `src/features/dashboard/components/StatCard.spec.ts`
+- `src/features/dashboard/views/DashboardView.spec.ts`
+- `src/features/inventory/views/InventoryListView.spec.ts`
+- `src/features/inventory/views/InventoryMovementListView.spec.ts`
+- `src/features/orders/views/OrderDetailView.spec.ts`
+- `src/features/orders/views/OrderListView.spec.ts`
+- `src/features/settings/views/StoreSettingsView.spec.ts`
