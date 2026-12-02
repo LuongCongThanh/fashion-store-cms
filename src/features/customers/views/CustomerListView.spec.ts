@@ -1,3 +1,4 @@
+// Không phủ endpoint thật: path chưa có trong API Contract (checklist: blocked-no-contract).
 import { expect, it } from 'vitest'
 
 import { renderFeature } from '@testing/renderFeature'

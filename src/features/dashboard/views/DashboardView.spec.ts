@@ -1,3 +1,4 @@
+// Không phủ endpoint thật: path chưa có trong API Contract (checklist: blocked-no-contract).
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, onMounted } from 'vue'
