@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { categoryPage } from '@testing/factories/category.factory'
 import { renderWithPlugins } from '@testing/render'
+import { renderFeature } from '@testing/renderFeature'
 import { chooseOption } from '@testing/select'
 
 import ProductListView from './ProductListView.vue'
@@ -47,7 +48,6 @@ it('removes one active filter without dropping the others', async () => {
 })
 
 it('filters products using category options from the category feature', async () => {
-  const { renderFeature } = await import('@testing/renderFeature')
   const { wrapper, router } = await renderFeature(ProductListView, {
     path: '/products',
     mock(http) {
