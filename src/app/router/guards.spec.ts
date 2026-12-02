@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed, createApp, ref } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { authGuard } from './Guards'
+import { authGuard } from './guards'
 
 // Chỉ mock interface công khai của feature (§I).
 const auth = {

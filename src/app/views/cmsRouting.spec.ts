@@ -2,8 +2,8 @@ import { flushPromises } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
-import { authGuard } from '@app/router/Guards'
-import { routes } from '@app/router/Routes'
+import { authGuard } from '@app/router/guards'
+import { routes } from '@app/router/routes'
 import { buildUser } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 

@@ -3,7 +3,7 @@ import UNavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { useNavigation } from '@layouts/Navigation'
+import { useNavigation } from '@layouts/navigation'
 
 import type { MessageKey } from '@i18n/i18n'
 

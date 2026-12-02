@@ -43,7 +43,7 @@ const CASES: [string, string, boolean][] = [
   ['src/features/products/components/ProductTable.vue', '@features/products/composables', true],
   ['src/features/products/components/ProductTable.vue', '@features/products/schemas/Product.schema', false],
   ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
-  ['src/app/router/Routes.ts', '@features/products/views/ProductListView.vue', false],
+  ['src/app/router/routes.ts', '@features/products/views/ProductListView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
   ['src/testing/render.ts', '@app/runtime', false],
@@ -103,7 +103,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/roles/components/PermissionMatrix.vue', '@integrations/backend/session/session', true],
   // Route chỉ router import
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
-  ['src/app/router/Routes.ts', '@modules/products/products.routes', false],
+  ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/routes.ts', '@modules/products/product-list/ProductListView.vue', true],
   ['src/modules/customers/customers.routes.ts', '@modules/orders/orders.routes', true],
   // Generated API chỉ trong integrations/backend (và endpoint cũ còn ở features/*/api)
@@ -158,21 +158,21 @@ describe('ranh giới import của cây đích (modules/integrations/testing)', 
 const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
   ['src/features/products/views/ProductListView.vue', '@integrations/backend/errors/apiError', false],
-  ['src/layouts/Navigation.ts', '@integrations/backend/permission', false],
+  ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/errors/errorCode', false],
   // Phần riêng tư
   ['src/features/products/views/ProductListView.vue', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
   ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/session/session', true],
-  ['src/layouts/Navigation.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/layouts/navigation.ts', '@integrations/backend/errors/errorPolicy', true],
   // app/ dựng runtime
   ['src/app/runtime.ts', '@integrations/backend/client/httpClient', false],
   ['src/app/runtime.ts', '@integrations/backend/session/session', false],
   ['src/app/providers/errorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
   ['src/app/runtime.ts', '@integrations/backend/session/session.store', true],
-  ['src/app/router/Routes.ts', '@integrations/backend/client/httpClient', true],
-  ['src/app/router/Guards.ts', '@integrations/backend/session/session', true],
+  ['src/app/router/routes.ts', '@integrations/backend/client/httpClient', true],
+  ['src/app/router/guards.ts', '@integrations/backend/session/session', true],
   ['src/app/runtime.ts', '@integrations/backend/errors/errorPolicy', true],
   ['src/app/providers/errorHandling.ts', '@integrations/backend/client/httpClient', true],
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
@@ -324,6 +324,11 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     'src/modules/products/images/constants/imageUpload.constants.ts',
     'src/integrations/backend/client/httpClient.ts',
     'src/integrations/backend/session/session.store.ts',
+    'src/app/router/guards.ts',
+    'src/app/router/routeMeta.d.ts',
+    'src/app/views/cmsRouting.spec.ts',
+    'src/layouts/navigation.ts',
+    'src/layouts/AuthLayout.vue',
     'src/testing/factories/user.factory.ts',
     'src/i18n/i18n.ts',
   ])('chấp nhận %s', async (filePath) => {
@@ -341,6 +346,8 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     ['src/modules/products/SalePrices/types/salePrice.types.ts', 'check-file/folder-naming-convention'],
     ['src/modules/auth/composables/useAuth.test.ts', 'check-file/filename-naming-convention'],
     ['src/integrations/backend/client/httpClient.test.ts', 'check-file/filename-naming-convention'],
+    ['src/app/router/Guards.ts', 'check-file/filename-naming-convention'],
+    ['src/layouts/Navigation.ts', 'check-file/filename-naming-convention'],
   ])('báo lỗi %s', async (filePath, rule) => {
     expect(await namingErrors(filePath)).toContain(rule)
   })

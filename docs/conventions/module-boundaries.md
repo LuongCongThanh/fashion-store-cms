@@ -8,7 +8,7 @@
 
 - **Whitelist**: code ngoài feature chỉ được import `@features/<x>/Use*` và `@features/<x>/types/*`; mọi đường dẫn khác vào `@features/**` bị chặn (bao gồm `api/`, `stores/`, `schemas/`, `components/`, `views/` và thư mục thêm sau).
 - Trong cùng một feature: import nội bộ bằng alias `@features/<chính-nó>/...` (được import mọi thư mục của chính nó); chỉ dùng `./` cho file cùng thư mục. Cấm mọi `../` trong toàn bộ `src/` (kể cả `import()` động và `vi.mock()`).
-- `<Feature>.routes.ts` lazy-import `./views/...` của chính feature; `app/router/Routes.ts` chỉ ghép các route module. Code ngoài feature không import view riêng của feature đó.
+- `<Feature>.routes.ts` lazy-import `./views/...` của chính feature; `app/router/routes.ts` chỉ ghép các route module. Code ngoài feature không import view riêng của feature đó.
 - `types/` chỉ chứa type/const thuần dữ liệu. Map hành vi (VD `OrderStatus → color`) đặt trong `components/` của feature ([§L.4](ui-components.md)), không đặt trong `types/` vì `types/` là interface công khai.
 - Không dùng `index.ts` barrel.
 

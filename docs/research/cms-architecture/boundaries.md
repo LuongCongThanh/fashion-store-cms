@@ -60,7 +60,7 @@ Cây đích phía dưới là **đề xuất CMS**, không tự nhận tuân Ful
 | [UseListState.ts](../../../src/shared/composables/useListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
 | [session.ts](../../../src/integrations/backend/session/session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
 | [queryClient.ts](../../../src/app/providers/queryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |
-| [Routes.ts](../../../src/app/router/Routes.ts)                                  | Composition routes/layout/fallback                             | URL và quyền truy cập                     |
+| [routes.ts](../../../src/app/router/routes.ts)                                  | Composition routes/layout/fallback                             | URL và quyền truy cập                     |
 | [vite.config.ts](../../../vite.config.ts)                                       | Explicit UI imports, PWA config                                | Giữ loading/privacy behavior              |
 
 Không kết luận tính đúng đắn lúc chạy từ khảo sát tĩnh này.

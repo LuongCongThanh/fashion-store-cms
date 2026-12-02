@@ -1,6 +1,6 @@
 # Sơ đồ điều hướng CMS
 
-Nguồn route: [`Routes.ts`](../../src/app/router/Routes.ts). Guard: [`Guards.ts`](../../src/app/router/Guards.ts). Sidebar, breadcrumb và title lấy từ [`Navigation.ts`](../../src/layouts/Navigation.ts).
+Nguồn route: [`routes.ts`](../../src/app/router/routes.ts). Guard: [`guards.ts`](../../src/app/router/guards.ts). Sidebar, breadcrumb và title lấy từ [`navigation.ts`](../../src/layouts/navigation.ts).
 
 ```mermaid
 flowchart TD

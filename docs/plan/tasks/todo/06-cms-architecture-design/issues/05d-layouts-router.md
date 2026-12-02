@@ -1,7 +1,7 @@
 # Đổi tên router, views và layouts theo cây đích
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 05c
 
 Work Item: `P0-FND-CMS-05D` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
@@ -40,3 +40,13 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 02/12/2026 — report
+
+- `git mv` (đổi hoa thường qua tên tạm): `app/router/guards(.spec).ts`, `router.ts`, `routes.ts`, `routeMeta.d.ts`; `app/views/cmsRouting.spec.ts`, `layout.spec.ts`; `layouts/navigation(.spec).ts`. `ForbiddenView.vue`, `NotFoundView.vue`, `AuthLayout.vue`, `DashboardLayout.vue`, `layouts/components/*.vue` giữ tên. Nội dung chỉ đổi đường dẫn import.
+- Consumer: `app/runtime.ts` (`@app/router/router`), `app/router/router.ts`, `guards.spec.ts`, `app/views/cmsRouting.spec.ts`, `layouts/components/AppBreadcrumb.vue`, `SidebarNav.vue`, `layouts/navigation.spec.ts`; comment trong `modules/auth/auth.routes.ts`. Không route module nào import `RouteMeta` trực tiếp (khai báo module augmentation).
+- `eslint.config.ts`: `layouts` vào `NEW_ROOTS`; xoá `ignores` tạm `src/app/router/**`, `src/app/views/*.spec.ts`; dòng `router routes` chỉ còn `src/app/router/routes.ts`.
+- `eslint.config.spec.ts`: ca import của `src/app/router/Routes.ts`, `Guards.ts`, `src/layouts/Navigation.ts` đổi sang đường dẫn mới; thêm ca tên hợp lệ (`app/router/guards.ts`, `routeMeta.d.ts`, `app/views/cmsRouting.spec.ts`, `layouts/navigation.ts`, `layouts/AuthLayout.vue`) và ca báo lỗi (`app/router/Guards.ts`, `layouts/Navigation.ts`), chứng minh lint kiểm hai thư mục.
+- Docs: `naming.md` (`NEW_ROOTS` có `layouts/`; cây cũ chỉ còn `features/`, `assets/`; ví dụ "Module thường" đổi sang `CategoryTree.ts`), `project-structure.md` (ví dụ alias `@app/router/router`, chỉ `app/runtime.ts` dùng), `architecture/navigation.md`, `architecture/README.md` (trạng thái migration), `app-capabilities.md`, `feature-structure.md`, `module-boundaries.md`; link trong `docs/research`, `docs/archive` trỏ file mới. Kiểm bằng `git grep` và `docs:check`.
+- Gate mục 3 (public entry): không áp dụng, `app/` và `layouts/` không phải module hay integration.
+- Lệnh: `npm run lint`, `typecheck`, `test` (45 file, 390 test; `guards.spec.ts`, `cmsRouting.spec.ts`, `layout.spec.ts`, `navigation.spec.ts` đạt), `build`, `knip`, `docs:check`, `format:check`, `git diff --check` đạt.

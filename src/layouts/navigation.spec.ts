@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { RouteRecordRaw } from 'vue-router'
 
-import { buildNavigation } from './Navigation'
+import { buildNavigation } from './navigation'
 
 const View = { render: () => null }
 

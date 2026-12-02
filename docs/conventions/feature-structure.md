@@ -68,12 +68,12 @@ features/<name>/
 │   ├── <Entity>DetailView.vue
 │   ├── <Entity>EditView.vue
 │   └── <Entity>ListView.vue
-├── <Feature>.routes.ts            # mảng RouteRecordRaw của feature, Routes.ts gộp lại
+├── <Feature>.routes.ts            # mảng RouteRecordRaw của feature, routes.ts gộp lại
 ├── Use<Feature>.ts                # chỉ khi feature khác cần dùng
 └── Use<Feature>.spec.ts
 ```
 
-`<Feature>.routes.ts` thêm vào whitelist [§B.3](module-boundaries.md) (chỉ `app/router/Routes.ts` được import), để route của feature nằm cùng feature và lazy-import `./views/...` bằng đường dẫn tương đối.
+`<Feature>.routes.ts` thêm vào whitelist [§B.3](module-boundaries.md) (chỉ `app/router/routes.ts` được import), để route của feature nằm cùng feature và lazy-import `./views/...` bằng đường dẫn tương đối.
 
 **Feature tối thiểu** = `api/` + `types/` + `views/` (+ `<Feature>.routes.ts`); mọi thư mục khác thêm khi cần. Tầng tuỳ chọn: `composables/` và `*.mapper.ts` chỉ tạo khi có lý do (quy tắc ≥ 2 nơi dùng áp dụng cả trong feature; mapper khi DTO lệch Model). Ban đầu view gọi thẳng composable của `api/`.
 
