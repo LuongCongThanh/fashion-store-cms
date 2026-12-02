@@ -1,13 +1,11 @@
-import { QueryClient } from '@tanstack/vue-query'
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
 import { ApiError } from '@integrations/backend/errors/apiError'
 import { ErrorCode } from '@integrations/backend/errors/errorCode'
+import { createSession } from '@integrations/backend/session/session'
 
-import { createSession } from './Session'
-
-import type { AuthTokens, SessionSnapshot } from './Session'
+import type { AuthTokens, SessionSnapshot } from '@integrations/backend/session/session'
 
 function setup(
   opts: {
@@ -17,17 +15,17 @@ function setup(
     onLoggedOut?: () => void
   } = {},
 ) {
-  const queryClient = new QueryClient()
+  const clearCache = vi.fn()
   const callRefresh = vi.fn(opts.callRefresh ?? (async () => ({ accessToken: 'new-at' })))
   const session = createSession({
     pinia: createPinia(),
-    queryClient,
+    clearCache,
     callRefresh,
     onAuthFailure: opts.onAuthFailure,
     onLoggedOut: opts.onLoggedOut,
     initial: opts.initial,
   })
-  return { session, queryClient, callRefresh }
+  return { session, clearCache, callRefresh }
 }
 
 /** BE từ chối refresh token. */
@@ -110,15 +108,29 @@ describe('Session', () => {
     expect(onFailure).not.toHaveBeenCalled()
   })
 
-  it('clears query cache and emits loggedOut on logout', async () => {
+  it('keeps the session when refresh fails with a server error (5xx)', async () => {
+    const onFailure = vi.fn()
+    const unavailable = new ApiError(503, ErrorCode.SERVER_ERROR, 'Service Unavailable')
+    const { session, clearCache } = setup({
+      callRefresh: async () => Promise.reject(unavailable),
+      initial: { accessToken: 'old' },
+      onAuthFailure: onFailure,
+    })
+
+    await expect(session.refresh()).rejects.toBe(unavailable)
+    expect(session.getAccessToken()).toBe('old')
+    expect(onFailure).not.toHaveBeenCalled()
+    expect(clearCache).not.toHaveBeenCalled()
+  })
+
+  it('clears the token and the cache once and emits loggedOut on logout', async () => {
     const onLoggedOut = vi.fn()
-    const { session, queryClient } = setup({ initial: { accessToken: 'at' }, onLoggedOut })
-    queryClient.setQueryData(['products'], ['cached'])
+    const { session, clearCache } = setup({ initial: { accessToken: 'at' }, onLoggedOut })
 
     await session.logout()
 
     expect(session.getAccessToken()).toBeNull()
-    expect(queryClient.getQueryData(['products'])).toBeUndefined()
+    expect(clearCache).toHaveBeenCalledTimes(1)
     expect(onLoggedOut).toHaveBeenCalledTimes(1)
   })
 })

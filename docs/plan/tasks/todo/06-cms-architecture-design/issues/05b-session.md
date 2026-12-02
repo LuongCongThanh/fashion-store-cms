@@ -1,7 +1,7 @@
 # Chuyển Session vào integrations/backend/session
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: 05a
 
 Work Item: `P0-FND-CMS-05B` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
@@ -53,3 +53,14 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 - [Spec điều phối](../spec.md)
 
 ## Comments
+
+### 02/12/2026 — report
+
+- `git mv` theo bảng (đổi hoa thường qua tên tạm): `src/integrations/backend/session/session.ts`, `session.store.ts`, `session.spec.ts`. `src/shared/lib/session/` không còn. `session.ts` import store qua alias `@integrations/backend/session/session.store`.
+- Đảo phụ thuộc: `SessionDeps.queryClient` thay bằng `clearCache: () => void`; `logout()` gọi `deps.clearCache()`. `app/runtime.ts` truyền `clearCache: () => { queryClient.clear() }`. Không file nào trong `integrations/` import `@tanstack/vue-query` (kiểm bằng `grep`). Public symbol giữ tên.
+- Consumer: `src/app/runtime.ts`, `src/integrations/backend/client/httpClient.ts` và `httpClient.spec.ts` (bỏ `QueryClient`, truyền `clearCache: vi.fn()`), `src/features/auth/UseAuth.ts` và `UseAuth.spec.ts`, `src/testing/render.ts`.
+- `eslint.config.ts`: `features/auth` cũ trước đây import `@shared/lib/session` tự do; nay `session/session` nằm sau allowlist integration, nên dòng `features/<feature>` dùng `MODULE_INTEGRATION_EXTRA` của module cùng tên (chỉ `auth` có, `session/session`) cho tới khi 05c chuyển auth sang `modules/`. Dòng `features/<feature>/components` vẫn chỉ `INTEGRATION_PUBLIC`.
+- `eslint.config.spec.ts` thêm: `src/features/auth/UseAuth.ts` → `session/session` được phép, → `session/session.store` bị chặn; `LoginForm.vue` (components) và `features/products` → `session/session` bị chặn. Ca `src/app/runtime.ts` → `session.store` bị chặn đã có.
+- Test: `session.spec.ts` thêm "keeps the session when refresh fails with a server error (5xx)" (503 `SERVER_ERROR`: token cũ còn, `onAuthFailure` và `clearCache` không gọi); ca logout đổi thành assert `clearCache` gọi đúng một lần và token `null`. `runtime.spec.ts` thêm "clears the query cache on logout" (runtime nối `clearCache` với `queryClient.clear()`). Các ca refresh đồng thời và mất mạng giữ nguyên.
+- Docs: `http-session.md`, `module-boundaries.md` (dòng interface của Session, ghi chú allowlist `features/auth`), `GLOSSARY.md` (**Session**: vị trí thật), `docs/architecture/README.md`, `docs/research/cms-architecture/boundaries.md`; link trong `docs/archive` trỏ file mới. `project-structure.md` không nhắc Session nên không đổi.
+- Lệnh: `npm run lint`, `typecheck`, `test` (45 file, 385 test), `build`, `knip`, `docs:check`, `format:check`, `git diff --check` đạt.

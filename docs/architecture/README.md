@@ -56,7 +56,7 @@ CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đờ
 
 ### Authentication
 
-[`useAuth`](../../src/features/auth/UseAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/shared/lib/session/Session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session, router và QueryClient.
+[`useAuth`](../../src/features/auth/UseAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/integrations/backend/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session, router và QueryClient.
 
 Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); [quyết định auth](../archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 

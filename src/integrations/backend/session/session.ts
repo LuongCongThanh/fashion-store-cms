@@ -1,12 +1,10 @@
 import { inject } from 'vue'
 
-import type { QueryClient } from '@tanstack/vue-query'
 import type { Pinia } from 'pinia'
 import type { InjectionKey } from 'vue'
 
 import { isApiError } from '@integrations/backend/errors/apiError'
-
-import { useSessionStore } from './Session.store'
+import { useSessionStore } from '@integrations/backend/session/session.store'
 
 export interface AuthTokens {
   accessToken: string
@@ -29,7 +27,8 @@ export interface Session {
 
 export interface SessionDeps {
   pinia: Pinia
-  queryClient: QueryClient
+  /** Xoá cache dữ liệu server khi logout; runtime truyền `queryClient.clear()`. */
+  clearCache: () => void
   callRefresh: () => Promise<AuthTokens>
   /** Runtime là consumer duy nhất của lifecycle Session. */
   onAuthFailure?: () => void
@@ -88,7 +87,7 @@ export function createSession(deps: SessionDeps): Session {
     },
     logout() {
       clearTokens()
-      deps.queryClient.clear()
+      deps.clearCache()
       deps.onLoggedOut?.()
       return Promise.resolve()
     },

@@ -1,13 +1,12 @@
-import { QueryClient } from '@tanstack/vue-query'
 import axios from 'axios'
 import MockAdapter from 'axios-mock-adapter'
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
 import { ApiError } from '@integrations/backend/errors/apiError'
-import { createSession } from '@shared/lib/session/Session'
+import { createSession } from '@integrations/backend/session/session'
 
-import type { AuthTokens, SessionSnapshot } from '@shared/lib/session/Session'
+import type { AuthTokens, SessionSnapshot } from '@integrations/backend/session/session'
 
 import { createHttpClient } from './httpClient'
 
@@ -20,7 +19,7 @@ function setup(
   const mock = new MockAdapter(axios.create())
   const session = createSession({
     pinia: createPinia(),
-    queryClient: new QueryClient(),
+    clearCache: vi.fn(),
     callRefresh: vi.fn(opts.callRefresh ?? (async () => ({ accessToken: 'fresh' }))),
     onAuthFailure: opts.onAuthFailure,
     initial: opts.initial ?? { accessToken: 'token-1' },
