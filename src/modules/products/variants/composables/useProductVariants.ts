@@ -2,15 +2,15 @@ import { computed, reactive, ref, toValue, watch } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useColorsQuery } from '@features/colors/UseColors'
-import { useSizesQuery } from '@features/sizes/UseSizes'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useColorsQuery } from '@modules/colors/queries/useColorsQuery'
 import { suggestSku, variantSchema } from '@modules/products/schemas/product.schema'
 import {
   useCreateVariantMutation,
   useUpdateVariantMutation,
 } from '@modules/products/variants/queries/useVariantMutations'
+import { useSizesQuery } from '@modules/sizes/queries/useSizesQuery'
 import { useNotify } from '@shared/composables/useNotify'
 
 import type { ProductDetail, ProductVariant } from '@integrations/backend/endpoints/products.api'

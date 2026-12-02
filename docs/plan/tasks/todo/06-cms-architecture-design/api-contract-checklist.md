@@ -52,17 +52,17 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 | PATCH /admin/sale-prices/{id} | src/integrations/backend/endpoints/salePrices.api.ts:createSalePricesApi.update (useUpdateSalePriceMutation) | AdminSalePriceController_update_v1 | Path `id`, body `UpdateSalePriceDto` | typed | 07 |
 | POST /admin/sale-prices/{id}/end | src/integrations/backend/endpoints/salePrices.api.ts:createSalePricesApi.end (useEndSalePriceMutation) | AdminSalePriceController_end_v1 | Path `id`, không body | typed | 07 |
 | DELETE /admin/sale-prices/{id} | src/integrations/backend/endpoints/salePrices.api.ts:createSalePricesApi.remove (useDeleteSalePriceMutation) | AdminSalePriceController_remove_v1 | Path `id` | typed | 07 |
-| GET /admin/categories | src/features/categories/api/Categories.api.ts:useCategoriesQuery | AdminCategoryController_findAll_v1 | Cast response | unverified | 08 |
-| GET /admin/categories/{id} | src/features/categories/api/CategoryEditor.api.ts:useCategoryDetailQuery | AdminCategoryController_findOne_v1 | Cast CategoryResponseDto | unverified | 08 |
-| POST /admin/categories | CategoryEditor.api.ts:useSaveCategoryMutation | AdminCategoryController_create_v1 |  | unverified | 08 |
-| PATCH /admin/categories/{id} | Categories.api.ts:useMoveCategoryMutation, CategoryEditor.api.ts:useSaveCategoryMutation | AdminCategoryController_update_v1 | Hai call site | unverified | 08 |
-| DELETE /admin/categories/{id} | CategoryEditor.api.ts:useDeleteCategoryMutation | AdminCategoryController_remove_v1 |  | unverified | 08 |
-| GET /admin/sizes | src/features/sizes/api/Sizes.api.ts | AdminProductOptionController_listSizes_v1 | Cast SizeResponseDto[] | unverified | 08 |
-| POST /admin/sizes | Sizes.api.ts | AdminProductOptionController_createSize_v1 |  | unverified | 08 |
-| PATCH /admin/sizes/{id} | Sizes.api.ts | AdminProductOptionController_updateSize_v1 |  | unverified | 08 |
-| GET /admin/colors | src/features/colors/api/Colors.api.ts | AdminProductOptionController_listColors_v1 | Cast ColorResponseDto[] | unverified | 08 |
-| POST /admin/colors | Colors.api.ts | AdminProductOptionController_createColor_v1 |  | unverified | 08 |
-| PATCH /admin/colors/{id} | Colors.api.ts | AdminProductOptionController_updateColor_v1 |  | unverified | 08 |
+| GET /admin/categories | src/integrations/backend/endpoints/categories.api.ts:createCategoriesApi.listAll (categories/queries/useCategoriesQuery) | AdminCategoryController_findAll_v1 | Query `page`, `limit` (đọc hết trang, 100/trang); response `PaginatedCategoryResponseDto` | typed | 08 |
+| GET /admin/categories/{id} | src/integrations/backend/endpoints/categories.api.ts:createCategoriesApi.detail (useCategoryDetailQuery) | AdminCategoryController_findOne_v1 | Path `id`; response `CategoryResponseDto`; giữ signal | typed | 08 |
+| POST /admin/categories | src/integrations/backend/endpoints/categories.api.ts:createCategoriesApi.create (useSaveCategoryMutation) | AdminCategoryController_create_v1 | Body `CreateCategoryDto` | typed | 08 |
+| PATCH /admin/categories/{id} | src/integrations/backend/endpoints/categories.api.ts:createCategoriesApi.update (useMoveCategoryMutation, useSaveCategoryMutation) | AdminCategoryController_update_v1 | Path `id`, body `UpdateCategoryDto`; hai call site | typed | 08 |
+| DELETE /admin/categories/{id} | src/integrations/backend/endpoints/categories.api.ts:createCategoriesApi.remove (useDeleteCategoryMutation) | AdminCategoryController_remove_v1 | Path `id`; 409 khi còn con hoặc Sản phẩm | typed | 08 |
+| GET /admin/sizes | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.listSizes (sizes/queries/useSizesQuery) | AdminProductOptionController_listSizes_v1 | Response `SizeResponseDto[]` | typed | 08 |
+| POST /admin/sizes | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.createSize (useSaveSizeMutation) | AdminProductOptionController_createSize_v1 | Body `CreateSizeDto` (`sortOrder` bắt buộc) | typed | 08 |
+| PATCH /admin/sizes/{id} | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.updateSize (useSaveSizeMutation) | AdminProductOptionController_updateSize_v1 | Path `id`, body `UpdateSizeDto` | typed | 08 |
+| GET /admin/colors | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.listColors (colors/queries/useColorsQuery) | AdminProductOptionController_listColors_v1 | Response `ColorResponseDto[]` | typed | 08 |
+| POST /admin/colors | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.createColor (useSaveColorMutation) | AdminProductOptionController_createColor_v1 | Body `CreateColorDto` | typed | 08 |
+| PATCH /admin/colors/{id} | src/integrations/backend/endpoints/productOptions.api.ts:createProductOptionsApi.updateColor (useSaveColorMutation) | AdminProductOptionController_updateColor_v1 | Path `id`, body `UpdateColorDto` | typed | 08 |
 | GET /admin/staff | src/features/accounts/api/InternalAccounts.api.ts:useInternalAccountsQuery | AdminStaffController_findAll_v1 | Cast response | unverified | 09 |
 | GET /admin/staff/{id} | InternalAccounts.api.ts:useInternalAccountQuery | AdminStaffController_findOne_v1 | Cast StaffResponseDto | unverified | 09 |
 | POST /admin/staff | InternalAccounts.api.ts:useCreateInternalAccountMutation | AdminStaffController_create_v1 |  | unverified | 09 |

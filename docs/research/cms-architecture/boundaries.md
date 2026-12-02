@@ -56,7 +56,7 @@ Cây đích phía dưới là **đề xuất CMS**, không tự nhận tuân Ful
 | [Products.api.ts](../../../src/integrations/backend/endpoints/products.api.ts)           | Query key reactive, request có AbortSignal, mapping phân trang | Hành vi list và cancellation              |
 | [ProductEditor.api.ts](../../../src/integrations/backend/endpoints/products.api.ts) | Detail/query, mutations, invalidation, payload typed           | Không đổi endpoint/payload khi đổi folder |
 | [Product.mapper.ts](../../../src/integrations/backend/mappers/product.mapper.ts)       | DTO → model trong domain products                              | DTO không rò vào mọi view                 |
-| [UseCategories.ts](../../../src/features/categories/UseCategories.ts)           | Public facade dùng qua domain                                  | Boundary theo consumer thật               |
+| [UseCategories.ts](../../../src/modules/categories/queries/useCategoriesQuery.ts)           | Public facade dùng qua domain                                  | Boundary theo consumer thật               |
 | [UseListState.ts](../../../src/shared/composables/useListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
 | [session.ts](../../../src/integrations/backend/session/session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
 | [queryClient.ts](../../../src/app/providers/queryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |

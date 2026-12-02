@@ -75,7 +75,9 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/layouts/components/UserMenu.vue', '@modules/auth/stores/auth.store', true],
   ['src/layouts/navigation.ts', '@modules/auth/types/permission.types', false],
   ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/queries/useCategoriesQuery', false],
-  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/types/category.types', false],
+  // Model Danh mục ở endpoint (issue 08); categories không còn public entry types/
+  ['src/modules/products/product-list/ProductListView.vue', '@integrations/backend/endpoints/categories.api', false],
+  ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/types/category.types', true],
   ['src/modules/products/product-list/ProductListView.vue', '@modules/categories/components/CategoryTree.vue', true],
   ['src/modules/products/product-list/ProductListView.vue', '@modules/categories', true],
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/queries/useOrdersQuery', false],
@@ -297,15 +299,15 @@ describe('import động / vi.* không dùng ../', () => {
 describe('hook use* trong components/', () => {
   it('chặn gọi hook use* nhưng cho lấy component từ Use*.ts', async () => {
     const code = (name: string) =>
-      `<script setup lang="ts">\nimport { ${name} } from '@features/categories/UseCategories'\n</script>\n`
+      `<script setup lang="ts">\nimport { ${name} } from '@features/orders/UseOrders'\n</script>\n`
     const blocked = async (name: string) => {
       const [result] = await eslint.lintText(code(name), {
         filePath: 'src/features/roles/components/RoleForm.vue',
       })
       return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-imports')
     }
-    expect(await blocked('useCategoriesQuery')).toBe(true)
-    expect(await blocked('CategorySelector')).toBe(false)
+    expect(await blocked('useOrdersQuery')).toBe(true)
+    expect(await blocked('OrderSelector')).toBe(false)
   })
 })
 
