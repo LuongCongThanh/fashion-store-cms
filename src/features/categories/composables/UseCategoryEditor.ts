@@ -2,7 +2,6 @@ import { useForm } from 'vee-validate'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useCategoriesQuery } from '@features/categories/api/Categories.api'
 import {
   useCategoryDetailQuery,
@@ -13,6 +12,7 @@ import { categorySchema } from '@features/categories/schemas/Category.schema'
 import { categoryParentOptions } from '@features/categories/schemas/CategoryTree'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'

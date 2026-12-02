@@ -14,6 +14,7 @@ import { createAppQueryClient } from '@app/providers/queryClient'
 import { createAppRouter } from '@app/router/Router'
 import { createAppI18n } from '@i18n/i18n'
 import { createHttpClient, HTTP_CLIENT_KEY } from '@integrations/backend/client/httpClient'
+import { createAuthApi } from '@integrations/backend/endpoints/auth.api'
 import { ApiError } from '@integrations/backend/errors/apiError'
 import { ErrorCode } from '@integrations/backend/errors/errorCode'
 import { createSession, SESSION_KEY } from '@integrations/backend/session/session'
@@ -58,8 +59,8 @@ export function createAppRuntime(overrides: RuntimeOverrides = {}) {
     clearCache: () => {
       queryClient.clear()
     },
-    // Refresh is runtime wiring: Session owns the lifecycle while this root owns the HTTP transport.
-    callRefresh: () => http.post('/auth/refresh', undefined, { skipAuth: true }) as Promise<{ accessToken: string }>,
+    // Refresh là việc nối của runtime: Session giữ lifecycle (single-flight), endpoint auth giữ path.
+    callRefresh: () => authApi.refresh(),
     onAuthFailure: () => {
       // Notifier dịch theo ErrorCode; message chỉ phục vụ log.
       notifier.error(new ApiError(401, ErrorCode.UNAUTHORIZED, 'Refresh token rejected'))
@@ -74,6 +75,7 @@ export function createAppRuntime(overrides: RuntimeOverrides = {}) {
     getLocale: i18n.getLocale,
     transport: overrides.transport,
   })
+  const authApi = createAuthApi(http)
 
   const plugin = {
     install(app: App) {

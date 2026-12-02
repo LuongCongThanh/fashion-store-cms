@@ -10,14 +10,14 @@ import { useRoute } from 'vue-router'
 
 import type { FormSubmitEvent } from '@nuxt/ui'
 
-import { resetPasswordSchema } from '@features/auth/schemas/Login.schema'
-import { useAuth } from '@features/auth/UseAuth'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuth } from '@modules/auth/composables/useAuth'
+import { resetPasswordSchema } from '@modules/auth/schemas/login.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { ResetPasswordInput } from '@features/auth/schemas/Login.schema'
+import type { ResetPasswordInput } from '@modules/auth/schemas/login.schema'
 
 const { t } = useT()
 const route = useRoute()

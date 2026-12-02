@@ -3,15 +3,15 @@ import UAlert from '@nuxt/ui/components/Alert.vue'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import LoginForm from '@features/auth/components/LoginForm.vue'
-import { safeRedirect } from '@features/auth/SafeRedirect'
-import { useAuth } from '@features/auth/UseAuth'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import LoginForm from '@modules/auth/components/LoginForm.vue'
+import { useAuth } from '@modules/auth/composables/useAuth'
+import { safeRedirect } from '@modules/auth/safeRedirect'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { LoginInput } from '@features/auth/schemas/Login.schema'
+import type { LoginInput } from '@modules/auth/schemas/login.schema'
 
 const { t } = useT()
 const auth = useAuth()

@@ -4,7 +4,7 @@
 
 ## HTTP client và seam với auth
 
-`shared/lib/` không được import `features/`. HttpClient nhận auth qua một collaborator `Session` (`integrations/backend/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
+`integrations/` không được import `modules/` hay `features/`. HttpClient nhận auth qua một collaborator `Session` (`integrations/backend/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
 
 ## Interface hẹp, không lộ axios
 
@@ -27,8 +27,8 @@
 
 > Nguồn: [`src/integrations/backend/session/session.ts`](../../src/integrations/backend/session/session.ts) — tài liệu không chép lại code, đọc file.
 
-- State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `features/auth`.
-- `features/auth` **bọc** Session: `useAuth().login()` gọi API rồi `session.signIn()`; `useAuth().logout()` thu hồi refresh cookie theo best-effort, xóa user rồi gọi `session.logout()`. Không còn `createAuthAdapter`.
+- State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `modules/auth` (store nội bộ), type `CurrentUser` ở endpoint `integrations/backend/endpoints/auth.api.ts`.
+- `modules/auth` **bọc** Session: `useAuth().login()` gọi API rồi `session.signIn()`; `useAuth().logout()` thu hồi refresh cookie theo best-effort, xóa user rồi gọi `session.logout()`. Không còn `createAuthAdapter`.
 - Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất: `logout()` gọi `clearCache`, runtime nối nó với `queryClient.clear()`.
 - Composable lấy Session qua `useSession()` (inject); Vue component không gọi `useSessionStore` trực tiếp.
 

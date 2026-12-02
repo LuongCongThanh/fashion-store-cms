@@ -102,7 +102,7 @@ Không suy rộng category thành mọi product content. Nguồn: [scope](../../
 Tài liệu actors mô tả STAFF/ADMIN; glossary/backend và CMS RBAC có mô hình role/permission riêng.
 Không rút gọn quyền UI thành so sánh tên role trong migration.
 Nguồn: [actors](../../../../be-demo/docs/business/02-actors-permissions.md),
-[glossary Backend](../../../../be-demo/GLOSSARY.md), [UseAuth.ts](../../../src/features/auth/UseAuth.ts).
+[glossary Backend](../../../../be-demo/GLOSSARY.md), [UseAuth.ts](../../../src/modules/auth/composables/useAuth.ts).
 Compliance ở đây là yêu cầu thiết kế nội bộ; báo cáo này không xác minh hiệu lực pháp luật.
 Nguồn: [nhãn cần xác minh của compliance](../../../../be-demo/docs/business/06-compliance.md).
 

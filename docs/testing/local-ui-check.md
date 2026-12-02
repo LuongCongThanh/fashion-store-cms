@@ -28,7 +28,7 @@ Không ghi mật khẩu thật vào tài liệu, commit hay prompt.
 
 ## 3. Đăng nhập
 
-Trang: http://localhost:3001/login (route `auth.login`, `src/features/auth/Auth.routes.ts`). Form ở `src/features/auth/components/LoginForm.vue`, nhãn từ `src/i18n/locales/vi.json` (`auth.login.*`).
+Trang: http://localhost:3001/login (route `auth.login`, `src/modules/auth/auth.routes.ts`). Form ở `src/modules/auth/components/LoginForm.vue`, nhãn từ `src/i18n/locales/vi.json` (`auth.login.*`).
 
 | Phần tử | Selector (role và label, không theo CSS) |
 |---|---|

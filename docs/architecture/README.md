@@ -22,7 +22,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 Source hiện hành: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `features` sở hữu nghiệp vụ; `shared` chứa kỹ thuật/UI dùng chung. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts).
 
-Đích migration được duyệt và đang chuyển theo slice: đã có `integrations/backend`, `testing`, `i18n`, `styles` (`styles/main.css`, entry CSS duy nhất, import trong `main.ts`) và `pwa` (public entry `usePwa` qua alias `@pwa/usePwa`); `app/` theo tên cây đích (`runtime.ts`, `providers/queryClient.ts`, `config/*.config.ts`; `router/` và `views/*.spec.ts` chờ issue 05d), `shared/lib/query/` không còn; chưa có `modules` và workflow colocated. Tiến độ từng slice nằm trong [tracker của task 06](../plan/tasks/todo/06-cms-architecture-design/spec.md). Xem [thiết kế migration](../plan/tasks/todo/06-cms-architecture-design/guide.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
+Đích migration được duyệt và đang chuyển theo slice: đã có `integrations/backend`, `testing`, `i18n`, `styles` (`styles/main.css`, entry CSS duy nhất, import trong `main.ts`) và `pwa` (public entry `usePwa` qua alias `@pwa/usePwa`); `app/` theo tên cây đích (`runtime.ts`, `providers/queryClient.ts`, `config/*.config.ts`; `router/` và `views/*.spec.ts` chờ issue 05d), `shared/lib/` không còn; `modules/auth` là module đầu tiên (public entry `composables/useAuth`, `types/permission.types`; endpoint, mapper và type tài khoản ở `integrations/backend`), chưa có workflow colocated. Tiến độ từng slice nằm trong [tracker của task 06](../plan/tasks/todo/06-cms-architecture-design/spec.md). Xem [thiết kế migration](../plan/tasks/todo/06-cms-architecture-design/guide.md) cùng [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md). Không áp tên/path đích lên source chưa chuyển.
 
 ### API Layer
 
@@ -56,13 +56,13 @@ CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đờ
 
 ### Authentication
 
-[`useAuth`](../../src/features/auth/UseAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/integrations/backend/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session, router và QueryClient.
+[`useAuth`](../../src/modules/auth/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/integrations/backend/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
 
 Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); [quyết định auth](../archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 
 ### RBAC
 
-`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API ([`permission.ts`](../../src/integrations/backend/permission.ts)) và quyền tạm cho feature chưa nối contract ([`Permission.ts`](../../src/shared/lib/api/Permission.ts), issue 05 chuyển sang `modules/auth`). Quyền tạm không tự được cấp.
+`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API ([`permission.ts`](../../src/integrations/backend/permission.ts)) và quyền tạm cho feature chưa nối contract ([`permission.types.ts`](../../src/modules/auth/types/permission.types.ts)). Quyền tạm không tự được cấp.
 
 Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc header `X-Store-Id`. Kiểm quyền phía CMS phục vụ UI; Backend sở hữu authorization. Không coi UI ẩn nút là bằng chứng Backend đã kiểm quyền.
 

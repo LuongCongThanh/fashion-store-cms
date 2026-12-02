@@ -69,7 +69,7 @@ export const MODULE_TECH_DIRS = [
  * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
-  auth: ['composables/useAuth', 'types/auth.types', 'types/permission.types'],
+  auth: ['composables/useAuth', 'types/permission.types'],
   categories: ['queries/useCategoriesQuery', 'types/category.types'],
   colors: ['queries/useColorsQuery', 'types/color.types'],
   orders: ['queries/useOrdersQuery', 'types/order.types'],
@@ -222,7 +222,7 @@ const noFeatureComposable: Restriction = {
 const SHARED_UI = ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**']
 const libIsBottom: Restriction = {
   group: SHARED_UI,
-  message: 'shared/lib, shared/form, shared/formatting are bottom layers: must not import components/ or composables/ (§A).',
+  message: 'shared/form, shared/formatting are bottom layers: must not import components/ or composables/ (§A).',
 }
 // i18n/ là hạ tầng giao diện (khởi tạo i18n, bản dịch): không phụ thuộc UI dùng chung hay tầng trên.
 const noSharedUiInI18n: Restriction = {
@@ -248,13 +248,11 @@ type Boundary = { files: string[]; forbid: Restriction[]; name: string }
 /** Ba dòng ranh giới cho một feature: chung, components/ (presentational), api/ (DTO ok). */
 const featureRows = (feature: string): Boundary[] => {
   const base = [featureBoundaryFor(feature), moduleBoundary, noApp, noLayouts]
-  // Cây cũ giữ quyền riêng của module cùng tên (features/auth dùng session) cho tới khi chuyển sang modules/.
-  const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[feature] ?? [])
   return [
     {
       name: `features/${feature}`,
       files: [`src/features/${feature}/**/*.{ts,vue}`],
-      forbid: [...base, noGenerated, integration],
+      forbid: [...base, noGenerated, integrationPublic],
     },
     {
       name: `features/${feature}/components`,
@@ -347,8 +345,8 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [noUpper, noGenerated, integrationForErrorPolicy, noHttpInSharedUi],
   },
   {
-    name: 'shared helpers (lib, form, formatting)',
-    files: ['src/shared/lib/**/*.ts', 'src/shared/form/**/*.ts', 'src/shared/formatting/**/*.ts'],
+    name: 'shared helpers (form, formatting)',
+    files: ['src/shared/form/**/*.ts', 'src/shared/formatting/**/*.ts'],
     forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
   },
   {
@@ -383,8 +381,8 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
 
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
-// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại của app/, layouts/,
-// shared/lib và assets/ giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
+// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại của app/, layouts/
+// và assets/ giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
 const NEW_ROOTS = [
   'app',
   'modules',

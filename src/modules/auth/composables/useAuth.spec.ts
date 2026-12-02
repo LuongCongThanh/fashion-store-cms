@@ -7,7 +7,7 @@ import { renderWithPlugins } from '@testing/render'
 
 import type { SessionSnapshot } from '@integrations/backend/session/session'
 
-import { useAuth } from './UseAuth'
+import { useAuth } from './useAuth'
 
 const USER = buildUser({ name: 'Lan', role: 'STAFF', permissions: ['CATALOG_CATEGORY_VIEW'] })
 /** Response `/auth/me` của USER: login không trả Quyền nên useAuth nạp lại qua đây. */

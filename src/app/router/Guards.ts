@@ -1,6 +1,6 @@
 import type { RouteLocationNormalized } from 'vue-router'
 
-import { useAuth } from '@features/auth/UseAuth'
+import { useAuth } from '@modules/auth/composables/useAuth'
 
 /**
  * Yêu cầu đăng nhập (`meta.requiresAuth`), quyền (`meta.permission`);

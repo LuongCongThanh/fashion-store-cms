@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-import type { CurrentUser } from '@features/auth/types/Auth.types'
+import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
 
-/** Staff user hiện tại — nội bộ feature, ngoài feature dùng useAuth(). */
+/** Staff user hiện tại — nội bộ module, ngoài module dùng useAuth(). */
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<CurrentUser | null>(null)
   let inflight: Promise<void> | null = null

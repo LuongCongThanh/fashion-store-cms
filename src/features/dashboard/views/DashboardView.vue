@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 
-import { useAuth } from '@features/auth/UseAuth'
 import { useDashboardQuery } from '@features/dashboard/api/Dashboard.api'
 import DashboardList from '@features/dashboard/components/DashboardList.vue'
 import StatCard from '@features/dashboard/components/StatCard.vue'
 import { useT } from '@i18n/i18n'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'

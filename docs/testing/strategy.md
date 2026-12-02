@@ -9,13 +9,13 @@ CMS không sở hữu luật nghiệp vụ. Backend quyết định mọi quyề
 1. **Hiển thị đúng theo quyền**: menu, route, nút hành động theo `permissions` từ `/auth/me`. Ẩn nút là UX, không phải bảo mật; Backend vẫn trả 403.
 2. **Không để Staff làm sai một cách vô tình**: form bắt buộc (lý do huỷ, mã giao dịch hoàn), hộp xác nhận thao tác phá huỷ, chặn bấm hai lần, khoá trường không được sửa theo trạng thái.
 3. **Hiển thị đúng điều Backend trả**: loading, rỗng, lỗi, thành công; map lỗi API vào đúng field; hiện số tối đa giảm được, Biến thể thiếu, xung đột khi sửa cùng lúc.
-4. **Phiên làm việc**: refresh một lần cho nhiều request 401, hết phiên thì về đăng nhập và quay lại đúng trang an toàn (`SafeRedirect`).
+4. **Phiên làm việc**: refresh một lần cho nhiều request 401, hết phiên thì về đăng nhập và quay lại đúng trang an toàn (`safeRedirect`).
 
 ## Tầng test
 
 | Tầng                 | Công cụ và seam                                                          | Dùng cho                                                                                         |
 | -------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Unit                 | Vitest, không fake                                                       | Schema form (zod), định dạng VND và ngày giờ Việt Nam, `buildNavigation` theo quyền, `SafeRedirect`, map lỗi API |
+| Unit                 | Vitest, không fake                                                       | Schema form (zod), định dạng VND và ngày giờ Việt Nam, `buildNavigation` theo quyền, `safeRedirect`, map lỗi API |
 | Component / view     | `renderWithPlugins()` + `axios-mock-adapter`; seam duy nhất là HTTP      | Trạng thái màn hình, form, quyền trên nút, xác nhận, double submit, lỗi Backend                  |
 | Integration feature  | Như component, nhiều component + router + cache Vue Query thật           | Sau khi lưu thì danh sách làm mới; lọc, phân trang đồng bộ URL; request cũ không ghi đè mới     |
 | E2E giao diện        | Playwright + `e2e/MockApi.ts` (API giả theo vai trò)                     | Điều hướng, đăng nhập, menu theo vai trò, một luồng chính mỗi màn hình P1                        |

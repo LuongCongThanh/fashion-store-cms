@@ -2,7 +2,6 @@ import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useAuth } from '@features/auth/UseAuth'
 import {
   useDeleteRoleMutation,
   usePermissionGroupsQuery,
@@ -12,6 +11,7 @@ import {
 import { roleSchema } from '@features/roles/schemas/Role.schema'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuth } from '@modules/auth/composables/useAuth'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'

@@ -9,14 +9,14 @@ import { computed, reactive, ref } from 'vue'
 
 import type { FormSubmitEvent } from '@nuxt/ui'
 
-import { forgotPasswordSchema } from '@features/auth/schemas/Login.schema'
-import { useAuth } from '@features/auth/UseAuth'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
+import { useAuth } from '@modules/auth/composables/useAuth'
+import { forgotPasswordSchema } from '@modules/auth/schemas/login.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { ForgotPasswordInput } from '@features/auth/schemas/Login.schema'
+import type { ForgotPasswordInput } from '@modules/auth/schemas/login.schema'
 
 const { t } = useT()
 const auth = useAuth()
