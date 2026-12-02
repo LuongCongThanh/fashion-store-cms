@@ -5,11 +5,9 @@ import type { ComputedRef } from 'vue'
 
 import { useLocale } from '@i18n/i18n'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { useProductsApi } from '@integrations/backend/endpoints/products.api'
 
 import type { DashboardPayload, DashboardWidget } from '@features/dashboard/types/Dashboard.types'
-import type { components } from '@integrations/backend/generated/api.generated'
-
-type PaginatedProductResponseDto = components['schemas']['PaginatedProductResponseDto']
 
 /**
  * `products` đếm từ API danh sách sản phẩm (meta.total). Widget khác chưa có hợp đồng API
@@ -17,14 +15,13 @@ type PaginatedProductResponseDto = components['schemas']['PaginatedProductRespon
  */
 export function useDashboardQuery(widgets: ComputedRef<DashboardWidget[]>) {
   const http = useHttpClient()
+  const products = useProductsApi()
   const { locale } = useLocale()
   async function load(key: string, signal: AbortSignal): Promise<DashboardPayload> {
     if (key === 'products') {
-      const dto = (await http.get('/admin/products', {
-        signal,
-        query: { page: 1, limit: 1 },
-      })) as PaginatedProductResponseDto
-      return { value: dto.meta.total }
+      // Endpoint typed theo contract (issue 06/07); chỉ cần tổng số nên đọc một dòng.
+      const page = await products.list({ page: 1, pageSize: 1 }, signal)
+      return { value: page.meta.total }
     }
     return http.get(`/dashboard/${key}`, { signal }) as Promise<DashboardPayload>
   }
