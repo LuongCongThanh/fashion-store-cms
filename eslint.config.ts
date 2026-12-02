@@ -434,7 +434,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|modules|shared|testing)/'],
+          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|modules|pwa|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',
@@ -525,8 +525,6 @@ export default defineConfig(
   {
     // Cây mới (ADR 0001): folder kebab-case; .vue PascalCase; .ts camelCase + hậu tố vai trò; composable useXxx.
     files: NEW_ROOT_GLOBS,
-    // UsePwa.ts thuộc issue 04d (chuyển sang src/pwa/usePwa.ts); 04d xoá dòng bỏ qua này cùng lúc.
-    ignores: ['src/shared/composables/UsePwa.ts'],
     plugins: { 'check-file': checkFile },
     rules: {
       'check-file/folder-naming-convention': ['error', { 'src/**/': 'KEBAB_CASE' }],

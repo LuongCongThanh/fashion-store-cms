@@ -34,7 +34,7 @@ Mục tiêu cho CMS (công cụ nội bộ, dữ liệu nhạy cảm): **cài đ
 
 > Nguồn: [`vite.config.ts`](../../vite.config.ts) — tài liệu không chép lại code, đọc file.
 
-> Nguồn: [`src/shared/composables/UsePwa.ts`](../../src/shared/composables/UsePwa.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/pwa/usePwa.ts`](../../src/pwa/usePwa.ts) — tài liệu không chép lại code, đọc file.
 
 - `DashboardLayout.vue` theo dõi `needRefresh` → `useNotify()` hiện toast có action Tải lại.
 - `tsconfig.app.json` thêm `"types": ["vite-plugin-pwa/vue", "vite-plugin-pwa/info"]`.

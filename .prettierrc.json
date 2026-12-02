@@ -4,5 +4,5 @@
   "printWidth": 120,
   "trailingComma": "all",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/assets/styles/main.css"
+  "tailwindStylesheet": "./src/styles/main.css"
 }
