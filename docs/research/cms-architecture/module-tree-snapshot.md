@@ -29,7 +29,9 @@ Số file theo thư mục con. "Gốc" gồm view, spec của view, `*.routes.ts
 - File lẻ ở gốc module: `auth/safeRedirect.ts` (+ spec).
 - Store duy nhất trong module: `auth/stores/auth.store.ts`.
 - Tên route lệch tên module: `accounts/internalAccounts.routes.ts`.
-- Tên query chưa theo vai trò: `vouchers/queries/useVouchers.ts`, `accounts/queries/useInternalAccounts.ts`.
+- Tên query chưa theo vai trò: `vouchers/queries/useVouchers.ts`, `accounts/queries/useInternalAccounts.ts`, `colors/queries/useSaveColorMutation.ts`, `sizes/queries/useSaveSizeMutation.ts`, `products/sale-prices/queries/useSalePrices.ts` (gồm cả query lẫn mutation).
+
+Vị trí đích của từng file: [cây đích](target-tree/README.md).
 
 ## `src/shared/`
 

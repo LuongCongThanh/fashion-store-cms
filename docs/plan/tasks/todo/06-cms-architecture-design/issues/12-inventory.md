@@ -12,6 +12,8 @@ Không hoàn tác sửa đổi ngoài scope. Source migration chỉ bắt đầu
 
 ## Công việc
 
+Cây đích theo [ADR 0004](../../../../../adr/0004-module-lib-layout.md): `modules/inventory/` trong [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md). File `api/*.api.ts` gọi endpoint chưa có trong Contract chuyển thành `lib/<module>.pending-api.ts` (thêm hậu tố `.pending-api` vào `NEW_SUFFIX`); không tạo `lib/queries/` hay endpoint.
+
 Phân Stock/Reservation/AwaitingDispatch/StockCount theo contract; migrate source hiện hữu, không tự thêm Kiểm kê hoặc tính authoritative từ frontend.
 
 ## Gate chung
