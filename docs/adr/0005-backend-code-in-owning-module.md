@@ -1,0 +1,40 @@
+# Code gọi Backend nằm ở module sở hữu, phần lõi ở `shared/api`
+
+Status: proposed — chờ người dùng duyệt. Kết quả của map [integrations-layout](../plan/initiatives/integrations-layout/map.md). Khi duyệt, thay phần **vị trí code** của [ADR 0003](0003-backend-api-boundary.md). Phần còn lại của ADR 0003 vẫn giữ: DTO không ra khỏi tầng gọi Backend, mapper chỉ tạo khi DTO lệch model, ContractClient gõ theo `paths`.
+
+CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)) và như Storefront ([ADR 0004](../../../fe-ecommerce-nike-style/docs/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md) của Storefront):
+
+```text
+src/shared/api/                  # lõi, không biết nghiệp vụ
+├── client/                      # httpClient, contractClient
+├── errors/                      # apiError, errorCode, errorPolicy
+├── session/                     # session, session.store
+└── generated/api.generated.ts   # do scripts/GenApi.ts sinh
+
+src/modules/<m>/lib/api/         # code gọi Backend của module
+├── <entity>.api.ts              # endpoint typed, export model trả về
+├── <entity>.mapper.ts           # chỉ khi DTO lệch model, có spec
+└── <m>.pending-api.ts           # endpoint chưa có trong Contract; route giữ PendingPermission
+```
+
+- **Lõi** là code mọi lời gọi đều cần và không biết Vai trò, Quyền, tài khoản. `session` ở lõi vì `httpClient` cần kiểu `Session`; nghiệp vụ đăng nhập do runtime truyền vào qua callback. Kiểu `Permission` biết nghiệp vụ nên về `modules/auth/lib/types/permission.types.ts`.
+- **Endpoint thuộc module có tài nguyên trong path.** `/admin/categories` thuộc `categories`; `/admin/colors`, `/admin/sizes` tách ra `colors`, `sizes`; `/admin/internal-accounts/{accountId}/roles/{roleId}` thuộc `accounts` (gộp với `/admin/staff` thành `accounts.api.ts`).
+- **Module khác chỉ dùng type hoặc query public** của module sở hữu, không gọi endpoint của module khác. Ví dụ `products` dùng `import type { Category }` và `useCategoriesQuery`; `dashboard` dùng một query đếm Sản phẩm mà `products` mở ra. ESLint chặn import giá trị bằng `@typescript-eslint/no-restricted-imports` (`allowTypeImports`).
+- **Model trả về export từ `<entity>.api.ts`**, không có transport schema Zod như Storefront: CMS không parse response lúc chạy, type lấy thẳng từ Contract. `lib/schemas/` vẫn là Zod cho form và tham số danh sách.
+- **Ranh giới ESLint:**
+  - `generated` và `client/httpClient` chỉ được import trong `shared/api/**` và `modules/*/lib/api/**`; `app/runtime.ts` vẫn tạo client.
+  - Module chỉ lấy `apiError`, `errorCode` từ lõi; `session` chỉ cho `app` và `auth`.
+  - `shared/api` không import `app/`, `layouts/`, `modules/`, `shared/components`, `shared/composables`.
+- **Không có Endpoint list chung.** Storefront cần nó cho MSW và API mock cũ; CMS không có hai thứ đó và ContractClient đã báo lỗi `tsc` khi path mất.
+
+## Các phương án đã cân nhắc
+
+- **Giữ `src/integrations/backend` làm một ranh giới (ADR 0003).** Nâng Contract Version chỉ sửa một thư mục, nhưng đó là một "shared" thứ hai với luật riêng, và endpoint chỉ một module dùng nằm xa module đó.
+- **Chép nguyên Storefront: endpoint nhiều module dùng ở `shared/api/`.** Trái quy tắc `shared/` không chứa nghiệp vụ ([project-structure](../conventions/project-structure.md)); `categories.api`, `roles.api` sẽ nằm ở `shared/`.
+- **Endpoint list chung như ADR 0005 của Storefront.** Thêm một file phải giữ đồng bộ mà không bắt thêm lỗi nào `tsc` chưa bắt.
+
+## Đánh đổi
+
+- Nâng Contract Version chạm `shared/api/generated/` và `lib/api/` của các module có endpoint đổi; `tsc` chỉ ra từng chỗ qua kiểu `paths`.
+- Một endpoint nhiều module cần gọi thật (không chỉ dùng type) phải chọn một module sở hữu và mở query public; nếu thành chuyện thường gặp thì xem lại quyết định này.
+- Triển khai: [task 09](../plan/tasks/todo/09-backend-code-in-modules/spec.md).

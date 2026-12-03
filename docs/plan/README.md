@@ -32,6 +32,7 @@ docs/plan/
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [guide](tasks/todo/01-ui-ux-hardening/guide.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
 | [05-three-repo-restructure](tasks/todo/05-three-repo-restructure/issues/)     | [api-restructure (lưu trữ)](../archive/initiatives/api-restructure/map.md)           | 07 `ready-for-human` (nhu cầu API Tier 1). Đã xong 01–06 (#70–#74)                                             |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
+| [09-backend-code-in-modules](tasks/todo/09-backend-code-in-modules/spec.md) | [ADR 0005](../adr/0005-backend-code-in-owning-module.md) (chờ duyệt) | 01–05 `needs-triage`; làm tuần tự, trước task 07 |
 | [08-phase-0-foundation](tasks/done/08-phase-0-foundation/spec.md) | Kế hoạch release ở workspace, Phase 0 (`docs/business-implementation/phases/phase-0.md`) | 01–05 `done` (02/12/2026) |
 
 ## Đã hoàn tất (`tasks/done/`)
@@ -53,7 +54,7 @@ docs/plan/
 | Map                                                       | Trạng thái                                                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
-| [integrations-layout](initiatives/integrations-layout/map.md) | Bỏ `src/integrations`: lõi lên `shared/api/`, endpoint về module sở hữu. 01–03 `resolved`; 04 mở (frontier); 05 bị chặn |
+| [integrations-layout](initiatives/integrations-layout/map.md) | Bỏ `src/integrations`: lõi lên `shared/api/`, endpoint về module sở hữu. 01–04 `resolved`; 05 `claimed`: chờ người dùng duyệt ADR 0005 và task 09 |
 
 ## Thứ tự thực hiện
 

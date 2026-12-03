@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: none
-Cross-repo blocked by: cms#06/09
+Cross-repo blocked by: cms#06/09, cms#09/03
 
 Work Item `P2-IDN-CMS`. Hành trình J7 (phần CMS) ở workspace `docs/testing/critical-journeys.md`.
 

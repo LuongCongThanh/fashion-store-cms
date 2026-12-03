@@ -1,7 +1,7 @@
 # Ranh giới ESLint và DTO sau khi bỏ `integrations`
 
 Type: grilling
-Status: open
+Status: resolved
 Blocked by: 01, 02, 03
 
 ## Question
@@ -24,4 +24,16 @@ Bổ sung từ [ticket 01](01-core-classification.md):
 Từ [ticket 02](02-shared-endpoint-owners.md): ESLint có chặn được "module khác chỉ `import type` từ endpoint của module sở hữu, không gọi hàm" không (vd `no-restricted-imports` với `allowTypeImports`, hay `@typescript-eslint/no-restricted-imports`)?
 
 Từ [ticket 03](03-module-api-shape.md): người dùng muốn theo mẫu Storefront, nên câu "có cần Endpoint list chung" xét theo [ADR 0005 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md). Ở Storefront, list này tồn tại vì có MSW và API mock cũ; CMS không có hai thứ đó, và ContractClient đã gõ path theo `paths`.
+
+## Answer
+
+Người dùng đồng ý cả 7 đề xuất ngày 03/12/2026 (theo mẫu Storefront):
+
+1. **`generated`** chỉ được import trong `shared/api/**` và `modules/*/lib/api/**`. Component, query, view không import.
+2. **`httpClient`** chỉ được gọi trong `shared/api/**` và `modules/*/lib/api/**` (kể cả `pending-api`). `app/runtime.ts` vẫn tạo client.
+3. **Endpoint của module khác** chỉ được `import type`: dùng `@typescript-eslint/no-restricted-imports` với `allowTypeImports: true` (rule có sẵn trong `node_modules/@typescript-eslint/eslint-plugin`). `MODULE_PUBLIC` thêm `lib/api/categories.api`, `colors.api`, `sizes.api`, `roles.api`, chỉ cho type.
+4. **`Permission`** về `modules/auth/lib/types/permission.types.ts` (public entry sẵn có; `roles` lấy qua đó). **`session`** ở lõi `shared/api/session/`.
+5. **Giữ luật cũ:** module chỉ lấy `ApiError`, `errorCode` từ `shared/api`; chỉ `lib/api/` lấy `client`; chỉ `app` và `auth` lấy `session`. Luật lõi không import `shared/components`, `shared/composables` giữ nguyên.
+6. **Không tạo Endpoint list chung** như ADR 0005 của Storefront: list đó phục vụ MSW và API mock cũ, CMS không có; `ContractClient` đã kiểm path theo `paths` nên `tsc` báo khi path mất.
+7. **`Paginated`** giữ ở `@shared/types/pagination.types`: `shared/components/table/DataTablePagination.vue` cũng dùng, không riêng API.
 

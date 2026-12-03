@@ -38,11 +38,11 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 - [Phân loại phần lõi: session, permission, errors, generated](issues/01-core-classification.md): client, errors, session, generated là lõi, về `src/shared/api/`; `permission.ts` biết nghiệp vụ, đề xuất về `auth`.
 - [Module sở hữu của endpoint nhiều module dùng](issues/02-shared-endpoint-owners.md): endpoint thuộc module có tài nguyên trong path; tách `productOptions` thành `colors`/`sizes`; gán Vai trò chuyển sang `accounts`; module khác chỉ dùng type hoặc query public.
 - [Hình dạng `lib/api/` trong module](issues/03-module-api-shape.md): theo mẫu Storefront, `lib/api/` chứa endpoint, mapper (tách file) và `pending-api`; model vẫn export từ endpoint vì CMS không parse Zod.
+- [Ranh giới ESLint và DTO sau khi bỏ `integrations`](issues/04-boundaries-and-dto.md): `generated` và `httpClient` chỉ trong `shared/api/` và `lib/api/`; endpoint module khác chỉ `import type`; `Permission` về `auth`, `session` ở lõi; không tạo Endpoint list.
 
 ## Not yet specified
 
-- Cách chia migration thành issue/PR (theo module hay theo tầng) và thứ tự với ESLint; chốt trong ticket viết spec sau khi biết hình dạng `lib/api/`.
-- Tài liệu và quy trình bị ảnh hưởng: `api-contract-checklist` (cột owner), hướng dẫn nâng Contract Version, `knip`, `CheckDocs`. Ticket 01 đã liệt kê: `scripts/GenApi.ts`, `ci.yml`, `vitest.config.ts`, `.prettierignore`, alias `@integrations/*` phải đổi cùng PR chuyển file generated; docs `GLOSSARY.md`, `http-session.md`, `module-boundaries.md`, `project-structure.md`.
+- Không còn: cách chia issue, file ngoài `src/` và docs bị ảnh hưởng đã vào [task 09](../../tasks/todo/09-backend-code-in-modules/spec.md) (ticket 05). Map đạt đích khi người dùng duyệt ADR 0005 và task 09.
 
 ## Out of scope
 

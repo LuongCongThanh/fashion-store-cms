@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: 02
-Cross-repo blocked by: cms#06/11, be-demo#53
+Cross-repo blocked by: cms#06/11, be-demo#53, cms#09/04
 
 Work Item `P2-ORD-CMS`. Hành trình J5 ở workspace `docs/testing/critical-journeys.md`.
 

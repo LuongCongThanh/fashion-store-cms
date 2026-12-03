@@ -11,6 +11,7 @@ Màn hình và API caller của CMS đã có, nhưng chưa được chứng minh
 ## Cách làm
 
 - Mỗi module làm sau slice chuyển cấu trúc của chính module đó trong 06, để không sửa một màn hình hai lần.
+- Endpoint mới viết thẳng vào `lib/api/` của module sở hữu ([ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md)), nên mỗi issue chờ issue tương ứng của [task 09](../09-backend-code-in-modules/spec.md).
 - Mỗi issue pin Contract Version chứa API mình cần, chạy `gen:api`, nối caller có kiểu theo contract và có test với lỗi/quyền thật.
 - Backend là nguồn sự thật cho trạng thái và hành động; CMS hiển thị `allowedActions[]`, không tự dựng state machine.
 - Phụ thuộc ngoài thư mục này (slice của 06, Ticket Backend, Contract Version) ghi ở dòng `Cross-repo blocked by:` của từng issue; workspace audit đọc dòng đó.
