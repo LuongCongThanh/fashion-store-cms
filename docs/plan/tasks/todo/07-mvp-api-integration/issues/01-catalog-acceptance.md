@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: none
-Cross-repo blocked by: cms#06/08
+Cross-repo blocked by: cms#06/08, cms#09/02
 
 Work Item `P1-CAT-CMS-ACC`. Checklist chung: workspace `docs/business-implementation/catalog-flow.md` (mục Acceptance checklist).
 

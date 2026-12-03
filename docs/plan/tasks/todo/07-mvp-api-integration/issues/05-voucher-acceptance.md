@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: 02
-Cross-repo blocked by: cms#06/10
+Cross-repo blocked by: cms#06/10, cms#09/03
 
 Work Item `P2-VCH-CMS` (Phase 2, Feature F07 "Staff manages Vouchers").
 

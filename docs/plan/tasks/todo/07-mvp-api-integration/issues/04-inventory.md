@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: 02
-Cross-repo blocked by: cms#06/12, openapi-v0.7.1
+Cross-repo blocked by: cms#06/12, openapi-v0.7.1, cms#09/04
 
 Work Item `P2-INV-CMS`.
 
