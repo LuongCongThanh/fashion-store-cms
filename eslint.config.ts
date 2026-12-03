@@ -424,6 +424,7 @@ export default defineConfig(
       'commitlint.config.mjs',
       'scripts/git-policy.mjs',
       'scripts/git-policy.test.mjs',
+      'scripts/check-pr-command.mjs',
     ],
   },
   ...tseslint.configs.strictTypeChecked,
