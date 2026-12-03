@@ -1,7 +1,8 @@
 # Phân loại và chuyển customers
 
 Type: task
-Status: needs-triage
+Status: done
+PR: #156
 Blocked by: 11, 16
 
 ## Mục tiêu và owner
@@ -37,3 +38,16 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 01/12/2026 — nới `Blocked by`
 
 Người dùng đồng ý (01/12/2026): sau pilot 07, các issue 08–14 chạy song song theo track, mỗi PR vẫn được review riêng. Chỉ giữ phụ thuộc thật: 11 (customers dùng public entry của orders). Xem mục Delivery của [spec](../spec.md#delivery).
+
+### 03/12/2026 — report
+
+Người dùng yêu cầu làm tiếp cho xong feature sau issue 16 (03/12/2026).
+
+- **Cấu trúc** (`git mv`, 14 file; `src/features` không còn file nào): `modules/customers/customers.routes.ts`, hai view ở gốc (+ spec), `lib/components/` 6 component, `lib/schemas/customerList.schema.ts`, `lib/types/customer.types.ts`, `lib/customers.pending-api.ts` (từ `api/Customers.api.ts`). Khớp [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md); không có `common/` (đồ thị import thật: mỗi component chỉ một màn hình).
+- **Import orders:** `CustomerDetailView` dùng `@modules/orders/lib/orders.pending-api`, `CustomerOrderTable` dùng `@modules/orders/lib/types/order.types` (public entry, không qua barrel).
+- **Lint:** `src/features/` không còn nên `FEATURES` trong `eslint.config.ts` đọc thư mục có kiểm `existsSync` (git không giữ thư mục rỗng). Bỏ 29 case và test hook `use*` của file nằm trong `src/features/` vì không còn file nào để rule đó áp dụng; module có case tương ứng. Thêm 2 case cho component `customers` (lấy type orders được, gọi `orders.pending-api` bị chặn). Alias `@features`, dòng ranh giới feature và config còn lại để issue 15 xoá.
+- **Gate 1:** hai dòng Slice 13 vẫn `blocked-no-contract`; chỉ cập nhật call site và route trong [checklist operation](../api-contract-checklist.md). Route giữ `customer:read` (`PendingPermission`); không thêm anonymization hay audit giả.
+- **Gate 2:** `architecture/README.md`, `navigation.md`, `conventions/feature-structure.md`, `project-structure.md` (bảng thư mục `src/` thay `src/features` bằng `src/modules`, `src/integrations`).
+- **Gate 3:** không có public entry riêng; lint chặn import từ ngoài vào `customers/lib/`.
+- **Gate 4:** không áp dụng: customers chỉ có bộ lọc danh sách và trang chi tiết chỉ đọc.
+- **Lệnh:** `npm run lint`, `typecheck`, `test` (451 pass), `knip`, `build`, `docs:check`, `format:check`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.

@@ -3,7 +3,7 @@ export const customerRoutes: RouteRecordRaw[] = [
   {
     path: 'customers',
     name: 'customers.list',
-    component: () => import('./views/CustomerListView.vue'),
+    component: () => import('@modules/customers/CustomerListView.vue'),
     meta: {
       permission: 'customer:read',
       titleKey: 'dashboard.customers',
@@ -14,7 +14,7 @@ export const customerRoutes: RouteRecordRaw[] = [
   {
     path: 'customers/:id',
     name: 'customers.detail',
-    component: () => import('./views/CustomerDetailView.vue'),
+    component: () => import('@modules/customers/CustomerDetailView.vue'),
     meta: { permission: 'customer:read', titleKey: 'dashboard.customers' },
   },
 ]

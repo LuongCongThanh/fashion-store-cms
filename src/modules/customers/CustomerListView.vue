@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useCustomersQuery } from '@features/customers/api/Customers.api'
-import CustomerFilters from '@features/customers/components/CustomerFilters.vue'
-import CustomerTable from '@features/customers/components/CustomerTable.vue'
-import { customerListSchema } from '@features/customers/schemas/CustomerList.schema'
 import { useT } from '@i18n/i18n'
+import CustomerFilters from '@modules/customers/lib/components/CustomerFilters.vue'
+import CustomerTable from '@modules/customers/lib/components/CustomerTable.vue'
+import { useCustomersQuery } from '@modules/customers/lib/customers.pending-api'
+import { customerListSchema } from '@modules/customers/lib/schemas/customerList.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'

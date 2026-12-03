@@ -9,7 +9,7 @@ import { sortHeader } from '@shared/components/table/sortHeader'
 import TableLink from '@shared/components/table/TableLink.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Customer } from '@features/customers/types/Customer.types'
+import type { Customer } from '@modules/customers/lib/types/customer.types'
 defineProps<{ data: Customer[]; loading: boolean; error?: unknown; sort: string }>()
 const emit = defineEmits<{ sort: [value: string]; retry: [] }>()
 const { t } = useT()

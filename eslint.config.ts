@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 
 import prettier from 'eslint-config-prettier'
 import checkFile from 'eslint-plugin-check-file'
@@ -16,7 +16,9 @@ type Restriction = ({ group: string[]; message: string } | { message: string; re
 }
 
 // Danh sách feature đọc từ thư mục → mỗi feature có dòng ranh giới riêng (được import alias của chính nó).
-const FEATURES = readdirSync(new URL('./src/features', import.meta.url), { withFileTypes: true })
+// Thư mục features/ rỗng (git không giữ thư mục rỗng) sau khi slice cuối chuyển sang modules/; issue 15 xoá phần này.
+const FEATURES_DIR = new URL('./src/features', import.meta.url)
+const FEATURES = (existsSync(FEATURES_DIR) ? readdirSync(FEATURES_DIR, { withFileTypes: true }) : [])
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
 
-import type { Customer } from '@features/customers/types/Customer.types'
+import type { Customer } from '@modules/customers/lib/types/customer.types'
 defineProps<{ activity: Customer['activity'] }>()
 const { t } = useT()
 </script>

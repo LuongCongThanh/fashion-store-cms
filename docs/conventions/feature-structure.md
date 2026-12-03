@@ -81,7 +81,7 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 
 ## Từng feature
 
-Đọc inventory trực tiếp ở [`src/features`](../../src/features). Cây module mẫu dưới đây không phải danh sách file bắt buộc:
+Đọc inventory trực tiếp ở [`src/modules`](../../src/modules); `src/features` không còn file nào sau issue 13. Danh sách dưới đây không phải danh sách file bắt buộc:
 
 - Module đã chuyển theo mẫu `lib/` của [ADR 0004](../adr/0004-module-lib-layout.md) (issue 16): gốc module chỉ có `*View.vue`, spec của view và `<module>.routes.ts`; mọi file hỗ trợ ở `lib/` (`components/` với `components/common/` cho component từ 2 màn hình trở lên dùng, `composables/`, `queries/`, `schemas/`, `types/`, `services/`, `stores/`).
 - `products` đã chuyển sang `src/modules/products` (issue 06/07, chuyển sang `lib/` ở issue 16); endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
@@ -90,6 +90,7 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 - `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `integrations/backend/endpoints/vouchers.api.ts`.
 - `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/orders.pending-api`, `lib/types/order.types` cho `customers`.
 - `inventory` đã chuyển sang `src/modules/inventory` (issue 12). Chưa có API Contract nên gọi Backend qua `lib/inventory.pending-api.ts`, route chặn bằng `PendingPermission` (`inventory:read`, `inventory:write`); không có public entry.
+- `customers` đã chuyển sang `src/modules/customers` (issue 13). Chưa có API Contract nên gọi Backend qua `lib/customers.pending-api.ts`, route chặn bằng `PendingPermission` (`customer:read`); dùng `orders` qua public entry `orders/lib/orders.pending-api`, `orders/lib/types/order.types`; không có public entry riêng.
 - `settings`, `dashboard` đã chuyển sang `src/modules/` (issue 14). Chưa có API Contract nên gọi Backend qua `lib/settings.pending-api.ts`, `lib/dashboard.pending-api.ts` (widget `products` đọc tổng số qua endpoint `products.api.ts` đã typed); route và widget giữ `PendingPermission`; không có public entry.
 - Phần còn ở cây cũ có route module riêng, quyền theo Generated API tại các phần đã nối contract.
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
