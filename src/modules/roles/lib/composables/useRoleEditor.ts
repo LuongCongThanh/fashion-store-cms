@@ -5,12 +5,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
-import {
-  useDeleteRoleMutation,
-  usePermissionGroupsQuery,
-  useRoleQuery,
-  useSaveRoleMutation,
-} from '@modules/roles/lib/queries/useRoleMutations'
+import { useDeleteRoleMutation, useSaveRoleMutation } from '@modules/roles/lib/queries/useRoleMutations'
+import { usePermissionGroupsQuery, useRoleQuery } from '@modules/roles/lib/queries/useRoleQuery'
 import { roleSchema } from '@modules/roles/lib/schemas/role.schema'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'

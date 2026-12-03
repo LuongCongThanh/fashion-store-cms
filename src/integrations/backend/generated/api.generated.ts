@@ -1,6 +1,6 @@
 /**
  * FILE SINH TỰ ĐỘNG bằng `npm run gen:api` — KHÔNG sửa tay.
- * Nguồn: OPENAPI_URL. DTO chỉ được import trong integrations/backend/ và endpoint cũ ở features/<feature>/api/ (ADR 0003).
+ * Nguồn: OPENAPI_URL. DTO chỉ được import trong integrations/backend/ (ADR 0003).
  */
 export interface paths {
     "/api/v1/admin/categories": {

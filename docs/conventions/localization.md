@@ -1,7 +1,5 @@
 # Ngôn ngữ giao diện
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## Cấu hình i18n (vue-i18n)
 
 - Dùng Composition API (`legacy: false`), locale mặc định `vi`, fallback `en`.

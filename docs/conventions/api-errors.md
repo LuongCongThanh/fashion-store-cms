@@ -1,7 +1,5 @@
 # Lỗi API, dialog và toast
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## Lỗi API, mã lỗi, xử lý trong HttpClient
 
 ## `ApiError` — một kiểu lỗi duy nhất
@@ -93,8 +91,8 @@ Component **không** tự `try/catch` để toast lỗi mutation (đã có globa
 | -------------------------------------------------------- | ------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------- |
 | Toast (thành công / lỗi)                                 | Global                   | Nuxt UI `UApp` (đã có sẵn)                      | `useNotify()` → `{ success(key), error(e) }`                                    |
 | Dialog xác nhận (xoá, huỷ đơn, bỏ thay đổi chưa lưu)     | **Global**, generic      | `shared/components/confirm/ConfirmDialog.vue`   | `await useConfirm()({ title, description, confirmLabel?, color? })` → `boolean` |
-| Modal nghiệp vụ (sửa nhanh sản phẩm, chọn ảnh, gán role) | **Internal** của feature | `features/<x>/components/<Entity>Modal.vue`     | `useOverlay().create(Comp)` của Nuxt UI hoặc `<UModal v-model:open>` trong view |
-| Slideover chi tiết (xem nhanh đơn hàng)                  | Internal                 | `features/<x>/components/<Entity>Slideover.vue` | Như trên                                                                        |
+| Modal nghiệp vụ (sửa nhanh sản phẩm, chọn ảnh, gán role) | **Internal** của module  | `modules/<x>/lib/components/<Entity>Modal.vue`  | `useOverlay().create(Comp)` của Nuxt UI hoặc `<UModal v-model:open>` trong view |
+| Slideover chi tiết (xem nhanh đơn hàng)                  | Internal                 | `modules/<x>/lib/components/<Entity>Slideover.vue` | Như trên                                                                        |
 
 Quy tắc:
 

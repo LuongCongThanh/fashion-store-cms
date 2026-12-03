@@ -1,10 +1,8 @@
 # HTTP client và Session
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## HTTP client và seam với auth
 
-`integrations/` không được import `modules/` hay `features/`. HttpClient nhận auth qua một collaborator `Session` (`integrations/backend/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
+`integrations/` không được import `modules/`. HttpClient nhận auth qua một collaborator `Session` (`integrations/backend/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
 
 ## Interface hẹp, không lộ axios
 

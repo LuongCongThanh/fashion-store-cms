@@ -6,8 +6,8 @@ import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { useCategoriesQuery } from '@modules/categories/lib/queries/useCategoriesQuery'
+import { useCategoryDetailQuery } from '@modules/categories/lib/queries/useCategoryDetailQuery'
 import {
-  useCategoryDetailQuery,
   useDeleteCategoryMutation,
   useSaveCategoryMutation,
 } from '@modules/categories/lib/queries/useCategoryMutations'
