@@ -1,7 +1,8 @@
 # Phân loại và chuyển customers
 
 Type: task
-Status: in-progress
+Status: done
+PR: #156
 Blocked by: 11, 16
 
 ## Mục tiêu và owner
