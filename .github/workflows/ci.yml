@@ -79,7 +79,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run gen:api
-      - run: git diff --exit-code src/integrations/backend/generated/api.generated.ts
+      - run: git diff --exit-code src/shared/api/generated/api.generated.ts
 
   build:
     runs-on: ubuntu-latest

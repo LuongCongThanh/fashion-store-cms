@@ -6,11 +6,11 @@ import { inject } from 'vue'
 import type { AxiosAdapter, InternalAxiosRequestConfig } from 'axios'
 import type { InjectionKey } from 'vue'
 
-import { ApiError } from '@integrations/backend/errors/apiError'
-import { codeFromStatus, ErrorCode } from '@integrations/backend/errors/errorCode'
+import { ApiError } from '@shared/api/errors/apiError'
+import { codeFromStatus, ErrorCode } from '@shared/api/errors/errorCode'
 
-import type { paths } from '@integrations/backend/generated/api.generated'
-import type { Session } from '@integrations/backend/session/session'
+import type { paths } from '@shared/api/generated/api.generated'
+import type { Session } from '@shared/api/session/session'
 
 type Method = 'delete' | 'get' | 'patch' | 'post' | 'put'
 // CMS còn có nhiều feature chưa tồn tại trong BE hiện tại. Chỉ feature đã có contract

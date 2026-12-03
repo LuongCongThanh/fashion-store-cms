@@ -73,7 +73,7 @@ Nguồn baseline: [ProductEditor.api.ts](../../../src/integrations/backend/endpo
 [quy tắc Backend](../../../../be-demo/docs/business/04-business-rules.md).
 Đề xuất mỗi lỗi có một owner hiển thị: field/form hoặc global toast, không cả hai.
 Giữ retry classification, local mutation meta và session handling hiện có.
-Nguồn: [ErrorPolicy.ts](../../../src/integrations/backend/errors/errorPolicy.ts), [queryClient.ts](../../../src/app/providers/queryClient.ts).
+Nguồn: [ErrorPolicy.ts](../../../src/shared/api/errors/errorPolicy.ts), [queryClient.ts](../../../src/app/providers/queryClient.ts).
 Type narrowing xử lý union/unknown có kiểm tra; cast `as Dto` không phải runtime validation.
 Nguồn: [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html).
 

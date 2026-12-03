@@ -30,17 +30,17 @@ async function isBlocked(from: string, importPath: string) {
 const CASES: [string, string, boolean][] = [
   ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
-  ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
+  ['src/layouts/AuthLayout.vue', '@shared/api/errors/apiError', false],
   ['src/testing/render.ts', '@app/runtime', false],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
   ['src/layouts/components/UserMenu.vue', '@app/runtime', true],
   ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
-  ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
-  ['src/app/providers/queryClient.ts', '@integrations/backend/errors/errorPolicy', false],
+  ['src/shared/api/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
+  ['src/app/providers/queryClient.ts', '@shared/api/errors/errorPolicy', false],
   // Provider không import ngược composition root (issue 05a).
   ['src/app/providers/queryClient.ts', '@app/runtime', true],
-  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
+  ['src/shared/components/feedback/ErrorState.vue', '@shared/api/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
 ]
 
@@ -62,11 +62,11 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/types/order.types', false],
   ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/orders.pending-api', true],
   // lib/<module>.pending-api.ts: gọi endpoint chưa có Contract qua HTTP client; component không gọi nó (ADR 0004)
-  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/client/httpClient', false],
-  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/session/session', true],
-  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/generated/api.generated', true],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/client/httpClient', false],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/session/session', true],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/generated/api.generated', true],
   ['src/modules/orders/lib/orders.pending-api.ts', '@modules/products/lib/queries/useProductsQuery', true],
-  ['src/modules/orders/lib/composables/useOrderList.ts', '@integrations/backend/client/httpClient', true],
+  ['src/modules/orders/lib/composables/useOrderList.ts', '@shared/api/client/httpClient', true],
   ['src/modules/orders/OrderListView.vue', '@modules/orders/lib/orders.pending-api', false],
   ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/orders.pending-api', true],
   ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/components/common/OrderStatusBadge.vue', false],
@@ -97,24 +97,29 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', 'vue-router', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/auth/lib/composables/useAuth', true],
   ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@integrations/backend/permission', false],
-  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@integrations/backend/session/session', true],
+  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@shared/api/session/session', true],
   // Route chỉ router import
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/routes.ts', '@modules/products/ProductListView.vue', true],
   ['src/modules/customers/customers.routes.ts', '@modules/orders/orders.routes', true],
-  // Generated API chỉ trong integrations/backend
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
+  // Generated API chỉ trong shared/api và endpoint/mapper (ADR 0005)
+  ['src/modules/products/ProductListView.vue', '@shared/api/generated/api.generated', true],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
-  ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
-  ['src/integrations/storage/storageUpload.ts', '@integrations/backend/generated/api.generated', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
-  // integrations/ không phụ thuộc ngược
-  ['src/integrations/backend/client/httpClient.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/integrations/backend/client/httpClient.ts', '@app/runtime', true],
-  ['src/integrations/backend/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
-  ['src/integrations/backend/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
-  ['src/integrations/backend/session/session.ts', '@integrations/backend/client/httpClient', false],
+  ['src/integrations/backend/endpoints/products.api.ts', '@shared/api/generated/api.generated', false],
+  ['src/integrations/storage/storageUpload.ts', '@shared/api/generated/api.generated', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/generated/api.generated', true],
+  // shared/api và integrations/ không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
+  ['src/shared/api/client/httpClient.ts', '@shared/api/generated/api.generated', false],
+  ['src/shared/api/session/session.ts', '@integrations/backend/endpoints/auth.api', true],
+  ['src/shared/api/errors/errorPolicy.ts', '@integrations/backend/mappers/auth.mapper', true],
+  ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/types/permission.types', true],
+  ['src/integrations/backend/endpoints/products.api.ts', '@shared/api/client/contractClient', false],
+  ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/composables/useAuth', true],
+  ['src/shared/api/client/httpClient.ts', '@app/runtime', true],
+  ['src/shared/api/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
+  ['src/shared/api/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
+  ['src/shared/api/session/session.ts', '@shared/api/client/httpClient', false],
   // app/ và layouts/
   ['src/modules/auth/composables/useAuth.ts', '@app/runtime', true],
   ['src/modules/auth/composables/useAuth.ts', '@layouts/DashboardLayout.vue', true],
@@ -126,9 +131,9 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/testing/renderFeature.ts', '@testing/render', false],
   // shared/
   ['src/shared/composables/useNotify.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
-  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/session/session', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/errors/apiError', false],
+  ['src/shared/components/feedback/ErrorState.vue', '@shared/api/client/httpClient', true],
+  ['src/shared/components/feedback/ErrorState.vue', '@shared/api/session/session', true],
+  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/errors/apiError', false],
 ]
 
 describe('ranh giới import (BOUNDARIES)', () => {
@@ -148,20 +153,20 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
   ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/errors/errorCode', false],
+  ['src/modules/products/ProductListView.vue', '@shared/api/errors/errorCode', false],
   // Phần riêng tư
   ['src/modules/products/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/session/session', true],
-  ['src/layouts/navigation.ts', '@integrations/backend/errors/errorPolicy', true],
+  ['src/modules/products/ProductListView.vue', '@shared/api/session/session', true],
+  ['src/layouts/navigation.ts', '@shared/api/errors/errorPolicy', true],
   // app/ dựng runtime
-  ['src/app/runtime.ts', '@integrations/backend/client/httpClient', false],
-  ['src/app/runtime.ts', '@integrations/backend/session/session', false],
-  ['src/app/providers/errorHandling.ts', '@integrations/backend/errors/errorPolicy', false],
-  ['src/app/runtime.ts', '@integrations/backend/session/session.store', true],
-  ['src/app/router/routes.ts', '@integrations/backend/client/httpClient', true],
-  ['src/app/router/guards.ts', '@integrations/backend/session/session', true],
-  ['src/app/runtime.ts', '@integrations/backend/errors/errorPolicy', true],
-  ['src/app/providers/errorHandling.ts', '@integrations/backend/client/httpClient', true],
+  ['src/app/runtime.ts', '@shared/api/client/httpClient', false],
+  ['src/app/runtime.ts', '@shared/api/session/session', false],
+  ['src/app/providers/errorHandling.ts', '@shared/api/errors/errorPolicy', false],
+  ['src/app/runtime.ts', '@shared/api/session/session.store', true],
+  ['src/app/router/routes.ts', '@shared/api/client/httpClient', true],
+  ['src/app/router/guards.ts', '@shared/api/session/session', true],
+  ['src/app/runtime.ts', '@shared/api/errors/errorPolicy', true],
+  ['src/app/providers/errorHandling.ts', '@shared/api/client/httpClient', true],
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
   ['src/i18n/i18n.ts', '@app/runtime', true],
   ['src/i18n/i18n.ts', '@modules/auth/lib/composables/useAuth', true],
@@ -170,27 +175,27 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/i18n/i18n.ts', '@shared/formatting/format', false],
   ['src/i18n/i18n.spec.ts', '@testing/render', false],
   // shared/ đọc error policy, không gọi HTTP
-  ['src/shared/composables/useNotify.ts', '@integrations/backend/errors/errorPolicy', false],
-  ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/errors/errorPolicy', false],
-  ['src/shared/composables/useNotify.ts', '@integrations/backend/client/httpClient', true],
+  ['src/shared/composables/useNotify.ts', '@shared/api/errors/errorPolicy', false],
+  ['src/shared/components/feedback/ErrorState.vue', '@shared/api/errors/errorPolicy', false],
+  ['src/shared/composables/useNotify.ts', '@shared/api/client/httpClient', true],
   // shared/form, shared/formatting là tầng đáy
   ['src/shared/formatting/format.ts', '@shared/composables/useNotify', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@shared/components/feedback/ErrorState.vue', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/errors/apiError', false],
+  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/errors/apiError', false],
   ['src/shared/formatting/format.ts', '@modules/auth/lib/composables/useAuth', true],
   // module không đọc error policy; riêng auth dùng session
-  ['src/modules/products/lib/composables/useProductEditor.ts', '@integrations/backend/errors/errorPolicy', true],
-  ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session', false],
-  ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session.store', true],
+  ['src/modules/products/lib/composables/useProductEditor.ts', '@shared/api/errors/errorPolicy', true],
+  ['src/modules/auth/composables/useAuth.ts', '@shared/api/session/session', false],
+  ['src/modules/auth/composables/useAuth.ts', '@shared/api/session/session.store', true],
   // Endpoint cũ gọi HTTP client
-  // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
-  ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
-  ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
-  ['src/testing/render.ts', '@integrations/backend/session/session', false],
-  ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/session/session', false],
-  ['src/modules/auth/lib/components/LoginForm.vue', '@integrations/backend/session/session', true],
-  ['src/testing/render.ts', '@integrations/backend/session/session.store', true],
-  ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/client/httpClient', true],
+  // Bên trong shared/api và integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
+  ['src/shared/api/client/httpClient.ts', '@shared/api/errors/apiError', false],
+  ['src/shared/api/client/httpClient.spec.ts', '@shared/api/session/session.store', false],
+  ['src/testing/render.ts', '@shared/api/session/session', false],
+  ['src/modules/auth/composables/useAuth.spec.ts', '@shared/api/session/session', false],
+  ['src/modules/auth/lib/components/LoginForm.vue', '@shared/api/session/session', true],
+  ['src/testing/render.ts', '@shared/api/session/session.store', true],
+  ['src/modules/auth/composables/useAuth.spec.ts', '@shared/api/client/httpClient', true],
   ['src/modules/products/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
 ]
 
@@ -201,7 +206,10 @@ describe('public entry của integrations/backend', () => {
 
   it('allowlist dạng đường dẫn file trỏ tới file có thật', () => {
     const missing = INTEGRATION_PUBLIC.filter((entry) => !entry.endsWith('/')).filter(
-      (entry) => !existsSync(new URL(`./src/integrations/backend/${entry}.ts`, import.meta.url)),
+      (entry) =>
+        !['./src/shared/api/', './src/integrations/backend/'].some((root) =>
+          existsSync(new URL(`${root}${entry}.ts`, import.meta.url)),
+        ),
     )
     expect(missing).toEqual([])
   })
@@ -273,8 +281,8 @@ describe('components/ lấy type của endpoint nhưng không gọi Backend', ()
     ["import type { ProductStatus } from '@integrations/backend/endpoints/products.api'", false],
     ["import { useProductsApi } from '@integrations/backend/endpoints/products.api'", true],
     // client/ không phải public entry của integrations/backend, kể cả type
-    ["import type { HttpClient } from '@integrations/backend/client/httpClient'", true],
-    ["import { useHttpClient } from '@integrations/backend/client/httpClient'", true],
+    ["import type { HttpClient } from '@shared/api/client/httpClient'", true],
+    ["import { useHttpClient } from '@shared/api/client/httpClient'", true],
     ["import type { X } from '@modules/products/lib/queries/useProductQuery'", true],
   ])('%s → chặn=%s', async (line, isBlocked) => {
     expect(await blocked(line)).toBe(isBlocked)
@@ -349,13 +357,13 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     ['src/modules/products/productListView.vue', 'check-file/filename-naming-convention'],
     ['src/modules/products/schemas/Product.schema.ts', 'check-file/filename-naming-convention'],
     ['src/modules/products/schemas/product.Schema.ts', 'check-file/filename-naming-convention'],
-    ['src/integrations/backend/client/HttpClient.ts', 'check-file/filename-naming-convention'],
+    ['src/shared/api/client/HttpClient.ts', 'check-file/filename-naming-convention'],
     ['src/modules/products/lib/composables/UseProductEditor.ts', 'check-file/filename-naming-convention'],
     ['src/modules/products/lib/composables/productEditor.ts', 'check-file/filename-naming-convention'],
     ['src/modules/products/lib/salePrices/salePrice.types.ts', 'check-file/folder-naming-convention'],
     ['src/modules/products/lib/SalePrices/salePrice.types.ts', 'check-file/folder-naming-convention'],
     ['src/modules/auth/composables/useAuth.test.ts', 'check-file/filename-naming-convention'],
-    ['src/integrations/backend/client/httpClient.test.ts', 'check-file/filename-naming-convention'],
+    ['src/shared/api/client/httpClient.test.ts', 'check-file/filename-naming-convention'],
     ['src/app/router/Guards.ts', 'check-file/filename-naming-convention'],
     ['src/layouts/Navigation.ts', 'check-file/filename-naming-convention'],
   ])('báo lỗi %s', async (filePath, rule) => {

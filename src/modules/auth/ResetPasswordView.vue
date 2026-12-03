@@ -11,9 +11,9 @@ import { useRoute } from 'vue-router'
 import type { FormSubmitEvent } from '@nuxt/ui'
 
 import { useT } from '@i18n/i18n'
-import { isApiError } from '@integrations/backend/errors/apiError'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { resetPasswordSchema } from '@modules/auth/lib/schemas/login.schema'
+import { isApiError } from '@shared/api/errors/apiError'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 

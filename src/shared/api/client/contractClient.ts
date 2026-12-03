@@ -1,8 +1,8 @@
 // Lớp typed mỏng trên HttpClient: method, path, path params, query, body và response suy từ `paths` của API Contract
 // đang pin (ADR 0003, issue 06). Transport, refresh 401, chuẩn hoá lỗi và huỷ request vẫn là của HttpClient.
 // Endpoint đã chuyển dùng lớp này; endpoint cũ vẫn gọi HttpClient với path tự do cho tới slice của nó.
-import type { HttpClient } from '@integrations/backend/client/httpClient'
-import type { paths } from '@integrations/backend/generated/api.generated'
+import type { HttpClient } from '@shared/api/client/httpClient'
+import type { paths } from '@shared/api/generated/api.generated'
 
 export type ContractMethod = 'delete' | 'get' | 'patch' | 'post' | 'put'
 

@@ -1,5 +1,5 @@
 import type { Size } from '@integrations/backend/endpoints/productOptions.api'
-import type { components } from '@integrations/backend/generated/api.generated'
+import type { components } from '@shared/api/generated/api.generated'
 
 type SizeResponseDto = components['schemas']['SizeResponseDto']
 

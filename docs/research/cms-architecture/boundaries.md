@@ -58,7 +58,7 @@ Cây đích phía dưới là **đề xuất CMS**, không tự nhận tuân Ful
 | [Product.mapper.ts](../../../src/integrations/backend/mappers/product.mapper.ts)       | DTO → model trong domain products                              | DTO không rò vào mọi view                 |
 | [UseCategories.ts](../../../src/modules/categories/lib/queries/useCategoriesQuery.ts)           | Public facade dùng qua domain                                  | Boundary theo consumer thật               |
 | [UseListState.ts](../../../src/shared/composables/useListState.ts)              | Query URL và debounce/reset pagination                         | Deep link, Back/Forward                   |
-| [session.ts](../../../src/integrations/backend/session/session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
+| [session.ts](../../../src/shared/api/session/session.ts)                        | Refresh/logout và cache lifecycle                              | Session isolation và logout cleanup       |
 | [queryClient.ts](../../../src/app/providers/queryClient.ts)                  | Retry/staleTime/error routing tập trung                        | Một chính sách lỗi toàn app               |
 | [routes.ts](../../../src/app/router/routes.ts)                                  | Composition routes/layout/fallback                             | URL và quyền truy cập                     |
 | [vite.config.ts](../../../vite.config.ts)                                       | Explicit UI imports, PWA config                                | Giữ loading/privacy behavior              |

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
 
-import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { StoreSettingsInput } from '@modules/settings/lib/schemas/settings.schema'
 export function useStoreSettingsQuery() {

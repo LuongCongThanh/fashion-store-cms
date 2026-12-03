@@ -1,9 +1,9 @@
-import { createContractClient } from '@integrations/backend/client/contractClient'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { toCategory } from '@integrations/backend/mappers/category.mapper'
+import { createContractClient } from '@shared/api/client/contractClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { ContractBody, ContractInit } from '@integrations/backend/client/contractClient'
-import type { HttpClient } from '@integrations/backend/client/httpClient'
+import type { ContractBody, ContractInit } from '@shared/api/client/contractClient'
+import type { HttpClient } from '@shared/api/client/httpClient'
 
 /** Danh mục theo API (type đi theo owner là endpoint, ADR 0003). */
 export interface Category {

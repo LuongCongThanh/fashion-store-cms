@@ -3,7 +3,6 @@ import { computed, reactive, ref, toValue, watch } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { isApiError } from '@integrations/backend/errors/apiError'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import {
   useCreateSalePriceMutation,
@@ -13,6 +12,7 @@ import {
 } from '@modules/products/lib/queries/useSalePriceMutations'
 import { useSalePricesQuery } from '@modules/products/lib/queries/useSalePricesQuery'
 import { discountPercent, salePriceFormSchema } from '@modules/products/lib/schemas/salePrice.schema'
+import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useNotify } from '@shared/composables/useNotify'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'

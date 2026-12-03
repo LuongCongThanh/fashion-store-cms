@@ -5,7 +5,7 @@ import { defineComponent, h } from 'vue'
 import { buildUser } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 
-import type { SessionSnapshot } from '@integrations/backend/session/session'
+import type { SessionSnapshot } from '@shared/api/session/session'
 
 import { useAuth } from './useAuth'
 

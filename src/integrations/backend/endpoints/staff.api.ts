@@ -1,9 +1,9 @@
-import { createContractClient } from '@integrations/backend/client/contractClient'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { toInternalAccount } from '@integrations/backend/mappers/internalAccount.mapper'
+import { createContractClient } from '@shared/api/client/contractClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { ContractBody, ContractInit } from '@integrations/backend/client/contractClient'
-import type { HttpClient } from '@integrations/backend/client/httpClient'
+import type { ContractBody, ContractInit } from '@shared/api/client/contractClient'
+import type { HttpClient } from '@shared/api/client/httpClient'
 import type { Paginated } from '@shared/types/pagination.types'
 
 /** Vai trò đang gán cho một Tài khoản nội bộ (bản rút gọn). */

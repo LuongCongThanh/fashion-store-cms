@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@integrations/backend/errors/apiError'
+import { ApiError } from '@shared/api/errors/apiError'
 import { renderWithPlugins } from '@testing/render'
 
 import ErrorState from './ErrorState.vue'

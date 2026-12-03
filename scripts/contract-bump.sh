@@ -97,7 +97,7 @@ cat >"$body" <<EOF
 
 ### Output
 
-- Type sinh lại trong \`src/integrations/backend/generated/api.generated.ts\`; caller dùng type mới.
+- Type sinh lại trong \`src/shared/api/generated/api.generated.ts\`; caller dùng type mới.
 
 ## 4. Changes
 
@@ -125,7 +125,7 @@ cat >"$body" <<EOF
 EOF
 bash scripts/check-pr-body.sh "$body"
 
-git add "${PIN_FILES[@]}" src/integrations/backend/generated/api.generated.ts
+git add "${PIN_FILES[@]}" src/shared/api/generated/api.generated.ts
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
   commit --quiet --no-verify -m "$title"
 

@@ -3,13 +3,13 @@ import { computed, reactive, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { isApiError } from '@integrations/backend/errors/apiError'
 import {
   useRemoveProductImageMutation,
   useUpdateProductImageMutation,
   useUploadProductImageMutation,
 } from '@modules/products/lib/queries/useProductImageMutations'
 import { StorageUploadError } from '@modules/products/lib/services/storageUpload.service'
+import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useNotify } from '@shared/composables/useNotify'
 

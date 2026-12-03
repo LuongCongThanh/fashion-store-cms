@@ -1,11 +1,11 @@
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@integrations/backend/errors/apiError'
-import { ErrorCode } from '@integrations/backend/errors/errorCode'
-import { createSession } from '@integrations/backend/session/session'
+import { ApiError } from '@shared/api/errors/apiError'
+import { ErrorCode } from '@shared/api/errors/errorCode'
+import { createSession } from '@shared/api/session/session'
 
-import type { AuthTokens, SessionSnapshot } from '@integrations/backend/session/session'
+import type { AuthTokens, SessionSnapshot } from '@shared/api/session/session'
 
 function setup(
   opts: {

@@ -1,10 +1,10 @@
-import { createContractClient } from '@integrations/backend/client/contractClient'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { toCurrentUser } from '@integrations/backend/mappers/auth.mapper'
+import { createContractClient } from '@shared/api/client/contractClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { ContractBody } from '@integrations/backend/client/contractClient'
-import type { HttpClient } from '@integrations/backend/client/httpClient'
 import type { Permission } from '@integrations/backend/permission'
+import type { ContractBody } from '@shared/api/client/contractClient'
+import type { HttpClient } from '@shared/api/client/httpClient'
 
 /** Loại tài khoản (AccountType của API). Quyền không suy từ đây mà từ `permissions`. */
 export type AuthRole = 'CUSTOMER' | 'STAFF' | 'ADMIN'

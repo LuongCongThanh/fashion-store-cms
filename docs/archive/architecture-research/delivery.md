@@ -31,8 +31,8 @@ Không có consumer SDK thứ hai được xác minh trong nghiên cứu này.
 Closure chỉ chạy khi refresh xảy ra: đây là wiring trì hoãn có chủ đích,
 không phải bằng chứng circular import cần xử lý bằng global singleton.
 Phải giữ single-flight refresh, phân biệt 401 với lỗi mạng/5xx, cache cleanup và test isolation khi refactor.
-Nguồn: [Runtime](../../../src/app/runtime.ts), [Session](../../../src/integrations/backend/session/session.ts),
-[HttpClient](../../../src/integrations/backend/client/httpClient.ts).
+Nguồn: [Runtime](../../../src/app/runtime.ts), [Session](../../../src/shared/api/session/session.ts),
+[HttpClient](../../../src/shared/api/client/httpClient.ts).
 
 TypeScript generated chỉ cung cấp type tĩnh, không tự kiểm JSON runtime.
 Runtime validation mới cần thiết kế theo boundary/contract thực tế, không sao chép mọi DTO thành schema form.

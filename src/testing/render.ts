@@ -13,7 +13,7 @@ import { createAppRuntime } from '@app/runtime'
 import { useLocale } from '@i18n/i18n'
 
 import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
-import type { SessionSnapshot } from '@integrations/backend/session/session'
+import type { SessionSnapshot } from '@shared/api/session/session'
 import type { Notifier } from '@shared/composables/useNotify'
 
 type MountOptions = Parameters<typeof mount>[1]

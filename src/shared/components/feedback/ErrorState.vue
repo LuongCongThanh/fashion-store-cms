@@ -4,7 +4,7 @@ import UEmpty from '@nuxt/ui/components/Empty.vue'
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { messageKeyOf } from '@integrations/backend/errors/errorPolicy'
+import { messageKeyOf } from '@shared/api/errors/errorPolicy'
 
 import type { MessageKey } from '@i18n/i18n'
 
