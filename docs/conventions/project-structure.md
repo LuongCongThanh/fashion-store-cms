@@ -8,7 +8,6 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 | ------------------------------------------------ | ----------------------------------------------- |
 | [`src/app`](../../src/app)                       | `runtime.ts` (composition root), `providers/` (`queryClient.ts`, `errorHandling.ts`), `config/` và router |
 | [`src/modules`](../../src/modules)               | Nghiệp vụ: màn hình, routes ở gốc module, file hỗ trợ trong `lib/` ([ADR 0004](../adr/0004-module-lib-layout.md)) |
-| [`src/integrations`](../../src/integrations)     | Endpoint và mapper của Backend, chuyển dần về `lib/api/` của module ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)) |
 | [`src/layouts`](../../src/layouts)               | Shell và navigation suy từ route meta           |
 | [`src/shared`](../../src/shared)                 | UI và kỹ thuật dùng chung, không biết nghiệp vụ; `api/` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API) |
 | [`src/i18n`](../../src/i18n)                     | Khởi tạo i18n và bản dịch giao diện             |
@@ -46,7 +45,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/form/applyApiErrorToForm` |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/lib/composables/useAuth` (module khác chỉ qua public entry)                     |
-| `@integrations/*` | `src/integrations/*` | `@modules/products/lib/api/products.api`                                                 |
+| `@integrations/*` | `src/integrations/*` | không còn file; alias xoá ở issue 05 của task 09 |
 | `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n`, `@i18n/locales/vi.json`                                        |
 | `@testing/*`      | `src/testing/*`      | `@testing/render` (chỉ trong `*.spec.ts` và `src/testing/`)                  |
 
