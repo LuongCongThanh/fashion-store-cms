@@ -1,6 +1,6 @@
 # 07 — Tier 1: what the CMS needs from the API contract
 
-Status: ready-for-human
+Status: resolved
 Spec: `docs/archive/initiatives/api-restructure/map.md` Tier 1 (C8, C13, C14, C17). Input for the be-demo Tier 1 grill; it lists data and actions the CMS screens need, not the API design.
 
 Sources: `be-demo/docs/business/03-user-stories.md` (US-601, US-602, US-604, US-701, US-702, US-1002), `05-order-lifecycle.md`, `02-actors-permissions.md`.
@@ -33,3 +33,15 @@ Sources: `be-demo/docs/business/03-user-stories.md` (US-601, US-602, US-604, US-
 ## Acceptance criteria
 
 - be-demo Tier 1 grill has read this file; answers are recorded back here under `## Comments`.
+
+## Comments
+
+2026-12-02: answered by the workspace decision `docs/plan/initiatives/phase-0-decisions/issues/03-tier1-gaps.md` (grilling with the project owner), recorded in be-demo PR #212. Every need goes into an existing Backend Ticket; nothing is dropped except settings.
+
+- **Nhập kho** is not its own action: it is the reason `RECEIPT` of an Điều chỉnh tồn kho (`POST /admin/inventory/{variantId}/adjust`, `delta > 0`). be-demo#65.
+- **Reason list** is fixed: `RECEIPT`, `DAMAGED`, `SAMPLE`, `COUNT_CORRECTION`, `OTHER` (a note is required). be-demo#65.
+- **Decrease above Số lượng bán được** still returns a plain 409; the error does not carry the maximum. The form reads `maximumDecrease` from `GET /admin/inventory/{variantId}` before submitting. be-demo#65.
+- **Fields:** Tồn kho is `stockQuantity` (not `onShelfQuantity`). Sổ biến động rows carry `type`, the Order code and `actorName`. be-demo#65.
+- **Orders:** list columns and detail fields as listed above (price snapshot, Voucher allocation per line, Buyer and address, status history, `allowedActions[]`); bulk confirm is one request that returns a result per Order. be-demo#53.
+- **Permissions:** `OPERATIONS_ORDER_VIEW/MANAGE`, `OPERATIONS_INVENTORY_VIEW/MANAGE`, `ADMINISTRATION_SETTINGS_VIEW/MANAGE`. Staff gets the Order and inventory ones by default.
+- **Settings** leave Tier 1: they stay in Phase 4 with be-demo#36 (read/update endpoints and change history), together with the CMS Settings screen (cms#06/14).
