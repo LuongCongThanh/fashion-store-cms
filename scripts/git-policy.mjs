@@ -69,20 +69,28 @@ export function isDependabotCommit(message) {
 }
 
 // With `title`, the ticked Type must be the title's type, because the PR label follows the title.
+// A PR of these types may keep only sections 1, 2 and 5 of the template (docs/agents/git-flow.md section 6).
+export const SHORT_BODY_TYPES = ['chore', 'docs', 'ci', 'test', 'style', 'build', 'revert'];
+const SHORT_BODY_SECTIONS = ['# Pull Request', '## 1. Type', '## 2. Summary', '## 5. Verification'];
+
 export function validatePullRequestBody(body, { title } = {}) {
   const errors = [];
   const normalized = (body ?? '').replace(/\r/g, '');
-
-  for (const section of REQUIRED_PR_SECTIONS) {
-    if (!normalized.includes(section)) {
-      errors.push(`Missing required section: ${section}`);
-    }
-  }
 
   const ticked = normalized
     .split('\n')
     .map((line) => PR_TYPE_LINE.exec(line)?.[1])
     .filter(Boolean);
+  // Without a title the ticked box decides; with one, a mismatch is reported below anyway.
+  const type = title !== undefined ? commitTypeOf(title) : ticked.length === 1 ? ticked[0] : undefined;
+  const required = SHORT_BODY_TYPES.includes(type) ? SHORT_BODY_SECTIONS : REQUIRED_PR_SECTIONS;
+
+  for (const section of required) {
+    if (!normalized.includes(section)) {
+      errors.push(`Missing required section: ${section}`);
+    }
+  }
+
   if (ticked.length !== 1) {
     errors.push(`Tick exactly one PR Type checkbox (found ${ticked.length})`);
   } else if (title !== undefined && ticked[0] !== commitTypeOf(title)) {
@@ -119,10 +127,56 @@ async function readStdin() {
   return data;
 }
 
+// Change groups (docs/agents/git-flow.md section 9), lightest first. A change belongs to the
+// heaviest group among its files; a heavier group runs more checks.
+export const CHANGE_GROUPS = ['docs', 'ci', 'test', 'tooling', 'code'];
+const TOOLING_PATH = /^(scripts|\.claude|\.husky|\.agents|\.codex)\//;
+const TEST_FILE = /(^|\/)(e2e|test)\/|\.(test|spec)\.[cm]?[jt]sx?$/;
+
+export function changeGroupOf(file) {
+  const path = file.replace(/\\/g, '/');
+  if (/\.mdx?$/i.test(path)) return 'docs';
+  if (path.startsWith('.github/')) return 'ci';
+  if (TOOLING_PATH.test(path)) return 'tooling';
+  if (TEST_FILE.test(path)) return 'test';
+  return 'code';
+}
+
+/** The heaviest group among the changed files; no files counts as docs. */
+export function changeGroup(files) {
+  return files.reduce((heaviest, file) => {
+    const group = changeGroupOf(file);
+    return CHANGE_GROUPS.indexOf(group) > CHANGE_GROUPS.indexOf(heaviest) ? group : heaviest;
+  }, 'docs');
+}
+
+// The PR types whose title promises which files change: a `docs` PR changes docs only, a `test` PR tests (and docs).
+const TYPE_ALLOWED_GROUPS = { docs: ['docs'], test: ['docs', 'test'] };
+
+export function validateTypeMatchesChanges(title, files) {
+  const type = commitTypeOf(title);
+  const allowed = TYPE_ALLOWED_GROUPS[type];
+  const errors = [];
+  if (allowed) {
+    const outside = files.filter((file) => !allowed.includes(changeGroupOf(file)));
+    if (outside.length > 0) {
+      errors.push(`A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`);
+    }
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+const fileList = (text) =>
+  text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
 async function main() {
   const [kind, file, title] = process.argv.slice(2);
   if (!kind || !file) {
-    console.error('Usage: node scripts/git-policy.mjs <pr|commit> <file|-> [PR title]');
+    console.error('Usage: node scripts/git-policy.mjs <pr|commit|group|changes> <file|-> [PR title]');
+    console.error('  group: print the change group of a file list; changes: check the title type against it');
     process.exit(2);
   }
 
@@ -135,12 +189,19 @@ async function main() {
     process.exit(2);
   }
 
+  if (kind === 'group') {
+    console.log(changeGroup(fileList(content)));
+    return;
+  }
+
   const result =
     kind === 'pr'
       ? validatePullRequestBody(content, { title })
       : kind === 'commit'
         ? validateCommitMessage(content)
-        : null;
+        : kind === 'changes'
+          ? validateTypeMatchesChanges(title ?? '', fileList(content))
+          : null;
 
   if (!result) {
     console.error(`Unknown policy kind: ${kind}`);
