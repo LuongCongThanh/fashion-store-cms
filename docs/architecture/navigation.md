@@ -37,8 +37,8 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/colors`                     | `CATALOG_PRODUCT_OPTION_VIEW`            | [ColorListView](../../src/modules/colors/colors.routes.ts)                         |
 | `/colors/new`                 | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/modules/colors/colors.routes.ts)                         |
 | `/colors/:id/edit`            | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/modules/colors/colors.routes.ts)                         |
-| `/customers`                  | `customer:read`                          | [CustomerListView](../../src/features/customers/Customers.routes.ts)                |
-| `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../src/features/customers/Customers.routes.ts)              |
+| `/customers`                  | `customer:read`                          | [CustomerListView](../../src/modules/customers/customers.routes.ts)                |
+| `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../src/modules/customers/customers.routes.ts)              |
 | `/`                           | `—`                                      | [DashboardView](../../src/modules/dashboard/dashboard.routes.ts)                   |
 | `/inventory`                  | `inventory:read`                         | [InventoryListView](../../src/modules/inventory/inventory.routes.ts)               |
 | `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../src/modules/inventory/inventory.routes.ts)       |

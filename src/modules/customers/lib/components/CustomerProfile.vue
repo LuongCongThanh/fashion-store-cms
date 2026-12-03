@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Customer } from '@features/customers/types/Customer.types'
+import type { Customer } from '@modules/customers/lib/types/customer.types'
 defineProps<{ customer: Customer }>()
 </script>
 
