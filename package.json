@@ -28,7 +28,7 @@
     "git-policy:test": "node --test scripts/git-policy.test.mjs"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "@faker-js/faker": "^10.6.0",
     "@pinia/testing": "^2.0.2",
