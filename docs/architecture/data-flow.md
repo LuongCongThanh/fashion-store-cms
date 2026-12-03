@@ -46,8 +46,8 @@
 
 Không dùng lại DTO hoặc endpoint giả của scaffold. Các ví dụ đã có owner trong source:
 
-- [products.api.ts](../../src/integrations/backend/endpoints/products.api.ts): endpoint typed theo API Contract (ContractClient), model trả về.
-- [Product mapper](../../src/integrations/backend/mappers/product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
+- [products.api.ts](../../src/modules/products/lib/api/products.api.ts): endpoint typed theo API Contract (ContractClient), model trả về.
+- [Product mapper](../../src/modules/products/lib/api/product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
 - [useProductsQuery.ts](../../src/modules/products/lib/queries/useProductsQuery.ts) và [productKeys.ts](../../src/modules/products/lib/queries/productKeys.ts): query, key, cache của module.
 - [ProductListView.vue](../../src/modules/products/ProductListView.vue): container nối query, list state và component.
 - [httpClient.ts](../../src/shared/api/client/httpClient.ts): transport được runtime inject, không singleton.

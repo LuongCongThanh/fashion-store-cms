@@ -2,7 +2,7 @@
 import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 
-import type { ProductStatus } from '@integrations/backend/endpoints/products.api'
+import type { ProductStatus } from '@modules/products/lib/api/products.api'
 defineProps<{ status: ProductStatus }>()
 const { t } = useT()
 const colors = { DRAFT: 'neutral', ACTIVE: 'success', ARCHIVED: 'warning' } as const

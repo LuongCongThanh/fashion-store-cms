@@ -24,9 +24,9 @@ Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` d�
 
 13 module trong `src/modules/`:
 
-- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `productOptions.api.ts`), `accounts`, `roles` (`staff.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
+- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts`, `roles` (`staff.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
 - Chưa có Contract, gọi qua `lib/<module>.pending-api.ts` và giữ `PendingPermission`: `orders`, `inventory`, `customers`, `settings`, `dashboard` (widget `products` của dashboard dùng endpoint typed).
-- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`), `categories`, `colors`, `sizes`, `roles` (`lib/queries/use…Query`), `orders` (`lib/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
+- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
 
 ### API Layer
 
@@ -78,7 +78,7 @@ Owner state hiện hành ở [CONVENTIONS §T.2](../conventions/README.md); đí
 
 ### Media Upload
 
-Ảnh thuộc products. [`useProductImageMutations.ts`](../../src/modules/products/lib/queries/useProductImageMutations.ts) gọi endpoint [`products.api.ts`](../../src/integrations/backend/endpoints/products.api.ts) xin presign qua `/admin/products/:id/images/presign`, POST `fields` + file trực tiếp lên storage, rồi gắn `storageKey` bằng POST `/admin/products/:id/images`. Đây không còn là PUT + `/media/:id/complete` của scaffold.
+Ảnh thuộc products. [`useProductImageMutations.ts`](../../src/modules/products/lib/queries/useProductImageMutations.ts) gọi endpoint [`products.api.ts`](../../src/modules/products/lib/api/products.api.ts) xin presign qua `/admin/products/:id/images/presign`, POST `fields` + file trực tiếp lên storage, rồi gắn `storageKey` bằng POST `/admin/products/:id/images`. Đây không còn là PUT + `/media/:id/complete` của scaffold.
 
 Storage dùng XHR riêng ([`storageUpload.service.ts`](../../src/modules/products/lib/services/storageUpload.service.ts)) để có byte progress và hủy, không gắn token/credentials của API. [`useProductImages.ts`](../../src/modules/products/lib/composables/useProductImages.ts) sở hữu ảnh theo màu, validate JPEG/PNG/WebP và tối đa 5 MB, retry và điều phối mutation. Backend vẫn phải kiểm file. Media library/picker không tự trở thành tính năng đã triển khai.
 

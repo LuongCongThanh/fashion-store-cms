@@ -3,7 +3,7 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useProductsApi } from '@integrations/backend/endpoints/products.api'
+import { useProductsApi } from '@modules/products/lib/api/products.api'
 import { useInvalidateProduct } from '@modules/products/lib/queries/useProductQuery'
 
 import type { VariantInput } from '@modules/products/lib/schemas/product.schema'

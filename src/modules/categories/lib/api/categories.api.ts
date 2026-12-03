@@ -1,4 +1,4 @@
-import { toCategory } from '@integrations/backend/mappers/category.mapper'
+import { toCategory } from '@modules/categories/lib/api/category.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 

@@ -34,19 +34,21 @@ export const MODULES = [
  * Mỗi module có đúng một `lib/` chứa mọi file hỗ trợ; gốc module chỉ còn `*View.vue`, spec của view và
  * `<module>.routes.ts` (ADR 0004). Thư mục con được phép trong `lib/`; `common/` chỉ có trong `lib/components/`.
  */
-export const MODULE_LIB_DIRS = ['components', 'composables', 'queries', 'schemas', 'services', 'stores', 'types']
+export const MODULE_LIB_DIRS = ['api', 'components', 'composables', 'queries', 'schemas', 'services', 'stores', 'types']
 /**
  * Public entry của module = allowlist đường dẫn file (không đuôi, tính từ gốc module), không có file re-export
  * (ADR 0003, chốt 30/11/2026). Module khác, app/, layouts/, testing/ chỉ được import các file này.
  * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
+ * Entry trong `lib/api/` (endpoint) chỉ cho `import type`: module khác lấy model, không gọi endpoint (ADR 0005).
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
   auth: ['lib/composables/useAuth', 'lib/types/permission.types'],
-  categories: ['lib/queries/useCategoriesQuery'],
-  colors: ['lib/queries/useColorsQuery'],
+  categories: ['lib/api/categories.api', 'lib/queries/useCategoriesQuery'],
+  colors: ['lib/api/colors.api', 'lib/queries/useColorsQuery'],
   orders: ['lib/orders.pending-api', 'lib/types/order.types'],
+  products: ['lib/queries/useProductCountQuery'],
   roles: ['lib/queries/useRolesQuery'],
-  sizes: ['lib/queries/useSizesQuery'],
+  sizes: ['lib/api/sizes.api', 'lib/queries/useSizesQuery'],
 }
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
@@ -62,6 +64,15 @@ const moduleBoundaryFor = (module: string): Restriction => ({
   ...moduleBoundary,
   regex: `^@modules/(?!${module}/)(?!(?:${MODULE_PUBLIC_ALT})$).+`,
 })
+/** Public entry là endpoint (`lib/api/`) của module khác `module`: chỉ được `import type` (ADR 0005). */
+const moduleTypeOnly = (module?: string): Restriction => ({
+  group: Object.entries(MODULE_PUBLIC)
+    .filter(([owner]) => owner !== module)
+    .flatMap(([owner, files]) => files.filter((file) => file.startsWith('lib/api/')).map((file) => `@modules/${owner}/${file}`)),
+  allowTypeImports: true,
+  message: "Another module's endpoint is type-only: use `import type`, or its public query (ADR 0005).",
+})
+const anyModuleTypeOnly = moduleTypeOnly()
 const noGenerated: Restriction = {
   group: ['@shared/api/generated', '@shared/api/generated/**'],
   message: 'Generated API types stay in shared/api and Backend endpoints; use the types an endpoint exports (ADR 0005).',
@@ -117,6 +128,8 @@ const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
 
 // Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
+  '@modules/*/lib/api/*',
+  '@modules/*/lib/api/**',
   '@shared/api/client/*',
   '@shared/api/client/**',
   '@integrations/backend/endpoints/*',
@@ -207,10 +220,17 @@ type Boundary = { files: string[]; forbid: Restriction[]; name: string }
  */
 const moduleRows = (module: string): Boundary[] => {
   const extra = MODULE_INTEGRATION_EXTRA[module] ?? []
-  const common = [moduleBoundaryFor(module), noApp, noLayouts, noGenerated]
+  const owner = [moduleBoundaryFor(module), moduleTypeOnly(module), noApp, noLayouts]
+  const common = [...owner, noGenerated]
   const base = [...common, integrationBoundary(extra)]
   return [
     { name: `modules/${module}`, files: [`src/modules/${module}/**/*.{ts,vue}`], forbid: base },
+    {
+      // Endpoint và mapper của module (ADR 0005): dùng Generated API và client của shared/api.
+      name: `modules/${module}/lib/api (DTO ok)`,
+      files: [`src/modules/${module}/lib/api/**/*.ts`],
+      forbid: [...owner, integrationBoundary(['client/', ...extra])],
+    },
     {
       name: `modules/${module}/lib/components`,
       files: [`src/modules/${module}/lib/components/**/*.{ts,vue}`],
@@ -234,27 +254,27 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'default',
     files: ['src/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationPublic],
   },
   {
     name: 'app',
     files: ['src/app/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationPublic],
   },
   {
     name: 'app/runtime',
     files: ['src/app/runtime.ts'],
-    forbid: [moduleBoundary, noGenerated, integrationForRuntime],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationForRuntime],
   },
   {
     name: 'app/providers',
     files: ['src/app/providers/**/*.ts'],
-    forbid: [moduleBoundary, noGenerated, noRuntime, integrationForErrorPolicy],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, noRuntime, integrationForErrorPolicy],
   },
   {
     name: 'layouts',
     files: ['src/layouts/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, noApp, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noApp, noGenerated, integrationPublic],
   },
   ...MODULES.flatMap(moduleRows),
   { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
@@ -292,7 +312,7 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'router routes',
     files: ['src/app/router/routes.ts'],
-    forbid: [moduleBoundaryForRoutes, noGenerated, integrationPublic],
+    forbid: [moduleBoundaryForRoutes, anyModuleTypeOnly, noGenerated, integrationPublic],
   },
 ]
 

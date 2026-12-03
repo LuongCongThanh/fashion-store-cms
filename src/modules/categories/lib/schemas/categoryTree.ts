@@ -1,4 +1,4 @@
-import type { Category } from '@integrations/backend/endpoints/categories.api'
+import type { Category } from '@modules/categories/lib/api/categories.api'
 
 export function categoryParentOptions(categories: Category[], id: string) {
   const excluded = new Set([id])

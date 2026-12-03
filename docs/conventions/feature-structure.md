@@ -7,6 +7,7 @@ Mọi nghiệp vụ nằm trong `src/modules/<module>/` theo [ADR 0001](../adr/0
 ```text
 modules/<module>/
 ├── lib/
+│   ├── api/                   # <entity>.api.ts, <entity>.mapper.ts: endpoint của module (ADR 0005)
 │   ├── components/
 │   │   ├── common/            # component từ 2 màn hình trở lên dùng được tới (kể cả gián tiếp)
 │   │   └── <Entity>Table.vue  # component chỉ 1 màn hình dùng, để phẳng
@@ -51,8 +52,8 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 
 Đọc inventory trực tiếp ở [`src/modules`](../../src/modules). Danh sách dưới đây không phải danh sách file bắt buộc:
 
-- `products` đã chuyển sang `src/modules/products` (issue 06/07, chuyển sang `lib/` ở issue 16); endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
-- `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `integrations/backend/endpoints/categories.api.ts`, `productOptions.api.ts`.
+- `products` đã chuyển sang `src/modules/products` (issue 06/07, chuyển sang `lib/` ở issue 16); endpoint ở `modules/products/lib/api/products.api.ts`, `salePrices.api.ts`.
+- `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `lib/api/` của từng module (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`; tách từ `productOptions.api.ts` ở task 09).
 - `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `integrations/backend/endpoints/staff.api.ts`, `roles.api.ts` (gồm gán Vai trò cho tài khoản).
 - `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `integrations/backend/endpoints/vouchers.api.ts`.
 - `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/orders.pending-api`, `lib/types/order.types` cho `customers`.

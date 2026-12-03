@@ -3,7 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useProductsApi } from '@integrations/backend/endpoints/products.api'
+import { useProductsApi } from '@modules/products/lib/api/products.api'
 import { productKeys } from '@modules/products/lib/queries/productKeys'
 
 /** Chi tiết Sản phẩm: trang sửa đọc một lần rồi truyền cho Biến thể, ảnh, giá khuyến mãi. */

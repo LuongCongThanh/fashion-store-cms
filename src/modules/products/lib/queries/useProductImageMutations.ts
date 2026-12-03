@@ -3,11 +3,11 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useProductsApi } from '@integrations/backend/endpoints/products.api'
+import { useProductsApi } from '@modules/products/lib/api/products.api'
 import { productKeys } from '@modules/products/lib/queries/productKeys'
 import { postToStorage } from '@modules/products/lib/services/storageUpload.service'
 
-import type { PresignImageBody } from '@integrations/backend/endpoints/products.api'
+import type { PresignImageBody } from '@modules/products/lib/api/products.api'
 
 export interface UploadImageInput {
   file: File

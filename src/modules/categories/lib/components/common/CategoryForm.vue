@@ -11,7 +11,7 @@ import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 
-import type { Category } from '@integrations/backend/endpoints/categories.api'
+import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
 const props = defineProps<{
   modelValue: CategoryInput

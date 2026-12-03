@@ -10,7 +10,7 @@ import { useSizesQuery } from '@modules/sizes/lib/queries/useSizesQuery'
 import { isApiError } from '@shared/api/errors/apiError'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { ProductDetail, ProductVariant } from '@integrations/backend/endpoints/products.api'
+import type { ProductDetail, ProductVariant } from '@modules/products/lib/api/products.api'
 import type { VariantInput } from '@modules/products/lib/schemas/product.schema'
 
 /**

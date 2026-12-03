@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/vue-query'
 
-import { useProductOptionsApi } from '@integrations/backend/endpoints/productOptions.api'
+import { useColorsApi } from '@modules/colors/lib/api/colors.api'
 
 /** Mọi color (kể cả đã ẩn); public entry cho products. Trang sửa đọc từ danh sách vì API không có endpoint chi tiết. */
 export function useColorsQuery() {
-  const api = useProductOptionsApi()
+  const api = useColorsApi()
   return useQuery({
     queryKey: ['colors'],
-    queryFn: ({ signal }) => api.listColors(signal),
+    queryFn: ({ signal }) => api.list(signal),
   })
 }

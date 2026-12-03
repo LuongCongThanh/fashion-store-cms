@@ -8,7 +8,7 @@ import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 
-import type { Size } from '@integrations/backend/endpoints/productOptions.api'
+import type { Size } from '@modules/sizes/lib/api/sizes.api'
 
 const props = defineProps<{ data: Size[]; loading: boolean; error?: unknown; canWrite: boolean }>()
 const emit = defineEmits<{ retry: [] }>()

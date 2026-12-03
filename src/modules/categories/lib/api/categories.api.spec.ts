@@ -7,7 +7,6 @@ import { createHttpClient } from '@shared/api/client/httpClient'
 import { createSession } from '@shared/api/session/session'
 
 import { createCategoriesApi } from './categories.api'
-import { createProductOptionsApi } from './productOptions.api'
 
 const BASE = 'http://api.test/api/v1'
 
@@ -20,7 +19,7 @@ function setup() {
     initial: { accessToken: 'token-1' },
   })
   const http = createHttpClient({ baseURL: BASE, session, getLocale: () => 'vi', transport: mock.adapter() })
-  return { mock, categories: createCategoriesApi(http), options: createProductOptionsApi(http) }
+  return { mock, categories: createCategoriesApi(http) }
 }
 
 function last(mock: MockAdapter) {
@@ -94,65 +93,6 @@ describe('createCategoriesApi', () => {
     mock.onAny().reply(200, {})
 
     await call(categories)
-
-    expect(last(mock)).toEqual({ method, url, body })
-  })
-})
-
-describe('createProductOptionsApi', () => {
-  it('lists colors and sizes, mapped', async () => {
-    const { mock, options } = setup()
-    mock
-      .onGet(`${BASE}/admin/colors`)
-      .reply(200, [
-        { id: 'c', code: 'BLK', name: 'Black', hex: '#000000', isHidden: false, createdAt: 'x', updatedAt: 'y' },
-      ])
-    mock
-      .onGet(`${BASE}/admin/sizes`)
-      .reply(200, [{ id: 's', code: 'M', name: 'M', sortOrder: 2, isHidden: true, createdAt: 'x', updatedAt: 'y' }])
-
-    await expect(options.listColors()).resolves.toEqual([
-      { id: 'c', code: 'BLK', name: 'Black', hex: '#000000', isHidden: false },
-    ])
-    await expect(options.listSizes()).resolves.toEqual([
-      { id: 's', code: 'M', name: 'M', sortOrder: 2, isHidden: true },
-    ])
-  })
-
-  it.each([
-    [
-      'createColor',
-      (api: ReturnType<typeof setup>['options']) => api.createColor({ code: 'RED', name: 'Red', hex: '#ff0000' }),
-      'post',
-      '/admin/colors',
-      { code: 'RED', name: 'Red', hex: '#ff0000' },
-    ],
-    [
-      'updateColor',
-      (api: ReturnType<typeof setup>['options']) => api.updateColor('c1', { isHidden: true }),
-      'patch',
-      '/admin/colors/c1',
-      { isHidden: true },
-    ],
-    [
-      'createSize',
-      (api: ReturnType<typeof setup>['options']) => api.createSize({ code: 'XL', name: 'XL', sortOrder: 5 }),
-      'post',
-      '/admin/sizes',
-      { code: 'XL', name: 'XL', sortOrder: 5 },
-    ],
-    [
-      'updateSize',
-      (api: ReturnType<typeof setup>['options']) => api.updateSize('s1', { sortOrder: 3 }),
-      'patch',
-      '/admin/sizes/s1',
-      { sortOrder: 3 },
-    ],
-  ] as const)('%s sends %s %s', async (_name, call, method, url, body) => {
-    const { mock, options } = setup()
-    mock.onAny().reply(200, {})
-
-    await call(options)
 
     expect(last(mock)).toEqual({ method, url, body })
   })

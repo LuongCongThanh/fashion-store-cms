@@ -3,7 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useProductsApi } from '@integrations/backend/endpoints/products.api'
+import { useProductsApi } from '@modules/products/lib/api/products.api'
 import { productKeys } from '@modules/products/lib/queries/productKeys'
 
 import type { ProductListParams } from '@modules/products/lib/schemas/productList.schema'

@@ -3,7 +3,7 @@ import type {
   ProductImage,
   ProductListItem,
   ProductVariant,
-} from '@integrations/backend/endpoints/products.api'
+} from '@modules/products/lib/api/products.api'
 import type { components } from '@shared/api/generated/api.generated'
 
 type ProductResponseDto = components['schemas']['ProductResponseDto']
