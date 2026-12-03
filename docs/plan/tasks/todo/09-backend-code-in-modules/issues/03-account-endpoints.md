@@ -1,7 +1,7 @@
 # Tài khoản: auth, accounts, roles, vouchers
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 02
 
 ## Mục tiêu

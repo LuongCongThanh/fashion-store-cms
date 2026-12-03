@@ -1,7 +1,7 @@
 # Lõi lên `shared/api`
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: none
 
 ## Mục tiêu
@@ -15,7 +15,7 @@ Chuyển phần lõi của `src/integrations/backend/` sang `src/shared/api/` th
   - `errors/` (`apiError`, `errorCode`, `errorPolicy` + spec)
   - `session/` (`session`, `session.store` + spec)
   - `generated/api.generated.ts`
-- Đường dẫn ngoài `src/`, theo [ghi chép ticket 01](../../../../initiatives/integrations-layout/issues/01-core-classification.md):
+- Đường dẫn ngoài `src/`, theo [ghi chép ticket 01](../../../../../archive/initiatives/integrations-layout/issues/01-core-classification.md):
   - `scripts/GenApi.ts` (`OUTPUT`, `HEADER`: "DTO chỉ được import trong `shared/api/` và `modules/*/lib/api/` (ADR 0005)", giữ trùng với header file generated)
   - `.github/workflows/ci.yml`
   - `vitest.config.ts`

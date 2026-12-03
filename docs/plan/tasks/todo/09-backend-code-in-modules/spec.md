@@ -1,15 +1,15 @@
 # Chuyển code gọi Backend từ `src/integrations` về `shared/api` và module sở hữu
 
-Status: needs-triage — chờ người dùng duyệt [ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md).
+Status: ready-for-agent — ADR 0005 được duyệt ngày 03/12/2026.
 
 ## Nguồn quyết định
 
 - [ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md) (thay phần vị trí code của [ADR 0003](../../../../adr/0003-backend-api-boundary.md))
-- [Map integrations-layout](../../../initiatives/integrations-layout/map.md) và 4 ticket đã giải:
-  - [phân loại phần lõi](../../../initiatives/integrations-layout/issues/01-core-classification.md)
-  - [module sở hữu](../../../initiatives/integrations-layout/issues/02-shared-endpoint-owners.md)
-  - [hình dạng `lib/api/`](../../../initiatives/integrations-layout/issues/03-module-api-shape.md)
-  - [ranh giới ESLint](../../../initiatives/integrations-layout/issues/04-boundaries-and-dto.md)
+- [Map integrations-layout](../../../../archive/initiatives/integrations-layout/map.md) và 4 ticket đã giải:
+  - [phân loại phần lõi](../../../../archive/initiatives/integrations-layout/issues/01-core-classification.md)
+  - [module sở hữu](../../../../archive/initiatives/integrations-layout/issues/02-shared-endpoint-owners.md)
+  - [hình dạng `lib/api/`](../../../../archive/initiatives/integrations-layout/issues/03-module-api-shape.md)
+  - [ranh giới ESLint](../../../../archive/initiatives/integrations-layout/issues/04-boundaries-and-dto.md)
 
 ## Phạm vi
 

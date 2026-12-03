@@ -1,12 +1,12 @@
 # Module chưa có Contract: `pending-api` vào `lib/api/`
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: 03
 
 ## Mục tiêu
 
-Mọi code gọi Backend của module nằm ở `lib/api/` ([ticket 03 của map](../../../../initiatives/integrations-layout/issues/03-module-api-shape.md)).
+Mọi code gọi Backend của module nằm ở `lib/api/` ([ticket 03 của map](../../../../../archive/initiatives/integrations-layout/issues/03-module-api-shape.md)).
 
 ## Công việc
 
