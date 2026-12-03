@@ -56,19 +56,20 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/ProductListView.vue', '@modules/categories/lib/types/category.types', true],
   ['src/modules/products/ProductListView.vue', '@modules/categories/lib/components/CategoryTree.vue', true],
   ['src/modules/products/ProductListView.vue', '@modules/categories', true],
-  ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/orders.pending-api', false],
+  ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/api/orders.pending-api', false],
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/types/order.types', false],
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/schemas/orderList.schema', true],
   ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/types/order.types', false],
-  ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/orders.pending-api', true],
-  // lib/<module>.pending-api.ts: gọi endpoint chưa có Contract qua HTTP client; component không gọi nó (ADR 0004)
-  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/client/httpClient', false],
-  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/session/session', true],
-  ['src/modules/orders/lib/orders.pending-api.ts', '@shared/api/generated/api.generated', true],
-  ['src/modules/orders/lib/orders.pending-api.ts', '@modules/products/lib/queries/useProductsQuery', true],
+  ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/api/orders.pending-api', true],
+  // lib/api/<module>.pending-api.ts: gọi endpoint chưa có Contract qua HTTP client; component không gọi nó (ADR 0004, 0005)
+  ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/client/httpClient', false],
+  ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/session/session', true],
+  ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/client/contractClient', true],
+  ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/generated/api.generated', true],
+  ['src/modules/orders/lib/api/orders.pending-api.ts', '@modules/products/lib/queries/useProductsQuery', true],
   ['src/modules/orders/lib/composables/useOrderList.ts', '@shared/api/client/httpClient', true],
-  ['src/modules/orders/OrderListView.vue', '@modules/orders/lib/orders.pending-api', false],
-  ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/orders.pending-api', true],
+  ['src/modules/orders/OrderListView.vue', '@modules/orders/lib/api/orders.pending-api', false],
+  ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/api/orders.pending-api', true],
   ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/components/common/OrderStatusBadge.vue', false],
   // Trong chính module: tự do
   ['src/modules/auth/LoginView.vue', '@modules/auth/lib/stores/auth.store', false],
@@ -310,8 +311,8 @@ describe('endpoint của module khác chỉ cho import type (ADR 0005)', () => {
     ['src/modules/products/lib/queries/useX.ts', "import type { Size } from '@modules/sizes/lib/api/sizes.api'", false],
     ['src/modules/colors/lib/queries/useX.ts', "import { useColorsApi } from '@modules/colors/lib/api/colors.api'", false],
     ['src/app/runtime.ts', "import { useCategoriesApi } from '@modules/categories/lib/api/categories.api'", true],
-    ['src/modules/dashboard/lib/dashboard.pending-api.ts', "import { useProductCountQuery } from '@modules/products/lib/queries/useProductCountQuery'", false],
-    ['src/modules/dashboard/lib/dashboard.pending-api.ts', "import { useProductsApi } from '@modules/products/lib/api/products.api'", true],
+    ['src/modules/dashboard/lib/api/dashboard.pending-api.ts', "import { useProductCountQuery } from '@modules/products/lib/queries/useProductCountQuery'", false],
+    ['src/modules/dashboard/lib/api/dashboard.pending-api.ts', "import { useProductsApi } from '@modules/products/lib/api/products.api'", true],
   ])('%s: %s → chặn=%s', async (filePath, line, isBlocked) => {
     expect(await blocked(filePath, line)).toBe(isBlocked)
   })
@@ -326,8 +327,8 @@ describe('import động / vi.* không dùng ../', () => {
   it.each([
     ["void import('../api/Orders.api')\n", true],
     ["vi.mock('../api/Orders.api')\n", true],
-    ["void import('@modules/customers/lib/customers.pending-api')\n", false],
-    ["vi.mock('@modules/customers/lib/customers.pending-api')\n", false],
+    ["void import('@modules/customers/lib/api/customers.pending-api')\n", false],
+    ["vi.mock('@modules/customers/lib/api/customers.pending-api')\n", false],
   ])('%s → chặn=%s', async (code, blocked) => {
     expect(await lint(code)).toBe(blocked)
   })
@@ -366,7 +367,7 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     'src/modules/categories/schemas/categoryTree.ts',
     'src/modules/products/lib/services/storageUpload.service.ts',
     'src/modules/products/lib/imageUpload.constants.ts',
-    'src/modules/orders/lib/orders.pending-api.ts',
+    'src/modules/orders/lib/api/orders.pending-api.ts',
     'src/modules/products/lib/components/common/ProductInfoForm.vue',
     'src/shared/api/client/httpClient.ts',
     'src/shared/api/session/session.store.ts',

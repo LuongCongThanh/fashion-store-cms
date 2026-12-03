@@ -11,7 +11,7 @@
             [lib/composables/]     logic màn hình: form, filter, quyền — tuỳ chọn
               │
             lib/queries/           server state: Vue Query composable, query key, invalidate
-            [lib/<module>.pending-api.ts]  endpoint chưa có trong API Contract (gating)
+            [lib/api/<module>.pending-api.ts]  endpoint chưa có trong API Contract (gating)
             └──┼───────────────────────────────────────────────────────┘
                ▼
             integrations/backend/endpoints  (+ mappers/)  ──►  shared/api/client  ──►  BE
@@ -23,7 +23,7 @@
 | `lib/components/` (presentational) | Render theo props, emit sự kiện, state UI cục bộ (mở/đóng, hover); `import type` model từ endpoint                                              | Import `lib/queries/`, `lib/stores/`, `lib/composables/`; gọi router; biết DTO |
 | `lib/composables/`                 | Ghép schema + mutation + `applyApiErrorToForm`; tính toán dẫn xuất                                                                             | Render; giữ bản sao dữ liệu server                                           |
 | `lib/queries/`                     | Query key, `useXxxQuery` / `useXxxMutations`, invalidate; gọi endpoint của `integrations/backend`                                              | Toast thành công, điều hướng, UI; gọi `httpClient` trực tiếp                 |
-| `lib/<module>.pending-api.ts`      | Gọi endpoint chưa có trong API Contract qua `httpClient`; route giữ `PendingPermission`                                                        | Dùng Generated API; được component import                                    |
+| `lib/api/<module>.pending-api.ts`  | Gọi endpoint chưa có trong API Contract qua `httpClient`; route giữ `PendingPermission`                                                        | Dùng Generated API; được component import                                    |
 | `integrations/backend/endpoints/`  | Request typed theo API Contract (ContractClient), export model trả về                                                                          | Biết module, UI                                                              |
 | `integrations/backend/mappers/`    | `toModel(dto)`, `toPayload(input)` — thuần, có test                                                                                            | Gọi HTTP, phụ thuộc Vue                                                      |
 | `lib/types/`, `lib/schemas/`       | Type nội bộ nhiều consumer; Zod cho **input** form và list params                                                                              | Re-export DTO; kiểu server trả về                                            |

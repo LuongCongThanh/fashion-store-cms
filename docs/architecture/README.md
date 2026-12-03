@@ -25,8 +25,8 @@ Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` d�
 13 module trong `src/modules/`:
 
 - Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts`, `roles` (`accounts.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
-- Chưa có Contract, gọi qua `lib/<module>.pending-api.ts` và giữ `PendingPermission`: `orders`, `inventory`, `customers`, `settings`, `dashboard` (widget `products` của dashboard dùng endpoint typed).
-- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`; `lib/api/auth.api` chỉ cho `import type`, riêng `app/runtime.ts` được gọi `createAuthApi`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`; `lib/api/roles.api` chỉ cho `import type`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
+- Chưa có Contract, gọi qua `lib/api/<module>.pending-api.ts` và giữ `PendingPermission`: `orders`, `inventory`, `customers`, `settings`, `dashboard` (widget `products` của dashboard dùng endpoint typed).
+- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`; `lib/api/auth.api` chỉ cho `import type`, riêng `app/runtime.ts` được gọi `createAuthApi`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`; `lib/api/roles.api` chỉ cho `import type`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/api/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
 
 ### API Layer
 

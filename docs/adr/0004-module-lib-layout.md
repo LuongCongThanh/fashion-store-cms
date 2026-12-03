@@ -25,7 +25,7 @@ modules/<module>/
 - `src/shared/` không theo mẫu này: nó không có màn hình hay route, nên giữ cấu trúc của issue 04c (`components/`, `composables/`, `form/`, `formatting/`, `types/`), không thêm `lib/`.
 - Ranh giới module giữ nguyên ADR 0003: module khác chỉ import các file trong `lib/` có trong allowlist public entry của ESLint config, ví dụ `@modules/orders/lib/types/order.types.ts`; không có barrel.
 - Tên file trong `lib/queries/` theo vai trò: `useXxxQuery.ts`, `useXxxMutations.ts`, `xxxKeys.ts`. File chỉ có một mutation vẫn dùng `useXxxMutations.ts`; file có cả query lẫn mutation tách thành hai file.
-- File gọi endpoint chưa có trong API Contract nằm ở `lib/<module>.pending-api.ts` (hậu tố `.pending-api` thêm vào `NEW_SUFFIX` của lint), route giữ `PendingPermission`. Khi Backend công bố Contract, file này được thay bằng endpoint trong `integrations/backend` và `lib/queries/` (ADR 0003). Nhờ vậy `features/` được xoá hết mà không đổi hành vi hay mất test.
+- File gọi endpoint chưa có trong API Contract nằm ở `lib/<module>.pending-api.ts` (từ task 09: `lib/api/<module>.pending-api.ts`, [ADR 0005](0005-backend-code-in-owning-module.md)) (hậu tố `.pending-api` thêm vào `NEW_SUFFIX` của lint), route giữ `PendingPermission`. Khi Backend công bố Contract, file này được thay bằng endpoint trong `lib/api/` và query trong `lib/queries/` (ADR 0005). Nhờ vậy `features/` được xoá hết mà không đổi hành vi hay mất test.
 
 Cây đích của từng file trong `src/` theo quyết định này nằm ở [research cây đích](../research/cms-architecture/target-tree/README.md).
 
