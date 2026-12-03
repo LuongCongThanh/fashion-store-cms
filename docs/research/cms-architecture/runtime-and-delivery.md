@@ -24,9 +24,9 @@ Central `integrations/backend/endpoints` là lựa chọn khác nếu cần SDK 
 Pure function nhận dữ liệu và trả kết quả; use case có I/O nhận dependency nhỏ do consumer định nghĩa.
 Ví dụ đề xuất `saveProductDraft(input, { save, notify })` chỉ hữu ích nếu có policy/điều phối độc lập;
 không bọc một lệnh `save(input)` chỉ để có tên use case.
-Một seam thực tế đáng cân nhắc là upload ảnh: [ProductImages.api.ts](../../../src/modules/products/images/queries/useProductImageMutations.ts)
+Một seam thực tế đáng cân nhắc là upload ảnh: [ProductImages.api.ts](../../../src/modules/products/lib/queries/useProductImageMutations.ts)
 điều phối presign → POST trực tiếp lên storage → gắn metadata, còn
-[UseProductImages.ts](../../../src/modules/products/images/composables/useProductImages.ts) giữ progress/cancel/retry và UI state.
+[UseProductImages.ts](../../../src/modules/products/lib/composables/useProductImages.ts) giữ progress/cancel/retry và UI state.
 Nếu cần test/quản lý workflow độc lập Vue, có thể inject các hàm nhỏ cho ba bước;
 không tạo service mới chỉ để chuyển tiếp. Giữ storage request tách Backend transport, không gắn token/credentials.
 Đây là cơ hội thiết kế, không phải kết luận đã phát hiện hoặc sửa lỗi upload.

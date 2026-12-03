@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 
-import VoucherForm from '@modules/vouchers/components/VoucherForm.vue'
+import VoucherForm from '@modules/vouchers/lib/components/common/VoucherForm.vue'
 import { renderFeature } from '@testing/renderFeature'
 
 import VoucherEditView from './VoucherEditView.vue'

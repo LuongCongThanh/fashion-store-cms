@@ -103,45 +103,45 @@ Tra cứu: [Mục lục chủ đề](#thiết-kế-đích-của-migration-cms) �
 
 > Thiết kế đã duyệt ngày 26/11/2026; chưa triển khai source. ADR là nguồn quyết định, tracker sở hữu delivery.
 >
-> Cây thư mục workflow ở mục này đã bị [ADR 0004](../../../../adr/0004-module-lib-layout.md) thay; vai trò file vẫn dùng được.
+> Cây ở mục này theo [ADR 0004](../../../../adr/0004-module-lib-layout.md) (issue 16): mỗi module một `lib/`, không chia thư mục theo workflow. Vai trò file giữ như thiết kế ban đầu.
 
 ### Ví dụ chia file cho Sản phẩm
 
 ```text
 modules/products/
-├── products.routes.ts                  # URL/meta, lazy import view
-├── queries/
-│   ├── productKeys.ts                  # Query keys dùng chung trong products
-│   └── useProductQuery.ts              # Detail dùng bởi nhiều phần editor
-├── types/
-│   └── productDraft.types.ts           # Chỉ type bản nháp có nhiều consumer
-├── product-list/
-│   ├── ProductListView.vue             # Ghép toolbar/table/pagination
-│   ├── ProductListView.spec.ts
+├── lib/
 │   ├── components/
+│   │   ├── common/
+│   │   │   ├── ProductInfoForm.vue     # Field thông tin Sản phẩm, Create và Edit dùng
+│   │   │   └── ProductStatusBadge.vue  # List và Edit dùng
+│   │   ├── ProductFilters.vue          # Render bộ lọc (chỉ List)
 │   │   ├── ProductTable.vue            # Render danh sách và emits thao tác
-│   │   └── ProductFilters.vue          # Render bộ lọc
-│   ├── composables/
-│   │   └── useProductList.ts           # URL/filter/selection/thao tác màn hình
-│   ├── queries/
-│   │   └── useProductsQuery.ts         # Dữ liệu danh sách, loading/refetch
-│   └── schemas/
-│       └── productList.schema.ts       # Parse/validate filter và phân trang
-├── product-editor/
-│   ├── ProductEditView.vue             # Ghép form/variants/images/sale-prices
-│   ├── components/
-│   │   └── ProductInfoForm.vue         # Các field thông tin Sản phẩm
+│   │   ├── ProductVariants.vue         # Biến thể size × màu, SKU, giá bán
+│   │   ├── ProductImages.vue           # Ảnh theo màu, upload/cancel/progress
+│   │   └── ProductSalePrices.vue       # Giá khuyến mãi của Biến thể
 │   ├── composables/
 │   │   ├── useProductEditor.ts         # Form draft/dirty/errors/submit UI
-│   │   └── useProductEditor.spec.ts
+│   │   └── useProductSalePrices.ts
 │   ├── queries/
-│   │   └── useSaveProduct.ts           # Mutation cập nhật + invalidate keys
-│   └── schemas/
-│       ├── productForm.schema.ts       # Input form, không chứa HTTP
-│       └── productForm.schema.spec.ts
-├── variants/                           # Biến thể size × màu, SKU, giá bán
-├── images/                             # Ảnh theo màu, upload/cancel/progress
-└── sale-prices/                        # Giá khuyến mãi của Biến thể
+│   │   ├── productKeys.ts              # Query keys dùng chung trong products
+│   │   ├── useProductQuery.ts          # Detail dùng bởi nhiều phần editor
+│   │   ├── useProductsQuery.ts         # Dữ liệu danh sách, loading/refetch
+│   │   ├── useProductMutations.ts      # Mutation tạo/cập nhật + invalidate keys
+│   │   ├── useSalePricesQuery.ts
+│   │   └── useSalePriceMutations.ts
+│   ├── schemas/
+│   │   ├── product.schema.ts           # Input form, không chứa HTTP
+│   │   └── productList.schema.ts       # Parse/validate filter và phân trang
+│   ├── services/
+│   │   └── storageUpload.service.ts
+│   └── types/
+│       └── salePriceView.types.ts
+├── ProductCreateView.vue
+├── ProductEditView.vue                 # Ghép form/variants/images/sale-prices
+├── ProductEditView.spec.ts
+├── ProductListView.vue                 # Ghép toolbar/table/pagination
+├── ProductListView.spec.ts
+└── products.routes.ts                  # URL/meta, lazy import view
 
 integrations/backend/
 ├── client/
@@ -153,18 +153,18 @@ integrations/backend/
     └── product.mapper.spec.ts
 ```
 
-Khi triển khai (issue 07), `ProductEditView.vue` đặt ở gốc `modules/products/` chứ không trong `product-editor/`: view ghép component của bốn workflow, mà lint cấm workflow import file riêng của workflow anh em. Model trả về (`ProductDetail`…) nằm ở endpoint `products.api.ts` vì `integrations/` không import `modules/`. Variants/images/sale-prices có thể thêm components/composables/queries/schemas/services/types khi cần. Nếu nhiều file trong một nhóm khác lý do thay đổi thì tách tiếp theo chức năng; không chia chỉ vì vượt một số dòng cố định. Product detail/query dùng nhiều phần đặt ở owner chung gần nhất; không cho sibling import private file lẫn nhau. Product create, các action publish/archive và consumer thực tế phải được inventory đầy đủ; cây minh hoạ không phải quyền bỏ các file/flow không liệt kê.
+View ở gốc module; mọi file hỗ trợ ở `lib/`, chia theo vai trò chứ không theo workflow. Component mà từ 2 màn hình trở lên dùng được tới (kể cả gián tiếp) vào `lib/components/common/`. Model trả về (`ProductDetail`…) nằm ở endpoint `products.api.ts` vì `integrations/` không import `modules/`. Variants/images/sale-prices có thể thêm components/composables/queries/schemas/services/types khi cần. Nếu nhiều file trong một nhóm khác lý do thay đổi thì tách tiếp theo chức năng; không chia chỉ vì vượt một số dòng cố định. Product create, các action publish/archive và consumer thực tế phải được inventory đầy đủ; cây minh hoạ không phải quyền bỏ các file/flow không liệt kê.
 
 ### Các loại file và cấu trúc chi tiết bổ sung
 
-Bổ sung theo câu hỏi ngày 26/11/2026: service, type, constant/enum-like, utility, layout và i18n đều có vị trí. Cây rút gọn không có nghĩa bỏ các vai trò này. Quy tắc phân loại đã duyệt Q16; tên file minh hoạ vẫn cần inventory khi triển khai. Không tạo mọi folder sẵn cho mọi workflow.
+Bổ sung theo câu hỏi ngày 26/11/2026: service, type, constant/enum-like, utility, layout và i18n đều có vị trí. Cây rút gọn không có nghĩa bỏ các vai trò này. Quy tắc phân loại đã duyệt Q16; tên file minh hoạ vẫn cần inventory khi triển khai. Không tạo sẵn thư mục rỗng trong `lib/`.
 
 | Loại           | Ví dụ                           | Nhiệm vụ và giới hạn                                                                      |
 | -------------- | ------------------------------- | ----------------------------------------------------------------------------------------- |
 | Service        | `uploadProductImage.service.ts` | Quy trình nhiều bước, nhận dependency khi cần; không giữ ref/router/toast Vue             |
 | Type/interface | `productDraft.types.ts`         | Dữ liệu/contract nội bộ nhiều consumer; không định nghĩa lại contract API chỉ để đủ tầng  |
 | Store          | `auth.store.ts`                 | Client state chia sẻ có lifecycle; không nhân bản cache Vue Query                         |
-| Constant       | `imageUpload.constants.ts`      | Giá trị cố định thuộc workflow, dùng lại khi cần                                          |
+| Constant       | `imageUpload.constants.ts`      | Giá trị cố định thuộc module, file lẻ ở `lib/`                                            |
 | Enum-like      | `imageUploadStatus.ts`          | Union hoặc `as const` cho trạng thái CMS; giữ naming TS thường, không tự thêm suffix enum |
 | Utility        | `buildVariantDraft.ts`          | Hàm thuần có tên cụ thể, không HTTP/router/ref                                            |
 | Layout         | `DashboardLayout.vue`           | Khung màn hình, không sở hữu nghiệp vụ products/orders                                    |
@@ -174,40 +174,31 @@ Bổ sung theo câu hỏi ngày 26/11/2026: service, type, constant/enum-like, u
 src/
 ├── modules/
 │   ├── products/
-│   │   ├── products.routes.ts
-│   │   ├── types/
-│   │   │   └── productDraft.types.ts
-│   │   ├── product-editor/             # View/form/composable/query/schema như cây trên
-│   │   ├── variants/
+│   │   ├── lib/
 │   │   │   ├── components/
 │   │   │   │   └── ProductVariants.vue
 │   │   │   ├── composables/
+│   │   │   │   ├── useProductImages.ts  # Progress/cancel/retry và state Vue
 │   │   │   │   └── useProductVariants.ts
-│   │   │   ├── schemas/
-│   │   │   │   └── variant.schema.ts
-│   │   │   └── utils/
-│   │   │       ├── buildVariantDraft.ts
-│   │   │       └── buildVariantDraft.spec.ts
-│   │   ├── images/
-│   │   │   ├── components/
-│   │   │   │   └── ProductImages.vue
-│   │   │   ├── composables/
-│   │   │   │   └── useProductImages.ts  # Progress/cancel/retry và state Vue
 │   │   │   ├── queries/
-│   │   │   │   └── useUploadProductImage.ts
+│   │   │   │   └── useProductImageMutations.ts
 │   │   │   ├── services/
-│   │   │   │   ├── uploadProductImage.service.ts
-│   │   │   │   └── uploadProductImage.service.spec.ts
+│   │   │   │   └── storageUpload.service.ts
 │   │   │   ├── types/
-│   │   │   │   └── imageUpload.types.ts
-│   │   │   └── constants/
-│   │   │       └── imageUpload.constants.ts
-│   │   └── sale-prices/
+│   │   │   │   └── product.types.ts
+│   │   │   ├── buildVariantDraft.ts   # Utility: file lẻ ở lib/
+│   │   │   └── imageUpload.constants.ts
+│   │   ├── ProductEditView.vue
+│   │   └── products.routes.ts
 │   └── auth/
-│       ├── composables/
-│       │   └── useAuth.ts
-│       └── stores/
-│           └── auth.store.ts
+│       ├── lib/
+│       │   ├── composables/
+│       │   │   └── useAuth.ts
+│       │   ├── stores/
+│       │   │   └── auth.store.ts
+│       │   └── safeRedirect.ts
+│       ├── LoginView.vue
+│       └── auth.routes.ts
 ├── layouts/
 │   ├── DashboardLayout.vue
 │   ├── AuthLayout.vue
@@ -257,7 +248,7 @@ Tra cứu: [Mục lục chủ đề](#thiết-kế-đích-của-migration-cms) �
 | Biến môi trường/mặc định UI           | app/config                                                   | env.config.ts validate lúc khởi động; ui.config.ts là nguồn duy nhất mặc định Nuxt UI                                 |
 | Tạo/cài thành phần dùng chung         | app/providers + app/runtime.ts                               | queryClient.ts tạo QueryClient theo chính sách lỗi; runtime nối HTTP/session/i18n và cấp cho consumer                 |
 | Cấu hình riêng Backend                | integrations/backend/client                                  | httpClient.config.ts nếu thật sự cần tách default timeout; baseURL/token/locale nhận từ runtime                       |
-| Cấu hình riêng một nghiệp vụ          | Module/workflow sở hữu                                       | productList.config.ts cho mặc định hiển thị list, chỉ tạo nếu có giá trị; không ghi đè quy tắc authoritative Backend  |
+| Cấu hình riêng một nghiệp vụ          | Module sở hữu (`lib/`)                                       | productList.config.ts cho mặc định hiển thị list, chỉ tạo nếu có giá trị; không ghi đè quy tắc authoritative Backend  |
 | Ngôn ngữ                              | i18n                                                         | i18n.ts và locales/vi.json/en.json; giữ cùng owner khi locale đổi                                                     |
 | Token CSS                             | styles                                                       | main.css; không khai báo lại cùng màu/default trong nhiều config                                                      |
 | Theme thông qua Vue                   | shared/composables                                           | useTheme.ts; key lưu theme có một nguồn, kiểm script chống nháy trong index.html                                      |
@@ -291,9 +282,9 @@ cms/
     ├── modules/
     │   ├── categories/                # Public chức năng Danh mục khi products cần
     │   └── products/
-    │       ├── product-list/
-    │       │   └── productList.config.ts  # Ví dụ có điều kiện, không bắt tạo
-    │       └── variants/utils/         # Hàm riêng nghiệp vụ không đưa lên shared
+    │       └── lib/
+    │           ├── productList.config.ts  # Ví dụ có điều kiện, không bắt tạo
+    │           └── buildVariantDraft.ts   # Hàm riêng nghiệp vụ không đưa lên shared
     ├── shared/
     │   ├── components/
     │   ├── composables/

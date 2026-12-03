@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
-import SizeForm from '@modules/sizes/components/SizeForm.vue'
-import { useSizeEditor } from '@modules/sizes/composables/useSizeEditor'
+import SizeForm from '@modules/sizes/lib/components/SizeForm.vue'
+import { useSizeEditor } from '@modules/sizes/lib/composables/useSizeEditor'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'

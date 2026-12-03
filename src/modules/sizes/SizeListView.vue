@@ -2,9 +2,9 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 
 import { useT } from '@i18n/i18n'
-import { useAuth } from '@modules/auth/composables/useAuth'
-import SizeTable from '@modules/sizes/components/SizeTable.vue'
-import { useSizesQuery } from '@modules/sizes/queries/useSizesQuery'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import SizeTable from '@modules/sizes/lib/components/SizeTable.vue'
+import { useSizesQuery } from '@modules/sizes/lib/queries/useSizesQuery'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const { t } = useT()
 const { can } = useAuth()

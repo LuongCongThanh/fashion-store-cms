@@ -6,7 +6,7 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import type { VueWrapper } from '@vue/test-utils'
 
 import AppShell from '@layouts/components/AppShell.vue'
-import { useAuth } from '@modules/auth/composables/useAuth'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { buildUser } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 import { chooseOption } from '@testing/select'

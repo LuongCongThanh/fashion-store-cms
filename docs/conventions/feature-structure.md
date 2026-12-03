@@ -83,7 +83,8 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 
 Đọc inventory trực tiếp ở [`src/features`](../../src/features). Cây module mẫu dưới đây không phải danh sách file bắt buộc:
 
-- `products` đã chuyển sang `src/modules/products` (issue 06/07, mẫu cho các module khác): workflow `product-list`, `product-editor`, `variants`, `images`, `sale-prices`; endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
+- Module đã chuyển theo mẫu `lib/` của [ADR 0004](../adr/0004-module-lib-layout.md) (issue 16): gốc module chỉ có `*View.vue`, spec của view và `<module>.routes.ts`; mọi file hỗ trợ ở `lib/` (`components/` với `components/common/` cho component từ 2 màn hình trở lên dùng, `composables/`, `queries/`, `schemas/`, `types/`, `services/`, `stores/`).
+- `products` đã chuyển sang `src/modules/products` (issue 06/07, chuyển sang `lib/` ở issue 16); endpoint ở `integrations/backend/endpoints/products.api.ts`, `salePrices.api.ts`.
 - `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `integrations/backend/endpoints/categories.api.ts`, `productOptions.api.ts`.
 - `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `integrations/backend/endpoints/staff.api.ts`, `roles.api.ts` (gồm gán Vai trò cho tài khoản).
 - `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `integrations/backend/endpoints/vouchers.api.ts`.
@@ -91,6 +92,6 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
 
-Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Cây workflow đích và mapping triển khai thuộc [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md), chỉ áp sau khi slice tương ứng chuyển source.
+Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Cây đích và mapping triển khai thuộc [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md), chỉ áp sau khi slice tương ứng chuyển source.
 
 Tra cứu: [Mục lục chủ đề](README.md) · [Toàn bộ tài liệu](../README.md).

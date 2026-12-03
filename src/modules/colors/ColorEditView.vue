@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
-import ColorForm from '@modules/colors/components/ColorForm.vue'
-import { useColorEditor } from '@modules/colors/composables/useColorEditor'
+import ColorForm from '@modules/colors/lib/components/ColorForm.vue'
+import { useColorEditor } from '@modules/colors/lib/composables/useColorEditor'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
-import CategoryForm from '@modules/categories/components/CategoryForm.vue'
-import { useCategoryEditor } from '@modules/categories/composables/useCategoryEditor'
+import CategoryForm from '@modules/categories/lib/components/common/CategoryForm.vue'
+import { useCategoryEditor } from '@modules/categories/lib/composables/useCategoryEditor'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'

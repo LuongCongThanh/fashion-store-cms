@@ -1,6 +1,6 @@
 # Mỗi module một `lib/`, view ở gốc module
 
-Status: accepted — người dùng duyệt ngày 03/12/2026. Thay thế phần "workflow đủ lớn được gom các file liên quan gần nhau" của [ADR 0001](0001-domain-workflows-and-vue-naming.md). Chưa triển khai source.
+Status: accepted — người dùng duyệt ngày 03/12/2026. Thay thế phần "workflow đủ lớn được gom các file liên quan gần nhau" của [ADR 0001](0001-domain-workflows-and-vue-naming.md). Triển khai cho 8 module đã chuyển ở issue 16; các slice 11–14 đi thẳng vào mẫu này.
 
 Mỗi module trong `src/modules/` có đúng một thư mục `lib/` chứa mọi file hỗ trợ. Gốc module chỉ còn các màn hình (`*View.vue`, `*View.spec.ts`) và `<module>.routes.ts`. Không chia thư mục theo màn hình hay workflow. Cách này chọn để CMS và Storefront dùng chung một quy tắc (Storefront gom file hỗ trợ của một nhóm route vào `_lib/`) và để quy tắc áp được máy móc, không phải phán đoán workflow nào "đủ lớn".
 

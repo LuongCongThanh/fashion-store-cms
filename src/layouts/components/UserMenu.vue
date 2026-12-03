@@ -6,7 +6,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { computed } from 'vue'
 
 import { useLocale, useT } from '@i18n/i18n'
-import { useAuth } from '@modules/auth/composables/useAuth'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { useTheme } from '@shared/composables/useTheme'
 
 import type { AppLocale } from '@i18n/i18n'

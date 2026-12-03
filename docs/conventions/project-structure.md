@@ -37,7 +37,7 @@ Mục này là bản cho người đọc; bảng `BOUNDARIES` ([§E](module-boun
 Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` khi chưa có file TypeScript import tới), kể cả thư mục của cây đích chưa có source ([ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), chốt 30/11/2026). Trong giai đoạn migration, alias cũ `@features` chạy song song với `@modules` và bị xoá ở slice nghiệp vụ cuối, khi thư mục `features/` rỗng. Quy tắc import tương đối (ESLint, [§E](module-boundaries.md)):
 
 - Chỉ được `./` cho file cùng thư mục. Mọi `../` đều bị chặn trong toàn bộ `src/`, kể cả trong cùng feature/module (`layouts/components/AppHeader.vue` → `../AuthLayout.vue` phải viết `@layouts/AuthLayout.vue`).
-- Import nội bộ của một feature/module dùng alias của chính nó (`@features/settings/composables/UseStoreSettingsEditor`, `@modules/products/product-editor/composables/useProductEditor`).
+- Import nội bộ của một feature/module dùng alias của chính nó (`@features/settings/composables/UseStoreSettingsEditor`, `@modules/products/lib/composables/useProductEditor`).
 - Còn lại luôn dùng alias.
 
 | Alias         | Trỏ tới          | Ví dụ                                                                                                            |
@@ -47,7 +47,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | `@features/*` | `src/features/*` | `@features/orders/UseOrders`                                                                                     |
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/form/applyApiErrorToForm` |
-| `@modules/*`      | `src/modules/*`      | `@modules/auth/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |
+| `@modules/*`      | `src/modules/*`      | `@modules/auth/lib/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |
 | `@integrations/*` | `src/integrations/*` | `@integrations/backend/client/httpClient` (cây đích)                                                 |
 | `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n`, `@i18n/locales/vi.json`                                        |
 | `@testing/*`      | `src/testing/*`      | `@testing/render` (chỉ trong `*.spec.ts` và `src/testing/`)                  |

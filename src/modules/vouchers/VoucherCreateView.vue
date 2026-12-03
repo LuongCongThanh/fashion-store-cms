@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
-import VoucherForm from '@modules/vouchers/components/VoucherForm.vue'
-import { useVoucherEditor } from '@modules/vouchers/composables/useVoucherEditor'
+import VoucherForm from '@modules/vouchers/lib/components/common/VoucherForm.vue'
+import { useVoucherEditor } from '@modules/vouchers/lib/composables/useVoucherEditor'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const editor = useVoucherEditor()
 const { t } = useT()
