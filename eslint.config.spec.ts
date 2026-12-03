@@ -28,13 +28,7 @@ async function isBlocked(from: string, importPath: string) {
 
 // [file đặt code, đường import, có bị chặn không] — mỗi dòng là một ca ở Step 2
 const CASES: [string, string, boolean][] = [
-  ['src/layouts/AuthLayout.vue', '@features/customers/composables/UseOrderEditor', true],
-  ['src/layouts/AuthLayout.vue', '@features/customers/schemas/X', true],
-  ['src/layouts/AuthLayout.vue', '@features/customers/UseOrders', false],
-  ['src/layouts/AuthLayout.vue', '@features/customers/types/Order.types', false],
-  ['src/layouts/AuthLayout.vue', '@features/customers/views/OrderListView.vue', true],
   ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
-  ['src/app/router/routes.ts', '@features/customers/views/OrderListView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
   ['src/testing/render.ts', '@app/runtime', false],
@@ -42,7 +36,6 @@ const CASES: [string, string, boolean][] = [
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
   ['src/layouts/components/UserMenu.vue', '@app/runtime', true],
   ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
-  ['src/shared/composables/useNotify.ts', '@features/customers/UseOrders', true],
   ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
   ['src/app/providers/queryClient.ts', '@integrations/backend/errors/errorPolicy', false],
   // Provider không import ngược composition root (issue 05a).
@@ -110,7 +103,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/routes.ts', '@modules/products/ProductListView.vue', true],
   ['src/modules/customers/customers.routes.ts', '@modules/orders/orders.routes', true],
-  // Generated API chỉ trong integrations/backend (và endpoint cũ còn ở features/*/api)
+  // Generated API chỉ trong integrations/backend
   ['src/modules/products/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
   ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
@@ -118,7 +111,6 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
   // integrations/ không phụ thuộc ngược
   ['src/integrations/backend/client/httpClient.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/integrations/backend/client/httpClient.ts', '@features/customers/UseOrders', true],
   ['src/integrations/backend/client/httpClient.ts', '@app/runtime', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
@@ -137,9 +129,6 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/session/session', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/errors/apiError', false],
-  // Cũ/mới cùng chạy: module mới dùng feature cũ qua whitelist cũ, feature cũ dùng module mới qua allowlist
-  ['src/modules/products/lib/composables/useProductEditor.ts', '@features/categories/UseCategories', false],
-  ['src/modules/products/lib/composables/useProductEditor.ts', '@features/categories/api/Categories.api', true],
 ]
 
 describe('ranh giới import (BOUNDARIES)', () => {
@@ -176,7 +165,6 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
   ['src/i18n/i18n.ts', '@app/runtime', true],
   ['src/i18n/i18n.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/i18n/i18n.ts', '@features/customers/UseOrders', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
   ['src/i18n/i18n.ts', '@shared/composables/useNotify', true],
   ['src/i18n/i18n.ts', '@shared/formatting/format', false],
@@ -302,8 +290,8 @@ describe('import động / vi.* không dùng ../', () => {
   it.each([
     ["void import('../api/Orders.api')\n", true],
     ["vi.mock('../api/Orders.api')\n", true],
-    ["void import('@features/customers/api/Orders.api')\n", false],
-    ["vi.mock('@features/customers/api/Orders.api')\n", false],
+    ["void import('@modules/customers/lib/customers.pending-api')\n", false],
+    ["vi.mock('@modules/customers/lib/customers.pending-api')\n", false],
   ])('%s → chặn=%s', async (code, blocked) => {
     expect(await lint(code)).toBe(blocked)
   })
@@ -315,9 +303,9 @@ describe('đặt tên file', () => {
     expect(result?.messages.some((m) => m.ruleId === 'check-file/filename-naming-convention')).toBe(true)
   })
 
-  it('chấp nhận PascalCase kèm hậu tố hợp lệ', async () => {
+  it('chấp nhận PascalCase kèm hậu tố hợp lệ ngoài cây đích (e2e/)', async () => {
     const [result] = await eslint.lintText('export {}\n', {
-      filePath: 'src/features/customers/api/Order.mapper.ts',
+      filePath: 'e2e/Smoke.spec.ts',
     })
     expect(result?.messages.some((m) => m.ruleId?.startsWith('check-file/'))).toBe(false)
   })
@@ -372,16 +360,6 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     ['src/layouts/Navigation.ts', 'check-file/filename-naming-convention'],
   ])('báo lỗi %s', async (filePath, rule) => {
     expect(await namingErrors(filePath)).toContain(rule)
-  })
-
-  it('cây cũ giữ quy ước hiện hành trong giai đoạn migration', async () => {
-    expect(await namingErrors('src/features/customers/api/order.mapper.ts')).toContain(
-      'check-file/filename-naming-convention',
-    )
-    expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
-      'check-file/folder-naming-convention',
-    )
-    expect(await namingErrors('src/features/customers/api/Order.mapper.ts')).toEqual([])
   })
 
   it('thư mục shared đã đổi tên theo quy ước cây đích', async () => {

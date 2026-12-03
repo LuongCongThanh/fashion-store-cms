@@ -1,7 +1,5 @@
 # Navigation và tiện ích vận hành
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## Tính năng & tool bổ trợ cho CMS
 
 ## Tính năng tăng tốc thao tác (làm sẵn ở Foundation, phần nghiệp vụ gắn dần theo Phase)

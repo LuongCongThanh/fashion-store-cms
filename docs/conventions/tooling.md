@@ -1,7 +1,5 @@
 # Toolchain và dependency
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## Tooling
 
 | Tool                | Vai trò                   | Package                                                                                                                                                                 |

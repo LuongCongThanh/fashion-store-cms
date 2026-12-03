@@ -1,6 +1,6 @@
 # Inventory trang và component (đối chiếu catalog với code)
 
-Đối chiếu [catalog ban đầu](../../../../archive/cms-initial-build/catalog/README.md) (bản ghi lịch sử) với source tại `553bccd` (`dev`, 02/12/2026). Trạng thái: `implemented` có route/view và chạy trên API thật; `partial` có màn hình nhưng thiếu phần catalog mô tả hoặc chưa có API (module ẩn, xem [checklist operation](../06-cms-architecture-design/api-contract-checklist.md)); `missing` catalog có, code không có; `backlog` catalog ghi ngoài phạm vi hiện tại. Quy tắc hình ảnh không chép ở đây: xem [DESIGN.md](../../../../../DESIGN.md).
+Đối chiếu [catalog ban đầu](../../../../archive/cms-initial-build/catalog/README.md) (bản ghi lịch sử) với source tại `553bccd` (`dev`, 02/12/2026). Trạng thái: `implemented` có route/view và chạy trên API thật; `partial` có màn hình nhưng thiếu phần catalog mô tả hoặc chưa có API (module ẩn, xem [checklist operation](../../done/06-cms-architecture-design/api-contract-checklist.md)); `missing` catalog có, code không có; `backlog` catalog ghi ngoài phạm vi hiện tại. Quy tắc hình ảnh không chép ở đây: xem [DESIGN.md](../../../../../DESIGN.md).
 
 ## Trang (catalog chương 4)
 

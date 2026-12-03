@@ -43,4 +43,4 @@ File hỗ trợ của module nằm trong `lib/`; component dùng ở từ 2 màn
 
 ## Ưu tiên
 
-Issue 16 chuyển 8 module trên sang `lib/` trước, `products` là phần lớn nhất. Sau đó các slice 11–14 đi thẳng vào mẫu `lib/`, theo thứ tự ở [spec Ticket 06](../../plan/tasks/todo/06-cms-architecture-design/spec.md).
+Issue 16 chuyển 8 module trên sang `lib/` trước, `products` là phần lớn nhất. Sau đó các slice 11–14 đi thẳng vào mẫu `lib/`, theo thứ tự ở [spec Ticket 06](../../plan/tasks/done/06-cms-architecture-design/spec.md).

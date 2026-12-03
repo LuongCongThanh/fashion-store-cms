@@ -8,7 +8,7 @@ Work Item: `P0-FND-CMS-NOCON` trong Phase 0 (workspace `docs/business-implementa
 
 ## Mục tiêu và owner
 
-[Checklist operation](../../../todo/06-cms-architecture-design/api-contract-checklist.md) và bằng chứng cho 10 call-site không có path trong contract:
+[Checklist operation](../../../done/06-cms-architecture-design/api-contract-checklist.md) và bằng chứng cho 10 call-site không có path trong contract:
 
 | Call-site | Owner hiện tại | Slice 06 |
 |---|---|---|
@@ -41,8 +41,8 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ## Tham chiếu
 
 - [Spec](../spec.md)
-- [Checklist operation](../../../todo/06-cms-architecture-design/api-contract-checklist.md)
-- [Spec 06, Coverage typed API](../../../todo/06-cms-architecture-design/spec.md#coverage-typed-api-bắt-buộc)
+- [Checklist operation](../../../done/06-cms-architecture-design/api-contract-checklist.md)
+- [Spec 06, Coverage typed API](../../../done/06-cms-architecture-design/spec.md#coverage-typed-api-bắt-buộc)
 - [cms#05/07 nhu cầu API Tier 1](../../../todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md)
 
 ## Comments

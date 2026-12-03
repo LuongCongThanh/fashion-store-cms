@@ -1,5 +1,3 @@
-import { existsSync, readdirSync } from 'node:fs'
-
 import prettier from 'eslint-config-prettier'
 import checkFile from 'eslint-plugin-check-file'
 import perfectionist from 'eslint-plugin-perfectionist'
@@ -12,31 +10,9 @@ import type { Linter } from 'eslint'
 
 type Restriction = ({ group: string[]; message: string } | { message: string; regex: string }) & {
   allowTypeImports?: boolean
-  importNamePattern?: string
 }
 
-// Danh sách feature đọc từ thư mục → mỗi feature có dòng ranh giới riêng (được import alias của chính nó).
-// Thư mục features/ rỗng (git không giữ thư mục rỗng) sau khi slice cuối chuyển sang modules/; issue 15 xoá phần này.
-const FEATURES_DIR = new URL('./src/features', import.meta.url)
-const FEATURES = (existsSync(FEATURES_DIR) ? readdirSync(FEATURES_DIR, { withFileTypes: true }) : [])
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-
-// Whitelist viết bằng regex: với `group` (cú pháp gitignore), `@features/**` loại luôn thư mục cha
-// nên phần tử `!` không thể mở lại file bên trong.
-const FEATURE_PUBLIC = 'Use[^/]*|types/[^/]+'
-const featureBoundary: Restriction = {
-  regex: `^@features/[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
-  message: 'Only import Use*.ts or types/ from another feature (§B.3).',
-}
-// Trong feature `f`: alias tới chính `f` được tự do, feature khác chỉ qua public API.
-const featureBoundaryFor = (feature: string): Restriction => ({
-  ...featureBoundary,
-  regex: `^@features/(?!${feature}/)[^/]+/(?!(?:${FEATURE_PUBLIC})$).+`,
-})
-// ── Cây đích (ADR 0001/0003, issue 02 của task 06) ──────────────────────────────────────────────
-// Cây cũ (`features/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
-// cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
+// ── Cây source (ADR 0001, 0003, 0004) ─────────────────────────────────────────────────────────
 
 /** Module đích. Thêm module thì thêm vào đây; spec đối chiếu với thư mục thật. */
 export const MODULES = [
@@ -98,14 +74,12 @@ const noIntegrationUpward: Restriction = {
     '@layouts/**',
     '@modules/*',
     '@modules/**',
-    '@features/*',
-    '@features/**',
     '@shared/components/*',
     '@shared/components/**',
     '@shared/composables/*',
     '@shared/composables/**',
   ],
-  message: 'integrations/ must not import app/, layouts/, modules/, features/ or shared UI (ADR 0003).',
+  message: 'integrations/ must not import app/, layouts/, modules/ or shared UI (ADR 0003).',
 }
 /**
  * Public entry của `integrations/backend` = allowlist đường dẫn file tính từ `backend/` (không đuôi; kết thúc bằng
@@ -137,8 +111,6 @@ const integrationPublic = integrationBoundary()
 const integrationForRuntime = integrationBoundary(['client/httpClient', 'session/session'])
 // app/providers và shared/ hiển thị/xử lý lỗi theo policy; module thì không đọc policy.
 const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
-// Endpoint cũ ở features/*/api/ gọi HTTP client cho tới khi slice của nó chuyển sang integrations/backend/endpoints.
-const integrationForOldEndpoints = integrationBoundary(['client/httpClient'])
 
 // Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
@@ -193,25 +165,11 @@ const noTest: Restriction = {
 }
 const noLayouts: Restriction = {
   group: ['@layouts/*', '@layouts/**'],
-  message: 'features/ and modules/ must not import layouts/.',
+  message: 'modules/ must not import layouts/.',
 }
 const noUpper: Restriction = {
-  group: ['@app/*', '@app/**', '@layouts/*', '@layouts/**', '@features/*', '@features/**', '@modules/*', '@modules/**'],
-  message: 'shared/ must not import app/, layouts/, features/, modules/.',
-}
-// Chặn cả import thẳng thư mục (index) và file ở thư mục con của chính feature.
-const presentationalFor = (feature: string): Restriction => ({
-  group: ['api', 'stores', 'composables']
-    .flatMap((dir) => [`@features/${feature}/${dir}`, `@features/${feature}/${dir}/**`])
-    .concat('vue-router'),
-  message: 'components/ are presentational: props/emits only, no API/store/router calls (§T.1).',
-})
-// Use*.ts là barrel public: export cả component lẫn hook. components/ được lấy component
-// nhưng không được gọi hook `use*` (có thể chạm API/store/router).
-const noFeatureComposable: Restriction = {
-  regex: '^@features/[^/]+/Use[^/]*$',
-  importNamePattern: '^use[A-Z]',
-  message: 'components/ are presentational: must not call use* hooks from features (§T.1).',
+  group: ['@app/*', '@app/**', '@layouts/*', '@layouts/**', '@modules/*', '@modules/**'],
+  message: 'shared/ must not import app/, layouts/, modules/.',
 }
 // UI dùng chung (component, composable); tầng đáy và hạ tầng không được phụ thuộc vào đây.
 const SHARED_UI = ['@shared/components/*', '@shared/components/**', '@shared/composables/*', '@shared/composables/**']
@@ -228,10 +186,6 @@ const noHttpInSharedUi: Restriction = {
   group: BACKEND_CALLS,
   message: 'shared/components/ must not call the API (§A).',
 }
-const featureBoundaryForRoutes: Restriction = {
-  ...featureBoundary,
-  regex: String.raw`^@features/[^/]+/(?!(?:${FEATURE_PUBLIC}|views/[^/]+|[^/]+\.routes)$).+`,
-}
 // Chỉ router được import `<module>/<x>.routes`.
 const moduleBoundaryForRoutes: Restriction = {
   ...moduleBoundary,
@@ -240,43 +194,20 @@ const moduleBoundaryForRoutes: Restriction = {
 
 type Boundary = { files: string[]; forbid: Restriction[]; name: string }
 
-/** Ba dòng ranh giới cho một feature: chung, components/ (presentational), api/ (DTO ok). */
-const featureRows = (feature: string): Boundary[] => {
-  const base = [featureBoundaryFor(feature), moduleBoundary, noApp, noLayouts]
-  return [
-    {
-      name: `features/${feature}`,
-      files: [`src/features/${feature}/**/*.{ts,vue}`],
-      forbid: [...base, noGenerated, integrationPublic],
-    },
-    {
-      name: `features/${feature}/components`,
-      files: [`src/features/${feature}/components/**/*.{ts,vue}`],
-      forbid: [...base, noGenerated, integrationPublic, presentationalFor(feature), noFeatureComposable],
-    },
-    {
-      // Endpoint cũ dùng DTO và HTTP client cho tới khi slice của nó chuyển sang integrations/backend/endpoints.
-      name: `features/${feature}/api (DTO ok)`,
-      files: [`src/features/${feature}/api/**/*.ts`],
-      forbid: [...base, integrationForOldEndpoints],
-    },
-  ]
-}
-
 /**
  * Ba dòng cho một module: chung; lib/components/ (presentational); lib/<module>.pending-api.ts gọi endpoint chưa có
  * trong API Contract qua HTTP client cho tới khi Backend công bố Contract (ADR 0004). Dòng sau thay dòng chung.
  */
 const moduleRows = (module: string): Boundary[] => {
   const extra = MODULE_INTEGRATION_EXTRA[module] ?? []
-  const common = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated]
+  const common = [moduleBoundaryFor(module), noApp, noLayouts, noGenerated]
   const base = [...common, integrationBoundary(extra)]
   return [
     { name: `modules/${module}`, files: [`src/modules/${module}/**/*.{ts,vue}`], forbid: base },
     {
       name: `modules/${module}/lib/components`,
       files: [`src/modules/${module}/lib/components/**/*.{ts,vue}`],
-      forbid: [...base, modulePresentational, modulePresentationalBackend, noFeatureComposable],
+      forbid: [...base, modulePresentational, modulePresentationalBackend],
     },
     {
       name: `modules/${module}/lib/*.pending-api`,
@@ -296,29 +227,28 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'default',
     files: ['src/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, noGenerated, integrationPublic],
   },
   {
     name: 'app',
     files: ['src/app/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, noGenerated, integrationPublic],
   },
   {
     name: 'app/runtime',
     files: ['src/app/runtime.ts'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, integrationForRuntime],
+    forbid: [moduleBoundary, noGenerated, integrationForRuntime],
   },
   {
     name: 'app/providers',
     files: ['src/app/providers/**/*.ts'],
-    forbid: [featureBoundary, moduleBoundary, noGenerated, noRuntime, integrationForErrorPolicy],
+    forbid: [moduleBoundary, noGenerated, noRuntime, integrationForErrorPolicy],
   },
   {
     name: 'layouts',
     files: ['src/layouts/**/*.{ts,vue}'],
-    forbid: [featureBoundary, moduleBoundary, noApp, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, noApp, noGenerated, integrationPublic],
   },
-  ...FEATURES.flatMap(featureRows),
   ...MODULES.flatMap(moduleRows),
   { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
   {
@@ -349,7 +279,7 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'router routes',
     files: ['src/app/router/routes.ts'],
-    forbid: [featureBoundaryForRoutes, moduleBoundaryForRoutes, noGenerated, integrationPublic],
+    forbid: [moduleBoundaryForRoutes, noGenerated, integrationPublic],
   },
 ]
 
@@ -378,8 +308,7 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
 
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
-// Thư mục đặt tên theo ADR 0001 (cây đích, hoặc phần cây cũ đã đổi tên xong). Phần còn lại (features/, assets/)
-// giữ quy ước cũ; slice đổi tên chúng thêm thư mục vào đây cùng thay đổi.
+// Thư mục đặt tên theo ADR 0001. Phần còn lại (assets/, e2e/, scripts/) giữ quy ước cũ.
 const NEW_ROOTS = [
   'app',
   'layouts',
@@ -439,7 +368,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|features|i18n|integrations|layouts|modules|pwa|shared|testing)/'],
+          internalPattern: ['^@(app|assets|i18n|integrations|layouts|modules|pwa|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',

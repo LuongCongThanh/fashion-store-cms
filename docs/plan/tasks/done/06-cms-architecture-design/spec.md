@@ -1,6 +1,6 @@
 # Migration cấu trúc CMS theo trách nhiệm
 
-Status: design-approved — Q19 được người dùng xác nhận ngày 26/11/2026; source implementation chưa bắt đầu.
+Status: done — issue 01–16 xong (#152–#157 cho 16, 11–15); 04, 05 `superseded`. Source chạy theo cây `modules/` + `integrations/` (ADR 0001, 0003, 0004).
 
 ## Nguồn quyết định
 
@@ -17,7 +17,7 @@ Tổ chức lại toàn repo Vue/Vite theo nghiệp vụ/workflow và trách nhi
 
 Một issue Markdown cho mỗi slice tại issues/. Issue 01 hoàn thiện mapping/baseline; các issue sau phải kiểm readiness lại trên source mới nhất. Dependency ghi theo số issue, không tự chạy mọi issue vì thiết kế đã duyệt. Chuỗi hiện tại ưu tiên tuần tự để kiểm mẫu. Q15 ghi thứ tự "inventory → naming/boundary → pilot products"; các issue 03–06 nằm trước pilot vì products phụ thuộc trực tiếp vào HTTP/generated (03), shared/i18n/testing (04), runtime/session (05) và cách nối typing (06). Pilot 07 kiểm mẫu cấu trúc module trên nền đó, nên vẫn là slice nghiệp vụ đầu tiên; issue 01 có thể chia nhỏ một slice hoặc cập nhật thứ tự theo dependency thực tế, bảo toàn quyết định thiết kế.
 
-**Phối hợp với plan khác (người dùng xác nhận 30/11/2026):** phần sửa source của [UI/UX hardening](../01-ui-ux-hardening/spec.md) và phần CMS của [category end-to-end](../../../initiatives/category-end-to-end/map.md) tạm dừng cho đến khi pilot 07 merge, rồi viết tiếp trên cấu trúc mới. Mỗi issue một nhánh và một PR vào `dev`, dừng review sau mỗi PR.
+**Phối hợp với plan khác (người dùng xác nhận 30/11/2026):** phần sửa source của [UI/UX hardening](../../todo/01-ui-ux-hardening/spec.md) và phần CMS của [category end-to-end](../../../initiatives/category-end-to-end/map.md) tạm dừng cho đến khi pilot 07 merge, rồi viết tiếp trên cấu trúc mới. Mỗi issue một nhánh và một PR vào `dev`, dừng review sau mỗi PR.
 
 **Mẫu `lib/` cho module (người dùng duyệt 03/12/2026, [ADR 0004](../../../../adr/0004-module-lib-layout.md)):** mỗi module một `lib/`, view và `*.routes.ts` ở gốc module, không chia thư mục theo workflow. [Issue 16](issues/16-module-lib-layout.md) chuyển lại các module đã làm (07–10 và `auth` của 05c). Các issue 11–14 đi thẳng vào mẫu `lib/` và chờ 16 để có lint/glob mới; 15 cũng chờ 16; phần gọi endpoint `blocked-no-contract` trong [checklist operation](api-contract-checklist.md) chuyển vào `lib/<module>.pending-api.ts` và giữ gating, không tạo `lib/queries/` hay endpoint. Vị trí đích của từng file nằm ở [cây đích](../../../../research/cms-architecture/target-tree/README.md).
 

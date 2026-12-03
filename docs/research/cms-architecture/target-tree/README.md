@@ -27,9 +27,9 @@ src/
 
 | Phần | File | Issue |
 | --- | --- | --- |
-| `accounts`, `auth`, `categories`, `colors`, `roles`, `sizes`, `vouchers` | [modules-migrated.md](modules-migrated.md) | [16](../../../plan/tasks/todo/06-cms-architecture-design/issues/16-module-lib-layout.md) |
-| `products` | [modules-products.md](modules-products.md) | [16](../../../plan/tasks/todo/06-cms-architecture-design/issues/16-module-lib-layout.md) |
-| `customers`, `dashboard`, `inventory`, `orders`, `settings` (từ `features/`) | [modules-features.md](modules-features.md) | [11](../../../plan/tasks/todo/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/todo/06-cms-architecture-design/issues/14-settings-dashboard.md) |
+| `accounts`, `auth`, `categories`, `colors`, `roles`, `sizes`, `vouchers` | [modules-migrated.md](modules-migrated.md) | [16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md) |
+| `products` | [modules-products.md](modules-products.md) | [16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md) |
+| `customers`, `dashboard`, `inventory`, `orders`, `settings` (từ `features/`) | [modules-features.md](modules-features.md) | [11](../../../plan/tasks/done/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md) |
 | `app`, `assets`, `i18n`, `integrations`, `layouts`, `pwa`, `shared`, `styles`, `testing` | [platform.md](platform.md) | không đổi |
 
 ## Kết quả phân loại

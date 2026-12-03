@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, toValue } from 'vue'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
+import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
@@ -8,15 +8,6 @@ import { categoryKeys } from '@modules/categories/lib/queries/categoryKeys'
 
 import type { Category } from '@integrations/backend/endpoints/categories.api'
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
-
-export function useCategoryDetailQuery(id: MaybeRefOrGetter<string>) {
-  const api = useCategoriesApi()
-  return useQuery({
-    queryKey: computed(() => categoryKeys.detail(toValue(id))),
-    enabled: computed(() => !!toValue(id)),
-    queryFn: ({ signal }) => api.detail(toValue(id), signal),
-  })
-}
 
 /** Kéo-thả trong cây: đổi `parentId` bằng PATCH, cập nhật lạc quan rồi đọc lại. */
 export function useMoveCategoryMutation() {

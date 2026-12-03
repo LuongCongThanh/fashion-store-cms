@@ -4,7 +4,7 @@ Status: wontfix
 
 ## Quyết định (2026-11-29)
 
-Không làm riêng. Việc kiểm kiểu request/response theo API Contract do [issue 06 của 06-cms-architecture-design](../../todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) đảm nhận theo [ADR 0003](../../../../adr/0003-backend-api-boundary.md); issue đó kiểm cả method, path, params, body và response, không chỉ bật `HasPaths`. Giữ hồ sơ này làm bối cảnh cho vấn đề tiền tố `/api/v1` và các endpoint chưa có trong contract.
+Không làm riêng. Việc kiểm kiểu request/response theo API Contract do [issue 06 của 06-cms-architecture-design](../../done/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) đảm nhận theo [ADR 0003](../../../../adr/0003-backend-api-boundary.md); issue đó kiểm cả method, path, params, body và response, không chỉ bật `HasPaths`. Giữ hồ sơ này làm bối cảnh cho vấn đề tiền tố `/api/v1` và các endpoint chưa có trong contract.
 
 ## Vấn đề
 

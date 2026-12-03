@@ -1,50 +1,46 @@
 # Luồng dữ liệu và trách nhiệm code
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
-## Các tầng trong một feature
+## Các tầng trong một module
 
 ```text
-            ┌──────────────────────────── feature ─────────────────────────────┐
- Route ──►  views/            container: lấy data, điều phối, KHÔNG markup phức tạp
+            ┌──────────────────── modules/<module> ─────────────────────┐
+ Route ──►  <Entity>ListView.vue   container: lấy data, điều phối, KHÔNG markup phức tạp
               │  props ▼  ▲ emits
-            components/       presentational: chỉ props in / emits out, KHÔNG gọi API
+            lib/components/        presentational: chỉ props in / emits out, KHÔNG gọi API
               │
-            [composables/]    logic màn hình: form, filter, quyền — tuỳ chọn
+            [lib/composables/]     logic màn hình: form, filter, quyền — tuỳ chọn
               │
-            api/<Feature>.api.ts   server state: Vue Query composable, query key, invalidate
-              │
-            [api/<Entity>.mapper.ts] DTO ⇄ Model — chỉ khi lệch
-            └──┼──────────────────────────────────────────────────────────────┘
+            lib/queries/           server state: Vue Query composable, query key, invalidate
+            [lib/<module>.pending-api.ts]  endpoint chưa có trong API Contract (gating)
+            └──┼───────────────────────────────────────────────────────┘
                ▼
-            integrations/backend/client/httpClient  ──►  BE
+            integrations/backend/endpoints  (+ mappers/)  ──►  client/httpClient  ──►  BE
 ```
 
-| Tầng                           | Được làm                                                                                                                                   | Không được làm                                                          |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `views/` (container)           | Gọi composable của `api/` và `composables/`; truyền **model** xuống component qua props; xử lý emits; [Loading/Empty/Error](../conventions/api-errors.md) | Gọi `useHttpClient()`; map DTO; chứa logic validate                     |
-| `components/` (presentational) | Render theo props, emit sự kiện, state UI cục bộ (mở/đóng, hover)                                                                          | Import `../api/`, `../stores/`, `../composables/`; gọi router; biết DTO |
-| `composables/` (feature)       | Ghép schema + mutation + `applyApiErrorToForm`; tính toán dẫn xuất                                                                         | Render; giữ bản sao dữ liệu server                                      |
-| `api/<Feature>.api.ts`         | Hàm HTTP (nội bộ), query key, `useXxxQuery` / `useXxxMutation`, invalidate; **trả về Model**                                               | Toast thành công, điều hướng, UI                                        |
-| `api/<Entity>.mapper.ts`       | `toModel(dto)`, `toPayload(input)` — thuần, có test                                                                                        | Gọi HTTP, phụ thuộc Vue                                                 |
-| `types/`                       | **Model** của FE (tên field theo FE, `Date` thay chuỗi ISO, tiền là `number`…)                                                             | Re-export DTO                                                           |
-| `schemas/`                     | Zod cho **input** form và list params                                                                                                      | Kiểu server trả về                                                      |
+| Tầng                               | Được làm                                                                                                                                       | Không được làm                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| View ở gốc module (container)      | Gọi composable của `lib/queries/` và `lib/composables/`; truyền **model** xuống component qua props; xử lý emits; [Loading/Empty/Error](../conventions/api-errors.md) | Gọi `useHttpClient()`; map DTO; chứa logic validate                          |
+| `lib/components/` (presentational) | Render theo props, emit sự kiện, state UI cục bộ (mở/đóng, hover); `import type` model từ endpoint                                              | Import `lib/queries/`, `lib/stores/`, `lib/composables/`; gọi router; biết DTO |
+| `lib/composables/`                 | Ghép schema + mutation + `applyApiErrorToForm`; tính toán dẫn xuất                                                                             | Render; giữ bản sao dữ liệu server                                           |
+| `lib/queries/`                     | Query key, `useXxxQuery` / `useXxxMutations`, invalidate; gọi endpoint của `integrations/backend`                                              | Toast thành công, điều hướng, UI; gọi `httpClient` trực tiếp                 |
+| `lib/<module>.pending-api.ts`      | Gọi endpoint chưa có trong API Contract qua `httpClient`; route giữ `PendingPermission`                                                        | Dùng Generated API; được component import                                    |
+| `integrations/backend/endpoints/`  | Request typed theo API Contract (ContractClient), export model trả về                                                                          | Biết module, UI                                                              |
+| `integrations/backend/mappers/`    | `toModel(dto)`, `toPayload(input)` — thuần, có test                                                                                            | Gọi HTTP, phụ thuộc Vue                                                      |
+| `lib/types/`, `lib/schemas/`       | Type nội bộ nhiều consumer; Zod cho **input** form và list params                                                                              | Re-export DTO; kiểu server trả về                                            |
 
 ## Ba loại dữ liệu, ba chỗ ở
 
-| Loại                    | Ở đâu                                 | Ví dụ                                          | Quy tắc                                                                        |
-| ----------------------- | ------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
-| Server state            | Vue Query cache (qua `api/`)          | danh sách sản phẩm, đơn hàng                   | **Không** copy vào Pinia/`ref`; đọc qua query, đổi qua mutation + invalidate   |
-| Client state dùng chung | Pinia trong `stores/` của feature     | thông tin tài khoản/quyền                      | Chỉ `api/` và `Use<Feature>.ts` đọc/ghi                                        |
-| UI / form state         | `ref` trong component hoặc composable | bản nháp form, dialog mở, filter (đồng bộ URL) | Form làm việc trên **bản nháp** (`XxxInput` từ schema), submit mới `toPayload` |
+| Loại                    | Ở đâu                                    | Ví dụ                                          | Quy tắc                                                                        |
+| ----------------------- | ---------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| Server state            | Vue Query cache (qua `lib/queries/`)     | danh sách sản phẩm, đơn hàng                   | **Không** copy vào Pinia/`ref`; đọc qua query, đổi qua mutation + invalidate   |
+| Client state dùng chung | Pinia trong `lib/stores/` của module     | thông tin tài khoản/quyền                      | Chỉ module sở hữu đọc/ghi; module khác qua public entry                        |
+| UI / form state         | `ref` trong component hoặc composable    | bản nháp form, dialog mở, filter (đồng bộ URL) | Form làm việc trên **bản nháp** (`XxxInput` từ schema), submit mới `toPayload` |
 
-## DTO không đi ra khỏi `api/`
+## DTO không đi ra khỏi `integrations/backend`
 
-> Source đã chuyển theo cấu trúc mới dùng quy tắc của ADR 0001 (bảng thay thế), không dùng mục này.
-
-- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` và endpoint cũ ở `features/*/api/**` (ADR 0003) (ESLint [§E](../conventions/module-boundaries.md), `noGenerated`).
-- Khi DTO trùng Model: **không tạo mapper**. `types/` vẫn khai báo Model độc lập (không alias DTO); `api/` trả DTO với kiểu Model — TypeScript so khớp cấu trúc nên BE đổi field là typecheck báo lỗi ngay trong `api/`.
-- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `<Entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
+- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` ([ADR 0003](../adr/0003-backend-api-boundary.md); ESLint [§E](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
+- Khi DTO trùng Model: **không tạo mapper**; endpoint export model là kiểu lấy từ Contract, BE đổi field là typecheck báo lỗi ngay ở endpoint.
+- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `integrations/backend/mappers/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
 
 ## Đọc implementation thực tế
 
@@ -64,7 +60,7 @@ Khi viết mới, lấy operation/type thực tế từ Generated API và dùng 
 
 | Nguyên lý                     | Áp dụng trong CMS                                                                                                                                                                                                                                                                                                     | Ở đâu                                                                                                          |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **S** — Single Responsibility | Mỗi tầng một lý do để đổi: hiển thị (component), điều phối (view), logic màn hình (composable), server state (api), hình dạng dữ liệu (mapper), vận chuyển HTTP (HttpClient). Tầng tuỳ chọn (composable, mapper) chỉ tạo khi có trách nhiệm thật                                                                      | [§T.1](#các-tầng-trong-một-feature), [§O.3](../conventions/api-errors.md)                                                     |
+| **S** — Single Responsibility | Mỗi tầng một lý do để đổi: hiển thị (component), điều phối (view), logic màn hình (composable), server state (api), hình dạng dữ liệu (mapper), vận chuyển HTTP (HttpClient). Tầng tuỳ chọn (composable, mapper) chỉ tạo khi có trách nhiệm thật                                                                      | [§T.1](#các-tầng-trong-một-module), [§O.3](../conventions/api-errors.md)                                                     |
 | **O** — Open/Closed           | Mở rộng bằng **khai báo**, không sửa lõi: thêm route → tự vào sidebar/command palette/phím tắt qua `meta`; thêm mã lỗi → thêm key `errors.*`; thêm cột bảng → mảng `columns` truyền vào `DataTable`; thêm trạng thái → thêm dòng trong map màu                                                                        | [§S.1](app-capabilities.md), [§O.2](../conventions/api-errors.md), [§L.4](../conventions/ui-components.md), [DataTable](app-capabilities.md) |
 | **L** — Liskov Substitution   | Mọi adapter tại một seam phải giữ đúng hợp đồng của interface: `HttpClient` test (adapter mock) vẫn ném `ApiError`, vẫn trả `data`; Session dựng với `initial` trong test vẫn phát `authFailure` khi refresh thất bại. Component bọc Nuxt UI (VD `DataTable`) nhận/emit đúng như component gốc, không đổi nghĩa props | [§M](http-session.md), [§I](../testing/runtime.md)                                                                        |
 | **I** — Interface Segregation | Interface nhỏ theo nhu cầu caller: HttpClient chỉ thấy `Session` (token, refresh) — không thấy `login`, `user`; props component chỉ nhận Model cần hiển thị, không nhận cả object query                                                                                                                               | [§M](http-session.md), [§Q.3](../conventions/module-boundaries.md)                                                            |

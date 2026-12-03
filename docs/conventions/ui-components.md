@@ -1,7 +1,5 @@
 # UI, token và theme
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
-
 ## Cấu hình CSS (Tailwind v4 + Nuxt UI)
 
 - Một entry duy nhất `src/styles/main.css`, import trong `main.ts`. Không dùng SCSS, không CSS-in-JS.
