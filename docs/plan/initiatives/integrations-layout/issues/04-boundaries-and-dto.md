@@ -1,0 +1,15 @@
+# Ranh giới ESLint và DTO sau khi bỏ `integrations`
+
+Type: grilling
+Status: open
+Blocked by: 01, 02, 03
+
+## Question
+
+Viết lại các luật ESLint của [ADR 0003](../../../../adr/0003-backend-api-boundary.md) cho cây mới:
+
+- Ai được import `generated` (chỉ `shared/api/` và file endpoint/mapper trong module)?
+- Ai được import `httpClient` trực tiếp (endpoint, `pending-api`)?
+- Component có được `import type` model từ endpoint không?
+- `MODULE_PUBLIC` mở endpoint thế nào?
+- Có cần một "Endpoint list" chung như [ADR 0005 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md), hay `ContractClient` gõ theo `paths` đã đủ?
