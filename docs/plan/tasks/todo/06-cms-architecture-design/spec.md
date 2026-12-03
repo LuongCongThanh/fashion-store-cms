@@ -19,6 +19,8 @@ Một issue Markdown cho mỗi slice tại issues/. Issue 01 hoàn thiện mappi
 
 **Phối hợp với plan khác (người dùng xác nhận 30/11/2026):** phần sửa source của [UI/UX hardening](../01-ui-ux-hardening/spec.md) và phần CMS của [category end-to-end](../../../initiatives/category-end-to-end/map.md) tạm dừng cho đến khi pilot 07 merge, rồi viết tiếp trên cấu trúc mới. Mỗi issue một nhánh và một PR vào `dev`, dừng review sau mỗi PR.
 
+**Mẫu `lib/` cho module (người dùng duyệt 03/12/2026, [ADR 0004](../../../../adr/0004-module-lib-layout.md)):** mỗi module một `lib/`, view và `*.routes.ts` ở gốc module, không chia thư mục theo workflow. [Issue 16](issues/16-module-lib-layout.md) chuyển lại các module đã làm (07–10 và `auth` của 05c). Các issue 11–14 đi thẳng vào mẫu `lib/` và chờ 16 để có lint/glob mới; phần gọi endpoint `blocked-no-contract` trong [checklist operation](api-contract-checklist.md) chỉ chuyển view/component và giữ gating, không tạo `lib/queries/` hay endpoint.
+
 **Track song song sau pilot (người dùng xác nhận 01/12/2026, thay cho "làm tuần tự"):** chỉ giữ phụ thuộc thật. 05 tách thành 05a–05d, chạy tuần tự sau 04c; 04d độc lập. 06 chờ 05a–05d và cms#08/01 (pin `openapi-v0.7.1`). 07 chờ 06; 08 chờ 07. 09, 10, 11, 12, 14 chỉ chờ 07; 13 chờ 11. 15 chờ 04d và 08–14, và nhận việc xoá alias `@features`. Các track chạy song song nhưng mỗi PR vẫn được review riêng trước khi merge. Theo kế hoạch release ở workspace, slice 06 của một module vẫn làm trong Phase tích hợp module đó.
 
 Source cũ/new có thể coexist tạm với allowlist/rule giới hạn; mỗi slice sửa đủ consumers để build/test. Chốt public symbols cụ thể bằng inventory, không cho phép mọi export. Giữ Generated API ở cùng Contract Version khi move file; generator/CI/imports cập nhật cùng thay đổi.

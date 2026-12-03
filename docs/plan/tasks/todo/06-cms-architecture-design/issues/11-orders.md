@@ -2,7 +2,7 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 07
+Blocked by: 07, 16
 
 ## Mục tiêu và owner
 
