@@ -13,5 +13,7 @@ Các dòng ghi **Đề xuất** là nhận định thiết kế cho CMS; nguồn
 - [Bằng chứng và lựa chọn boundary](boundaries.md)
 - [Cấu trúc root và workflow Sản phẩm](structure.md)
 - [API, state và migration](runtime-and-delivery.md)
+- [Best practices cây thư mục Vue/Vite cho CMS](vue-vite-directory-best-practices.md)
+- [Review cây thư mục CMS ngày 03/12/2026](directory-tree-review.md)
 
 Mỗi chủ đề có một nơi giữ nội dung chuẩn. Khi sửa policy, cập nhật file chủ đề và source/config thực thi trong cùng thay đổi.
