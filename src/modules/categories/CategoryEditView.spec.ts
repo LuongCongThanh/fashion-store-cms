@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 
-import CategoryForm from '@modules/categories/components/CategoryForm.vue'
+import CategoryForm from '@modules/categories/lib/components/common/CategoryForm.vue'
 import { categoryPage } from '@testing/factories/category.factory'
 import { renderFeature } from '@testing/renderFeature'
 import { findCombobox } from '@testing/select'

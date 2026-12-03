@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useT } from '@i18n/i18n'
-import InternalAccountForm from '@modules/accounts/components/InternalAccountForm.vue'
-import { useInternalAccountCreate } from '@modules/accounts/composables/useInternalAccountCreate'
+import InternalAccountForm from '@modules/accounts/lib/components/InternalAccountForm.vue'
+import { useInternalAccountCreate } from '@modules/accounts/lib/composables/useInternalAccountCreate'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const editor = useInternalAccountCreate()
 const { t } = useT()

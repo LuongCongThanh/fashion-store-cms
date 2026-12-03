@@ -36,53 +36,45 @@ const featureBoundaryFor = (feature: string): Restriction => ({
 // Cây cũ (`features/`) và cây mới (`modules/`, `integrations/`, `testing/`, `i18n/`…)
 // cùng chạy trong giai đoạn migration: mỗi slice chuyển một nhóm file, rule cho đích đã có sẵn ở đây.
 
-/** Module đích và workflow lồng bên trong. Thêm module/workflow thì thêm vào đây; spec đối chiếu với thư mục thật. */
-export const MODULES: Record<string, string[]> = {
-  accounts: [],
-  auth: [],
-  categories: [],
-  colors: [],
-  customers: [],
-  dashboard: [],
-  inventory: [],
-  orders: [],
-  products: ['images', 'product-editor', 'product-list', 'sale-prices', 'variants'],
-  roles: [],
-  settings: [],
-  sizes: [],
-  vouchers: [],
-}
-/** Thư mục kỹ thuật ở gốc module hoặc workflow; mọi thư mục con khác của module là workflow. */
-export const MODULE_TECH_DIRS = [
-  'components',
-  'composables',
-  'constants',
-  'queries',
-  'schemas',
-  'services',
-  'stores',
-  'types',
-  'utils',
+/** Module đích. Thêm module thì thêm vào đây; spec đối chiếu với thư mục thật. */
+export const MODULES = [
+  'accounts',
+  'auth',
+  'categories',
+  'colors',
+  'customers',
+  'dashboard',
+  'inventory',
+  'orders',
+  'products',
+  'roles',
+  'settings',
+  'sizes',
+  'vouchers',
 ]
+/**
+ * Mỗi module có đúng một `lib/` chứa mọi file hỗ trợ; gốc module chỉ còn `*View.vue`, spec của view và
+ * `<module>.routes.ts` (ADR 0004). Thư mục con được phép trong `lib/`; `common/` chỉ có trong `lib/components/`.
+ */
+export const MODULE_LIB_DIRS = ['components', 'composables', 'queries', 'schemas', 'services', 'stores', 'types']
 /**
  * Public entry của module = allowlist đường dẫn file (không đuôi, tính từ gốc module), không có file re-export
  * (ADR 0003, chốt 30/11/2026). Module khác, app/, layouts/, testing/ chỉ được import các file này.
  * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
-  auth: ['composables/useAuth', 'types/permission.types'],
-  categories: ['queries/useCategoriesQuery'],
-  colors: ['queries/useColorsQuery'],
-  orders: ['queries/useOrdersQuery', 'types/order.types'],
-  roles: ['queries/useRolesQuery'],
-  sizes: ['queries/useSizesQuery'],
+  auth: ['lib/composables/useAuth', 'lib/types/permission.types'],
+  categories: ['lib/queries/useCategoriesQuery'],
+  colors: ['lib/queries/useColorsQuery'],
+  orders: ['lib/orders.pending-api', 'lib/types/order.types'],
+  roles: ['lib/queries/useRolesQuery'],
+  sizes: ['lib/queries/useSizesQuery'],
 }
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
 const MODULE_PUBLIC_ALT = Object.entries(MODULE_PUBLIC)
   .flatMap(([module, files]) => files.map((file) => escapeRegex(`${module}/${file}`)))
   .join('|')
-const TECH_ALT = MODULE_TECH_DIRS.join('|')
 const moduleBoundary: Restriction = {
   regex: `^@modules/(?!(?:${MODULE_PUBLIC_ALT})$).+`,
   message: 'Only import a public entry of another module (MODULE_PUBLIC in eslint.config.ts, ADR 0003).',
@@ -91,12 +83,6 @@ const moduleBoundary: Restriction = {
 const moduleBoundaryFor = (module: string): Restriction => ({
   ...moduleBoundary,
   regex: `^@modules/(?!${module}/)(?!(?:${MODULE_PUBLIC_ALT})$).+`,
-})
-// Workflow không import file riêng của workflow anh em; code dùng chung đặt ở gốc module.
-const siblingWorkflowFor = (module: string, workflow: string): Restriction => ({
-  regex: `^@modules/${module}/(?!(?:${escapeRegex(workflow)}|${TECH_ALT})/)[^/]+/.+`,
-  message:
-    'A workflow must not import private files of a sibling workflow; move shared code to the module root (ADR 0001).',
 })
 const noGenerated: Restriction = {
   group: ['@integrations/backend/generated', '@integrations/backend/generated/**'],
@@ -274,26 +260,19 @@ const featureRows = (feature: string): Boundary[] => {
   ]
 }
 
-/** Hai dòng cho một phạm vi trong module (gốc module hoặc một workflow): chung và components/. */
-const moduleScopeRows = (module: string, scope: string, extra: Restriction[]): Boundary[] => {
+/** Hai dòng cho một module: chung, và lib/components/ (presentational, đặt sau để thay dòng chung). */
+const moduleRows = (module: string): Boundary[] => {
   const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[module] ?? [])
-  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated, integration, ...extra]
+  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated, integration]
   return [
-    { name: `modules/${scope}`, files: [`src/modules/${scope}/**/*.{ts,vue}`], forbid: base },
+    { name: `modules/${module}`, files: [`src/modules/${module}/**/*.{ts,vue}`], forbid: base },
     {
-      name: `modules/${scope}/components`,
-      files: [`src/modules/${scope}/components/**/*.{ts,vue}`],
+      name: `modules/${module}/lib/components`,
+      files: [`src/modules/${module}/lib/components/**/*.{ts,vue}`],
       forbid: [...base, modulePresentational, modulePresentationalBackend, noFeatureComposable],
     },
   ]
 }
-/** Dòng ranh giới của một module: gốc module, rồi từng workflow (đặt sau để thay dòng gốc). */
-const moduleRows = ([module, workflows]: [string, string[]]): Boundary[] => [
-  ...moduleScopeRows(module, module, []),
-  ...workflows.flatMap((workflow) =>
-    moduleScopeRows(module, `${module}/${workflow}`, [siblingWorkflowFor(module, workflow)]),
-  ),
-]
 
 /**
  * BẢNG RANH GIỚI — nguồn duy nhất cho no-restricted-imports (D41).
@@ -328,7 +307,7 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [featureBoundary, moduleBoundary, noApp, noGenerated, integrationPublic],
   },
   ...FEATURES.flatMap(featureRows),
-  ...Object.entries(MODULES).flatMap(moduleRows),
+  ...MODULES.flatMap(moduleRows),
   { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
   {
     name: 'integrations/backend (DTO ok)',
@@ -407,7 +386,7 @@ const NEW_ROOTS = [
 const NEW_ROOT_GLOBS = NEW_ROOTS.map((root) => `src/${root}/**`)
 // Vue: PascalCase. TS thường: camelCase + hậu tố vai trò viết thường; test của component giữ tên PascalCase.
 const NEW_SUFFIX =
-  '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.service|.constants|.d)?(.spec)'
+  '?(.api|.pending-api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.service|.constants|.d)?(.spec)'
 const PASCAL = '[A-Z]*([a-zA-Z0-9])'
 const CAMEL = '[a-z]*([a-zA-Z0-9])'
 

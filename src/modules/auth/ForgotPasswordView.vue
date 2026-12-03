@@ -11,12 +11,12 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import { useAuth } from '@modules/auth/composables/useAuth'
-import { forgotPasswordSchema } from '@modules/auth/schemas/login.schema'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { forgotPasswordSchema } from '@modules/auth/lib/schemas/login.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { ForgotPasswordInput } from '@modules/auth/schemas/login.schema'
+import type { ForgotPasswordInput } from '@modules/auth/lib/schemas/login.schema'
 
 const { t } = useT()
 const auth = useAuth()

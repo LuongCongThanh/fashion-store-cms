@@ -3,7 +3,7 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, onMounted } from 'vue'
 
-import { useAuth } from '@modules/auth/composables/useAuth'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { buildUser, buildUserDto } from '@testing/factories/user.factory'
 import { plainSpaces } from '@testing/intl'
 import { renderWithPlugins } from '@testing/render'

@@ -5,13 +5,13 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useT } from '@i18n/i18n'
 import { isApiError } from '@integrations/backend/errors/apiError'
-import LoginForm from '@modules/auth/components/LoginForm.vue'
-import { useAuth } from '@modules/auth/composables/useAuth'
-import { safeRedirect } from '@modules/auth/safeRedirect'
+import LoginForm from '@modules/auth/lib/components/LoginForm.vue'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { safeRedirect } from '@modules/auth/lib/safeRedirect'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { LoginInput } from '@modules/auth/schemas/login.schema'
+import type { LoginInput } from '@modules/auth/lib/schemas/login.schema'
 
 const { t } = useT()
 const auth = useAuth()

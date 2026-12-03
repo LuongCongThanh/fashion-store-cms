@@ -4,9 +4,9 @@ import { useRouter } from 'vue-router'
 
 import type { RouteMeta, RouteRecordRaw } from 'vue-router'
 
-import { useAuth } from '@modules/auth/composables/useAuth'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 
-import type { RequiredPermission } from '@modules/auth/types/permission.types'
+import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
 export interface NavItem {
   name: string

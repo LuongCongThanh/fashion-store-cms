@@ -1,4 +1,4 @@
-import type { RequiredPermission } from '@modules/auth/types/permission.types'
+import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 import type { ValueFormat } from '@shared/formatting/format'
 
 export interface DashboardItem {

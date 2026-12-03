@@ -3,7 +3,7 @@ export const productRoutes: RouteRecordRaw[] = [
   {
     path: 'products',
     name: 'products.list',
-    component: () => import('@modules/products/product-list/ProductListView.vue'),
+    component: () => import('@modules/products/ProductListView.vue'),
     meta: {
       titleKey: 'dashboard.products',
       permission: 'CATALOG_PRODUCT_VIEW',
@@ -14,7 +14,7 @@ export const productRoutes: RouteRecordRaw[] = [
   {
     path: 'products/new',
     name: 'products.create',
-    component: () => import('@modules/products/product-editor/ProductCreateView.vue'),
+    component: () => import('@modules/products/ProductCreateView.vue'),
     meta: { permission: 'CATALOG_PRODUCT_MANAGE', titleKey: 'common.create' },
   },
   {

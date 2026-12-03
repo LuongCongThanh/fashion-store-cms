@@ -11,7 +11,7 @@ const auth = {
   /** Quyền sẽ có sau khi tải user (giả lập F5: token còn, user chưa tải). */
   permissionsAfterLoad: [] as string[],
 }
-vi.mock('@modules/auth/composables/useAuth', () => ({
+vi.mock('@modules/auth/lib/composables/useAuth', () => ({
   useAuth: () => ({
     isAuthenticated: computed(() => auth.isAuthenticated.value),
     can: (p: string) => auth.permissions.value.includes(p),

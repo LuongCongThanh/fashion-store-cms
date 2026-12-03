@@ -28,9 +28,9 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 
 | URL                           | Permission route                         | View / redirect                                                                     |
 | ----------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| `/internal-accounts`          | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountListView](../../src/modules/accounts/internalAccounts.routes.ts)   |
-| `/internal-accounts/new`      | `ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE` | [InternalAccountCreateView](../../src/modules/accounts/internalAccounts.routes.ts) |
-| `/internal-accounts/:id/edit` | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountEditView](../../src/modules/accounts/internalAccounts.routes.ts)   |
+| `/internal-accounts`          | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountListView](../../src/modules/accounts/accounts.routes.ts)   |
+| `/internal-accounts/new`      | `ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE` | [InternalAccountCreateView](../../src/modules/accounts/accounts.routes.ts) |
+| `/internal-accounts/:id/edit` | `ADMINISTRATION_INTERNAL_ACCOUNT_VIEW`   | [InternalAccountEditView](../../src/modules/accounts/accounts.routes.ts)   |
 | `/categories`                 | `CATALOG_CATEGORY_VIEW`                  | [CategoryListView](../../src/modules/categories/categories.routes.ts)              |
 | `/categories/new`             | `CATALOG_CATEGORY_MANAGE`                | [CategoryCreateView](../../src/modules/categories/categories.routes.ts)            |
 | `/categories/:id/edit`        | `CATALOG_CATEGORY_MANAGE`                | [CategoryEditView](../../src/modules/categories/categories.routes.ts)              |
@@ -62,7 +62,7 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 
 Editor products, internal accounts, roles và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
 
-Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [Permission.ts](../../src/modules/auth/types/permission.types.ts) và [API readiness](../archive/initiatives/api-restructure/map.md).
+Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [Permission.ts](../../src/modules/auth/lib/types/permission.types.ts) và [API readiness](../archive/initiatives/api-restructure/map.md).
 
 ## URL và Session
 

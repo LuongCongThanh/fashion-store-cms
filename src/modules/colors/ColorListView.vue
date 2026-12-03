@@ -2,9 +2,9 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 
 import { useT } from '@i18n/i18n'
-import { useAuth } from '@modules/auth/composables/useAuth'
-import ColorTable from '@modules/colors/components/ColorTable.vue'
-import { useColorsQuery } from '@modules/colors/queries/useColorsQuery'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import ColorTable from '@modules/colors/lib/components/ColorTable.vue'
+import { useColorsQuery } from '@modules/colors/lib/queries/useColorsQuery'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const { t } = useT()
 const { can } = useAuth()

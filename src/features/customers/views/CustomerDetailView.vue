@@ -10,7 +10,7 @@ import CustomerOrderTable from '@features/customers/components/CustomerOrderTabl
 import CustomerProfile from '@features/customers/components/CustomerProfile.vue'
 import { useOrdersQuery } from '@features/orders/UseOrders'
 import { useT } from '@i18n/i18n'
-import { useAuth } from '@modules/auth/composables/useAuth'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'

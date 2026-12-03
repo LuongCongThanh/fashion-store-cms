@@ -41,7 +41,7 @@ Thư mục ở cây đích (`app/`, `layouts/`, `modules/`, `integrations/`, `i1
 
 | Loại                    | Quy tắc ở cây đích                                                                                             | Ví dụ                                                     |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Thư mục                 | kebab-case                                                                                                     | `product-editor/`, `sale-prices/`                         |
+| Thư mục                 | kebab-case                                                                                                     | `lib/`, `components/common/`                              |
 | Component, view, layout | PascalCase `.vue`                                                                                              | `ProductTable.vue`, `ProductEditView.vue`                 |
 | Composable              | `use` + PascalCase; file trong `composables/` bắt buộc dạng này                                                | `useProductEditor.ts`                                     |
 | Module TypeScript       | camelCase, hậu tố vai trò viết thường theo `NEW_SUFFIX` trong [`eslint.config.ts`](../../eslint.config.ts) (thêm `.service`, `.constants` so với cây cũ) | `httpClient.ts`, `product.schema.ts`, `products.routes.ts` |

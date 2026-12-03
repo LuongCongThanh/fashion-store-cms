@@ -2,8 +2,8 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 
 import { useT } from '@i18n/i18n'
-import RoleForm from '@modules/roles/components/RoleForm.vue'
-import { useRoleEditor } from '@modules/roles/composables/useRoleEditor'
+import RoleForm from '@modules/roles/lib/components/common/RoleForm.vue'
+import { useRoleEditor } from '@modules/roles/lib/composables/useRoleEditor'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
