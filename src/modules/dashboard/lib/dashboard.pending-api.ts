@@ -7,7 +7,7 @@ import { useLocale } from '@i18n/i18n'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { useProductsApi } from '@integrations/backend/endpoints/products.api'
 
-import type { DashboardPayload, DashboardWidget } from '@features/dashboard/types/Dashboard.types'
+import type { DashboardPayload, DashboardWidget } from '@modules/dashboard/lib/types/dashboard.types'
 
 /**
  * `products` đếm từ API danh sách sản phẩm (meta.total). Widget khác chưa có hợp đồng API

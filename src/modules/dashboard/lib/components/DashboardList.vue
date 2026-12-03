@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFormat } from '@shared/formatting/format'
 
-import type { DashboardItem } from '@features/dashboard/types/Dashboard.types'
+import type { DashboardItem } from '@modules/dashboard/lib/types/dashboard.types'
 import type { ValueFormat } from '@shared/formatting/format'
 
 /** Danh sách widget dashboard: nhãn là link, giá trị định dạng theo `format` của widget. */

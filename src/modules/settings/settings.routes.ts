@@ -14,7 +14,7 @@ export const settingsRoutes: RouteRecordRaw[] = [
   {
     path: 'settings/store',
     name: 'settings.store',
-    component: () => import('./views/StoreSettingsView.vue'),
+    component: () => import('@modules/settings/StoreSettingsView.vue'),
     meta: { permission: 'settings:write', titleKey: 'settings.store' },
   },
 ]

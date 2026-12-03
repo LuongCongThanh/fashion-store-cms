@@ -39,7 +39,7 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/colors/:id/edit`            | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../src/modules/colors/colors.routes.ts)                         |
 | `/customers`                  | `customer:read`                          | [CustomerListView](../../src/features/customers/Customers.routes.ts)                |
 | `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../src/features/customers/Customers.routes.ts)              |
-| `/`                           | `—`                                      | [DashboardView](../../src/features/dashboard/Dashboard.routes.ts)                   |
+| `/`                           | `—`                                      | [DashboardView](../../src/modules/dashboard/dashboard.routes.ts)                   |
 | `/inventory`                  | `inventory:read`                         | [InventoryListView](../../src/modules/inventory/inventory.routes.ts)               |
 | `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../src/modules/inventory/inventory.routes.ts)       |
 | `/orders`                     | `order:read`                             | [OrderListView](../../src/modules/orders/orders.routes.ts)                         |
@@ -50,8 +50,8 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/roles`                      | `ADMINISTRATION_ROLE_VIEW`               | [RoleListView](../../src/modules/roles/roles.routes.ts)                            |
 | `/roles/new`                  | `ADMINISTRATION_ROLE_MANAGE`             | [RoleCreateView](../../src/modules/roles/roles.routes.ts)                          |
 | `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../src/modules/roles/roles.routes.ts)                            |
-| `/settings`                   | `settings:read`                          | [Redirect /settings/store](../../src/features/settings/Settings.routes.ts)          |
-| `/settings/store`             | `settings:write`                         | [StoreSettingsView](../../src/features/settings/Settings.routes.ts)                 |
+| `/settings`                   | `settings:read`                          | [Redirect /settings/store](../../src/modules/settings/settings.routes.ts)          |
+| `/settings/store`             | `settings:write`                         | [StoreSettingsView](../../src/modules/settings/settings.routes.ts)                 |
 | `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../src/modules/sizes/sizes.routes.ts)                            |
 | `/sizes/new`                  | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |
 | `/sizes/:id/edit`             | `CATALOG_PRODUCT_OPTION_MANAGE`          | [SizeEditView](../../src/modules/sizes/sizes.routes.ts)                            |

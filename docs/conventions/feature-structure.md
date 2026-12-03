@@ -90,6 +90,7 @@ Thứ tự phụ thuộc bên trong feature ([§T.1](../architecture/data-flow.m
 - `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `integrations/backend/endpoints/vouchers.api.ts`.
 - `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/orders.pending-api`, `lib/types/order.types` cho `customers`.
 - `inventory` đã chuyển sang `src/modules/inventory` (issue 12). Chưa có API Contract nên gọi Backend qua `lib/inventory.pending-api.ts`, route chặn bằng `PendingPermission` (`inventory:read`, `inventory:write`); không có public entry.
+- `settings`, `dashboard` đã chuyển sang `src/modules/` (issue 14). Chưa có API Contract nên gọi Backend qua `lib/settings.pending-api.ts`, `lib/dashboard.pending-api.ts` (widget `products` đọc tổng số qua endpoint `products.api.ts` đã typed); route và widget giữ `PendingPermission`; không có public entry.
 - Phần còn ở cây cũ có route module riêng, quyền theo Generated API tại các phần đã nối contract.
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
