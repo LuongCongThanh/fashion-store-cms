@@ -7,7 +7,7 @@ import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 
-import type { StoreSettingsInput } from '@features/settings/schemas/Settings.schema'
+import type { StoreSettingsInput } from '@modules/settings/lib/schemas/settings.schema'
 const props = defineProps<{
   modelValue: StoreSettingsInput
   errors: Record<string, string | undefined>

@@ -1,16 +1,16 @@
 import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 
-import { useSaveStoreSettingsMutation, useStoreSettingsQuery } from '@features/settings/api/Settings.api'
-import { storeSettingsSchema } from '@features/settings/schemas/Settings.schema'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { storeSettingsSchema } from '@modules/settings/lib/schemas/settings.schema'
+import { useSaveStoreSettingsMutation, useStoreSettingsQuery } from '@modules/settings/lib/settings.pending-api'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
 import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
-import type { StoreSettingsInput } from '@features/settings/schemas/Settings.schema'
+import type { StoreSettingsInput } from '@modules/settings/lib/schemas/settings.schema'
 export function useStoreSettingsEditor() {
   const { can } = useAuth()
   const { t } = useT()

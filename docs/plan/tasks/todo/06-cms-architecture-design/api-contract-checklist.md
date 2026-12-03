@@ -89,10 +89,10 @@ Cột operation ứng viên chỉ khớp method + path trong generated; chưa ch
 | POST /inventory/{id}/adjustments | inventory.pending-api.ts | — (không có path ở v0.9.0) | Chặn bằng `inventory:write` (`PendingPermission` (`src/modules/auth/lib/types/permission.types.ts:10`)); contract có `POST /admin/inventory/{variantId}/adjust`, cms#07/04 viết lại caller; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 12 |
 | GET /customers | src/features/customers/api/Customers.api.ts | — (không có path ở v0.9.0) | Chặn bằng `customer:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/customers/Customers.routes.ts:8`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P4-CUS-BE | blocked-no-contract | 13 |
 | GET /customers/{id} | Customers.api.ts | — (không có path ở v0.9.0) | Chặn bằng `customer:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/customers/Customers.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md), P4-CUS-BE | blocked-no-contract | 13 |
-| GET /settings/store | src/features/settings/api/Settings.api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/settings/Settings.routes.ts:8`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
-| PUT /settings/store | Settings.api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:write` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)), route `src/features/settings/Settings.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
-| GET /admin/products (dashboard) | src/features/dashboard/api/Dashboard.api.ts:useDashboardQuery → src/integrations/backend/endpoints/products.api.ts:createProductsApi.list | AdminProductController_findAll_v1 | Widget `products` đọc `meta.total` qua endpoint typed (`page` 1, `pageSize` 1) | typed | 14 |
-| GET /dashboard/{key} | Dashboard.api.ts:useDashboardQuery | — (không có path ở v0.9.0) | Widget lọc bằng `can(widget.permission)` (`src/features/dashboard/views/DashboardView.vue`); mọi widget gọi path này cần `order:read`, `customer:read` hoặc `inventory:read` (`PendingPermission` (`src/shared/lib/api/Permission.ts:11`)); Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
+| GET /settings/store | src/modules/settings/lib/settings.pending-api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:read` (`PendingPermission` (`src/modules/auth/lib/types/permission.types.ts:10`)), route `src/modules/settings/settings.routes.ts:8`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
+| PUT /settings/store | settings.pending-api.ts | — (không có path ở v0.9.0) | Chặn bằng `settings:write` (`PendingPermission` (`src/modules/auth/lib/types/permission.types.ts:10`)), route `src/modules/settings/settings.routes.ts:18`; Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
+| GET /admin/products (dashboard) | src/modules/dashboard/lib/dashboard.pending-api.ts:useDashboardQuery → src/integrations/backend/endpoints/products.api.ts:createProductsApi.list | AdminProductController_findAll_v1 | Widget `products` đọc `meta.total` qua endpoint typed (`page` 1, `pageSize` 1) | typed | 14 |
+| GET /dashboard/{key} | dashboard.pending-api.ts:useDashboardQuery | — (không có path ở v0.9.0) | Widget lọc bằng `can(widget.permission)` (`src/modules/dashboard/DashboardView.vue`); mọi widget gọi path này cần `order:read`, `customer:read` hoặc `inventory:read` (`PendingPermission` (`src/modules/auth/lib/types/permission.types.ts:10`)); Backend: [cms#05/07](../05-three-repo-restructure/issues/07-tier1-contract-needs.md) | blocked-no-contract | 14 |
 | POST {signed.uploadUrl} (storage) | src/modules/products/lib/services/storageUpload.service.ts:postToStorage (XHR presigned POST) | — external | Byte upload, progress/cancel; không gắn auth Backend | external | 07 |
 
 Issue 01 xác nhận lại bảng trên source mới nhất (call site mới, wrapper, consumer trực tiếp), bổ sung evidence gating cho các dòng không có path, rồi chốt denominator. Mỗi slice 06–14 chỉ đóng khi mọi dòng có cột Slice trùng số issue đạt trạng thái đích.
@@ -137,10 +137,10 @@ Tại `ec1b64c` (`dev`), Contract Version `openapi-v0.9.0`. Lệnh tìm: `grep -
 
 - `src/features/customers/views/CustomerDetailView.spec.ts`
 - `src/features/customers/views/CustomerListView.spec.ts`
-- `src/features/dashboard/components/StatCard.spec.ts`
-- `src/features/dashboard/views/DashboardView.spec.ts`
+- `src/modules/dashboard/lib/components/StatCard.spec.ts`
+- `src/modules/dashboard/DashboardView.spec.ts`
 - `src/modules/inventory/InventoryListView.spec.ts`
 - `src/modules/inventory/InventoryMovementListView.spec.ts`
 - `src/features/orders/views/OrderDetailView.spec.ts`
 - `src/features/orders/views/OrderListView.spec.ts`
-- `src/features/settings/views/StoreSettingsView.spec.ts`
+- `src/modules/settings/StoreSettingsView.spec.ts`

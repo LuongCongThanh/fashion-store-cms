@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import StoreSettingsForm from '@features/settings/components/StoreSettingsForm.vue'
-import { useStoreSettingsEditor } from '@features/settings/composables/UseStoreSettingsEditor'
 import { useT } from '@i18n/i18n'
+import StoreSettingsForm from '@modules/settings/lib/components/StoreSettingsForm.vue'
+import { useStoreSettingsEditor } from '@modules/settings/lib/composables/useStoreSettingsEditor'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'

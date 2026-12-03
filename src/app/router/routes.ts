@@ -1,17 +1,17 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 import { customerRoutes } from '@features/customers/Customers.routes'
-// Nơi DUY NHẤT gộp <Feature>.routes.ts và import views/ (§B.3).
-import { dashboardRoutes } from '@features/dashboard/Dashboard.routes'
-import { settingsRoutes } from '@features/settings/Settings.routes'
 import { internalAccountRoutes } from '@modules/accounts/accounts.routes'
 import { authRoutes } from '@modules/auth/auth.routes'
 import { categoryRoutes } from '@modules/categories/categories.routes'
 import { colorRoutes } from '@modules/colors/colors.routes'
+// Nơi DUY NHẤT gộp <Feature>.routes.ts và import views/ (§B.3).
+import { dashboardRoutes } from '@modules/dashboard/dashboard.routes'
 import { inventoryRoutes } from '@modules/inventory/inventory.routes'
 import { orderRoutes } from '@modules/orders/orders.routes'
 import { productRoutes } from '@modules/products/products.routes'
 import { roleRoutes } from '@modules/roles/roles.routes'
+import { settingsRoutes } from '@modules/settings/settings.routes'
 import { sizeRoutes } from '@modules/sizes/sizes.routes'
 import { voucherRoutes } from '@modules/vouchers/vouchers.routes'
 

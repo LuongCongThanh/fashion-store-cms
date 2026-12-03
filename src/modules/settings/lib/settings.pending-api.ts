@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import { useHttpClient } from '@integrations/backend/client/httpClient'
 
-import type { StoreSettingsInput } from '@features/settings/schemas/Settings.schema'
+import type { StoreSettingsInput } from '@modules/settings/lib/schemas/settings.schema'
 export function useStoreSettingsQuery() {
   const http = useHttpClient()
   return useQuery({

@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 
-import { useDashboardQuery } from '@features/dashboard/api/Dashboard.api'
-import DashboardList from '@features/dashboard/components/DashboardList.vue'
-import StatCard from '@features/dashboard/components/StatCard.vue'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import DashboardList from '@modules/dashboard/lib/components/DashboardList.vue'
+import StatCard from '@modules/dashboard/lib/components/StatCard.vue'
+import { useDashboardQuery } from '@modules/dashboard/lib/dashboard.pending-api'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { DashboardWidget } from '@features/dashboard/types/Dashboard.types'
 import type { MessageKey } from '@i18n/i18n'
+import type { DashboardWidget } from '@modules/dashboard/lib/types/dashboard.types'
 const { t } = useT()
 const { can, ensureUser } = useAuth()
 const notify = useNotify()
@@ -27,8 +27,8 @@ onMounted(async () => {
     loadingUser.value = false
   }
 })
-const RevenueChart = defineAsyncComponent(() => import('@features/dashboard/components/RevenueChart.vue'))
-const OrderChart = defineAsyncComponent(() => import('@features/dashboard/components/OrderChart.vue'))
+const RevenueChart = defineAsyncComponent(() => import('@modules/dashboard/lib/components/RevenueChart.vue'))
+const OrderChart = defineAsyncComponent(() => import('@modules/dashboard/lib/components/OrderChart.vue'))
 const definitions: DashboardWidget[] = [
   { key: 'revenue', title: 'dashboard.revenue', kind: 'stat', permission: 'order:read', format: 'money' },
   { key: 'orders', title: 'nav.orders', kind: 'stat', permission: 'order:read' },
