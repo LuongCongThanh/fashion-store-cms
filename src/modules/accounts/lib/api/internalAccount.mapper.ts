@@ -1,4 +1,4 @@
-import type { InternalAccount } from '@integrations/backend/endpoints/staff.api'
+import type { InternalAccount } from '@modules/accounts/lib/api/accounts.api'
 import type { components } from '@shared/api/generated/api.generated'
 
 type StaffResponseDto = components['schemas']['StaffResponseDto']

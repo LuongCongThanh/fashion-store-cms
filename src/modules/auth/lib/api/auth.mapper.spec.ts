@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { toCurrentUser } from '@integrations/backend/mappers/auth.mapper'
+import { toCurrentUser } from '@modules/auth/lib/api/auth.mapper'
 
 describe('toCurrentUser', () => {
   it('maps the /auth/me DTO to the FE model, taking roles and permissions from the API', () => {

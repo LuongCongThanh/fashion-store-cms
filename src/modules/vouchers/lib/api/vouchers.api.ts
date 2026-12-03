@@ -1,4 +1,4 @@
-import { toVoucher } from '@integrations/backend/mappers/voucher.mapper'
+import { toVoucher } from '@modules/vouchers/lib/api/voucher.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 

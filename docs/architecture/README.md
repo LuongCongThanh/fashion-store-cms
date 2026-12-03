@@ -24,9 +24,9 @@ Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` d�
 
 13 module trong `src/modules/`:
 
-- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts`, `roles` (`staff.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
+- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts`, `roles` (`accounts.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
 - Chưa có Contract, gọi qua `lib/<module>.pending-api.ts` và giữ `PendingPermission`: `orders`, `inventory`, `customers`, `settings`, `dashboard` (widget `products` của dashboard dùng endpoint typed).
-- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
+- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`; `lib/api/auth.api` chỉ cho `import type`, riêng `app/runtime.ts` được gọi `createAuthApi`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`; `lib/api/roles.api` chỉ cho `import type`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
 
 ### API Layer
 
@@ -66,7 +66,7 @@ Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là M�
 
 ### RBAC
 
-`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API ([`permission.ts`](../../src/integrations/backend/permission.ts)) và quyền tạm cho feature chưa nối contract ([`permission.types.ts`](../../src/modules/auth/lib/types/permission.types.ts)). Quyền tạm không tự được cấp.
+`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API (`Permission` trong [`auth.api.ts`](../../src/modules/auth/lib/api/auth.api.ts)) và quyền tạm cho feature chưa nối contract ([`permission.types.ts`](../../src/modules/auth/lib/types/permission.types.ts)). Quyền tạm không tự được cấp.
 
 Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc header `X-Store-Id`. Kiểm quyền phía CMS phục vụ UI; Backend sở hữu authorization. Không coi UI ẩn nút là bằng chứng Backend đã kiểm quyền.
 

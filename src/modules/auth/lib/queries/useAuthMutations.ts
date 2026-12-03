@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/vue-query'
 
-import type { AuthApi } from '@integrations/backend/endpoints/auth.api'
+import type { AuthApi } from '@modules/auth/lib/api/auth.api'
 
 /** Mọi mutation auth tự xử lý lỗi tại view (form), không qua notifier toàn cục. */
 function useLocalMutation<TInput, TOutput>(fn: (input: TInput) => Promise<TOutput>) {

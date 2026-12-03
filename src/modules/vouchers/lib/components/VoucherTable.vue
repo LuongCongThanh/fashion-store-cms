@@ -9,7 +9,7 @@ import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
+import type { Voucher } from '@modules/vouchers/lib/api/vouchers.api'
 defineProps<{ data: Voucher[]; loading: boolean; error?: unknown }>()
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useT()

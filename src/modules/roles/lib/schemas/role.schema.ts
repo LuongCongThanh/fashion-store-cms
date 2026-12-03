@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import type { Permission } from '@integrations/backend/permission'
+import type { Permission } from '@modules/auth/lib/api/auth.api'
 
 export const roleSchema = z.object({
   name: z.string().trim().min(1),

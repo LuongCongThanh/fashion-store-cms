@@ -5,8 +5,8 @@ import { computed } from 'vue'
 import { useT } from '@i18n/i18n'
 
 import type { MessageKey } from '@i18n/i18n'
-import type { PermissionGroup } from '@integrations/backend/endpoints/roles.api'
-import type { Permission } from '@integrations/backend/permission'
+import type { Permission } from '@modules/auth/lib/api/auth.api'
+import type { PermissionGroup } from '@modules/roles/lib/api/roles.api'
 
 const props = defineProps<{ groups: PermissionGroup[]; modelValue: Permission[]; disabled?: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: Permission[]] }>()

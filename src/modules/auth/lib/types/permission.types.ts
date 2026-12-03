@@ -1,6 +1,6 @@
-import type { Permission } from '@integrations/backend/permission'
+import type { Permission } from '@modules/auth/lib/api/auth.api'
 
-// Chính sách chặn màn hình chưa có API. Kiểu `Permission` của API Contract ở `integrations/backend/permission.ts`.
+// Chính sách chặn màn hình chưa có API. Kiểu `Permission` của API Contract ở `lib/api/auth.api.ts` (ADR 0005).
 
 /**
  * Quyền của màn hình chưa có hợp đồng API (đơn hàng, tồn kho, khách hàng, cài đặt).

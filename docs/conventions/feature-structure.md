@@ -54,8 +54,8 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 
 - `products` đã chuyển sang `src/modules/products` (issue 06/07, chuyển sang `lib/` ở issue 16); endpoint ở `modules/products/lib/api/products.api.ts`, `salePrices.api.ts`.
 - `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `lib/api/` của từng module (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`; tách từ `productOptions.api.ts` ở task 09).
-- `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `integrations/backend/endpoints/staff.api.ts`, `roles.api.ts` (gồm gán Vai trò cho tài khoản).
-- `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `integrations/backend/endpoints/vouchers.api.ts`.
+- `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `accounts/lib/api/accounts.api.ts` (gồm gán Vai trò cho tài khoản, chuyển từ `roles.api.ts` ở task 09) và `roles/lib/api/roles.api.ts`.
+- `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `modules/vouchers/lib/api/vouchers.api.ts`.
 - `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/orders.pending-api`, `lib/types/order.types` cho `customers`.
 - `inventory` đã chuyển sang `src/modules/inventory` (issue 12). Chưa có API Contract nên gọi Backend qua `lib/inventory.pending-api.ts`, route chặn bằng `PendingPermission` (`inventory:read`, `inventory:write`); không có public entry.
 - `customers` đã chuyển sang `src/modules/customers` (issue 13). Chưa có API Contract nên gọi Backend qua `lib/customers.pending-api.ts`, route chặn bằng `PendingPermission` (`customer:read`); dùng `orders` qua public entry `orders/lib/orders.pending-api`, `orders/lib/types/order.types`; không có public entry riêng.

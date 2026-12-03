@@ -3,10 +3,9 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useRolesApi } from '@integrations/backend/endpoints/roles.api'
-import { useStaffApi } from '@integrations/backend/endpoints/staff.api'
+import { useAccountsApi } from '@modules/accounts/lib/api/accounts.api'
 
-import type { InternalAccount } from '@integrations/backend/endpoints/staff.api'
+import type { InternalAccount } from '@modules/accounts/lib/api/accounts.api'
 import type {
   CreateInternalAccountInput,
   InternalAccountListParams,
@@ -16,7 +15,7 @@ import type {
 const KEY = 'internal-accounts'
 
 export function useInternalAccountsQuery(params: MaybeRefOrGetter<InternalAccountListParams>) {
-  const api = useStaffApi()
+  const api = useAccountsApi()
   return useQuery({
     queryKey: computed(() => [KEY, toValue(params)]),
     queryFn: ({ signal }) => api.list(toValue(params), signal),
@@ -24,7 +23,7 @@ export function useInternalAccountsQuery(params: MaybeRefOrGetter<InternalAccoun
 }
 
 export function useInternalAccountQuery(id: MaybeRefOrGetter<string>) {
-  const api = useStaffApi()
+  const api = useAccountsApi()
   return useQuery({
     queryKey: computed(() => [KEY, 'detail', toValue(id)]),
     enabled: computed(() => !!toValue(id)),
@@ -46,17 +45,17 @@ function useAccountMutation<TInput>(fn: (input: TInput) => Promise<InternalAccou
 }
 
 export function useCreateInternalAccountMutation() {
-  const api = useStaffApi()
+  const api = useAccountsApi()
   return useAccountMutation((input: CreateInternalAccountInput) => api.create(input))
 }
 
 export function useRenameInternalAccountMutation(id: MaybeRefOrGetter<string>) {
-  const api = useStaffApi()
+  const api = useAccountsApi()
   return useAccountMutation((input: RenameInternalAccountInput) => api.rename(toValue(id), input))
 }
 
 export function useSetInternalAccountStatusMutation(id: MaybeRefOrGetter<string>) {
-  const api = useStaffApi()
+  const api = useAccountsApi()
   return useAccountMutation((status: InternalAccount['status']) =>
     status === 'ACTIVE' ? api.enable(toValue(id)) : api.disable(toValue(id)),
   )
@@ -64,12 +63,12 @@ export function useSetInternalAccountStatusMutation(id: MaybeRefOrGetter<string>
 
 /** Gán / gỡ một Vai trò. API trả danh sách Vai trò, không trả tài khoản, nên làm mới chi tiết và danh sách. */
 export function useToggleInternalAccountRoleMutation(id: MaybeRefOrGetter<string>) {
-  const api = useRolesApi()
+  const api = useAccountsApi()
   const client = useQueryClient()
   return useMutation({
     meta: { errorHandling: 'local' },
     mutationFn: ({ roleId, assigned }: { roleId: string; assigned: boolean }) =>
-      assigned ? api.assignToAccount(toValue(id), roleId) : api.removeFromAccount(toValue(id), roleId),
+      assigned ? api.assignRole(toValue(id), roleId) : api.removeRole(toValue(id), roleId),
     onSuccess: () => client.invalidateQueries({ queryKey: [KEY] }),
   })
 }

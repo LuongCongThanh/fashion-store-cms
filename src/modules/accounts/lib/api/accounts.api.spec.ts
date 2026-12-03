@@ -6,8 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createHttpClient } from '@shared/api/client/httpClient'
 import { createSession } from '@shared/api/session/session'
 
-import { createRolesApi } from './roles.api'
-import { createStaffApi } from './staff.api'
+import { createAccountsApi } from './accounts.api'
 
 const BASE = 'http://api.test/api/v1'
 
@@ -20,7 +19,7 @@ function setup() {
     initial: { accessToken: 'token-1' },
   })
   const http = createHttpClient({ baseURL: BASE, session, getLocale: () => 'vi', transport: mock.adapter() })
-  return { mock, staff: createStaffApi(http), roles: createRolesApi(http) }
+  return { mock, accounts: createAccountsApi(http) }
 }
 
 function last(mock: MockAdapter) {
@@ -41,14 +40,14 @@ const staffDto = {
   createdAt: '2026-12-01T00:00:00.000Z',
 }
 
-describe('createStaffApi', () => {
+describe('createAccountsApi', () => {
   it('list sends page and limit and maps meta.limit to pageSize', async () => {
-    const { mock, staff } = setup()
+    const { mock, accounts } = setup()
     mock
       .onGet(`${BASE}/admin/staff`)
       .reply(200, { data: [staffDto], meta: { page: 1, limit: 20, total: 1, totalPages: 1 } })
 
-    const page = await staff.list({ page: 1, pageSize: 20 })
+    const page = await accounts.list({ page: 1, pageSize: 20 })
 
     expect(mock.history.get[0]?.params).toEqual({ page: 1, limit: 20 })
     expect(page.meta).toEqual({ page: 1, pageSize: 20, total: 1, totalPages: 1 })
@@ -58,84 +57,60 @@ describe('createStaffApi', () => {
   it.each([
     [
       'create',
-      (api: ReturnType<typeof setup>['staff']) => api.create({ email: 'a@b.vn', name: 'A', password: 'Abc12345!' }),
+      (api: ReturnType<typeof setup>['accounts']) => api.create({ email: 'a@b.vn', name: 'A', password: 'Abc12345!' }),
       'post',
       '/admin/staff',
       { email: 'a@b.vn', name: 'A', password: 'Abc12345!' },
     ],
     [
       'rename',
-      (api: ReturnType<typeof setup>['staff']) => api.rename('u1', { name: 'B' }),
+      (api: ReturnType<typeof setup>['accounts']) => api.rename('u1', { name: 'B' }),
       'patch',
       '/admin/staff/u1',
       { name: 'B' },
     ],
     [
       'enable',
-      (api: ReturnType<typeof setup>['staff']) => api.enable('u1'),
+      (api: ReturnType<typeof setup>['accounts']) => api.enable('u1'),
       'post',
       '/admin/staff/u1/enable',
       undefined,
     ],
     [
       'disable',
-      (api: ReturnType<typeof setup>['staff']) => api.disable('u1'),
+      (api: ReturnType<typeof setup>['accounts']) => api.disable('u1'),
       'post',
       '/admin/staff/u1/disable',
       undefined,
     ],
   ] as const)('%s sends %s %s and maps the returned account', async (_name, call, method, url, body) => {
-    const { mock, staff } = setup()
+    const { mock, accounts } = setup()
     mock.onAny().reply(200, staffDto)
 
-    await expect(call(staff)).resolves.toMatchObject({ id: 'u1' })
+    await expect(call(accounts)).resolves.toMatchObject({ id: 'u1' })
     expect(last(mock)).toEqual({ method, url, body })
   })
-})
 
-describe('createRolesApi', () => {
   it.each([
     [
-      'permissions',
-      (api: ReturnType<typeof setup>['roles']) => api.permissions(),
-      'get',
-      '/admin/permissions',
-      undefined,
-    ],
-    [
-      'create',
-      (api: ReturnType<typeof setup>['roles']) => api.create({ name: 'Kho', permissions: [] }),
-      'post',
-      '/admin/roles',
-      { name: 'Kho', permissions: [] },
-    ],
-    [
-      'update',
-      (api: ReturnType<typeof setup>['roles']) => api.update('r1', { description: 'x' }),
-      'patch',
-      '/admin/roles/r1',
-      { description: 'x' },
-    ],
-    ['remove', (api: ReturnType<typeof setup>['roles']) => api.remove('r1'), 'delete', '/admin/roles/r1', undefined],
-    [
-      'assignToAccount',
-      (api: ReturnType<typeof setup>['roles']) => api.assignToAccount('u1', 'r1'),
+      'assignRole',
+      (api: ReturnType<typeof setup>['accounts']) => api.assignRole('u1', 'r1'),
       'put',
       '/admin/internal-accounts/u1/roles/r1',
       undefined,
     ],
     [
-      'removeFromAccount',
-      (api: ReturnType<typeof setup>['roles']) => api.removeFromAccount('u1', 'r1'),
+      'removeRole',
+      (api: ReturnType<typeof setup>['accounts']) => api.removeRole('u1', 'r1'),
       'delete',
       '/admin/internal-accounts/u1/roles/r1',
       undefined,
     ],
   ] as const)('%s sends %s %s', async (_name, call, method, url, body) => {
-    const { mock, roles } = setup()
+    const { mock, accounts } = setup()
     mock.onAny().reply(200, [])
 
-    await call(roles)
+    await call(accounts)
 
     expect(last(mock)).toEqual({ method, url, body })
   })

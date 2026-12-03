@@ -17,7 +17,7 @@
 - Endpoint chưa chuyển vẫn gọi HttpClient với `HasPaths = false` (path tự do, body/response `unknown`) cho tới slice của nó; slice 07–14 đổi endpoint của mình sang `createContractClient` và đánh dấu dòng checklist `typed`. Chạy generator không tự bật kiểm kiểu caller. Quyết định nằm ở [ADR 0003](../adr/0003-backend-api-boundary.md).
 - `OPENAPI_URL` trong `.env.development` pin asset `openapi.json` của một tag `openapi-v*` của be-demo. Đổi hợp đồng = đổi tag ở đây rồi chạy `npm run gen:api`; job CI `openapi-contract` sinh lại và fail khi `api.generated.ts` lệch. Muốn sinh từ BE local thì ghi đè `OPENAPI_URL` trong `.env.local`.
 - Flow Contract Version/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Automation thực thi ở [contract-bump.yml](../../.github/workflows/contract-bump.yml) và [contract-bump.sh](../../scripts/contract-bump.sh); không chép thêm một policy bump tag khác ở đây.
-- Quyền: `Permission` là enum của API (`integrations/backend/permission.ts`). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
+- Quyền: `Permission` là enum của API (khai báo trong `modules/auth/lib/api/auth.api.ts`, ADR 0005). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
 - Upload ảnh trực tiếp lên storage không qua HttpClient: [storageUpload.service.ts](../../src/modules/products/lib/services/storageUpload.service.ts) dùng XHR POST với fields/file, có progress và hủy, không gắn token/credentials. [Form và ảnh](README.md) giữ mô tả lifecycle.
 
 ## Session và composition root
@@ -26,7 +26,7 @@
 
 > Nguồn: [`src/shared/api/session/session.ts`](../../src/shared/api/session/session.ts) — tài liệu không chép lại code, đọc file.
 
-- State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `modules/auth` (store nội bộ), type `CurrentUser` ở endpoint `integrations/backend/endpoints/auth.api.ts`.
+- State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `modules/auth` (store nội bộ), type `CurrentUser` ở endpoint `modules/auth/lib/api/auth.api.ts`.
 - `modules/auth` **bọc** Session: `useAuth().login()` gọi API rồi `session.signIn()`; `useAuth().logout()` thu hồi refresh cookie theo best-effort, xóa user rồi gọi `session.logout()`. Không còn `createAuthAdapter`.
 - Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất: `logout()` gọi `clearCache`, runtime nối nó với `queryClient.clear()`.
 - Composable lấy Session qua `useSession()` (inject); Vue component không gọi `useSessionStore` trực tiếp.

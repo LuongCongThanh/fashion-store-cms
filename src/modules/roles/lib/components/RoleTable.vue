@@ -8,7 +8,7 @@ import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 
-import type { Role } from '@integrations/backend/endpoints/roles.api'
+import type { Role } from '@modules/roles/lib/api/roles.api'
 defineProps<{
   data: Role[]
   loading: boolean

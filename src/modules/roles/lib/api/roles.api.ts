@@ -1,8 +1,8 @@
-import { toRole } from '@integrations/backend/mappers/role.mapper'
+import { toRole } from '@modules/roles/lib/api/role.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { Permission } from '@integrations/backend/permission'
+import type { Permission } from '@modules/auth/lib/api/auth.api'
 import type { ContractBody, ContractInit, ContractResponse } from '@shared/api/client/contractClient'
 import type { HttpClient } from '@shared/api/client/httpClient'
 import type { Paginated } from '@shared/types/pagination.types'
@@ -28,7 +28,7 @@ export type UpdateRoleBody = ContractBody<'/admin/roles/{id}', 'patch'>
 
 type Signal = ContractInit<'/admin/roles/{id}', 'get'>['signal']
 
-/** Endpoint Vai trò, Quyền và gán Vai trò cho Tài khoản nội bộ, theo API Contract qua ContractClient (issue 06). */
+/** Endpoint Vai trò và Quyền theo API Contract qua ContractClient. Gán Vai trò cho tài khoản thuộc `accounts` (ADR 0005). */
 export function createRolesApi(http: HttpClient) {
   const api = createContractClient(http)
   return {
@@ -42,15 +42,10 @@ export function createRolesApi(http: HttpClient) {
     create: (body: CreateRoleBody) => api.post('/admin/roles', { body }),
     update: (id: string, body: UpdateRoleBody) => api.patch('/admin/roles/{id}', { path: { id }, body }),
     remove: (id: string) => api.delete('/admin/roles/{id}', { path: { id } }),
-    /** Gán Vai trò (idempotent); API trả danh sách Vai trò của tài khoản. */
-    assignToAccount: (accountId: string, roleId: string) =>
-      api.put('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
-    removeFromAccount: (accountId: string, roleId: string) =>
-      api.delete('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
   }
 }
 
-/** Endpoint nối với HTTP client của runtime (chỉ endpoint và runtime được dùng `client/httpClient`, issue 03). */
+/** Endpoint nối với HTTP client của runtime. */
 export function useRolesApi() {
   return createRolesApi(useHttpClient())
 }

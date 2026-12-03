@@ -1,4 +1,4 @@
-import { toInternalAccount } from '@integrations/backend/mappers/internalAccount.mapper'
+import { toInternalAccount } from '@modules/accounts/lib/api/internalAccount.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 
@@ -28,8 +28,8 @@ export type RenameStaffBody = ContractBody<'/admin/staff/{id}', 'patch'>
 
 type Signal = ContractInit<'/admin/staff/{id}', 'get'>['signal']
 
-/** Endpoint Tài khoản nội bộ: path, query, body, response theo API Contract qua ContractClient (issue 06). */
-export function createStaffApi(http: HttpClient) {
+/** Endpoint Tài khoản nội bộ và gán Vai trò cho tài khoản, theo API Contract qua ContractClient (ADR 0005). */
+export function createAccountsApi(http: HttpClient) {
   const api = createContractClient(http)
   return {
     list: async (query: { page: number; pageSize: number }, signal?: Signal): Promise<Paginated<InternalAccount>> => {
@@ -44,10 +44,15 @@ export function createStaffApi(http: HttpClient) {
       toInternalAccount(await api.patch('/admin/staff/{id}', { path: { id }, body })),
     enable: async (id: string) => toInternalAccount(await api.post('/admin/staff/{id}/enable', { path: { id } })),
     disable: async (id: string) => toInternalAccount(await api.post('/admin/staff/{id}/disable', { path: { id } })),
+    /** Gán Vai trò (idempotent); API trả danh sách Vai trò của tài khoản. */
+    assignRole: (accountId: string, roleId: string) =>
+      api.put('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
+    removeRole: (accountId: string, roleId: string) =>
+      api.delete('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
   }
 }
 
-/** Endpoint nối với HTTP client của runtime (chỉ endpoint và runtime được dùng `client/httpClient`, issue 03). */
-export function useStaffApi() {
-  return createStaffApi(useHttpClient())
+/** Endpoint nối với HTTP client của runtime. */
+export function useAccountsApi() {
+  return createAccountsApi(useHttpClient())
 }

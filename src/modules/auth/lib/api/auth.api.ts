@@ -1,15 +1,18 @@
-import { toCurrentUser } from '@integrations/backend/mappers/auth.mapper'
+import { toCurrentUser } from '@modules/auth/lib/api/auth.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { Permission } from '@integrations/backend/permission'
 import type { ContractBody } from '@shared/api/client/contractClient'
 import type { HttpClient } from '@shared/api/client/httpClient'
+import type { components } from '@shared/api/generated/api.generated'
+
+/** Quyền (Permission) do API định nghĩa — enum trong OpenAPI. FE không tự đặt chuỗi quyền. */
+export type Permission = components['schemas']['Permission']
 
 /** Loại tài khoản (AccountType của API). Quyền không suy từ đây mà từ `permissions`. */
 export type AuthRole = 'CUSTOMER' | 'STAFF' | 'ADMIN'
 
-/** Người dùng đang đăng nhập, theo `GET /auth/me` (type đi theo owner là endpoint, ADR 0003). */
+/** Người dùng đang đăng nhập, theo `GET /auth/me` (type đi theo owner là endpoint, ADR 0005). */
 export interface CurrentUser {
   id: string
   name: string

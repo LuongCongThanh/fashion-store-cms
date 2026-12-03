@@ -42,12 +42,12 @@ export const MODULE_LIB_DIRS = ['api', 'components', 'composables', 'queries', '
  * Entry trong `lib/api/` (endpoint) chỉ cho `import type`: module khác lấy model, không gọi endpoint (ADR 0005).
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
-  auth: ['lib/composables/useAuth', 'lib/types/permission.types'],
+  auth: ['lib/api/auth.api', 'lib/composables/useAuth', 'lib/types/permission.types'],
   categories: ['lib/api/categories.api', 'lib/queries/useCategoriesQuery'],
   colors: ['lib/api/colors.api', 'lib/queries/useColorsQuery'],
   orders: ['lib/orders.pending-api', 'lib/types/order.types'],
   products: ['lib/queries/useProductCountQuery'],
-  roles: ['lib/queries/useRolesQuery'],
+  roles: ['lib/api/roles.api', 'lib/queries/useRolesQuery'],
   sizes: ['lib/api/sizes.api', 'lib/queries/useSizesQuery'],
 }
 
@@ -98,7 +98,7 @@ const noIntegrationUpward: Restriction = {
  * mapper chờ chuyển về module ở task 09). Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền riêng qua
  * integrationBoundary([...]). Bên trong shared/api/ và integrations/ import tự do.
  */
-export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode', 'permission']
+export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode']
 /** Quyền riêng của module (ngoài INTEGRATION_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
 export const MODULE_INTEGRATION_EXTRA: Record<string, string[]> = { auth: ['session/session'] }
 // File test được thêm `session/session` (dựng session giả), chốt khi triage issue 03.
@@ -262,9 +262,10 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationPublic],
   },
   {
+    // runtime dựng auth API cho refresh của session (ADR 0002): được gọi endpoint của auth, endpoint khác chỉ type.
     name: 'app/runtime',
     files: ['src/app/runtime.ts'],
-    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationForRuntime],
+    forbid: [moduleBoundary, moduleTypeOnly('auth'), noGenerated, integrationForRuntime],
   },
   {
     name: 'app/providers',

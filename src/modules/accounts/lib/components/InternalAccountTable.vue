@@ -8,7 +8,7 @@ import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 
-import type { InternalAccount } from '@integrations/backend/endpoints/staff.api'
+import type { InternalAccount } from '@modules/accounts/lib/api/accounts.api'
 
 defineProps<{ data: InternalAccount[]; loading: boolean; error?: unknown }>()
 const emit = defineEmits<{ retry: [] }>()
