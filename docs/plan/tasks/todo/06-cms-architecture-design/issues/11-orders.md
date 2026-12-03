@@ -2,7 +2,7 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 07
+Blocked by: 07, 16
 
 ## Mục tiêu và owner
 
@@ -11,6 +11,8 @@ Orders UI/api/query/types/permission gate/tests hiện có.
 Không hoàn tác sửa đổi ngoài scope. Source migration chỉ bắt đầu sau mapping/baseline của issue 01; không commit/push/PR nếu chưa có yêu cầu riêng.
 
 ## Công việc
+
+Cây đích theo [ADR 0004](../../../../../adr/0004-module-lib-layout.md): `modules/orders/` trong [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md). File `api/*.api.ts` gọi endpoint chưa có trong Contract chuyển thành `lib/<module>.pending-api.ts` (thêm hậu tố `.pending-api` vào `NEW_SUFFIX`); không tạo `lib/queries/` hay endpoint. Xoá barrel `UseOrders.ts`; allowlist `orders/lib/orders.pending-api.ts` và `orders/lib/types/order.types.ts` cho `customers`.
 
 Xác minh operation đã release; migrate source hiện hữu và giữ pending gating khi API chưa có. Business state/actions theo Backend; không dựng lại state machine hoặc refund flow mới.
 

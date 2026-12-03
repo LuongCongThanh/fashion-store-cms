@@ -1,6 +1,6 @@
 # Bằng chứng và lựa chọn boundary
 
-> Research bổ trợ ADR; không phải policy độc lập hoặc báo cáo refactor đã chạy.
+> Research bổ trợ ADR; không phải policy độc lập hoặc báo cáo refactor đã chạy. Phần thư mục workflow đã bị [ADR 0004](../../adr/0004-module-lib-layout.md) thay.
 
 ## Quyết định đích và nguồn hiện hành
 

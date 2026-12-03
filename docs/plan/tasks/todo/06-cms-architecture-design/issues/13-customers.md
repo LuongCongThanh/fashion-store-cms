@@ -2,7 +2,7 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 11
+Blocked by: 11, 16
 
 ## Mục tiêu và owner
 
@@ -11,6 +11,8 @@ Customer list/detail/API/query/test hiện hữu.
 Không hoàn tác sửa đổi ngoài scope. Source migration chỉ bắt đầu sau mapping/baseline của issue 01; không commit/push/PR nếu chưa có yêu cầu riêng.
 
 ## Công việc
+
+Cây đích theo [ADR 0004](../../../../../adr/0004-module-lib-layout.md): `modules/customers/` trong [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md). File `api/*.api.ts` gọi endpoint chưa có trong Contract chuyển thành `lib/<module>.pending-api.ts` (thêm hậu tố `.pending-api` vào `NEW_SUFFIX`); không tạo `lib/queries/` hay endpoint. `CustomerDetailView` và `CustomerOrderTable` import `orders` qua hai file public đó, không qua barrel.
 
 Giữ permission/data lifecycle; không thêm anonymization/audit request giả khi thiếu API.
 
