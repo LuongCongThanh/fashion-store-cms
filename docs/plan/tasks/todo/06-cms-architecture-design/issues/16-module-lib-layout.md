@@ -1,7 +1,8 @@
 # Chuyển các module đã làm sang mẫu `lib/`
 
 Type: task
-Status: in-progress
+Status: done
+PR: #152
 Blocked by: 05c, 07, 08, 09, 10
 
 ## Mục tiêu và owner
