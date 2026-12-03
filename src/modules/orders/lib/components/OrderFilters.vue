@@ -3,14 +3,14 @@ import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 import { computed } from 'vue'
 
-import { ORDER_STATUSES } from '@features/orders/types/Order.types'
 import { useT } from '@i18n/i18n'
+import { ORDER_STATUSES } from '@modules/orders/lib/types/order.types'
 import FilterBar from '@shared/components/list/FilterBar.vue'
 import FilterDateRange from '@shared/components/list/FilterDateRange.vue'
 import FilterSelect from '@shared/components/list/FilterSelect.vue'
 import ListSearch from '@shared/components/list/ListSearch.vue'
 
-import type { OrderListParams } from '@features/orders/schemas/OrderList.schema'
+import type { OrderListParams } from '@modules/orders/lib/schemas/orderList.schema'
 defineProps<{ params: OrderListParams }>()
 const emit = defineEmits<{ filter: [key: string, value: unknown] }>()
 const { t } = useT()

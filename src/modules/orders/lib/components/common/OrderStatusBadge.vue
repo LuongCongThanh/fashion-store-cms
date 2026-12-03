@@ -2,7 +2,7 @@
 import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 
-import type { OrderStatus } from '@features/orders/types/Order.types'
+import type { OrderStatus } from '@modules/orders/lib/types/order.types'
 defineProps<{ status: OrderStatus }>()
 const { t } = useT()
 const colors = {

@@ -155,6 +155,7 @@ const modulePresentational: Restriction = {
     '@modules/**/queries/**',
     '@modules/**/stores',
     '@modules/**/stores/**',
+    '@modules/**/*.pending-api',
     'vue-router',
   ],
   message:
@@ -260,16 +261,25 @@ const featureRows = (feature: string): Boundary[] => {
   ]
 }
 
-/** Hai dòng cho một module: chung, và lib/components/ (presentational, đặt sau để thay dòng chung). */
+/**
+ * Ba dòng cho một module: chung; lib/components/ (presentational); lib/<module>.pending-api.ts gọi endpoint chưa có
+ * trong API Contract qua HTTP client cho tới khi Backend công bố Contract (ADR 0004). Dòng sau thay dòng chung.
+ */
 const moduleRows = (module: string): Boundary[] => {
-  const integration = integrationBoundary(MODULE_INTEGRATION_EXTRA[module] ?? [])
-  const base = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated, integration]
+  const extra = MODULE_INTEGRATION_EXTRA[module] ?? []
+  const common = [moduleBoundaryFor(module), featureBoundary, noApp, noLayouts, noGenerated]
+  const base = [...common, integrationBoundary(extra)]
   return [
     { name: `modules/${module}`, files: [`src/modules/${module}/**/*.{ts,vue}`], forbid: base },
     {
       name: `modules/${module}/lib/components`,
       files: [`src/modules/${module}/lib/components/**/*.{ts,vue}`],
       forbid: [...base, modulePresentational, modulePresentationalBackend, noFeatureComposable],
+    },
+    {
+      name: `modules/${module}/lib/*.pending-api`,
+      files: [`src/modules/${module}/lib/*.pending-api.ts`],
+      forbid: [...common, integrationBoundary(['client/httpClient', ...extra])],
     },
   ]
 }

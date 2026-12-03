@@ -44,7 +44,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | ------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `@app/*`      | `src/app/*`      | `@app/router/router` (chỉ `app/runtime.ts`)                                                                      |
 | `@assets/*`   | `src/assets/*`   | `@assets/images/Logo.svg`                                                                                        |
-| `@features/*` | `src/features/*` | `@features/orders/UseOrders`                                                                                     |
+| `@features/*` | `src/features/*` | `@features/settings/composables/UseStoreSettingsEditor`                                                                                     |
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/form/applyApiErrorToForm` |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/lib/composables/useAuth` (cây đích; module khác chỉ qua public entry)                     |
