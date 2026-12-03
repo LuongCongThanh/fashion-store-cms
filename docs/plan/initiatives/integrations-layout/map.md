@@ -35,11 +35,12 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 
 ## Decisions so far
 
+- [Phân loại phần lõi: session, permission, errors, generated](issues/01-core-classification.md): client, errors, session, generated là lõi, về `src/shared/api/`; `permission.ts` biết nghiệp vụ, đề xuất về `auth`.
+
 ## Not yet specified
 
 - Cách chia migration thành issue/PR (theo module hay theo tầng) và thứ tự với ESLint; chốt trong ticket viết spec sau khi biết hình dạng `lib/api/`.
-- Tài liệu và quy trình bị ảnh hưởng: `api-contract-checklist` (cột owner), `scripts/GenApi.ts` (đường ra của file generated), `knip`, `CheckDocs`, hướng dẫn nâng Contract Version.
-- Test helper (`src/testing/`) đang import `auth.api`, `session`: có phải đổi hướng phụ thuộc không.
+- Tài liệu và quy trình bị ảnh hưởng: `api-contract-checklist` (cột owner), hướng dẫn nâng Contract Version, `knip`, `CheckDocs`. Ticket 01 đã liệt kê: `scripts/GenApi.ts`, `ci.yml`, `vitest.config.ts`, `.prettierignore`, alias `@integrations/*` phải đổi cùng PR chuyển file generated; docs `GLOSSARY.md`, `http-session.md`, `module-boundaries.md`, `project-structure.md`.
 
 ## Out of scope
 

@@ -13,3 +13,11 @@ Viết lại các luật ESLint của [ADR 0003](../../../../adr/0003-backend-ap
 - Component có được `import type` model từ endpoint không?
 - `MODULE_PUBLIC` mở endpoint thế nào?
 - Có cần một "Endpoint list" chung như [ADR 0005 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md), hay `ContractClient` gõ theo `paths` đã đủ?
+
+Bổ sung từ [ticket 01](01-core-classification.md):
+
+- `Permission` về `modules/auth/lib/types/` (khi đó `roles` import `auth` qua public entry), hay chỗ khác?
+- `session` ở lõi (đề xuất), hay ở `auth` kèm một interface nhỏ trong lõi?
+- Giữ luật "module không import `client`, `session`, `errorPolicy`" bằng pattern mới, hay bỏ?
+- `Paginated` ở `@shared/types` giữ nguyên hay gộp vào `shared/api/`?
+
