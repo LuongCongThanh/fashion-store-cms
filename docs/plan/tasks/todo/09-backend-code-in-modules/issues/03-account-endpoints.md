@@ -1,7 +1,8 @@
 # Tài khoản: auth, accounts, roles, vouchers
 
 Type: task
-Status: in-progress
+Status: done
+PR: #165
 Blocked by: 02
 
 ## Mục tiêu
