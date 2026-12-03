@@ -1,7 +1,8 @@
 # Catalog: products, categories, colors, sizes
 
 Type: task
-Status: in-progress
+Status: done
+PR: #164
 Blocked by: 01
 
 ## Mục tiêu
