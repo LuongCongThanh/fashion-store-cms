@@ -1,7 +1,8 @@
 # Phân loại và chuyển settings/dashboard
 
 Type: task
-Status: in-progress
+Status: done
+PR: #155
 Blocked by: 07, 16
 
 ## Mục tiêu và owner
