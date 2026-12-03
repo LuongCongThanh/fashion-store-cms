@@ -40,8 +40,8 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/customers`                  | `customer:read`                          | [CustomerListView](../../src/features/customers/Customers.routes.ts)                |
 | `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../src/features/customers/Customers.routes.ts)              |
 | `/`                           | `—`                                      | [DashboardView](../../src/features/dashboard/Dashboard.routes.ts)                   |
-| `/inventory`                  | `inventory:read`                         | [InventoryListView](../../src/features/inventory/Inventory.routes.ts)               |
-| `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../src/features/inventory/Inventory.routes.ts)       |
+| `/inventory`                  | `inventory:read`                         | [InventoryListView](../../src/modules/inventory/inventory.routes.ts)               |
+| `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../src/modules/inventory/inventory.routes.ts)       |
 | `/orders`                     | `order:read`                             | [OrderListView](../../src/modules/orders/orders.routes.ts)                         |
 | `/orders/:id`                 | `order:read`                             | [OrderDetailView](../../src/modules/orders/orders.routes.ts)                       |
 | `/products`                   | `CATALOG_PRODUCT_VIEW`                   | [ProductListView](../../src/modules/products/products.routes.ts)                   |

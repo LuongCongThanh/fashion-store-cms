@@ -8,7 +8,7 @@ import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
 import { sortHeader } from '@shared/components/table/sortHeader'
 
-import type { InventoryItem } from '@features/inventory/types/Inventory.types'
+import type { InventoryItem } from '@modules/inventory/lib/types/inventory.types'
 
 import StockStatusBadge from './StockStatusBadge.vue'
 const props = defineProps<{

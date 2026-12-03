@@ -2,18 +2,18 @@
 import UButton from '@nuxt/ui/components/Button.vue'
 import { ref } from 'vue'
 
-import { useInventoryQuery, useStockAdjustMutation } from '@features/inventory/api/Inventory.api'
-import InventoryFilters from '@features/inventory/components/InventoryFilters.vue'
-import InventoryTable from '@features/inventory/components/InventoryTable.vue'
-import StockAdjustDialog from '@features/inventory/components/StockAdjustDialog.vue'
-import { inventoryListSchema, stockAdjustSchema } from '@features/inventory/schemas/Inventory.schema'
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import InventoryFilters from '@modules/inventory/lib/components/InventoryFilters.vue'
+import InventoryTable from '@modules/inventory/lib/components/InventoryTable.vue'
+import StockAdjustDialog from '@modules/inventory/lib/components/StockAdjustDialog.vue'
+import { useInventoryQuery, useStockAdjustMutation } from '@modules/inventory/lib/inventory.pending-api'
+import { inventoryListSchema, stockAdjustSchema } from '@modules/inventory/lib/schemas/inventory.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'
 
-import type { InventoryItem } from '@features/inventory/types/Inventory.types'
+import type { InventoryItem } from '@modules/inventory/lib/types/inventory.types'
 const { t } = useT()
 const { can } = useAuth()
 const { params, setFilter, setPage, setSort } = useListState(inventoryListSchema)

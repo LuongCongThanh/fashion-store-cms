@@ -6,7 +6,7 @@ import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
 
-import type { InventoryMovement } from '@features/inventory/types/Inventory.types'
+import type { InventoryMovement } from '@modules/inventory/lib/types/inventory.types'
 defineProps<{ data: InventoryMovement[]; loading: boolean; error?: unknown; sort: string }>()
 const emit = defineEmits<{ sort: [value: string]; retry: [] }>()
 const { t } = useT()
