@@ -28,44 +28,44 @@ async function isBlocked(from: string, importPath: string) {
 
 // [file đặt code, đường import, có bị chặn không] — mỗi dòng là một ca ở Step 2
 const CASES: [string, string, boolean][] = [
-  ['src/layouts/AuthLayout.vue', '@features/orders/composables/UseOrderEditor', true],
-  ['src/layouts/AuthLayout.vue', '@features/orders/schemas/X', true],
-  ['src/layouts/AuthLayout.vue', '@features/orders/UseOrders', false],
-  ['src/layouts/AuthLayout.vue', '@features/orders/types/Order.types', false],
-  ['src/layouts/AuthLayout.vue', '@features/orders/views/OrderListView.vue', true],
-  ['src/features/orders/views/OrderListView.vue', '../../colors/api/X', true],
-  ['src/features/orders/views/OrderListView.vue', '../composables/UseOrderEditor', true],
-  ['src/features/orders/views/OrderListView.vue', '..', true],
-  ['src/features/orders/views/OrderListView.vue', '@features/orders/composables/UseOrderEditor', false],
-  ['src/features/orders/views/OrderListView.vue', '@features/colors/api/Colors.api', true],
-  ['src/features/orders/views/OrderListView.vue', '@features/colors/UseColors', false],
-  ['src/features/orders/components/OrderTable.vue', '@features/orders/api/Orders.api', true],
-  ['src/features/orders/components/OrderTable.vue', '@features/orders/composables', true],
-  ['src/features/orders/components/OrderTable.vue', '@features/orders/schemas/OrderList.schema', false],
+  ['src/layouts/AuthLayout.vue', '@features/customers/composables/UseOrderEditor', true],
+  ['src/layouts/AuthLayout.vue', '@features/customers/schemas/X', true],
+  ['src/layouts/AuthLayout.vue', '@features/customers/UseOrders', false],
+  ['src/layouts/AuthLayout.vue', '@features/customers/types/Order.types', false],
+  ['src/layouts/AuthLayout.vue', '@features/customers/views/OrderListView.vue', true],
+  ['src/features/customers/views/OrderListView.vue', '../../colors/api/X', true],
+  ['src/features/customers/views/OrderListView.vue', '../composables/UseOrderEditor', true],
+  ['src/features/customers/views/OrderListView.vue', '..', true],
+  ['src/features/customers/views/OrderListView.vue', '@features/customers/composables/UseOrderEditor', false],
+  ['src/features/customers/views/OrderListView.vue', '@features/colors/api/Colors.api', true],
+  ['src/features/customers/views/OrderListView.vue', '@features/colors/UseColors', false],
+  ['src/features/customers/components/OrderTable.vue', '@features/customers/api/Orders.api', true],
+  ['src/features/customers/components/OrderTable.vue', '@features/customers/composables', true],
+  ['src/features/customers/components/OrderTable.vue', '@features/customers/schemas/OrderList.schema', false],
   ['src/app/providers/queryClient.ts', '../api/errors/ErrorPolicy', true],
-  ['src/app/router/routes.ts', '@features/orders/views/OrderListView.vue', false],
+  ['src/app/router/routes.ts', '@features/customers/views/OrderListView.vue', false],
   ['src/layouts/AuthLayout.vue', '../lib/api/client/HttpClient', true],
   ['src/layouts/AuthLayout.vue', '@integrations/backend/errors/apiError', false],
   ['src/testing/render.ts', '@app/runtime', false],
-  ['src/features/orders/api/Orders.api.ts', '@app/runtime', true],
+  ['src/features/customers/api/Orders.api.ts', '@app/runtime', true],
   ['src/layouts/components/AppHeader.vue', './UserMenu.vue', false],
   ['src/layouts/components/AppHeader.vue', '../AuthLayout.vue', true],
   ['src/layouts/components/UserMenu.vue', '@app/runtime', true],
   ['src/layouts/components/UserMenu.vue', '@shared/composables/useTheme', false],
-  ['src/features/orders/composables/UseOrderEditor.ts', '@layouts/DashboardLayout.vue', true],
-  ['src/shared/composables/useNotify.ts', '@features/orders/UseOrders', true],
+  ['src/features/customers/composables/UseOrderEditor.ts', '@layouts/DashboardLayout.vue', true],
+  ['src/shared/composables/useNotify.ts', '@features/customers/UseOrders', true],
   ['src/integrations/backend/client/httpClient.ts', '@shared/components/confirm/useConfirm', true],
   ['src/app/providers/queryClient.ts', '@integrations/backend/errors/errorPolicy', false],
   // Provider không import ngược composition root (issue 05a).
   ['src/app/providers/queryClient.ts', '@app/runtime', true],
   ['src/shared/components/feedback/ErrorState.vue', '@integrations/backend/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
-  ['src/features/orders/components/OrderTable.vue', '../api/Orders.api', true],
-  ['src/features/orders/components/OrderTable.vue', 'vue-router', true],
-  ['src/features/orders/views/OrderListView.vue', '@integrations/backend/generated/api.generated', true],
-  ['src/features/orders/api/Orders.api.ts', '@integrations/backend/generated/api.generated', false],
-  ['src/features/orders/views/OrderListView.vue', '@testing/render', true],
-  ['src/features/orders/views/OrderListView.spec.ts', '@testing/render', false],
+  ['src/features/customers/components/OrderTable.vue', '../api/Orders.api', true],
+  ['src/features/customers/components/OrderTable.vue', 'vue-router', true],
+  ['src/features/customers/views/OrderListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/customers/api/Orders.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/features/customers/views/OrderListView.vue', '@testing/render', true],
+  ['src/features/customers/views/OrderListView.spec.ts', '@testing/render', false],
 ]
 
 // Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, integrations, testing và cũ/mới cùng chạy.
@@ -83,6 +83,18 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/orders.pending-api', false],
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/types/order.types', false],
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/schemas/orderList.schema', true],
+  // lib/<module>.pending-api.ts: gọi endpoint chưa có Contract qua HTTP client; component không gọi nó (ADR 0004)
+  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/client/httpClient', false],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/session/session', true],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@integrations/backend/generated/api.generated', true],
+  ['src/modules/orders/lib/orders.pending-api.ts', '@modules/products/lib/queries/useProductsQuery', true],
+  ['src/modules/orders/lib/composables/useOrderList.ts', '@integrations/backend/client/httpClient', true],
+  ['src/modules/orders/OrderListView.vue', '@modules/orders/lib/orders.pending-api', false],
+  ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/orders.pending-api', true],
+  ['src/modules/orders/lib/components/OrderTable.vue', '@modules/orders/lib/components/common/OrderStatusBadge.vue', false],
+  ['src/features/customers/views/CustomerDetailView.vue', '@modules/orders/lib/orders.pending-api', false],
+  ['src/features/customers/components/CustomerOrderTable.vue', '@modules/orders/lib/types/order.types', false],
+  ['src/features/customers/views/CustomerDetailView.vue', '@modules/orders/lib/components/OrderTable.vue', true],
   // Trong chính module: tự do
   ['src/modules/auth/LoginView.vue', '@modules/auth/lib/stores/auth.store', false],
   ['src/modules/auth/LoginView.vue', '@modules/auth/lib/safeRedirect', false],
@@ -119,14 +131,14 @@ const MODULE_CASES: [string, string, boolean][] = [
   // Generated API chỉ trong integrations/backend (và endpoint cũ còn ở features/*/api)
   ['src/modules/products/ProductListView.vue', '@integrations/backend/generated/api.generated', true],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
-  ['src/features/orders/views/OrderListView.vue', '@integrations/backend/generated/api.generated', true],
-  ['src/features/orders/api/Orders.api.ts', '@integrations/backend/generated/api.generated', false],
+  ['src/features/customers/views/OrderListView.vue', '@integrations/backend/generated/api.generated', true],
+  ['src/features/customers/api/Orders.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/integrations/backend/endpoints/products.api.ts', '@integrations/backend/generated/api.generated', false],
   ['src/integrations/storage/storageUpload.ts', '@integrations/backend/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@integrations/backend/generated/api.generated', true],
   // integrations/ không phụ thuộc ngược
   ['src/integrations/backend/client/httpClient.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/integrations/backend/client/httpClient.ts', '@features/orders/UseOrders', true],
+  ['src/integrations/backend/client/httpClient.ts', '@features/customers/UseOrders', true],
   ['src/integrations/backend/client/httpClient.ts', '@app/runtime', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
   ['src/integrations/backend/errors/errorPolicy.ts', '@shared/components/feedback/ErrorState.vue', true],
@@ -148,8 +160,8 @@ const MODULE_CASES: [string, string, boolean][] = [
   // Cũ/mới cùng chạy: module mới dùng feature cũ qua whitelist cũ, feature cũ dùng module mới qua allowlist
   ['src/modules/products/lib/composables/useProductEditor.ts', '@features/categories/UseCategories', false],
   ['src/modules/products/lib/composables/useProductEditor.ts', '@features/categories/api/Categories.api', true],
-  ['src/features/orders/views/OrderListView.vue', '@modules/auth/lib/composables/useAuth', false],
-  ['src/features/orders/views/OrderListView.vue', '@modules/auth/lib/stores/auth.store', true],
+  ['src/features/customers/views/OrderListView.vue', '@modules/auth/lib/composables/useAuth', false],
+  ['src/features/customers/views/OrderListView.vue', '@modules/auth/lib/stores/auth.store', true],
 ]
 
 describe('ranh giới import (BOUNDARIES)', () => {
@@ -167,12 +179,12 @@ describe('ranh giới import của cây đích (modules/integrations/testing)', 
 // Public entry của integrations/backend (issue 03): allowlist chung và quyền riêng theo nơi import.
 const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
-  ['src/features/orders/views/OrderListView.vue', '@integrations/backend/errors/apiError', false],
+  ['src/features/customers/views/OrderListView.vue', '@integrations/backend/errors/apiError', false],
   ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/errors/errorCode', false],
   // Phần riêng tư
-  ['src/features/orders/views/OrderListView.vue', '@integrations/backend/client/httpClient', true],
+  ['src/features/customers/views/OrderListView.vue', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
   ['src/modules/products/ProductListView.vue', '@integrations/backend/session/session', true],
   ['src/layouts/navigation.ts', '@integrations/backend/errors/errorPolicy', true],
@@ -188,7 +200,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   // i18n/ là hạ tầng: không import tầng trên hay UI dùng chung
   ['src/i18n/i18n.ts', '@app/runtime', true],
   ['src/i18n/i18n.ts', '@modules/auth/lib/composables/useAuth', true],
-  ['src/i18n/i18n.ts', '@features/orders/UseOrders', true],
+  ['src/i18n/i18n.ts', '@features/customers/UseOrders', true],
   ['src/i18n/i18n.ts', '@layouts/AuthLayout.vue', true],
   ['src/i18n/i18n.ts', '@shared/composables/useNotify', true],
   ['src/i18n/i18n.ts', '@shared/formatting/format', false],
@@ -207,15 +219,15 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/composables/useAuth.ts', '@integrations/backend/session/session.store', true],
   // Endpoint cũ gọi HTTP client
-  ['src/features/orders/api/Orders.api.ts', '@integrations/backend/client/httpClient', false],
-  ['src/features/orders/api/Orders.api.ts', '@integrations/backend/session/session', true],
+  ['src/features/customers/api/Orders.api.ts', '@integrations/backend/client/httpClient', false],
+  ['src/features/customers/api/Orders.api.ts', '@integrations/backend/session/session', true],
   // Bên trong integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
   ['src/integrations/backend/client/httpClient.ts', '@integrations/backend/errors/apiError', false],
   ['src/integrations/backend/client/httpClient.spec.ts', '@integrations/backend/session/session.store', false],
   ['src/testing/render.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/session/session', false],
   ['src/modules/auth/lib/components/LoginForm.vue', '@integrations/backend/session/session', true],
-  ['src/features/orders/Orders.routes.ts', '@integrations/backend/session/session', true],
+  ['src/features/customers/Orders.routes.ts', '@integrations/backend/session/session', true],
   ['src/testing/render.ts', '@integrations/backend/session/session.store', true],
   ['src/modules/auth/composables/useAuth.spec.ts', '@integrations/backend/client/httpClient', true],
   ['src/modules/products/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
@@ -310,15 +322,15 @@ describe('components/ lấy type của endpoint nhưng không gọi Backend', ()
 
 describe('import động / vi.* không dùng ../', () => {
   const lint = async (code: string) => {
-    const [result] = await eslint.lintText(code, { filePath: 'src/features/orders/views/X.spec.ts' })
+    const [result] = await eslint.lintText(code, { filePath: 'src/features/customers/views/X.spec.ts' })
     return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-syntax')
   }
 
   it.each([
     ["void import('../api/Orders.api')\n", true],
     ["vi.mock('../api/Orders.api')\n", true],
-    ["void import('@features/orders/api/Orders.api')\n", false],
-    ["vi.mock('@features/orders/api/Orders.api')\n", false],
+    ["void import('@features/customers/api/Orders.api')\n", false],
+    ["vi.mock('@features/customers/api/Orders.api')\n", false],
   ])('%s → chặn=%s', async (code, blocked) => {
     expect(await lint(code)).toBe(blocked)
   })
@@ -327,10 +339,10 @@ describe('import động / vi.* không dùng ../', () => {
 describe('hook use* trong components/', () => {
   it('chặn gọi hook use* nhưng cho lấy component từ Use*.ts', async () => {
     const code = (name: string) =>
-      `<script setup lang="ts">\nimport { ${name} } from '@features/orders/UseOrders'\n</script>\n`
+      `<script setup lang="ts">\nimport { ${name} } from '@features/customers/UseOrders'\n</script>\n`
     const blocked = async (name: string) => {
       const [result] = await eslint.lintText(code(name), {
-        filePath: 'src/features/orders/components/OrderFilters.vue',
+        filePath: 'src/features/customers/components/OrderFilters.vue',
       })
       return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-imports')
     }
@@ -347,7 +359,7 @@ describe('đặt tên file', () => {
 
   it('chấp nhận PascalCase kèm hậu tố hợp lệ', async () => {
     const [result] = await eslint.lintText('export {}\n', {
-      filePath: 'src/features/orders/api/Order.mapper.ts',
+      filePath: 'src/features/customers/api/Order.mapper.ts',
     })
     expect(result?.messages.some((m) => m.ruleId?.startsWith('check-file/'))).toBe(false)
   })
@@ -405,13 +417,13 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
   })
 
   it('cây cũ giữ quy ước hiện hành trong giai đoạn migration', async () => {
-    expect(await namingErrors('src/features/orders/api/order.mapper.ts')).toContain(
+    expect(await namingErrors('src/features/customers/api/order.mapper.ts')).toContain(
       'check-file/filename-naming-convention',
     )
     expect(await namingErrors('src/features/product-editor/views/X.vue')).toContain(
       'check-file/folder-naming-convention',
     )
-    expect(await namingErrors('src/features/orders/api/Order.mapper.ts')).toEqual([])
+    expect(await namingErrors('src/features/customers/api/Order.mapper.ts')).toEqual([])
   })
 
   it('thư mục shared đã đổi tên theo quy ước cây đích', async () => {

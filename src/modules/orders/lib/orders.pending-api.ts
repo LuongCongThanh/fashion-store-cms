@@ -4,7 +4,7 @@ import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 import { useLocale } from '@i18n/i18n'
 import { useHttpClient } from '@integrations/backend/client/httpClient'
 
-import type { Order } from '@features/orders/types/Order.types'
+import type { Order } from '@modules/orders/lib/types/order.types'
 import type { Paginated } from '@shared/types/pagination.types'
 export function useOrderQuery(id: MaybeRefOrGetter<string>) {
   const http = useHttpClient()

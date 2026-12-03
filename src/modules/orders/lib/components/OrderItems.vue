@@ -3,7 +3,7 @@ import { useT } from '@i18n/i18n'
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Order } from '@features/orders/types/Order.types'
+import type { Order } from '@modules/orders/lib/types/order.types'
 defineProps<{ items: Order['items'] }>()
 const { t } = useT()
 const format = useFormat()

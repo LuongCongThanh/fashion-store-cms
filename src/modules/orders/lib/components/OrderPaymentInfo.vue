@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Order } from '@features/orders/types/Order.types'
+import type { Order } from '@modules/orders/lib/types/order.types'
 defineProps<{ payment: Order['payment'] }>()
 </script>
 
