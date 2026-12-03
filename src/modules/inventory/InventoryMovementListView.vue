@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useInventoryMovementsQuery } from '@features/inventory/api/Inventory.api'
-import InventoryMovementFilters from '@features/inventory/components/InventoryMovementFilters.vue'
-import InventoryMovementTable from '@features/inventory/components/InventoryMovementTable.vue'
-import { movementListSchema } from '@features/inventory/schemas/Inventory.schema'
 import { useT } from '@i18n/i18n'
+import InventoryMovementFilters from '@modules/inventory/lib/components/InventoryMovementFilters.vue'
+import InventoryMovementTable from '@modules/inventory/lib/components/InventoryMovementTable.vue'
+import { useInventoryMovementsQuery } from '@modules/inventory/lib/inventory.pending-api'
+import { movementListSchema } from '@modules/inventory/lib/schemas/inventory.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'

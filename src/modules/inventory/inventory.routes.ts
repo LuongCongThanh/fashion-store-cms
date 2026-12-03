@@ -3,7 +3,7 @@ export const inventoryRoutes: RouteRecordRaw[] = [
   {
     path: 'inventory',
     name: 'inventory.list',
-    component: () => import('./views/InventoryListView.vue'),
+    component: () => import('@modules/inventory/InventoryListView.vue'),
     meta: {
       titleKey: 'inventory.title',
       permission: 'inventory:read',
@@ -14,7 +14,7 @@ export const inventoryRoutes: RouteRecordRaw[] = [
   {
     path: 'inventory/movements',
     name: 'inventory.movements',
-    component: () => import('./views/InventoryMovementListView.vue'),
+    component: () => import('@modules/inventory/InventoryMovementListView.vue'),
     meta: { titleKey: 'inventory.movements', permission: 'inventory:read' },
   },
 ]

@@ -1,7 +1,8 @@
 # Phân loại và chuyển inventory theo contract hiện có
 
 Type: task
-Status: needs-triage
+Status: done
+PR: #154
 Blocked by: 07, 16
 
 ## Mục tiêu và owner
@@ -37,3 +38,15 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ### 01/12/2026 — nới `Blocked by`
 
 Người dùng đồng ý (01/12/2026): sau pilot 07, các issue 08–14 chạy song song theo track, mỗi PR vẫn được review riêng. Chỉ giữ phụ thuộc thật: 07 (mẫu module). Xem mục Delivery của [spec](../spec.md#delivery).
+
+### 03/12/2026 — report
+
+Người dùng yêu cầu làm tiếp cho xong feature sau issue 16 (03/12/2026).
+
+- **Cấu trúc** (`git mv`, 14 file; `src/features/inventory` không còn): `modules/inventory/inventory.routes.ts`, hai view ở gốc (+ spec), `lib/components/` 6 component, `lib/schemas/inventory.schema.ts`, `lib/types/inventory.types.ts`, `lib/inventory.pending-api.ts` (từ `api/Inventory.api.ts`). Khớp [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md).
+- **`common/`:** không có; đồ thị import thật cho thấy mỗi component chỉ một màn hình dùng (`StockStatusBadge` chỉ qua `InventoryTable` của `InventoryListView`).
+- **Gate 1:** ba dòng Slice 12 vẫn `blocked-no-contract` (Contract `openapi-v0.9.0` không có `/inventory`; `POST /admin/inventory/{variantId}/adjust` do cms#07/04 nối); chỉ cập nhật call site và route trong [checklist operation](../api-contract-checklist.md). Route giữ `inventory:read`/`inventory:write` (`PendingPermission`). Không tính Stock/Reservation từ frontend, không thêm Kiểm kê.
+- **Gate 2:** `architecture/README.md`, `navigation.md`, `conventions/feature-structure.md`.
+- **Gate 3:** không có public entry (không module nào dùng inventory); lint chặn mọi import từ ngoài vào `inventory/lib/`.
+- **Gate 4:** `InventoryListView.spec.ts` "keeps an unsaved stock adjustment when a background refresh returns changed stock" (mới): mở hộp điều chỉnh, nhập số lượng và lý do, danh sách refetch với tồn kho mới; bản nháp giữ nguyên.
+- **Lệnh:** `npm run lint`, `typecheck`, `test` (478 pass), `knip`, `build`, `docs:check`, `format:check`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.
