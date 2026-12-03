@@ -1,11 +1,11 @@
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@integrations/backend/endpoints/auth.api'
-import { ApiError, isApiError } from '@integrations/backend/errors/apiError'
-import { ErrorCode } from '@integrations/backend/errors/errorCode'
-import { useSession } from '@integrations/backend/session/session'
 import { useAuthMutations } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
+import { ApiError, isApiError } from '@shared/api/errors/apiError'
+import { ErrorCode } from '@shared/api/errors/errorCode'
+import { useSession } from '@shared/api/session/session'
 
 import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@integrations/backend/endpoints/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'

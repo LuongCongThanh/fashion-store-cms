@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/vue-query'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
 import { useLocale } from '@i18n/i18n'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { Order } from '@modules/orders/lib/types/order.types'
 import type { Paginated } from '@shared/types/pagination.types'

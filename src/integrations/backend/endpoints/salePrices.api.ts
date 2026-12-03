@@ -1,9 +1,9 @@
-import { createContractClient } from '@integrations/backend/client/contractClient'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { createContractClient } from '@shared/api/client/contractClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { ContractBody, ContractInit } from '@integrations/backend/client/contractClient'
-import type { HttpClient } from '@integrations/backend/client/httpClient'
-import type { components } from '@integrations/backend/generated/api.generated'
+import type { ContractBody, ContractInit } from '@shared/api/client/contractClient'
+import type { HttpClient } from '@shared/api/client/httpClient'
+import type { components } from '@shared/api/generated/api.generated'
 
 type SalePriceResponseDto = components['schemas']['SalePriceResponseDto']
 

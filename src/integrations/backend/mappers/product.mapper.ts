@@ -4,7 +4,7 @@ import type {
   ProductListItem,
   ProductVariant,
 } from '@integrations/backend/endpoints/products.api'
-import type { components } from '@integrations/backend/generated/api.generated'
+import type { components } from '@shared/api/generated/api.generated'
 
 type ProductResponseDto = components['schemas']['ProductResponseDto']
 type ProductDetailResponseDto = components['schemas']['ProductDetailResponseDto']

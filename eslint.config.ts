@@ -12,7 +12,7 @@ type Restriction = ({ group: string[]; message: string } | { message: string; re
   allowTypeImports?: boolean
 }
 
-// ── Cây source (ADR 0001, 0003, 0004) ─────────────────────────────────────────────────────────
+// ── Cây source (ADR 0001, 0003, 0004, 0005) ─────────────────────────────────────────────────────────
 
 /** Module đích. Thêm module thì thêm vào đây; spec đối chiếu với thư mục thật. */
 export const MODULES = [
@@ -63,8 +63,8 @@ const moduleBoundaryFor = (module: string): Restriction => ({
   regex: `^@modules/(?!${module}/)(?!(?:${MODULE_PUBLIC_ALT})$).+`,
 })
 const noGenerated: Restriction = {
-  group: ['@integrations/backend/generated', '@integrations/backend/generated/**'],
-  message: 'Generated API types stay in integrations/backend; use the types its endpoints export (ADR 0003).',
+  group: ['@shared/api/generated', '@shared/api/generated/**'],
+  message: 'Generated API types stay in shared/api and Backend endpoints; use the types an endpoint exports (ADR 0005).',
 }
 const noIntegrationUpward: Restriction = {
   group: [
@@ -79,12 +79,13 @@ const noIntegrationUpward: Restriction = {
     '@shared/composables/*',
     '@shared/composables/**',
   ],
-  message: 'integrations/ must not import app/, layouts/, modules/ or shared UI (ADR 0003).',
+  message: 'shared/api/ and integrations/ must not import app/, layouts/, modules/ or shared UI (ADR 0005).',
 }
 /**
- * Public entry của `integrations/backend` = allowlist đường dẫn file tính từ `backend/` (không đuôi; kết thúc bằng
- * `/` là mọi file trong thư mục), chốt ở issue 03. Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền
- * riêng qua integrationBoundary([...]). Bên trong integrations/ import tự do.
+ * Public entry của phần gọi Backend = allowlist đường dẫn file (không đuôi; kết thúc bằng `/` là mọi file trong thư
+ * mục), tính từ `@shared/api/` (lõi: client, errors, session, generated) và từ `@integrations/backend/` (endpoint,
+ * mapper chờ chuyển về module ở task 09). Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền riêng qua
+ * integrationBoundary([...]). Bên trong shared/api/ và integrations/ import tự do.
  */
 export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode', 'permission']
 /** Quyền riêng của module (ngoài INTEGRATION_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
@@ -94,14 +95,16 @@ const TEST_INTEGRATION_EXTRA = ['session/session']
 
 const integrationRegex = (entries: string[]) => {
   const alternatives = entries.map((entry) => (entry.endsWith('/') ? `${escapeRegex(entry)}.+` : escapeRegex(entry)))
-  return `^@integrations/(?!backend/(?:${alternatives.join('|')})$).+`
+  const allowed = `(?:${alternatives.join('|')})$`
+  return `^@(?:integrations/(?!backend/${allowed})|shared/api/(?!${allowed})).+`
 }
 /** Bản cho file test của từng rule integration; toFlatConfig thay rule bằng bản này ở block test. */
 const TEST_VARIANT = new Map<Restriction, Restriction>()
 const integrationBoundary = (extra: string[] = []): Restriction => {
   // generated/ do noGenerated quyết định riêng (DTO), allowlist này không chặn trùng.
   const base = [...INTEGRATION_PUBLIC, 'generated/', ...extra]
-  const message = 'Only import a public entry of integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0003).'
+  const message =
+    'Only import a public entry of shared/api or integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0005).'
   const rule = { regex: integrationRegex(base), message }
   TEST_VARIANT.set(rule, { regex: integrationRegex([...base, ...TEST_INTEGRATION_EXTRA]), message })
   return rule
@@ -114,12 +117,12 @@ const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
 
 // Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
-  '@integrations/backend/client/*',
-  '@integrations/backend/client/**',
+  '@shared/api/client/*',
+  '@shared/api/client/**',
   '@integrations/backend/endpoints/*',
   '@integrations/backend/endpoints/**',
-  '@integrations/backend/session/*',
-  '@integrations/backend/session/**',
+  '@shared/api/session/*',
+  '@shared/api/session/**',
 ]
 const modulePresentational: Restriction = {
   group: [
@@ -181,6 +184,10 @@ const libIsBottom: Restriction = {
 const noSharedUiInI18n: Restriction = {
   group: SHARED_UI,
   message: 'i18n/ is infrastructure: must not import shared components/ or composables/ (§A).',
+}
+const noBackendEndpoints: Restriction = {
+  group: ['@integrations/*', '@integrations/**'],
+  message: 'shared/api/ is the Backend core: it must not import endpoints or mappers (ADR 0005).',
 }
 const noHttpInSharedUi: Restriction = {
   group: BACKEND_CALLS,
@@ -277,6 +284,12 @@ export const BOUNDARIES: Boundary[] = [
     forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
   },
   {
+    // Lõi gọi Backend (ADR 0005): dùng generated, không biết endpoint hay nghiệp vụ.
+    name: 'shared/api (DTO ok)',
+    files: ['src/shared/api/**/*.ts'],
+    forbid: [noIntegrationUpward, noBackendEndpoints],
+  },
+  {
     name: 'router routes',
     files: ['src/app/router/routes.ts'],
     forbid: [moduleBoundaryForRoutes, noGenerated, integrationPublic],
@@ -318,6 +331,7 @@ const NEW_ROOTS = [
   'testing',
   'pwa',
   'styles',
+  'shared/api',
   'shared/components',
   'shared/composables',
   'shared/form',
@@ -339,7 +353,7 @@ export default defineConfig(
       'dev-dist/',
       'playwright-report/',
       'test-results/',
-      'src/integrations/backend/generated/**',
+      'src/shared/api/generated/**',
       // Synced from the workspace (shared/git/), checked by node --test there.
       'commitlint.config.mjs',
       'scripts/git-policy.mjs',

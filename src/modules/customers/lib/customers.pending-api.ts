@@ -3,7 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useHttpClient } from '@integrations/backend/client/httpClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { Customer } from '@modules/customers/lib/types/customer.types'
 import type { Paginated } from '@shared/types/pagination.types'

@@ -1,7 +1,7 @@
 import { CanceledError } from 'axios'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@integrations/backend/errors/apiError'
+import { ApiError } from '@shared/api/errors/apiError'
 
 import { createNotifier } from './useNotify'
 

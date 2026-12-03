@@ -10,7 +10,7 @@ Với từng file ngoài `endpoints/`, `mappers/` trong `src/integrations/backen
 
 ## Answer
 
-03/12/2026, quét tĩnh. Chi tiết (import, người import, bằng chứng file:dòng) ở [ghi chép research](https://github.com/LuongCongThanh/fashion-store-cms/blob/docs/integrations-core-classification/docs/plan/initiatives/integrations-layout/research/01-core-classification.md), nằm trên nhánh `docs/integrations-core-classification` (không merge).
+03/12/2026, quét tĩnh. Chi tiết (import, người import, bằng chứng file:dòng) ở [ghi chép research](https://github.com/LuongCongThanh/fashion-store-cms/blob/docs/integrations-core-classification/docs/archive/initiatives/integrations-layout/research/01-core-classification.md), nằm trên nhánh `docs/integrations-core-classification` (không merge).
 
 - **Lõi → `src/shared/api/`:** `client/httpClient`, `client/contractClient`, `errors/apiError`, `errors/errorCode`, `errors/errorPolicy`, `session/session`, `session/session.store` (+ spec). Không file nào import `@modules`, `@app`, `@i18n`, `@layouts`, `@testing`; không biết Vai trò, Quyền, tài khoản. `session` chỉ biết token/refresh, phần còn lại do runtime truyền qua callback; `httpClient` import type `Session` nên hai file đi cùng nhau.
 - **`generated/api.generated.ts` → `src/shared/api/generated/`:** lõi và endpoint/mapper của mọi module dùng chung.

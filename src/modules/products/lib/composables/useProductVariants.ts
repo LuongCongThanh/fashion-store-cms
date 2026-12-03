@@ -3,11 +3,11 @@ import { computed, reactive, ref, toValue, watch } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { useT } from '@i18n/i18n'
-import { isApiError } from '@integrations/backend/errors/apiError'
 import { useColorsQuery } from '@modules/colors/lib/queries/useColorsQuery'
 import { useCreateVariantMutation, useUpdateVariantMutation } from '@modules/products/lib/queries/useVariantMutations'
 import { suggestSku, variantSchema } from '@modules/products/lib/schemas/product.schema'
 import { useSizesQuery } from '@modules/sizes/lib/queries/useSizesQuery'
+import { isApiError } from '@shared/api/errors/apiError'
 import { useNotify } from '@shared/composables/useNotify'
 
 import type { ProductDetail, ProductVariant } from '@integrations/backend/endpoints/products.api'

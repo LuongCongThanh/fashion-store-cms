@@ -3,8 +3,8 @@ import { inject } from 'vue'
 import type { Pinia } from 'pinia'
 import type { InjectionKey } from 'vue'
 
-import { isApiError } from '@integrations/backend/errors/apiError'
-import { useSessionStore } from '@integrations/backend/session/session.store'
+import { isApiError } from '@shared/api/errors/apiError'
+import { useSessionStore } from '@shared/api/session/session.store'
 
 export interface AuthTokens {
   accessToken: string

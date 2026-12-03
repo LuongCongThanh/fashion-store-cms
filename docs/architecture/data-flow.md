@@ -14,7 +14,7 @@
             [lib/<module>.pending-api.ts]  endpoint chưa có trong API Contract (gating)
             └──┼───────────────────────────────────────────────────────┘
                ▼
-            integrations/backend/endpoints  (+ mappers/)  ──►  client/httpClient  ──►  BE
+            integrations/backend/endpoints  (+ mappers/)  ──►  shared/api/client  ──►  BE
 ```
 
 | Tầng                               | Được làm                                                                                                                                       | Không được làm                                                               |
@@ -38,7 +38,7 @@
 
 ## DTO không đi ra khỏi `integrations/backend`
 
-- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `integrations/backend/**` ([ADR 0003](../adr/0003-backend-api-boundary.md); ESLint [§E](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
+- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `shared/api/**` và `integrations/backend/**` ([ADR 0003](../adr/0003-backend-api-boundary.md), [ADR 0005](../adr/0005-backend-code-in-owning-module.md); ESLint [§E](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
 - Khi DTO trùng Model: **không tạo mapper**; endpoint export model là kiểu lấy từ Contract, BE đổi field là typecheck báo lỗi ngay ở endpoint.
 - Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `integrations/backend/mappers/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
 
@@ -50,7 +50,7 @@ Không dùng lại DTO hoặc endpoint giả của scaffold. Các ví dụ đã 
 - [Product mapper](../../src/integrations/backend/mappers/product.mapper.ts): chuyển dữ liệu theo API Contract đã pin.
 - [useProductsQuery.ts](../../src/modules/products/lib/queries/useProductsQuery.ts) và [productKeys.ts](../../src/modules/products/lib/queries/productKeys.ts): query, key, cache của module.
 - [ProductListView.vue](../../src/modules/products/ProductListView.vue): container nối query, list state và component.
-- [httpClient.ts](../../src/integrations/backend/client/httpClient.ts): transport được runtime inject, không singleton.
+- [httpClient.ts](../../src/shared/api/client/httpClient.ts): transport được runtime inject, không singleton.
 
 Khi viết mới, lấy operation/type thực tế từ Generated API và dùng alias theo [import boundary](../conventions/module-boundaries.md); không sao chép import `../` trái rule của repo. Form làm việc trên draft, không sửa trực tiếp query result.
 

@@ -21,7 +21,7 @@ export default defineConfig((env) =>
         coverage: {
           provider: 'v8',
           include: ['src/**/*.{ts,vue}'],
-          exclude: ['src/**/*.spec.ts', 'src/integrations/backend/generated/api.generated.ts', 'src/main.ts'],
+          exclude: ['src/**/*.spec.ts', 'src/shared/api/generated/api.generated.ts', 'src/main.ts'],
         },
       },
     }),

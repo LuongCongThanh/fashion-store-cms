@@ -1,5 +1,5 @@
 import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
-import type { components } from '@integrations/backend/generated/api.generated'
+import type { components } from '@shared/api/generated/api.generated'
 
 type VoucherResponseDto = components['schemas']['VoucherResponseDto']
 

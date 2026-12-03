@@ -1,10 +1,10 @@
-import { createContractClient } from '@integrations/backend/client/contractClient'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { toRole } from '@integrations/backend/mappers/role.mapper'
+import { createContractClient } from '@shared/api/client/contractClient'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
-import type { ContractBody, ContractInit, ContractResponse } from '@integrations/backend/client/contractClient'
-import type { HttpClient } from '@integrations/backend/client/httpClient'
 import type { Permission } from '@integrations/backend/permission'
+import type { ContractBody, ContractInit, ContractResponse } from '@shared/api/client/contractClient'
+import type { HttpClient } from '@shared/api/client/httpClient'
 import type { Paginated } from '@shared/types/pagination.types'
 
 /** Vai trò (Role): tập Quyền cấu hình được, gán cho Tài khoản nội bộ. */

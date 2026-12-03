@@ -6,7 +6,7 @@
 
 Mọi lỗi đi ra khỏi HttpClient **luôn** là `ApiError` (kể cả mất mạng, timeout, lỗi parse). Code phía trên không bao giờ phải đọc `AxiosError`.
 
-> Nguồn: [`src/integrations/backend/errors/apiError.ts`](../../src/integrations/backend/errors/apiError.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/shared/api/errors/apiError.ts`](../../src/shared/api/errors/apiError.ts) — tài liệu không chép lại code, đọc file.
 
 ## Mã lỗi (`errorCode.ts`)
 
@@ -14,10 +14,10 @@ Hai nguồn mã:
 
 | Nguồn                                | Ví dụ                                                                                                                                                             | Khai báo ở                                                                  |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Client (mặc định theo status / mạng) | `NETWORK_ERROR`, `TIMEOUT`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_FAILED`, `CONFLICT`, `BUSINESS_RULE`, `RATE_LIMITED`, `SERVER_ERROR`, `UNKNOWN` | `integrations/backend/errors/errorCode.ts`                                        |
+| Client (mặc định theo status / mạng) | `NETWORK_ERROR`, `TIMEOUT`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_FAILED`, `CONFLICT`, `BUSINESS_RULE`, `RATE_LIMITED`, `SERVER_ERROR`, `UNKNOWN` | `shared/api/errors/errorCode.ts`                                        |
 | BE nghiệp vụ                         | `PRODUCT_SLUG_TAKEN`, `ORDER_ALREADY_SHIPPED`                                                                                                                     | Swagger (enum trong `api.generated.ts`) khi BE cung cấp; trước đó là string |
 
-> Nguồn: [`src/integrations/backend/errors/errorCode.ts`](../../src/integrations/backend/errors/errorCode.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/shared/api/errors/errorCode.ts`](../../src/shared/api/errors/errorCode.ts) — tài liệu không chép lại code, đọc file.
 
 **Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `useNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
 
@@ -47,9 +47,9 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 
 ## Xử lý lỗi: global hay internal
 
-**Error policy** (`integrations/backend/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `errorPolicy.spec.ts` có một ca cho mỗi dòng.
+**Error policy** (`shared/api/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `errorPolicy.spec.ts` có một ca cho mỗi dòng.
 
-> Nguồn: [`src/integrations/backend/errors/errorPolicy.ts`](../../src/integrations/backend/errors/errorPolicy.ts) — tài liệu không chép lại code, đọc file.
+> Nguồn: [`src/shared/api/errors/errorPolicy.ts`](../../src/shared/api/errors/errorPolicy.ts) — tài liệu không chép lại code, đọc file.
 
 Các module tiêu thụ chỉ là adapter mỏng:
 

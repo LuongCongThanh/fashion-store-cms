@@ -1,5 +1,5 @@
 import type { Color } from '@integrations/backend/endpoints/productOptions.api'
-import type { components } from '@integrations/backend/generated/api.generated'
+import type { components } from '@shared/api/generated/api.generated'
 
 type ColorResponseDto = components['schemas']['ColorResponseDto']
 

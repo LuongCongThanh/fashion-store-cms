@@ -20,7 +20,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 ### Recommended Project Structure
 
-Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `integrations/backend` sở hữu endpoint, mapper, HTTP client và session; `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
+Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); `integrations/backend` giữ endpoint và mapper cho tới khi chuyển về `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md), task 09); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
 
 13 module trong `src/modules/`:
 
@@ -40,11 +40,11 @@ Shared không biết nghiệp vụ, chỉ tách khi có consumer dùng lại th�
 
 ### HTTP Client
 
-HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [httpClient.ts](../../src/integrations/backend/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
+HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [httpClient.ts](../../src/shared/api/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
 
 ### API Contract — Swagger
 
-[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/integrations/backend/generated/api.generated.ts`](../../src/integrations/backend/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
+[`npm run gen:api`](../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
 Contract Version pin trong [cấu hình development](../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; caller typing đang là công việc delivery của ADR 0003.
 
@@ -60,7 +60,7 @@ CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đờ
 
 ### Authentication
 
-[`useAuth`](../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/integrations/backend/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
+[`useAuth`](../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
 
 Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); [quyết định auth](../archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 

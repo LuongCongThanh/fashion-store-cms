@@ -1,6 +1,7 @@
 # Bỏ `src/integrations`: code Backend theo người dùng nó
 
 Labels: wayfinder:map
+Status: closed — đạt đích ngày 03/12/2026.
 
 ## Destination
 
@@ -12,7 +13,7 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
   - đích là ADR + task spec;
   - hướng **module sở hữu**: mỗi endpoint thuộc một module ở `modules/<m>/lib/api/`, module khác dùng qua `MODULE_PUBLIC`; chỉ phần lõi lên `src/shared/api/`;
   - không chép nguyên [ADR 0004 của Storefront](../../../../../fe-ecommerce-nike-style/docs/adr/0004-backend-code-shared-or-module.md) vì [project-structure](../../../conventions/project-structure.md) cấm code nghiệp vụ trong `shared/`;
-  - chốt và chuyển trước [task 07](../../tasks/todo/07-mvp-api-integration/spec.md) để endpoint mới viết thẳng vào chỗ cuối.
+  - chốt và chuyển trước [task 07](../../../plan/tasks/todo/07-mvp-api-integration/spec.md) để endpoint mới viết thẳng vào chỗ cuối.
 - Mỗi phiên đọc skill wayfinder, grilling, domain-modeling; đọc [ADR 0003](../../../adr/0003-backend-api-boundary.md), [ADR 0004](../../../adr/0004-module-lib-layout.md), [module-boundaries](../../../conventions/module-boundaries.md).
 - Hiện trạng (03/12/2026, quét import tĩnh, không tính spec):
   - endpoint một module dùng:
@@ -39,10 +40,11 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 - [Module sở hữu của endpoint nhiều module dùng](issues/02-shared-endpoint-owners.md): endpoint thuộc module có tài nguyên trong path; tách `productOptions` thành `colors`/`sizes`; gán Vai trò chuyển sang `accounts`; module khác chỉ dùng type hoặc query public.
 - [Hình dạng `lib/api/` trong module](issues/03-module-api-shape.md): theo mẫu Storefront, `lib/api/` chứa endpoint, mapper (tách file) và `pending-api`; model vẫn export từ endpoint vì CMS không parse Zod.
 - [Ranh giới ESLint và DTO sau khi bỏ `integrations`](issues/04-boundaries-and-dto.md): `generated` và `httpClient` chỉ trong `shared/api/` và `lib/api/`; endpoint module khác chỉ `import type`; `Permission` về `auth`, `session` ở lõi; không tạo Endpoint list.
+- [Viết ADR và task spec cho việc chuyển code](issues/05-adr-and-task-spec.md): người dùng duyệt ADR 0005 và task 09 ngày 03/12/2026; map đạt đích và được lưu trữ.
 
 ## Not yet specified
 
-- Không còn: cách chia issue, file ngoài `src/` và docs bị ảnh hưởng đã vào [task 09](../../tasks/todo/09-backend-code-in-modules/spec.md) (ticket 05). Map đạt đích khi người dùng duyệt ADR 0005 và task 09.
+- Không còn: cách chia issue, file ngoài `src/` và docs bị ảnh hưởng đã vào [task 09](../../../plan/tasks/todo/09-backend-code-in-modules/spec.md) (ticket 05). Map đạt đích khi người dùng duyệt ADR 0005 và task 09.
 
 ## Out of scope
 

@@ -4,8 +4,8 @@ import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 
 import { useLocale } from '@i18n/i18n'
-import { useHttpClient } from '@integrations/backend/client/httpClient'
 import { useProductsApi } from '@integrations/backend/endpoints/products.api'
+import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { DashboardPayload, DashboardWidget } from '@modules/dashboard/lib/types/dashboard.types'
 

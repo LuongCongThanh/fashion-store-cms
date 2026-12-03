@@ -3,10 +3,10 @@ import MockAdapter from 'axios-mock-adapter'
 import { createPinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ApiError } from '@integrations/backend/errors/apiError'
-import { createSession } from '@integrations/backend/session/session'
+import { ApiError } from '@shared/api/errors/apiError'
+import { createSession } from '@shared/api/session/session'
 
-import type { AuthTokens, SessionSnapshot } from '@integrations/backend/session/session'
+import type { AuthTokens, SessionSnapshot } from '@shared/api/session/session'
 
 import { createHttpClient } from './httpClient'
 
