@@ -1,7 +1,8 @@
 # Phân loại và chuyển inventory theo contract hiện có
 
 Type: task
-Status: in-progress
+Status: done
+PR: #154
 Blocked by: 07, 16
 
 ## Mục tiêu và owner
