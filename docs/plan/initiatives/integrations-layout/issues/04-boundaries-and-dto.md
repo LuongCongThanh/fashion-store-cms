@@ -23,3 +23,5 @@ Bổ sung từ [ticket 01](01-core-classification.md):
 
 Từ [ticket 02](02-shared-endpoint-owners.md): ESLint có chặn được "module khác chỉ `import type` từ endpoint của module sở hữu, không gọi hàm" không (vd `no-restricted-imports` với `allowTypeImports`, hay `@typescript-eslint/no-restricted-imports`)?
 
+Từ [ticket 03](03-module-api-shape.md): người dùng muốn theo mẫu Storefront, nên câu "có cần Endpoint list chung" xét theo [ADR 0005 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md). Ở Storefront, list này tồn tại vì có MSW và API mock cũ; CMS không có hai thứ đó, và ContractClient đã gõ path theo `paths`.
+
