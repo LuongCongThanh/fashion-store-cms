@@ -1,13 +1,13 @@
 import { computed, readonly } from 'vue'
 
-import { useAuthApi } from '@integrations/backend/endpoints/auth.api'
+import { useAuthApi } from '@modules/auth/lib/api/auth.api'
 import { useAuthMutations } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
 import { ApiError, isApiError } from '@shared/api/errors/apiError'
 import { ErrorCode } from '@shared/api/errors/errorCode'
 import { useSession } from '@shared/api/session/session'
 
-import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@integrations/backend/endpoints/auth.api'
+import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@modules/auth/lib/api/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
 /** Chính sách CMS: tài khoản CUSTOMER không vào CMS (403 như BE từ chối quyền). */

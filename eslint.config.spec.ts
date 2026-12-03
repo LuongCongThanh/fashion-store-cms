@@ -96,7 +96,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/products/lib/api/products.api', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', 'vue-router', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/auth/lib/composables/useAuth', true],
-  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@integrations/backend/permission', false],
+  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@modules/auth/lib/types/permission.types', false],
   ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@shared/api/session/session', true],
   // Route chỉ router import
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
@@ -108,13 +108,14 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/ProductListView.vue', '@modules/products/lib/api/products.api', false],
   ['src/modules/products/lib/api/products.api.ts', '@shared/api/generated/api.generated', false],
   ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/generated/api.generated', true],
-  ['src/integrations/backend/endpoints/vouchers.api.ts', '@shared/api/generated/api.generated', false],
+  ['src/modules/vouchers/lib/api/vouchers.api.ts', '@shared/api/generated/api.generated', false],
+  ['src/modules/auth/lib/types/permission.types.ts', '@shared/api/generated/api.generated', true],
   ['src/integrations/storage/storageUpload.ts', '@shared/api/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/generated/api.generated', true],
   // shared/api và integrations/ không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
   ['src/shared/api/client/httpClient.ts', '@shared/api/generated/api.generated', false],
   ['src/shared/api/session/session.ts', '@integrations/backend/endpoints/auth.api', true],
-  ['src/shared/api/errors/errorPolicy.ts', '@integrations/backend/mappers/auth.mapper', true],
+  ['src/shared/api/errors/errorPolicy.ts', '@modules/auth/lib/api/auth.mapper', true],
   ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/types/permission.types', true],
   ['src/modules/products/lib/api/products.api.ts', '@shared/api/client/contractClient', false],
   ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/client/contractClient', true],
@@ -154,11 +155,14 @@ describe('ranh giới import của cây đích (modules/integrations/testing)', 
 // Public entry của integrations/backend (issue 03): allowlist chung và quyền riêng theo nơi import.
 const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
-  ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
-  ['src/modules/vouchers/VoucherListView.vue', '@integrations/backend/endpoints/vouchers.api', false],
+  ['src/layouts/navigation.ts', '@modules/auth/lib/types/permission.types', false],
+  ['src/app/runtime.ts', '@modules/auth/lib/api/auth.api', false],
+  ['src/app/runtime.ts', '@modules/roles/lib/api/roles.api', true],
+  ['src/modules/roles/lib/schemas/role.schema.ts', '@modules/auth/lib/api/auth.api', true],
+  ['src/modules/vouchers/VoucherListView.vue', '@modules/vouchers/lib/api/vouchers.api', false],
   ['src/modules/products/ProductListView.vue', '@shared/api/errors/errorCode', false],
   // Phần riêng tư
-  ['src/modules/vouchers/VoucherListView.vue', '@integrations/backend/mappers/voucher.mapper', true],
+  ['src/modules/vouchers/VoucherListView.vue', '@modules/products/lib/api/product.mapper', true],
   ['src/modules/products/ProductListView.vue', '@shared/api/session/session', true],
   ['src/layouts/navigation.ts', '@shared/api/errors/errorPolicy', true],
   // app/ dựng runtime
@@ -199,7 +203,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/auth/lib/components/LoginForm.vue', '@shared/api/session/session', true],
   ['src/testing/render.ts', '@shared/api/session/session.store', true],
   ['src/modules/auth/composables/useAuth.spec.ts', '@shared/api/client/httpClient', true],
-  ['src/modules/vouchers/VoucherListView.spec.ts', '@integrations/backend/mappers/voucher.mapper', true],
+  ['src/modules/vouchers/VoucherListView.spec.ts', '@modules/products/lib/api/product.mapper', true],
 ]
 
 describe('public entry của integrations/backend', () => {
@@ -364,8 +368,9 @@ describe('đặt tên ở cây đích (ADR 0001)', () => {
     'src/modules/products/lib/imageUpload.constants.ts',
     'src/modules/orders/lib/orders.pending-api.ts',
     'src/modules/products/lib/components/common/ProductInfoForm.vue',
-    'src/integrations/backend/client/httpClient.ts',
-    'src/integrations/backend/session/session.store.ts',
+    'src/shared/api/client/httpClient.ts',
+    'src/shared/api/session/session.store.ts',
+    'src/modules/accounts/lib/api/internalAccount.mapper.ts',
     'src/app/router/guards.ts',
     'src/app/router/routeMeta.d.ts',
     'src/app/views/cmsRouting.spec.ts',

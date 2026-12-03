@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
 
-import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
+import type { CurrentUser } from '@modules/auth/lib/api/auth.api'
 
 /** JSON mà BE trả cho `/auth/me` (test không được import DTO, §T.3 — chỉ mô tả dữ liệu trên dây). */
 interface UserJson {

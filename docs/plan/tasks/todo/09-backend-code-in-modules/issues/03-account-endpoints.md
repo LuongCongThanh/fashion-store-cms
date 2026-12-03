@@ -1,7 +1,8 @@
 # Tài khoản: auth, accounts, roles, vouchers
 
 Type: task
-Status: ready-for-agent
+Status: done
+PR: #165
 Blocked by: 02
 
 ## Mục tiêu
@@ -20,3 +21,33 @@ Endpoint và mapper còn lại có Contract về module sở hữu.
 ## Tiêu chí hoàn tất
 
 Gate chung của [spec](../spec.md). `src/integrations/backend/endpoints/`, `mappers/` rỗng.
+
+## Comments
+
+### 04/12/2026 — report
+
+Người dùng yêu cầu làm hết 03–05, không cần hỏi lại (04/12/2026).
+
+- **Chuyển** (`git mv`):
+  - `auth.api.ts`, `auth.mapper.ts` (+ spec) → `modules/auth/lib/api/`;
+  - `staff.api.ts` → `modules/accounts/lib/api/accounts.api.ts` (`createAccountsApi`, `useAccountsApi`), `internalAccount.mapper.ts` theo cùng;
+  - `roles.api.ts`, `role.mapper.ts` → `modules/roles/lib/api/`;
+  - `vouchers.api.ts` (+ spec), `voucher.mapper.ts` → `modules/vouchers/lib/api/`;
+  - `src/integrations/backend/endpoints/`, `mappers/` giờ rỗng.
+- **Gán Vai trò:** `assignToAccount`/`removeFromAccount` chuyển từ `roles.api` sang `accounts.api` thành `assignRole`/`removeRole`; `useToggleInternalAccountRoleMutation` gọi `useAccountsApi()`. `staffRoles.api.spec.ts` tách thành `accounts.api.spec.ts` (gồm 2 ca gán/gỡ) và `roles.api.spec.ts`.
+- **`Permission`:**
+  - xoá `integrations/backend/permission.ts`;
+  - `Permission` khai báo trong `auth/lib/api/auth.api.ts`, vì chỉ `lib/api/` được dùng Generated API;
+  - `permission.types.ts`, `roles` (`PermissionMatrix.vue`, `role.schema.ts`) và `roles.api.ts` lấy bằng `import type` qua public entry `auth/lib/api/auth.api`.
+- **ESLint:**
+  - `MODULE_PUBLIC` thêm `auth/lib/api/auth.api`, `roles/lib/api/roles.api` (chỉ type);
+  - dòng `app/runtime` dùng `moduleTypeOnly('auth')`, vì runtime phải gọi `createAuthApi` cho refresh của session (ADR 0002);
+  - `INTEGRATION_PUBLIC` bỏ `permission`;
+  - spec: 5 ca mới, ca cũ đổi sang đường mới.
+- **Docs:**
+  - checklist (staff, gán Vai trò, roles, auth, vouchers);
+  - `architecture/README.md` (Quyền, public entry), `http-session.md` (Permission);
+  - `conventions/feature-structure.md`.
+- **Coverage API:** 56 `typed`, 10 `blocked-no-contract`, 1 `external`, không đổi.
+- **Lệnh:** `npm run lint`, `typecheck`, `test` (461 pass), `knip`, `build`, `docs:check`, `npx prettier --check .`, `git diff --check`, `npm run test:e2e` (6 pass): đạt.
+

@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-import type { CurrentUser } from '@integrations/backend/endpoints/auth.api'
+import type { CurrentUser } from '@modules/auth/lib/api/auth.api'
 
 /** Staff user hiện tại — nội bộ module, ngoài module dùng useAuth(). */
 export const useAuthStore = defineStore('auth', () => {

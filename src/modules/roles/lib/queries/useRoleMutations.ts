@@ -3,7 +3,7 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useRolesApi } from '@integrations/backend/endpoints/roles.api'
+import { useRolesApi } from '@modules/roles/lib/api/roles.api'
 
 import type { RoleInput } from '@modules/roles/lib/schemas/role.schema'
 

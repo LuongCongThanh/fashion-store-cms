@@ -3,13 +3,9 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useVouchersApi } from '@integrations/backend/endpoints/vouchers.api'
+import { useVouchersApi } from '@modules/vouchers/lib/api/vouchers.api'
 
-import type {
-  CreateVoucherBody,
-  UpdateVoucherBody,
-  VoucherListQuery,
-} from '@integrations/backend/endpoints/vouchers.api'
+import type { CreateVoucherBody, UpdateVoucherBody, VoucherListQuery } from '@modules/vouchers/lib/api/vouchers.api'
 
 /** Mới nhất trước; tìm theo mã, lọc theo trạng thái hiện tại. */
 export function useVouchersQuery(params: MaybeRefOrGetter<VoucherListQuery>) {

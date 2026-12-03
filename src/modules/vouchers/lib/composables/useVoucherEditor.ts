@@ -19,7 +19,7 @@ import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'
 
 import type { MessageKey } from '@i18n/i18n'
-import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
+import type { Voucher } from '@modules/vouchers/lib/api/vouchers.api'
 import type { VoucherInput } from '@modules/vouchers/lib/schemas/voucher.schema'
 
 const ISSUE_KEYS: Record<string, MessageKey> = {

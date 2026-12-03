@@ -1,4 +1,4 @@
-import type { Role } from '@integrations/backend/endpoints/roles.api'
+import type { Role } from '@modules/roles/lib/api/roles.api'
 import type { components } from '@shared/api/generated/api.generated'
 
 type RoleResponseDto = components['schemas']['RoleResponseDto']

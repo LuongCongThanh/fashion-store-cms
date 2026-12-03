@@ -3,7 +3,7 @@ import UCheckbox from '@nuxt/ui/components/Checkbox.vue'
 
 import { useT } from '@i18n/i18n'
 
-import type { Role } from '@integrations/backend/endpoints/roles.api'
+import type { Role } from '@modules/roles/lib/api/roles.api'
 
 defineProps<{ options: Role[]; assigned: string[]; disabled: boolean; pendingRoleId?: string }>()
 const emit = defineEmits<{ toggle: [roleId: string, assigned: boolean] }>()

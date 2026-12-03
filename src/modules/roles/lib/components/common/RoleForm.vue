@@ -9,7 +9,7 @@ import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 
-import type { PermissionGroup } from '@integrations/backend/endpoints/roles.api'
+import type { PermissionGroup } from '@modules/roles/lib/api/roles.api'
 import type { RoleInput } from '@modules/roles/lib/schemas/role.schema'
 
 import PermissionMatrix from './PermissionMatrix.vue'

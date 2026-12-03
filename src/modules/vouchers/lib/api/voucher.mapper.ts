@@ -1,4 +1,4 @@
-import type { Voucher } from '@integrations/backend/endpoints/vouchers.api'
+import type { Voucher } from '@modules/vouchers/lib/api/vouchers.api'
 import type { components } from '@shared/api/generated/api.generated'
 
 type VoucherResponseDto = components['schemas']['VoucherResponseDto']
