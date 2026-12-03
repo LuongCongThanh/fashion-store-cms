@@ -27,20 +27,7 @@ cms/
 │   ├── layouts/                    # shell và navigation
 │   ├── modules/
 │   │   ├── auth/
-│   │   ├── products/
-│   │   │   ├── lib/
-│   │   │   │   ├── components/
-│   │   │   │   │   ├── common/     # dùng ở từ 2 màn hình trở lên
-│   │   │   │   │   └── *.vue       # chỉ 1 màn hình dùng, để phẳng
-│   │   │   │   ├── composables/
-│   │   │   │   ├── queries/        # useXxxQuery, useXxxMutations, xxxKeys
-│   │   │   │   ├── schemas/
-│   │   │   │   ├── services/
-│   │   │   │   └── types/
-│   │   │   ├── ProductCreateView.vue
-│   │   │   ├── ProductEditView.vue
-│   │   │   ├── ProductListView.vue
-│   │   │   └── products.routes.ts
+│   │   ├── products/               # cây trong module: ADR 0004
 │   │   ├── orders/
 │   │   ├── inventory/
 │   │   └── ...                     # các domain nghiệp vụ còn lại
@@ -74,7 +61,7 @@ cms/
 ## Nguyên tắc
 
 1. **Colocate theo domain.** Separation of concerns không đồng nghĩa chia toàn ứng dụng thành các folder HTML/CSS/JS; Vue SFC chủ ý colocate các phần gắn với một component để tăng cohesion ([Vue SFC — separation of concerns](https://vuejs.org/guide/scaling-up/sfc#what-about-separation-of-concerns)). Với CMS, mọi file của một domain nằm trong module của nó.
-2. **Mỗi module một `lib/`, view ở gốc** ([ADR 0004](../../adr/0004-module-lib-layout.md)). Áp cho mọi module, kể cả module nhỏ; không chia thư mục theo màn hình hay workflow. Component dùng chung giữa các màn hình của một module nằm ở `lib/components/common/`. Chỉ tạo thư mục con trong `lib/` khi có file. Quy tắc này đồng nhất với Storefront (`_lib/`) và không cần phán đoán domain nào "đủ lớn".
+2. **Mỗi module một `lib/`, view ở gốc.** Cây và quy tắc chi tiết nằm ở [ADR 0004](../../adr/0004-module-lib-layout.md).
 3. **Chỉ có một root domain.** `features/` và `modules/` hiện cùng biểu diễn ownership. Vì boundary đích của repo đã chọn `modules/`, nên hoàn tất migration theo slice thay vì duy trì hai taxonomy lâu dài.
 4. **`app/` chỉ chứa composition và policy toàn app.** Nghiệp vụ cụ thể thuộc module.
 5. **`integrations/` sở hữu external boundary.** Transport, generated DTO, endpoint adapter, mapper và session không lan vào UI. Module giữ query/workflow orchestration và chỉ dùng interface được phép.
@@ -101,7 +88,7 @@ cms/
 
 1. Không big-bang. Giữ alias `@features/*` và `@modules/*` trong giai đoạn chuyển tiếp.
 2. Chuyển từng domain trọn vẹn: route, view, component, composable, query, schema, type và test; cập nhật router/import trong cùng slice.
-3. Chuyển lại các module đã làm sang mẫu `lib/` (issue 16 của Ticket 06), rồi chuyển phần còn lại trong `features/`: `dashboard`, `orders`, `inventory`, `customers`, `settings`. Với route chưa có endpoint trong API Contract, chỉ chuyển view/component và giữ gating; không tạo `lib/queries/` hay endpoint.
+3. Thứ tự và phạm vi các slice còn lại (issue 11–16) nằm ở [spec Ticket 06](../../plan/tasks/todo/06-cms-architecture-design/spec.md).
 4. Khi di chuyển, chuẩn hóa folder kebab-case, SFC PascalCase, composable `useCamelCase.ts`; không đổi tên hàng loạt ngoài slice.
 5. Không kéo endpoint/generated/backend plumbing về module; tiếp tục giữ tại `integrations/backend`.
 6. Sau slice cuối, chỉ xóa alias/rule `features` khi `rg "@features/" src` không còn consumer.

@@ -2,7 +2,7 @@
 
 Type: task
 Status: needs-triage
-Blocked by: 10
+Blocked by: 05c, 07, 08, 09, 10
 
 ## Mục tiêu và owner
 
@@ -12,12 +12,13 @@ Không hoàn tác sửa đổi ngoài scope. Không đổi UI, URL, payload API 
 
 ## Công việc
 
-- `git mv` mọi file hỗ trợ vào `lib/`: `components/`, `composables/`, `queries/`, `schemas/`, `types/`, `services/`. File lẻ (ví dụ `auth/safeRedirect.ts`) đặt thẳng ở `lib/`.
+- `git mv` mọi file hỗ trợ vào `lib/`: `components/`, `composables/`, `queries/`, `schemas/`, `types/`, `services/`, `stores/` (`auth/stores/auth.store.ts` → `auth/lib/stores/auth.store.ts`). File lẻ (ví dụ `auth/safeRedirect.ts`) đặt thẳng ở `lib/`.
+- Đổi tên route theo tên module: `accounts/internalAccounts.routes.ts` → `accounts/accounts.routes.ts`, cập nhật `app/router/routes.ts`.
 - `products`: bỏ các thư mục workflow `product-editor/`, `product-list/`, `images/`, `variants/`, `sale-prices/`; `ProductCreateView.vue` và `ProductListView.vue` (kèm spec) lên gốc module.
 - Component được từ 2 màn hình trở lên dùng vào `lib/components/common/` (ví dụ `VoucherStatusBadge.vue`, `ProductStatusBadge.vue`); xác định bằng import thật, không đoán.
 - Đổi tên file query theo vai trò: `useVouchers.ts` → `useVouchersQuery.ts`, `useInternalAccounts.ts` → `useInternalAccountsQuery.ts`; rà các module còn lại theo `useXxxQuery.ts` / `useXxxMutations.ts` / `xxxKeys.ts`.
 - Cập nhật lint boundary, glob naming, allowlist public entry (đường dẫn mới trong `lib/`), mock trong test, `*.routes.ts`.
-- Cập nhật docs owner: `docs/architecture/README.md`, `docs/conventions/feature-structure.md`, `navigation.md` và các tài liệu khác còn mô tả cây cũ.
+- Cập nhật docs owner còn mô tả cây workflow: `docs/architecture/README.md`, `docs/conventions/feature-structure.md`, `docs/conventions/module-boundaries.md` (bỏ quy tắc workflow trong `MODULES`/`MODULE_TECH_DIRS`), `docs/conventions/project-structure.md` (ví dụ alias `product-editor/`), `docs/conventions/naming.md` (ví dụ thư mục `product-editor/`, `sale-prices/`), [guide](../guide.md) (cây Sản phẩm), `navigation.md` và các tài liệu khác còn mô tả cây cũ.
 
 ## Gate chung
 
@@ -25,7 +26,22 @@ Không hoàn tác sửa đổi ngoài scope. Không đổi UI, URL, payload API 
 
 ## Tiêu chí hoàn tất
 
-Không còn file hỗ trợ nằm ở gốc module hoặc trong thư mục workflow cũ; lint chặn import vào `lib/` ngoài allowlist; typecheck/lint/build, test, knip, docs:check và E2E affected pass; UI và URL giữ baseline.
+Mỗi module dưới đây có `lib/`, gốc chỉ còn `*View.vue`, `*View.spec.ts` và `<module>.routes.ts`:
+
+- [ ] `accounts` (kèm `accounts.routes.ts`, `lib/queries/useInternalAccountsQuery.ts`)
+- [ ] `auth` (kèm `lib/stores/auth.store.ts`, `lib/safeRedirect.ts`)
+- [ ] `categories`
+- [ ] `colors`
+- [ ] `products` (không còn `product-editor/`, `product-list/`, `images/`, `variants/`, `sale-prices/`)
+- [ ] `roles`
+- [ ] `sizes`
+- [ ] `vouchers` (kèm `lib/queries/useVouchersQuery.ts`)
+
+Và:
+
+- [ ] `rg -l "useVouchers\.ts|useInternalAccounts\.ts|internalAccounts\.routes" src` không còn kết quả.
+- [ ] Lint chặn import vào `lib/` ngoài allowlist; test kiểm cả import được phép và bị cấm.
+- [ ] Typecheck/lint/build, test, knip, docs:check và E2E affected pass; UI và URL giữ baseline.
 
 Cập nhật report với file đổi, lý do, lệnh thực sự chạy và kết quả.
 

@@ -1,6 +1,6 @@
 # Hướng dẫn phát triển CMS
 
-Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một tính năng. Source chưa chuyển theo các guide này; source đã chuyển theo [ADR 0001–0003](../adr/0001-domain-workflows-and-vue-naming.md). Thiết kế được duyệt không đồng nghĩa source đã migrate. Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
+Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một tính năng. Source chưa chuyển theo các guide này; source đã chuyển theo [ADR 0001–0004](../adr/0001-domain-workflows-and-vue-naming.md); cây trong module theo [ADR 0004](../adr/0004-module-lib-layout.md) từ issue 16. Thiết kế được duyệt không đồng nghĩa source đã migrate. Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
 
 ## Theo chủ đề
 

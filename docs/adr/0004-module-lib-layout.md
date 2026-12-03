@@ -10,13 +10,14 @@ modules/<module>/
 │   ├── components/
 │   │   ├── common/        component được từ 2 màn hình trở lên dùng
 │   │   └── *.vue          component chỉ 1 màn hình dùng, để phẳng
-│   ├── composables/  queries/  schemas/  types/  services/
+│   ├── composables/  queries/  schemas/  types/  services/  stores/
 │   └── *.ts               file lẻ, không tạo thư mục riêng cho nó
 ├── *View.vue  *View.spec.ts
 └── <module>.routes.ts
 ```
 
-- Mọi module đều có `lib/`, kể cả module chỉ có một hoặc hai màn hình. Thư mục con trong `lib/` chỉ tạo khi có file.
+- Mọi module đều có `lib/`, kể cả module chỉ có một hoặc hai màn hình. Thư mục con trong `lib/` chỉ tạo khi có file; danh sách trên là các vai trò ADR 0001 (Q16) cho phép, ví dụ store Pinia nội bộ của module nằm ở `lib/stores/` (`auth/lib/stores/auth.store.ts`).
+- File route mang đúng tên thư mục module: `modules/accounts/accounts.routes.ts`, không có ngoại lệ.
 - `common/` chỉ có trong `lib/components/`. Các thư mục khác của `lib/` vốn đã dùng chung cho mọi màn hình của module.
 - Tên là `lib`, không phải `_lib` như Storefront. Vue khai báo route trong `*.routes.ts`, không đọc cây thư mục, nên tiền tố `_` không có tác dụng; `lib` cũng giữ được quy tắc folder kebab-case của ADR 0001 mà không cần ngoại lệ.
 - `lib/components/common/` (dùng chung giữa các màn hình của **một** module) khác với `src/shared/` (Shared module, dùng chung giữa các module và không biết nghiệp vụ). Code trong `common/` chỉ lên `src/shared/` khi một module thứ hai thật sự cần **và** code không chứa tri thức nghiệp vụ; nếu có tri thức nghiệp vụ (ví dụ `ProductStatusBadge` biết trạng thái Product) thì giữ ở module sở hữu và mở qua allowlist public entry.
@@ -36,5 +37,5 @@ Với module lớn, file của một workflow bị trải ra nhiều thư mục 
 
 ## Hệ quả
 
-- Các module đã chuyển theo ADR 0001 (`accounts`, `auth`, `categories`, `colors`, `products`, `roles`, `sizes`, `vouchers`) phải chuyển lại sang mẫu `lib/`, cùng lint boundary, glob, allowlist public entry, mock và docs owner (`architecture/README.md`, `conventions/feature-structure.md`). Việc này là issue 16 của [spec migration](../plan/tasks/todo/06-cms-architecture-design/spec.md).
+- Các module đã chuyển theo ADR 0001 (`accounts`, `auth`, `categories`, `colors`, `products`, `roles`, `sizes`, `vouchers`) phải chuyển lại sang mẫu `lib/`, cùng lint boundary, glob, allowlist public entry, mock và docs owner còn mô tả cây workflow (`architecture/README.md`, `conventions/feature-structure.md`, `conventions/module-boundaries.md`, `conventions/project-structure.md`, `conventions/naming.md`, `guide.md` của spec migration). Việc này là issue 16 của [spec migration](../plan/tasks/todo/06-cms-architecture-design/spec.md).
 - Các slice chưa làm (orders, inventory, customers, settings, dashboard) đi thẳng vào mẫu `lib/`. Phần gọi endpoint chưa có trong API Contract không được chuyển thành `lib/queries/` hay endpoint trong `integrations/backend` (ADR 0003); route giữ gating cho tới khi Backend công bố Contract.

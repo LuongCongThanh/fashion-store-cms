@@ -2,7 +2,7 @@
 
 Status: accepted — các quyết định bắt đầu ngày 25/11/2026; thiết kế tổng hợp Q19 được duyệt ngày 26/11/2026. Chưa triển khai source. Phần "workflow đủ lớn được gom các file liên quan gần nhau" bị thay bởi [ADR 0004](0004-module-lib-layout.md) ngày 03/12/2026; các phần khác giữ nguyên.
 
-CMS tiếp tục dùng Vue/Vite, tổ chức code theo nghiệp vụ; workflow đủ lớn được gom các file liên quan gần nhau, còn chức năng nhỏ giữ phẳng. Không bắt buộc đồng nhất cây với Storefront. Cách này ưu tiên tìm và phát triển trọn tính năng thay vì phân tán mọi file vào các nhóm kỹ thuật lớn.
+CMS tiếp tục dùng Vue/Vite, tổ chức code theo nghiệp vụ; ~~workflow đủ lớn được gom các file liên quan gần nhau, còn chức năng nhỏ giữ phẳng. Không bắt buộc đồng nhất cây với Storefront.~~ (thay bởi ADR 0004: mỗi module một `lib/`, cùng quy tắc với `_lib/` của Storefront). Cách này ưu tiên tìm và phát triển trọn tính năng thay vì phân tán mọi file vào các nhóm kỹ thuật lớn.
 
 Tên component, view và layout giữ PascalCase (`ProductTable.vue`, `ProductEditView.vue`); composable dùng `useProductEditor.ts`; module TypeScript thường dùng camelCase (`resolveVariant.ts`, `httpClient.ts`); schema/type/store có hậu tố vai trò (`product.schema.ts`, `product.types.ts`, `auth.store.ts`). Folder nhiều từ dùng kebab-case (`product-editor`, `sale-prices`); test giữ tên source rồi thêm `.spec.ts`.
 
@@ -15,7 +15,7 @@ Quyết định về state, runtime và session nằm ở [ADR 0002](0002-state-
 - **Giữ cây `features/<x>/{api,components,composables,...}` và toàn bộ PascalCase hiện hành**: ít churn nhất, nhưng workflow lớn (product editor, sale prices) bị rải qua nhiều thư mục kỹ thuật và tên file không phân biệt composable với module thường.
 - **Tổ chức theo tầng kỹ thuật cấp repo (`services/`, `stores/`, `views/`...)**: quen thuộc với nhiều dự án Vue, nhưng một thay đổi nghiệp vụ phải sửa nhiều nhóm xa nhau.
 - **Đồng nhất cây với Storefront (Next.js)**: dễ chuyển ngữ cảnh giữa hai app, nhưng ép quy ước của framework khác lên Vue.
-- **Theo nghiệp vụ/workflow, tên theo quy ước Vue (chọn)**: file của một workflow nằm gần nhau, tên phản ánh vai trò; chấp nhận sửa import, alias, mock và naming rules theo từng slice.
+- **Theo nghiệp vụ/workflow, tên theo quy ước Vue (chọn)**: file của một workflow nằm gần nhau, tên phản ánh vai trò; chấp nhận sửa import, alias, mock và naming rules theo từng slice. Phần gom theo workflow bị ADR 0004 thay ngày 03/12/2026; phần theo nghiệp vụ và tên theo Vue giữ nguyên.
 
 ## Đánh đổi
 
