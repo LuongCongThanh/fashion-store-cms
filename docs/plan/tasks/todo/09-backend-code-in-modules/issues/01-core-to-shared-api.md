@@ -1,7 +1,8 @@
 # Lõi lên `shared/api`
 
 Type: task
-Status: in-progress
+Status: done
+PR: #163
 Blocked by: none
 
 ## Mục tiêu
