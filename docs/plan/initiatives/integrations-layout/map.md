@@ -36,6 +36,7 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 ## Decisions so far
 
 - [Phân loại phần lõi: session, permission, errors, generated](issues/01-core-classification.md): client, errors, session, generated là lõi, về `src/shared/api/`; `permission.ts` biết nghiệp vụ, đề xuất về `auth`.
+- [Module sở hữu của endpoint nhiều module dùng](issues/02-shared-endpoint-owners.md): endpoint thuộc module có tài nguyên trong path; tách `productOptions` thành `colors`/`sizes`; gán Vai trò chuyển sang `accounts`; module khác chỉ dùng type hoặc query public.
 
 ## Not yet specified
 

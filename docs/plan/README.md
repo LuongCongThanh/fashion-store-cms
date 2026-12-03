@@ -53,7 +53,7 @@ docs/plan/
 | Map                                                       | Trạng thái                                                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
-| [integrations-layout](initiatives/integrations-layout/map.md) | Bỏ `src/integrations`: lõi lên `shared/api/`, endpoint về module sở hữu. 01 `resolved`; 02, 03 mở (frontier); 04, 05 bị chặn |
+| [integrations-layout](initiatives/integrations-layout/map.md) | Bỏ `src/integrations`: lõi lên `shared/api/`, endpoint về module sở hữu. 01, 02 `resolved`; 03 mở (frontier); 04, 05 bị chặn |
 
 ## Thứ tự thực hiện
 

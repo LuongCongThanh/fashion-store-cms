@@ -21,3 +21,5 @@ Bổ sung từ [ticket 01](01-core-classification.md):
 - Giữ luật "module không import `client`, `session`, `errorPolicy`" bằng pattern mới, hay bỏ?
 - `Paginated` ở `@shared/types` giữ nguyên hay gộp vào `shared/api/`?
 
+Từ [ticket 02](02-shared-endpoint-owners.md): ESLint có chặn được "module khác chỉ `import type` từ endpoint của module sở hữu, không gọi hàm" không (vd `no-restricted-imports` với `allowTypeImports`, hay `@typescript-eslint/no-restricted-imports`)?
+
