@@ -1,7 +1,8 @@
 # Module chưa có Contract: `pending-api` vào `lib/api/`
 
 Type: task
-Status: in-progress
+Status: done
+PR: #166
 Blocked by: 03
 
 ## Mục tiêu
