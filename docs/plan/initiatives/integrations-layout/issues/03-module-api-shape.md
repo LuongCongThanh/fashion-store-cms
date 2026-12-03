@@ -14,3 +14,6 @@ Trong `modules/<m>/lib/`, endpoint, mapper và type trả về đặt thế nào
 - `<m>.pending-api.ts` đổi chỗ/tên cho khớp, hay giữ vì có ý nghĩa gating (`PendingPermission`)?
 
 Đối chiếu [ADR 0004](../../../../adr/0004-module-lib-layout.md) để không thêm loại thư mục mới không cần thiết.
+
+Từ [ticket 01](01-core-classification.md): tên `api/` chưa có trong `MODULE_LIB_DIRS` của ESLint; tên chốt ở đây là glob cho luật `noGenerated` mới.
+
