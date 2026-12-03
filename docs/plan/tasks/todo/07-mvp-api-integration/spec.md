@@ -6,7 +6,7 @@ Status: needs-triage
 
 ## Vấn đề
 
-Màn hình và API caller của CMS đã có, nhưng chưa được chứng minh chạy với API thật theo Contract Version đã phát hành. [06-cms-architecture-design](../06-cms-architecture-design/spec.md) chuyển cấu trúc từng module và giữ nguyên hành vi: nó không mở tính năng mới. Tính năng nghiệp vụ còn thiếu (thao tác đơn COD, tồn kho trên API thật) cần issue riêng.
+Màn hình và API caller của CMS đã có, nhưng chưa được chứng minh chạy với API thật theo Contract Version đã phát hành. [06-cms-architecture-design](../../done/06-cms-architecture-design/spec.md) chuyển cấu trúc từng module và giữ nguyên hành vi: nó không mở tính năng mới. Tính năng nghiệp vụ còn thiếu (thao tác đơn COD, tồn kho trên API thật) cần issue riêng.
 
 ## Cách làm
 

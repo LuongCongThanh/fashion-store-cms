@@ -33,7 +33,7 @@
 | State, runtime và Session đích                      | [ADR 0002](adr/0002-state-runtime-and-session.md)        |
 | Backend boundary và API typing đích                 | [ADR 0003](adr/0003-backend-api-boundary.md)             |
 | Cây thư mục trong module (`lib/`)                   | [ADR 0004](adr/0004-module-lib-layout.md)                |
-| Migration cấu trúc đã duyệt, chưa triển khai source | [Mục lục migration](plan/tasks/todo/06-cms-architecture-design/guide.md) |
+| Migration cấu trúc đã duyệt, chưa triển khai source | [Mục lục migration](plan/tasks/done/06-cms-architecture-design/guide.md) |
 | Nối API nghiệp vụ theo tier, quyết định C1–C17      | [Mục lục API-first](archive/initiatives/api-restructure/map.md)     |
 | UI/UX hardening còn tiếp tục; DESIGN đã có          | [Mục lục UI](plan/tasks/todo/01-ui-ux-hardening/guide.md)               |
 | Tracker effort, trạng thái và thứ tự tiếp tục       | [Kế hoạch và tracker](plan/README.md)                   |

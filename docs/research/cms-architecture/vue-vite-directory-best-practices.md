@@ -88,7 +88,7 @@ cms/
 
 1. Không big-bang. Giữ alias `@features/*` và `@modules/*` trong giai đoạn chuyển tiếp.
 2. Chuyển từng domain trọn vẹn: route, view, component, composable, query, schema, type và test; cập nhật router/import trong cùng slice.
-3. Thứ tự và phạm vi các slice còn lại (issue 11–16) nằm ở [spec Ticket 06](../../plan/tasks/todo/06-cms-architecture-design/spec.md).
+3. Thứ tự và phạm vi các slice còn lại (issue 11–16) nằm ở [spec Ticket 06](../../plan/tasks/done/06-cms-architecture-design/spec.md).
 4. Khi di chuyển, chuẩn hóa folder kebab-case, SFC PascalCase, composable `useCamelCase.ts`; không đổi tên hàng loạt ngoài slice.
 5. Không kéo endpoint/generated/backend plumbing về module; tiếp tục giữ tại `integrations/backend`.
 6. Sau slice cuối, chỉ xóa alias/rule `features` khi `rg "@features/" src` không còn consumer.

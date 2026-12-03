@@ -1,6 +1,6 @@
 # Cây đích: 5 module còn ở features/
 
-> Đề xuất cho [issue 11](../../../plan/tasks/todo/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/todo/06-cms-architecture-design/issues/14-settings-dashboard.md); mỗi issue kiểm lại khi làm. Mọi file chuyển từ `features/<module>/`. [Mục lục](README.md).
+> Đề xuất cho [issue 11](../../../plan/tasks/done/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md); mỗi issue kiểm lại khi làm. Mọi file chuyển từ `features/<module>/`. [Mục lục](README.md).
 
 Cách đọc:
 
@@ -11,7 +11,7 @@ Cách đọc:
 
 Riêng phần này:
 
-- `<module>.pending-api.ts`: gọi endpoint chưa có trong API Contract (`blocked-no-contract` trong [checklist operation](../../../plan/tasks/todo/06-cms-architecture-design/api-contract-checklist.md)); route giữ `PendingPermission`. Không tạo `lib/queries/` hay endpoint cho tới khi Backend công bố Contract. `dashboard.pending-api.ts` còn gọi danh sách sản phẩm qua endpoint `products.api.ts` đã có.
+- `<module>.pending-api.ts`: gọi endpoint chưa có trong API Contract (`blocked-no-contract` trong [checklist operation](../../../plan/tasks/done/06-cms-architecture-design/api-contract-checklist.md)); route giữ `PendingPermission`. Không tạo `lib/queries/` hay endpoint cho tới khi Backend công bố Contract. `dashboard.pending-api.ts` còn gọi danh sách sản phẩm qua endpoint `products.api.ts` đã có.
 - Xoá `orders/UseOrders.ts`: `customers` dùng `useOrdersQuery` và `Order` qua hai file `(public)` của `orders`.
 
 ```text

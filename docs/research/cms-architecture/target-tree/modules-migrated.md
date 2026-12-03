@@ -1,6 +1,6 @@
 # Cây đích: 7 module đã chuyển
 
-> Phần của [issue 16](../../../plan/tasks/todo/06-cms-architecture-design/issues/16-module-lib-layout.md); `products` ở [file riêng](modules-products.md). [Mục lục](README.md).
+> Phần của [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md); `products` ở [file riêng](modules-products.md). [Mục lục](README.md).
 
 Cách đọc:
 

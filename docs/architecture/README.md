@@ -20,7 +20,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 ### Recommended Project Structure
 
-Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `integrations/backend` sở hữu endpoint, mapper, HTTP client và session; `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/todo/06-cms-architecture-design/spec.md).
+Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `integrations/backend` sở hữu endpoint, mapper, HTTP client và session; `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
 
 13 module trong `src/modules/`:
 
@@ -108,7 +108,7 @@ Dùng scripts của [package.json](../../package.json): `npm run dev`, `build`, 
 
 ### Trạng thái tài liệu và tích hợp — 2026-11-26
 
-Route/permission hiện tại ở [navigation-flow](navigation.md). Phạm vi nghiệp vụ và API readiness ở [restructure plan](../archive/initiatives/api-restructure/map.md). Thiết kế cấu trúc đã duyệt ở [migration](../plan/tasks/todo/06-cms-architecture-design/guide.md), chưa triển khai source.
+Route/permission hiện tại ở [navigation-flow](navigation.md). Phạm vi nghiệp vụ và API readiness ở [restructure plan](../archive/initiatives/api-restructure/map.md). Thiết kế cấu trúc đã duyệt ở [migration](../plan/tasks/done/06-cms-architecture-design/guide.md), chưa triển khai source.
 
 - `useListState` sở hữu URL state; Session xoá cache khi logout. Không có StoreScope hoặc Store ID trong query key.
 - Backend và Generated API đã tồn tại; mức độ nối API phải kiểm từng feature. Không dùng hợp đồng tạm từ prototype thay Contract Version đã pin.

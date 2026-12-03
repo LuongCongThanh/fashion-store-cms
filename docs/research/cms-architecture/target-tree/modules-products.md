@@ -1,6 +1,6 @@
 # Cây đích: module products
 
-> Phần của [issue 16](../../../plan/tasks/todo/06-cms-architecture-design/issues/16-module-lib-layout.md). Bỏ 5 thư mục workflow `product-list/`, `product-editor/`, `images/`, `variants/`, `sale-prices/`. [Mục lục](README.md).
+> Phần của [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md). Bỏ 5 thư mục workflow `product-list/`, `product-editor/`, `images/`, `variants/`, `sale-prices/`. [Mục lục](README.md).
 
 Cách đọc:
 

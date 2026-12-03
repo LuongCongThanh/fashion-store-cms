@@ -17,7 +17,7 @@ Sau khi Vouchers đã chuyển cấu trúc (06/10), chạy toàn bộ màn hình
 - [ ] Voucher chưa có lượt dùng: sửa và xoá được. Đã có lượt dùng: mã không đổi, chỉ sửa được thời gian kết thúc và tổng lượt, xoá bị chặn; CMS hiện đúng lỗi Backend trả về (BR-VCH-11).
 - [ ] Danh sách: tìm, lọc, phân trang, URL giữ trạng thái; trạng thái loading, rỗng, lỗi và không đủ quyền có test.
 - [ ] Staff không có quyền Voucher không thấy menu; gọi thẳng URL bị 403; thao tác ghi bị Backend từ chối hiện lỗi quyền.
-- [ ] Mọi call-site Voucher dùng kiểu sinh từ contract đang pin (`typed` trong [checklist operation](../../06-cms-architecture-design/api-contract-checklist.md)), không `as` DTO; code chạy thật không dùng mock.
+- [ ] Mọi call-site Voucher dùng kiểu sinh từ contract đang pin (`typed` trong [checklist operation](../../../done/06-cms-architecture-design/api-contract-checklist.md)), không `as` DTO; code chạy thật không dùng mock.
 - [ ] Report ghi lệnh, Contract Version, môi trường và kết quả từng mục.
 
 ## Comments

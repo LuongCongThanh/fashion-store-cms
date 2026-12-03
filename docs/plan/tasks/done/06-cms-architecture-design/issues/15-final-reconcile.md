@@ -1,7 +1,8 @@
 # Dọn compatibility và đối chiếu kiến trúc thực tế
 
 Type: task
-Status: in-progress
+Status: done
+PR: #157
 Blocked by: 04d, 08, 09, 10, 11, 12, 13, 14, 16
 
 ## Mục tiêu và owner
@@ -48,6 +49,6 @@ Người dùng yêu cầu làm tiếp cho xong feature sau issue 13 (03/12/2026)
 - **Tách query khỏi file mutation** (đồng ý ở issue 16): `roles/lib/queries/useRoleQuery.ts` (`useRoleQuery`, `usePermissionGroupsQuery`), `categories/lib/queries/useCategoryDetailQuery.ts` (`useCategoryDetailQuery`); `useRoleMutations.ts`, `useCategoryMutations.ts` chỉ còn mutation. Public entry không đổi. Tên hook `useSaveColorMutation`/`useSaveSizeMutation` giữ nguyên (đồng ý ở issue 16).
 - **Docs khớp source:** bỏ banner "Policy hiện hành cho source chưa migrate" ở 8 file `conventions/`, `architecture/`; viết lại `architecture/README.md` (source, 13 module, public entry), `data-flow.md` (§T.1 "Các tầng trong một module", bảng chỗ ở dữ liệu), `feature-structure.md` ("Tổ chức một module"), `module-boundaries.md` ("Ranh giới module"), `naming.md`, `project-structure.md`, `api-errors.md`, `http-session.md`, `testing/runtime.md`, `GLOSSARY.md` (bỏ "endpoint cũ ở features", không đổi nghĩa nghiệp vụ). Tài liệu `research/`, `archive/`, ADR giữ nguyên vì là lịch sử.
 - **Private import, cycle, dead export:** lint boundaries đạt; quét import graph 256 file (không tính spec): 0 cycle runtime, 8 cycle chỉ `import type` giữa `integrations/backend/endpoints/*.api.ts` và mapper của nó (endpoint export model, mapper nhận model; theo ADR 0003, bị xoá khi build). `knip` đạt. Ngoài `integrations/backend` và `lib/*.pending-api.ts`, chỉ `app/runtime.ts` tạo HTTP client (composition root).
-- **Coverage API** ([checklist operation](../api-contract-checklist.md), Contract Version `openapi-v0.9.0`): denominator 67 dòng = 56 `typed` + 10 `blocked-no-contract` + 1 `external`; 0 `unverified`, 0 `legacy-untyped`, 0 `removed`. Typed / operation Backend đã phát hành và còn dùng: 56/56 = 100% (55 operation, `AdminProductController_findAll_v1` hai consumer), kiểm kiểu bằng ContractClient + `npm run typecheck`. 10 dòng `blocked-no-contract` khớp đúng 10 call site trong `orders`, `inventory`, `customers`, `settings`, `dashboard` `*.pending-api.ts`, route/widget giữ `PendingPermission`; nhu cầu Backend ở [07-mvp-api-integration](../../07-mvp-api-integration/spec.md). Pending/external không tính vào typed.
+- **Coverage API** ([checklist operation](../api-contract-checklist.md), Contract Version `openapi-v0.9.0`): denominator 67 dòng = 56 `typed` + 10 `blocked-no-contract` + 1 `external`; 0 `unverified`, 0 `legacy-untyped`, 0 `removed`. Typed / operation Backend đã phát hành và còn dùng: 56/56 = 100% (55 operation, `AdminProductController_findAll_v1` hai consumer), kiểm kiểu bằng ContractClient + `npm run typecheck`. 10 dòng `blocked-no-contract` khớp đúng 10 call site trong `orders`, `inventory`, `customers`, `settings`, `dashboard` `*.pending-api.ts`, route/widget giữ `PendingPermission`; nhu cầu Backend ở [07-mvp-api-integration](../../../todo/07-mvp-api-integration/spec.md). Pending/external không tính vào typed.
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (439 pass; giảm so với 13 vì bỏ ca `@features` trong `eslint.config.spec.ts`), `knip`, `build`, `docs:check`, `npx prettier --check .`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.
 - **Giới hạn:** C11 của plan cũ không thêm test mới ở issue này (không đổi hành vi). 10 operation `blocked-no-contract` chờ Contract Version mới, ngoài phạm vi migration.

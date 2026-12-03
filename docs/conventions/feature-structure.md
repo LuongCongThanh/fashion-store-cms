@@ -62,6 +62,6 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
 
-Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Lịch sử migration và mapping từng file ở [spec 06](../plan/tasks/todo/06-cms-architecture-design/spec.md).
+Không tạo `MediaLibraryView`, StoreScope, Promotions hoặc Users theo cây scaffold cũ. URL hiện tại ở [navigation-flow](../architecture/navigation.md). Lịch sử migration và mapping từng file ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
 
 Tra cứu: [Mục lục chủ đề](README.md) · [Toàn bộ tài liệu](../README.md).
