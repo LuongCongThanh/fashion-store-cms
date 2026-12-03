@@ -13,7 +13,7 @@ import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useNotify } from '@shared/composables/useNotify'
 
-import type { ProductDetail, ProductImage } from '@integrations/backend/endpoints/products.api'
+import type { ProductDetail, ProductImage } from '@modules/products/lib/api/products.api'
 import type { ColorGallery } from '@modules/products/lib/types/product.types'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']

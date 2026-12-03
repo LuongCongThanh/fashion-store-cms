@@ -3,7 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useSalePricesApi } from '@integrations/backend/endpoints/salePrices.api'
+import { useSalePricesApi } from '@modules/products/lib/api/salePrices.api'
 import { productKeys } from '@modules/products/lib/queries/productKeys'
 
 export function useSalePricesQuery(productId: MaybeRefOrGetter<string>, enabled: MaybeRefOrGetter<boolean>) {

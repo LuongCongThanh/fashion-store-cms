@@ -3,10 +3,10 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useSalePricesApi } from '@integrations/backend/endpoints/salePrices.api'
+import { useSalePricesApi } from '@modules/products/lib/api/salePrices.api'
 import { productKeys } from '@modules/products/lib/queries/productKeys'
 
-import type { CreateSalePriceBody, UpdateSalePriceBody } from '@integrations/backend/endpoints/salePrices.api'
+import type { CreateSalePriceBody, UpdateSalePriceBody } from '@modules/products/lib/api/salePrices.api'
 
 function useInvalidate(productId: MaybeRefOrGetter<string>) {
   const client = useQueryClient()

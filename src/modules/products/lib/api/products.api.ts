@@ -1,4 +1,4 @@
-import { toProductDetail, toProductImage, toProductListItem } from '@integrations/backend/mappers/product.mapper'
+import { toProductDetail, toProductImage, toProductListItem } from '@modules/products/lib/api/product.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
 

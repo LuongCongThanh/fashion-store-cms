@@ -1,9 +1,4 @@
-import type {
-  ProductGender,
-  ProductImage,
-  ProductStatus,
-  ProductVariant,
-} from '@integrations/backend/endpoints/products.api'
+import type { ProductGender, ProductImage, ProductStatus, ProductVariant } from '@modules/products/lib/api/products.api'
 
 /** Trạng thái theo API: DRAFT → ACTIVE ↔ ARCHIVED, DRAFT → ARCHIVED, không quay về DRAFT (BR-CAT-07). */
 export const PRODUCT_STATUSES = ['DRAFT', 'ACTIVE', 'ARCHIVED'] as const satisfies readonly ProductStatus[]

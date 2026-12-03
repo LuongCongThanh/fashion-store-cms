@@ -4,7 +4,7 @@ import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
 
-import type { Category } from '@integrations/backend/endpoints/categories.api'
+import type { Category } from '@modules/categories/lib/api/categories.api'
 const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean }>()
 const emit = defineEmits<{ move: [id: string, parentId: string | null] }>()
 const { t } = useT()

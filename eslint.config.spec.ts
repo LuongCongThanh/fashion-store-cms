@@ -52,7 +52,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/layouts/navigation.ts', '@modules/auth/lib/types/permission.types', false],
   ['src/modules/products/ProductListView.vue', '@modules/categories/lib/queries/useCategoriesQuery', false],
   // Model Danh mục ở endpoint (issue 08); categories không còn public entry types/
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/categories.api', false],
+  ['src/modules/products/ProductListView.vue', '@modules/categories/lib/api/categories.api', true],
   ['src/modules/products/ProductListView.vue', '@modules/categories/lib/types/category.types', true],
   ['src/modules/products/ProductListView.vue', '@modules/categories/lib/components/CategoryTree.vue', true],
   ['src/modules/products/ProductListView.vue', '@modules/categories', true],
@@ -93,7 +93,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/components/ProductTable.vue', '@modules/products/lib/composables/useProductList', true],
   ['src/modules/products/lib/components/ProductTable.vue', '@modules/products/lib/queries/useProductsQuery', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/products/lib/stores/x.store', true],
-  ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@integrations/backend/endpoints/products.api', true],
+  ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/products/lib/api/products.api', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', 'vue-router', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/auth/lib/composables/useAuth', true],
   ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@integrations/backend/permission', false],
@@ -105,8 +105,10 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/customers/customers.routes.ts', '@modules/orders/orders.routes', true],
   // Generated API chỉ trong shared/api và endpoint/mapper (ADR 0005)
   ['src/modules/products/ProductListView.vue', '@shared/api/generated/api.generated', true],
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
-  ['src/integrations/backend/endpoints/products.api.ts', '@shared/api/generated/api.generated', false],
+  ['src/modules/products/ProductListView.vue', '@modules/products/lib/api/products.api', false],
+  ['src/modules/products/lib/api/products.api.ts', '@shared/api/generated/api.generated', false],
+  ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/generated/api.generated', true],
+  ['src/integrations/backend/endpoints/vouchers.api.ts', '@shared/api/generated/api.generated', false],
   ['src/integrations/storage/storageUpload.ts', '@shared/api/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/generated/api.generated', true],
   // shared/api và integrations/ không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
@@ -114,7 +116,8 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/shared/api/session/session.ts', '@integrations/backend/endpoints/auth.api', true],
   ['src/shared/api/errors/errorPolicy.ts', '@integrations/backend/mappers/auth.mapper', true],
   ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/types/permission.types', true],
-  ['src/integrations/backend/endpoints/products.api.ts', '@shared/api/client/contractClient', false],
+  ['src/modules/products/lib/api/products.api.ts', '@shared/api/client/contractClient', false],
+  ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/client/contractClient', true],
   ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/composables/useAuth', true],
   ['src/shared/api/client/httpClient.ts', '@app/runtime', true],
   ['src/shared/api/errors/errorPolicy.ts', '@shared/composables/useNotify', true],
@@ -152,10 +155,10 @@ describe('ranh giới import của cây đích (modules/integrations/testing)', 
 const INTEGRATION_CASES: [string, string, boolean][] = [
   // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
   ['src/layouts/navigation.ts', '@integrations/backend/permission', false],
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/endpoints/products.api', false],
+  ['src/modules/vouchers/VoucherListView.vue', '@integrations/backend/endpoints/vouchers.api', false],
   ['src/modules/products/ProductListView.vue', '@shared/api/errors/errorCode', false],
   // Phần riêng tư
-  ['src/modules/products/ProductListView.vue', '@integrations/backend/mappers/product.mapper', true],
+  ['src/modules/vouchers/VoucherListView.vue', '@integrations/backend/mappers/voucher.mapper', true],
   ['src/modules/products/ProductListView.vue', '@shared/api/session/session', true],
   ['src/layouts/navigation.ts', '@shared/api/errors/errorPolicy', true],
   // app/ dựng runtime
@@ -196,7 +199,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/auth/lib/components/LoginForm.vue', '@shared/api/session/session', true],
   ['src/testing/render.ts', '@shared/api/session/session.store', true],
   ['src/modules/auth/composables/useAuth.spec.ts', '@shared/api/client/httpClient', true],
-  ['src/modules/products/ProductListView.spec.ts', '@integrations/backend/mappers/product.mapper', true],
+  ['src/modules/vouchers/VoucherListView.spec.ts', '@integrations/backend/mappers/voucher.mapper', true],
 ]
 
 describe('public entry của integrations/backend', () => {
@@ -278,14 +281,35 @@ describe('components/ lấy type của endpoint nhưng không gọi Backend', ()
   }
 
   it.each([
-    ["import type { ProductStatus } from '@integrations/backend/endpoints/products.api'", false],
-    ["import { useProductsApi } from '@integrations/backend/endpoints/products.api'", true],
+    ["import type { ProductStatus } from '@modules/products/lib/api/products.api'", false],
+    ["import { useProductsApi } from '@modules/products/lib/api/products.api'", true],
     // client/ không phải public entry của integrations/backend, kể cả type
     ["import type { HttpClient } from '@shared/api/client/httpClient'", true],
     ["import { useHttpClient } from '@shared/api/client/httpClient'", true],
     ["import type { X } from '@modules/products/lib/queries/useProductQuery'", true],
   ])('%s → chặn=%s', async (line, isBlocked) => {
     expect(await blocked(line)).toBe(isBlocked)
+  })
+})
+
+describe('endpoint của module khác chỉ cho import type (ADR 0005)', () => {
+  const blocked = async (filePath: string, line: string) => {
+    const code = filePath.endsWith('.vue') ? `<script setup lang="ts">\n${line}\n</script>\n` : `${line}\n`
+    const [result] = await eslint.lintText(code, { filePath })
+    return (result?.messages ?? []).some((m) => m.ruleId === 'no-restricted-imports')
+  }
+
+  it.each([
+    ['src/modules/products/lib/components/ProductFilters.vue', "import type { Category } from '@modules/categories/lib/api/categories.api'", false],
+    ['src/modules/products/lib/components/ProductFilters.vue', "import { useCategoriesApi } from '@modules/categories/lib/api/categories.api'", true],
+    ['src/modules/products/lib/queries/useX.ts', "import { useColorsApi } from '@modules/colors/lib/api/colors.api'", true],
+    ['src/modules/products/lib/queries/useX.ts', "import type { Size } from '@modules/sizes/lib/api/sizes.api'", false],
+    ['src/modules/colors/lib/queries/useX.ts', "import { useColorsApi } from '@modules/colors/lib/api/colors.api'", false],
+    ['src/app/runtime.ts', "import { useCategoriesApi } from '@modules/categories/lib/api/categories.api'", true],
+    ['src/modules/dashboard/lib/dashboard.pending-api.ts', "import { useProductCountQuery } from '@modules/products/lib/queries/useProductCountQuery'", false],
+    ['src/modules/dashboard/lib/dashboard.pending-api.ts', "import { useProductsApi } from '@modules/products/lib/api/products.api'", true],
+  ])('%s: %s → chặn=%s', async (filePath, line, isBlocked) => {
+    expect(await blocked(filePath, line)).toBe(isBlocked)
   })
 })
 

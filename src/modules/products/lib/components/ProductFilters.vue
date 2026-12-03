@@ -8,7 +8,7 @@ import FilterBar from '@shared/components/list/FilterBar.vue'
 import FilterSelect from '@shared/components/list/FilterSelect.vue'
 import ListSearch from '@shared/components/list/ListSearch.vue'
 
-import type { Category } from '@integrations/backend/endpoints/categories.api'
+import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { ProductListParams } from '@modules/products/lib/schemas/productList.schema'
 const props = defineProps<{ params: ProductListParams; categories: Category[] }>()
 const emit = defineEmits<{ filter: [key: string, value: unknown]; clear: [] }>()

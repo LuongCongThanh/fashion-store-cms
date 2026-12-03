@@ -5,7 +5,7 @@ import UIcon from '@nuxt/ui/components/Icon.vue'
 
 import { useT } from '@i18n/i18n'
 
-import type { ProductImage } from '@integrations/backend/endpoints/products.api'
+import type { ProductImage } from '@modules/products/lib/api/products.api'
 import type { ColorGallery } from '@modules/products/lib/types/product.types'
 
 import ImageUploader from './ImageUploader.vue'

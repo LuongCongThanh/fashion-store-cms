@@ -8,7 +8,7 @@ import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 
-import type { Color } from '@integrations/backend/endpoints/productOptions.api'
+import type { Color } from '@modules/colors/lib/api/colors.api'
 
 const props = defineProps<{ data: Color[]; loading: boolean; error?: unknown; canWrite: boolean }>()
 const emit = defineEmits<{ retry: [] }>()

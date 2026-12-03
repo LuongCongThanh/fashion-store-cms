@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/vue-query'
 
-import { useProductOptionsApi } from '@integrations/backend/endpoints/productOptions.api'
+import { useSizesApi } from '@modules/sizes/lib/api/sizes.api'
 
 /** Mọi size (kể cả đã ẩn); public entry cho products. Trang sửa đọc từ danh sách vì API không có endpoint chi tiết. */
 export function useSizesQuery() {
-  const api = useProductOptionsApi()
+  const api = useSizesApi()
   return useQuery({
     queryKey: ['sizes'],
-    queryFn: ({ signal }) => api.listSizes(signal),
+    queryFn: ({ signal }) => api.list(signal),
   })
 }

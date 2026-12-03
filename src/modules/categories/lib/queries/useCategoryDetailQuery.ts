@@ -3,7 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useCategoriesApi } from '@integrations/backend/endpoints/categories.api'
+import { useCategoriesApi } from '@modules/categories/lib/api/categories.api'
 import { categoryKeys } from '@modules/categories/lib/queries/categoryKeys'
 
 export function useCategoryDetailQuery(id: MaybeRefOrGetter<string>) {

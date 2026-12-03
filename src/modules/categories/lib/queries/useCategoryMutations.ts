@@ -3,10 +3,10 @@ import { toValue } from 'vue'
 
 import type { MaybeRefOrGetter } from 'vue'
 
-import { useCategoriesApi } from '@integrations/backend/endpoints/categories.api'
+import { useCategoriesApi } from '@modules/categories/lib/api/categories.api'
 import { categoryKeys } from '@modules/categories/lib/queries/categoryKeys'
 
-import type { Category } from '@integrations/backend/endpoints/categories.api'
+import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
 
 /** Kéo-thả trong cây: đổi `parentId` bằng PATCH, cập nhật lạc quan rồi đọc lại. */

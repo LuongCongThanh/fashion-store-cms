@@ -1,5 +1,5 @@
-import type { ProductVariant } from '@integrations/backend/endpoints/products.api'
-import type { SalePrice } from '@integrations/backend/endpoints/salePrices.api'
+import type { ProductVariant } from '@modules/products/lib/api/products.api'
+import type { SalePrice } from '@modules/products/lib/api/salePrices.api'
 import type { SalePriceFormInput } from '@modules/products/lib/schemas/salePrice.schema'
 
 /** Một dòng lịch sử: Giá khuyến mãi kèm Biến thể và mức giảm. */

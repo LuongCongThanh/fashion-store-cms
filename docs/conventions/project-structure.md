@@ -46,7 +46,7 @@ Mỗi thư mục cấp 1 trong `src/` có một alias (trừ `styles/`, `pwa/` k
 | `@layouts/*`  | `src/layouts/*`  | `@layouts/DashboardLayout.vue`                                                                                   |
 | `@shared/*`   | `src/shared/*`   | `@shared/components/feedback/ErrorState.vue`, `@shared/form/applyApiErrorToForm` |
 | `@modules/*`      | `src/modules/*`      | `@modules/auth/lib/composables/useAuth` (module khác chỉ qua public entry)                     |
-| `@integrations/*` | `src/integrations/*` | `@integrations/backend/endpoints/products.api`                                                 |
+| `@integrations/*` | `src/integrations/*` | `@modules/products/lib/api/products.api`                                                 |
 | `@i18n/*`         | `src/i18n/*`         | `@i18n/i18n`, `@i18n/locales/vi.json`                                        |
 | `@testing/*`      | `src/testing/*`      | `@testing/render` (chỉ trong `*.spec.ts` và `src/testing/`)                  |
 

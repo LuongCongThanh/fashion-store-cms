@@ -12,8 +12,8 @@ import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { ProductVariant } from '@integrations/backend/endpoints/products.api'
-import type { SalePrice } from '@integrations/backend/endpoints/salePrices.api'
+import type { ProductVariant } from '@modules/products/lib/api/products.api'
+import type { SalePrice } from '@modules/products/lib/api/salePrices.api'
 import type { SalePriceFormInput } from '@modules/products/lib/schemas/salePrice.schema'
 import type { SalePriceEdit, SalePriceFormErrors, SalePriceRow } from '@modules/products/lib/types/salePriceView.types'
 

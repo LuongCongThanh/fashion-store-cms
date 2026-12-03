@@ -10,10 +10,10 @@ import { useT } from '@i18n/i18n'
 import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import { useFormat } from '@shared/formatting/format'
 
-import type { Color } from '@integrations/backend/endpoints/productOptions.api'
-import type { Size } from '@integrations/backend/endpoints/productOptions.api'
-import type { ProductVariant } from '@integrations/backend/endpoints/products.api'
+import type { Color } from '@modules/colors/lib/api/colors.api'
+import type { ProductVariant } from '@modules/products/lib/api/products.api'
 import type { VariantInput } from '@modules/products/lib/schemas/product.schema'
+import type { Size } from '@modules/sizes/lib/api/sizes.api'
 
 const props = defineProps<{
   variants: ProductVariant[]
