@@ -1,33 +1,41 @@
 # CLAUDE.md
 
+## Tài liệu: chính thống và bổ trợ
+
+- **Tài liệu chính thống** (phải tuân theo khi viết code và xây tính năng): `docs/canonical/` (ADR, conventions, architecture, testing), `DESIGN.md`, `GLOSSARY.md`, `CONTRIBUTING.md`.
+- **Tài liệu bổ trợ** (chỉ tham khảo, không phải luật): `docs/supporting/` (plan, research, archive, guides).
+- Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại → ADR đúng về quyết định → guide. Tài liệu bổ trợ không bao giờ là căn cứ để viết code.
+- Danh sách đầy đủ: [docs/README.md](docs/README.md). Lý do: workspace ADR 0007.
+
 ## UI
 
-Read `DESIGN.md` before changing any UI. It is the design contract; external design skills only advise or audit.
+Đọc `DESIGN.md` trước khi sửa giao diện. Đó là hợp đồng thiết kế; skill thiết kế bên ngoài chỉ để góp ý hoặc audit.
 
-## Agent skills
+## Skill cho agent
 
 ### Issue tracker
 
-Issues and specs are tracked as local markdown files under `docs/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`, Wayfinder maps under `docs/plan/initiatives/`. See `docs/agents/issue-tracker.md`.
+Issue và spec là file markdown trong `docs/supporting/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`; map của Wayfinder ở `docs/supporting/plan/initiatives/`. Xem `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-Single-context: one `GLOSSARY.md` at the repo root. See `docs/agents/domain.md`.
+Một context: một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`. Xem `docs/agents/domain.md`.
 
-## Repository workflow
+## Cách làm việc trong repo
 
-- Read `docs/conventions/README.md` before changing application code, and `docs/architecture/README.md` when a change crosses feature or API boundaries.
-- Read `DESIGN.md` before changing UI; it remains the visual contract.
-- To check the UI in a browser (Playwright MCP or Playwright: start, log in, screenshots), follow `docs/testing/local-ui-check.md`.
-- Use `feature` for implementation work, `vitest` for test-related work, and `api-security-review` only for static, read-only review of API contracts or client-side security handling.
-- `api-security-review` does not authorize requests to running services, active scans, or use of credentials. Review client-visible code and contracts only; backend authorization must be verified in the backend repository.
-- Issues and specs live under `docs/plan/tasks/`; use `.agents/skills/ship-pr/` only when the user explicitly asks to ship a change. Do not commit, push, or open a PR otherwise.
-- Never write an AI tool, model or agent name, or AI attribution (`Co-Authored-By`, "Generated with …"), in commits, PR titles or bodies, reviews or comments, the same as the Backend and the Storefront. Write "every agent" when text must refer to agents. Hooks and CI enforce it ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
-- Use the repository's declared npm scripts and existing test/configuration patterns. Do not assume commands or framework conventions from sibling repositories.
+- Đọc `docs/canonical/conventions/README.md` trước khi sửa code ứng dụng, và `docs/canonical/architecture/README.md` khi thay đổi đi qua ranh giới feature hoặc API.
+- Đọc `DESIGN.md` trước khi sửa UI; đó vẫn là hợp đồng giao diện.
+- Kiểm UI trên trình duyệt (Playwright MCP hoặc Playwright: chạy app, đăng nhập, chụp màn hình): theo `docs/supporting/guides/local-ui-check.md`.
+- Dùng `feature` cho việc triển khai, `vitest` cho việc liên quan test, và `api-security-review` chỉ để review tĩnh, chỉ đọc, API contract hoặc cách client xử lý bảo mật.
+- `api-security-review` không cho phép gửi request tới service đang chạy, quét chủ động hay dùng credential. Chỉ review code và contract phía client; quyền phía Backend phải kiểm ở repo Backend.
+- Chỉ dùng `.agents/skills/ship-pr/` khi người dùng bảo ship một thay đổi. Ngoài ra không commit, push hay mở PR.
+- Không bao giờ ghi tên công cụ, model hay agent AI, hoặc AI attribution (`Co-Authored-By`, "Generated with …") vào commit, tiêu đề hay nội dung PR, review hoặc comment, giống Backend và Storefront. Khi cần nhắc tới agent, viết "every agent". Hook và CI kiểm việc này ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
+- Dùng npm script đã khai báo trong repo và mẫu test/config đang có. Không suy lệnh hay quy ước framework từ repo bên cạnh.
+- Ngôn ngữ: tên, code, commit và tiêu đề PR viết tiếng Anh; lời văn tài liệu, comment và nội dung PR viết tiếng Việt; thuật ngữ giữ một tên tiếng Anh theo `GLOSSARY.md` ([quy chuẩn tài liệu](docs/canonical/conventions/documentation.md)).
 
-## AI configuration and skills
+## Cấu hình AI và skill
 
-- Keep repository-wide instructions in this file; `AGENTS.md` points here. Platform entrypoints should link to these files instead of copying their rules.
-- `.agents/skills/` is the canonical source for project skills. The skills intentionally exposed to Claude Code and GitHub Copilot are mirrored under `.claude/skills/` and `.github/skills/`.
-- Edit a skill in `.agents/skills/`, then update its selected mirrors in the same change. Do not edit a mirror alone. Before finishing, compare each selected mirror with its canonical skill, including any reference files.
-- Claude settings/hooks, Codex settings/hooks, and Copilot-specific files keep their native formats. Preserve their existing permissions, hooks, and workflow behavior; do not copy local settings or absolute machine paths between platforms.
+- Hướng dẫn chung cho cả repo đặt ở file này; `AGENTS.md` trỏ về đây. File vào của từng nền tảng dẫn link tới các file này, không chép lại luật.
+- `.agents/skills/` là nguồn gốc của skill dự án. Skill được mở cho Claude Code và GitHub Copilot có bản mirror ở `.claude/skills/` và `.github/skills/`.
+- Sửa skill trong `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng mirror. Trước khi xong, so từng mirror với skill gốc, kể cả file tham chiếu.
+- Settings/hook của Claude, settings/hook của Codex và file riêng của Copilot giữ định dạng gốc. Giữ nguyên permission, hook và workflow đang có; không chép setting local hay đường dẫn tuyệt đối của máy giữa các nền tảng.

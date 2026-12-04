@@ -24,7 +24,7 @@ npm run dev                  # http://localhost:3001, cần Backend ở cổng 8
 
 ## Tài liệu
 
-- Kiến trúc frontend: [docs/architecture/README.md](docs/architecture/README.md)
-- Quy ước code (cây thư mục, đặt tên, lint, test, HTTP, lỗi, i18n, design system): [docs/conventions/README.md](docs/conventions/README.md)
+- Kiến trúc frontend: [docs/canonical/architecture/README.md](docs/canonical/architecture/README.md)
+- Quy ước code (cây thư mục, đặt tên, lint, test, HTTP, lỗi, i18n, design system): [docs/canonical/conventions/README.md](docs/canonical/conventions/README.md)
 - Thuật ngữ: [GLOSSARY.md](GLOSSARY.md)
-- Giao diện: [`DESIGN.md`](DESIGN.md) là nguồn chuẩn về visual direction và quy tắc UI (thay cho phần design system trong CONVENTIONS §L) — xem thêm [UI/UX hardening plan](docs/plan/tasks/todo/01-ui-ux-hardening/guide.md)
+- Giao diện: [`DESIGN.md`](DESIGN.md) là nguồn chuẩn về visual direction và quy tắc UI (thay cho phần design system trong CONVENTIONS §L) — xem thêm [UI/UX hardening plan](docs/supporting/plan/tasks/todo/01-ui-ux-hardening/guide.md)
