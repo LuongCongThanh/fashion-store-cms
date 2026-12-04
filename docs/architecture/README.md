@@ -16,7 +16,7 @@ Stack và phiên bản thực tế nằm ở [package.json](../../package.json),
 - Form hiện dùng vee-validate + Zod 4 `safeParse`, không cài adapter `@vee-validate/zod` dành cho Zod 3. Xem [form](#form-validation).
 - Format ngày/tiền/số qua `Intl` và helper của repo; không thêm dayjs chỉ để format.
 
-Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan](../archive/cms-initial-build/README.md).
+Lý do các quyết định còn hiệu lực nằm ở [ADR](../adr/); các phương án scaffold D1–D41 ban đầu chỉ còn trong git history.
 
 ### Recommended Project Structure
 
@@ -62,7 +62,7 @@ CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đờ
 
 [`useAuth`](../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
 
-Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); [quyết định auth](../archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
+Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); lý do lưu phiên ở [ADR 0002](../adr/0002-state-runtime-and-session.md). Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 
 ### RBAC
 
@@ -108,7 +108,7 @@ Dùng scripts của [package.json](../../package.json): `npm run dev`, `build`, 
 
 ### Trạng thái tài liệu và tích hợp — 2026-11-26
 
-Route/permission hiện tại ở [navigation-flow](navigation.md). Phạm vi nghiệp vụ và API readiness ở [restructure plan](../archive/initiatives/api-restructure/map.md). Thiết kế cấu trúc đã duyệt ở [migration](../plan/tasks/done/06-cms-architecture-design/guide.md), chưa triển khai source.
+Route/permission hiện tại ở [navigation-flow](navigation.md). Module chưa nối API thật theo [task 07](../plan/tasks/todo/07-mvp-api-integration/spec.md). Thiết kế cấu trúc ở [migration](../plan/tasks/done/06-cms-architecture-design/guide.md), đã triển khai.
 
 - `useListState` sở hữu URL state; Session xoá cache khi logout. Không có StoreScope hoặc Store ID trong query key.
 - Backend và Generated API đã tồn tại; mức độ nối API phải kiểm từng feature. Không dùng hợp đồng tạm từ prototype thay Contract Version đã pin.

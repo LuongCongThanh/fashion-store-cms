@@ -7,7 +7,7 @@ Blocked by: 03
 
 ## Mục tiêu
 
-Mọi code gọi Backend của module nằm ở `lib/api/` ([ticket 03 của map](../../../../../archive/initiatives/integrations-layout/issues/03-module-api-shape.md)).
+Mọi code gọi Backend của module nằm ở `lib/api/` (ticket 03 của map).
 
 ## Công việc
 
@@ -28,7 +28,7 @@ Gate chung của [spec](../spec.md). Route vẫn giữ `PendingPermission`; 10 d
 - **ESLint:**
   - `MODULE_PUBLIC` của `orders` đổi thành `lib/api/orders.pending-api`;
   - dòng `pending-api` đổi glob sang `lib/api/*.pending-api.ts` và đứng sau dòng `lib/api (DTO ok)`, nên vẫn không dùng được Generated API và chỉ được `client/httpClient`;
-  - `moduleTypeOnly` bỏ qua entry `.pending-api`: file này export Vue Query hook, nên `customers` gọi `useOrdersQuery` như một query public (theo [ticket 02 của map](../../../../../archive/initiatives/integrations-layout/issues/02-shared-endpoint-owners.md));
+  - `moduleTypeOnly` bỏ qua entry `.pending-api`: file này export Vue Query hook, nên `customers` gọi `useOrdersQuery` như một query public (theo ticket 02 của map);
   - spec: đổi đường dẫn, thêm 1 ca (`pending-api` không dùng `contractClient`).
 - **Docs:**
   - ADR 0004 (vị trí `pending-api` và thứ thay nó khi có Contract);

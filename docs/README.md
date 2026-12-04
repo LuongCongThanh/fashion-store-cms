@@ -33,8 +33,8 @@
 | State, runtime và Session đích                      | [ADR 0002](adr/0002-state-runtime-and-session.md)        |
 | Backend boundary và API typing đích                 | [ADR 0003](adr/0003-backend-api-boundary.md)             |
 | Cây thư mục trong module (`lib/`)                   | [ADR 0004](adr/0004-module-lib-layout.md)                |
-| Migration cấu trúc đã duyệt, chưa triển khai source | [Mục lục migration](plan/tasks/done/06-cms-architecture-design/guide.md) |
-| Nối API nghiệp vụ theo tier, quyết định C1–C17      | [Mục lục API-first](archive/initiatives/api-restructure/map.md)     |
+| Migration cấu trúc (đã xong)                        | [Mục lục migration](plan/tasks/done/06-cms-architecture-design/guide.md) |
+| Nối API nghiệp vụ còn lại theo Contract             | [Task 07](plan/tasks/todo/07-mvp-api-integration/spec.md)     |
 | UI/UX hardening còn tiếp tục; DESIGN đã có          | [Mục lục UI](plan/tasks/todo/01-ui-ux-hardening/guide.md)               |
 | Tracker effort, trạng thái và thứ tự tiếp tục       | [Kế hoạch và tracker](plan/README.md)                   |
 | Nguồn và đánh đổi của thiết kế Vue                  | [Mục lục research](research/cms-architecture/README.md)  |
@@ -43,9 +43,7 @@ Source chưa chuyển theo guide hiện hành; source đã chuyển theo ADR và
 
 ## Lịch sử
 
-[Archive](archive/README.md) giữ quyết định, tiêu chí và bằng chứng còn giá trị của giai đoạn dựng CMS ban đầu, auth và research cũ. Tên quyền, API mẫu, số đo và trạng thái PR trong đó là snapshot của đợt tương ứng.
-
-Hồ sơ mới nhất: [bỏ file dư và chuẩn hóa cây](archive/initiatives/cms-docs-cleanup/tree-pruning.md). Các đợt trước: [audit cleanup](archive/initiatives/cms-docs-cleanup/audit.md), [chuẩn hóa theo chủ đề](archive/initiatives/cms-docs-cleanup/normalization.md).
+Hồ sơ các đợt đã xong và đã có trong source (dựng CMS ban đầu, tích hợp auth, research cấu trúc cũ, các map đã đóng) đã xoá khỏi `docs/archive/` ngày 04/12/2026; tra lại bằng git history. Lý do của các quyết định còn hiệu lực nằm ở [ADR](adr/).
 
 ## Cây thư mục
 
@@ -58,17 +56,14 @@ docs/
 ├── adr/                # quyết định đã chấp nhận
 ├── plan/               # README, tasks/{todo,done,wontfix}, initiatives/<slug>/map.md
 ├── research/           # cms-architecture
-├── archive/            # cms-initial-build, auth-integration, architecture-research
 └── agents/             # tracker, glossary, workspace.md + docs-structure.md (sync từ workspace)
 ```
 
-Cây thư mục theo [chuẩn tài liệu chung của workspace](agents/docs-structure.md). Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Initiative dùng `map.md`. Tài liệu hiện hành không trộn với lịch sử; archive mỗi bước ưu tiên một hồ sơ gồm đặc tả/kế hoạch và kết quả/review, không giữ bản plan lặp.
-
-Hồ sơ archive mới nhất: [hợp nhất nền tảng và màn hình CMS](archive/initiatives/cms-docs-cleanup/archive-unification.md).
+Cây thư mục theo [chuẩn tài liệu chung của workspace](agents/docs-structure.md). Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Initiative dùng `map.md`. Tài liệu hiện hành không trộn với lịch sử; `archive/` chỉ tạo lại khi có tài liệu cần giữ mà source chưa thể hiện.
 
 ## Khác biệt của repo này
 
 - Một ticket có thể có `audit.md` cho kết quả rà soát, và `issues/` chứa ticket con `<NN>-<slug>.md` đánh số riêng trong effort.
 - `testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`. `testing/local-ui-check.md` hướng dẫn mở CMS thật trong trình duyệt, đăng nhập và chụp màn hình.
-- Có `archive/` cho giai đoạn dựng CMS ban đầu; chưa có `business/` vì luật nghiệp vụ thuộc Backend.
+- Hiện không có `archive/` (đã xoá ngày 04/12/2026); chưa có `business/` vì luật nghiệp vụ thuộc Backend.
 - `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.

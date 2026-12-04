@@ -16,7 +16,7 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 | [`src/assets`](../../src/assets)                 | Font/ảnh theo DESIGN                            |
 | [`src/testing`](../../src/testing), [`e2e`](../../e2e) | Test helpers và hành trình toàn ứng dụng        |
 
-Thiết kế và lịch sử migration nằm ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md). Cây Phase ban đầu được giữ trong [scaffold plan](../archive/cms-initial-build/README.md), chỉ dùng tra lịch sử.
+Thiết kế và lịch sử migration nằm ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
 
 - `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme và PWA ở `shared/`.
 - `layouts/` không import `app/`; `modules/` không import `app/`, `layouts/`.

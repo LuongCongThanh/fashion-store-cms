@@ -7,7 +7,7 @@ Blocked by: 01
 
 ## Mục tiêu
 
-Endpoint và mapper của catalog về `lib/api/` của module sở hữu ([ticket 02 của map](../../../../../archive/initiatives/integrations-layout/issues/02-shared-endpoint-owners.md)).
+Endpoint và mapper của catalog về `lib/api/` của module sở hữu (ticket 02 của map).
 
 ## Công việc
 

@@ -5,11 +5,11 @@ Status: done — ADR 0005 được duyệt ngày 03/12/2026; 5 issue xong 04/12/
 ## Nguồn quyết định
 
 - [ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md) (thay phần vị trí code của [ADR 0003](../../../../adr/0003-backend-api-boundary.md))
-- [Map integrations-layout](../../../../archive/initiatives/integrations-layout/map.md) và 4 ticket đã giải:
-  - [phân loại phần lõi](../../../../archive/initiatives/integrations-layout/issues/01-core-classification.md)
-  - [module sở hữu](../../../../archive/initiatives/integrations-layout/issues/02-shared-endpoint-owners.md)
-  - [hình dạng `lib/api/`](../../../../archive/initiatives/integrations-layout/issues/03-module-api-shape.md)
-  - [ranh giới ESLint](../../../../archive/initiatives/integrations-layout/issues/04-boundaries-and-dto.md)
+- Map integrations-layout và 4 ticket đã giải:
+  - phân loại phần lõi
+  - module sở hữu
+  - hình dạng `lib/api/`
+  - ranh giới ESLint
 
 ## Phạm vi
 

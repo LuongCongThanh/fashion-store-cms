@@ -86,7 +86,7 @@ Schema hoặc CLI của Google DESIGN.md có thể được dùng làm nền t�
 
 #### `fashion-store-cms-pages-components.md` — inventory cần reconciliation
 
-[Danh mục prototype lịch sử](../../../../archive/cms-initial-build/catalog/README.md) giữ tiêu chí ban đầu để reconciliation. Route hiện hành theo navigation-flow và route source; không coi danh mục prototype là inventory mới nhất hoặc design contract.
+Kết quả đối chiếu với danh mục prototype ban đầu nằm ở [inventory](inventory.md) (danh mục đã xoá khỏi repo). Route hiện hành theo navigation-flow và route source; không coi danh mục prototype là inventory mới nhất hoặc design contract.
 
 Khi triển khai plan cần:
 

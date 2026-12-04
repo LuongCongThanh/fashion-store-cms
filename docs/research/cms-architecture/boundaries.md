@@ -9,7 +9,7 @@ Người dùng đã duyệt **domain-first**, chia tiếp theo workflow khi cầ
 role suffix như `.schema.ts`, `.types.ts`, `.store.ts`; test `.spec.ts` cạnh source.
 Quyết định được ghi tại [ADR domain/workflow/naming](../../adr/0001-domain-workflows-and-vue-naming.md),
 thay thế khuyến nghị giữ toàn bộ PascalCase của
-[nghiên cứu trước](../../archive/architecture-research/README.md) **đối với đích migration**.
+nghiên cứu ngày 25/11 (đã xoá) **đối với đích migration**.
 
 Source hiện tại vẫn chịu [CONVENTIONS](../../conventions/README.md), [FE_architecture](../../architecture/README.md)
 và [ESLint](../../../eslint.config.ts) cho đến khi implementation cập nhật chúng cùng nhau.
@@ -93,7 +93,7 @@ Nguồn scope: [01 vision/scope](../../../../be-demo/docs/business/01-vision-sco
 Các hàng là **đề xuất ownership** suy từ business owner docs ở trên; không phải danh sách API đã tồn tại.
 Đề xuất chưa tạo sẵn mọi folder/domain: yêu cầu thiếu contract được ghi thành nhu cầu Backend.
 C17 hiện cấm đoán DTO/API/màn hình hoặc dùng mock để lấp contract thiếu.
-Nguồn: [plan CMS C17 và dependency](../../archive/initiatives/api-restructure/map.md).
+Nguồn: quyết định C17 của plan api-restructure (đã xoá; xem git history).
 
 Có drift tài liệu cần giữ rõ: scope còn dòng “back-office Next.js”, trong khi source CMS dùng Vue/Vite;
 scope loại nội dung sản phẩm đa ngôn ngữ, nhưng rule category cụ thể có yêu cầu vi/en và bảo toàn bản dịch thủ công.
