@@ -11,10 +11,11 @@
             [lib/composables/]     logic màn hình: form, filter, quyền — tuỳ chọn
               │
             lib/queries/           server state: Vue Query composable, query key, invalidate
-            [lib/api/<module>.pending-api.ts]  endpoint chưa có trong API Contract (gating)
+              │
+            lib/api/               <entity>.api.ts (+ .mapper.ts); <module>.pending-api.ts (gating)
             └──┼───────────────────────────────────────────────────────┘
                ▼
-            integrations/backend/endpoints  (+ mappers/)  ──►  shared/api/client  ──►  BE
+            shared/api/client  (httpClient, contractClient)  ──►  BE
 ```
 
 | Tầng                               | Được làm                                                                                                                                       | Không được làm                                                               |
@@ -22,10 +23,10 @@
 | View ở gốc module (container)      | Gọi composable của `lib/queries/` và `lib/composables/`; truyền **model** xuống component qua props; xử lý emits; [Loading/Empty/Error](../conventions/api-errors.md) | Gọi `useHttpClient()`; map DTO; chứa logic validate                          |
 | `lib/components/` (presentational) | Render theo props, emit sự kiện, state UI cục bộ (mở/đóng, hover); `import type` model từ endpoint                                              | Import `lib/queries/`, `lib/stores/`, `lib/composables/`; gọi router; biết DTO |
 | `lib/composables/`                 | Ghép schema + mutation + `applyApiErrorToForm`; tính toán dẫn xuất                                                                             | Render; giữ bản sao dữ liệu server                                           |
-| `lib/queries/`                     | Query key, `useXxxQuery` / `useXxxMutations`, invalidate; gọi endpoint của `integrations/backend`                                              | Toast thành công, điều hướng, UI; gọi `httpClient` trực tiếp                 |
+| `lib/queries/`                     | Query key, `useXxxQuery` / `useXxxMutations`, invalidate; gọi endpoint ở `lib/api/` của module sở hữu                                         | Toast thành công, điều hướng, UI; gọi `httpClient` trực tiếp                 |
 | `lib/api/<module>.pending-api.ts`  | Gọi endpoint chưa có trong API Contract qua `httpClient`; route giữ `PendingPermission`                                                        | Dùng Generated API; được component import                                    |
-| `integrations/backend/endpoints/`  | Request typed theo API Contract (ContractClient), export model trả về                                                                          | Biết module, UI                                                              |
-| `integrations/backend/mappers/`    | `toModel(dto)`, `toPayload(input)` — thuần, có test                                                                                            | Gọi HTTP, phụ thuộc Vue                                                      |
+| `lib/api/<entity>.api.ts`         | Request typed theo API Contract (ContractClient), export model trả về                                                                          | Biết module, UI                                                              |
+| `lib/api/<entity>.mapper.ts`      | `toModel(dto)`, `toPayload(input)` — thuần, có test                                                                                            | Gọi HTTP, phụ thuộc Vue                                                      |
 | `lib/types/`, `lib/schemas/`       | Type nội bộ nhiều consumer; Zod cho **input** form và list params                                                                              | Re-export DTO; kiểu server trả về                                            |
 
 ## Ba loại dữ liệu, ba chỗ ở
@@ -36,11 +37,11 @@
 | Client state dùng chung | Pinia trong `lib/stores/` của module     | thông tin tài khoản/quyền                      | Chỉ module sở hữu đọc/ghi; module khác qua public entry                        |
 | UI / form state         | `ref` trong component hoặc composable    | bản nháp form, dialog mở, filter (đồng bộ URL) | Form làm việc trên **bản nháp** (`XxxInput` từ schema), submit mới `toPayload` |
 
-## DTO không đi ra khỏi `integrations/backend`
+## DTO không đi ra khỏi `lib/api/`
 
-- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `shared/api/**` và `integrations/backend/**` ([ADR 0003](../adr/0003-backend-api-boundary.md), [ADR 0005](../adr/0005-backend-code-in-owning-module.md); ESLint [§E](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
+- Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `shared/api/**` và `modules/*/lib/api/**` ([ADR 0003](../adr/0003-backend-api-boundary.md), [ADR 0005](../adr/0005-backend-code-in-owning-module.md); ESLint [§E](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
 - Khi DTO trùng Model: **không tạo mapper**; endpoint export model là kiểu lấy từ Contract, BE đổi field là typecheck báo lỗi ngay ở endpoint.
-- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `integrations/backend/mappers/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
+- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `lib/api/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi.
 
 ## Đọc implementation thực tế
 

@@ -20,8 +20,8 @@ docs/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 5         | Còn issue mở.                               |
-| [tasks/done/](tasks/done)           | 2         | Mọi issue đã đóng.                          |
+| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
+| [tasks/done/](tasks/done)           | 5         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
@@ -32,8 +32,6 @@ docs/plan/
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [guide](tasks/todo/01-ui-ux-hardening/guide.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
 | [05-three-repo-restructure](tasks/todo/05-three-repo-restructure/issues/)     | [api-restructure (lưu trữ)](../archive/initiatives/api-restructure/map.md)           | 07 `ready-for-human` (nhu cầu API Tier 1). Đã xong 01–06 (#70–#74)                                             |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
-| [09-backend-code-in-modules](tasks/todo/09-backend-code-in-modules/spec.md) | [ADR 0005](../adr/0005-backend-code-in-owning-module.md), [map (lưu trữ)](../archive/initiatives/integrations-layout/map.md) | 01–04 `done` (#163–#166); 05 `ready-for-agent`; làm tuần tự, trước task 07 |
-| [08-phase-0-foundation](tasks/done/08-phase-0-foundation/spec.md) | Kế hoạch release ở workspace, Phase 0 (`docs/business-implementation/phases/phase-0.md`) | 01–05 `done` (02/12/2026) |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -42,6 +40,8 @@ docs/plan/
 | [02-login-page](tasks/done/02-login-page/spec.md)         | Trang đăng nhập, quên mật khẩu, guest guard | #55, #58 |
 | [03-ui-audit-fixes](tasks/done/03-ui-audit-fixes/spec.md) | Sửa lỗi giao diện theo audit 2026-11-10     | #56      |
 | [06-cms-architecture-design](tasks/done/06-cms-architecture-design/spec.md) | Migration cấu trúc CMS sang `modules/` + `integrations/` (ADR 0001, 0003, 0004) | #82–#157 |
+| [08-phase-0-foundation](tasks/done/08-phase-0-foundation/spec.md) | Phase 0 của kế hoạch release ở workspace (`docs/business-implementation/phases/phase-0.md`) | 01–05 (02/12/2026) |
+| [09-backend-code-in-modules](tasks/done/09-backend-code-in-modules/spec.md) | Code gọi Backend: lõi ở `shared/api/`, endpoint ở `lib/api/` của module sở hữu; bỏ `src/integrations` (ADR 0005) | #163–#167 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 

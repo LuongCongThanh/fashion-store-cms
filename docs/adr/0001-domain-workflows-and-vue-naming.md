@@ -1,6 +1,6 @@
 # Tổ chức CMS theo nghiệp vụ, workflow và tên phù hợp Vue
 
-Status: accepted — các quyết định bắt đầu ngày 25/11/2026; thiết kế tổng hợp Q19 được duyệt ngày 26/11/2026. Chưa triển khai source. Phần "workflow đủ lớn được gom các file liên quan gần nhau" bị thay bởi [ADR 0004](0004-module-lib-layout.md) ngày 03/12/2026; các phần khác giữ nguyên.
+Status: accepted — các quyết định bắt đầu ngày 25/11/2026; thiết kế tổng hợp Q19 được duyệt ngày 26/11/2026. Chưa triển khai source. Phần "workflow đủ lớn được gom các file liên quan gần nhau" bị thay bởi [ADR 0004](0004-module-lib-layout.md) ngày 03/12/2026; thư mục `integrations/backend` và alias `@integrations` bị thay bởi [ADR 0005](0005-backend-code-in-owning-module.md) (lõi ở `shared/api`, endpoint ở module sở hữu); các phần khác giữ nguyên.
 
 CMS tiếp tục dùng Vue/Vite, tổ chức code theo nghiệp vụ; ~~workflow đủ lớn được gom các file liên quan gần nhau, còn chức năng nhỏ giữ phẳng. Không bắt buộc đồng nhất cây với Storefront.~~ (thay bởi ADR 0004: mỗi module một `lib/`, cùng quy tắc với `_lib/` của Storefront). Cách này ưu tiên tìm và phát triển trọn tính năng thay vì phân tán mọi file vào các nhóm kỹ thuật lớn.
 

@@ -37,4 +37,4 @@ src/modules/<m>/lib/api/         # code gọi Backend của module
 
 - Nâng Contract Version chạm `shared/api/generated/` và `lib/api/` của các module có endpoint đổi; `tsc` chỉ ra từng chỗ qua kiểu `paths`.
 - Một endpoint nhiều module cần gọi thật (không chỉ dùng type) phải chọn một module sở hữu và mở query public; nếu thành chuyện thường gặp thì xem lại quyết định này.
-- Triển khai: [task 09](../plan/tasks/todo/09-backend-code-in-modules/spec.md).
+- Triển khai: [task 09](../plan/tasks/done/09-backend-code-in-modules/spec.md).

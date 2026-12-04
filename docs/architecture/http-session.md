@@ -2,7 +2,7 @@
 
 ## HTTP client và seam với auth
 
-`shared/api/` và `integrations/` không được import `modules/`. HttpClient nhận auth qua một collaborator `Session` (`shared/api/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
+`shared/api/` không được import `modules/`. HttpClient nhận auth qua một collaborator `Session` (`shared/api/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
 
 ## Interface hẹp, không lộ axios
 
