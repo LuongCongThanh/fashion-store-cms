@@ -55,7 +55,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 
 **Coverage API (gate 1):** 19 dòng Slice 07 `typed` qua ContractClient (path params, query, body, response theo contract; không còn `as DTO`); dòng upload storage `external`, owner `storageUpload.service.ts`. Thay đổi trên dây: archive/unarchive Sản phẩm và Biến thể không gửi body `{}` nữa (contract không có body); path archive/unarchive Biến thể không còn ghép động. `endpoints/products.api.spec.ts` (mới) kiểm method/path/body của từng operation, query của list, mapping detail/list/ảnh/giá khuyến mãi.
 
-**Docs (gate 2):** `architecture/README.md` (trạng thái migration, mục Media Upload), `data-flow.md`, `http-session.md`, `navigation.md`, `conventions/feature-structure.md`, `project-structure.md`, `module-boundaries.md` (view ghép workflow ở gốc module, `import type` từ endpoint trong component), `guide.md` (ghi hai lệch trên); link trong `docs/research`, `docs/archive` trỏ file mới. GLOSSARY không nhắc đường dẫn products.
+**Docs (gate 2):** `architecture/README.md` (trạng thái migration, mục Media Upload), `data-flow.md`, `http-session.md`, `navigation.md`, `conventions/module-structure.md`, `project-structure.md`, `module-boundaries.md` (view ghép workflow ở gốc module, `import type` từ endpoint trong component), `guide.md` (ghi hai lệch trên); link trong `docs/research`, `docs/archive` trỏ file mới. GLOSSARY không nhắc đường dẫn products.
 
 **Public entry (gate 3):** `modules/products` không có public entry (không module nào dùng); chỉ `app/router/routes.ts` import `products.routes.ts` (luật route). Endpoint ở `endpoints/` là public của integration.
 

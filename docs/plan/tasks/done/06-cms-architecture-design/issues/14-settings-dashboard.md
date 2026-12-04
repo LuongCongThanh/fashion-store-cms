@@ -48,7 +48,7 @@ Người dùng yêu cầu làm tiếp cho xong feature sau issue 16 (03/12/2026)
   - `modules/dashboard/`: `dashboard.routes.ts`, `DashboardView.vue` (+ spec), `lib/components/` 4 component (+ `StatCard.spec.ts`), `lib/types/dashboard.types.ts`, `lib/dashboard.pending-api.ts`.
   - Khớp [cây đích](../../../../../research/cms-architecture/target-tree/modules-features.md); không có `common/` (mỗi module một màn hình).
 - **Gate 1:** `GET /settings/store`, `PUT /settings/store`, `GET /dashboard/{key}` vẫn `blocked-no-contract`; `GET /admin/products (dashboard)` vẫn `typed` qua `products.api.ts`. Chỉ cập nhật call site và route trong [checklist operation](../api-contract-checklist.md). Route giữ `settings:read`/`settings:write`, widget giữ quyền theo `can(widget.permission)`. Số liệu vẫn do Backend trả, không tính ở frontend.
-- **Gate 2:** `architecture/README.md`, `navigation.md`, `conventions/feature-structure.md`, `project-structure.md` (ví dụ alias `@features` đổi sang `customers`).
+- **Gate 2:** `architecture/README.md`, `navigation.md`, `conventions/module-structure.md`, `project-structure.md` (ví dụ alias `@features` đổi sang `customers`).
 - **Gate 3:** không có public entry; lint chặn import từ ngoài vào `settings/lib/`, `dashboard/lib/`.
 - **Gate 4:** settings: `StoreSettingsView.spec.ts` "keeps unsaved edits when a background refresh returns changed Store settings" (mới); đã kiểm test này đỏ khi tạm bỏ điều kiện `meta.dirty` của `useHydrateForm`. Dashboard: không áp dụng (không có form).
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (479 pass), `knip`, `build`, `docs:check`, `format:check`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.

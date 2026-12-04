@@ -47,7 +47,7 @@ Người dùng yêu cầu làm hết 03–05, không cần hỏi lại (04/12/20
 - **Docs:**
   - checklist (staff, gán Vai trò, roles, auth, vouchers);
   - `architecture/README.md` (Quyền, public entry), `http-session.md` (Permission);
-  - `conventions/feature-structure.md`.
+  - `conventions/module-structure.md`.
 - **Coverage API:** 56 `typed`, 10 `blocked-no-contract`, 1 `external`, không đổi.
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (461 pass), `knip`, `build`, `docs:check`, `npx prettier --check .`, `git diff --check`, `npm run test:e2e` (6 pass): đạt.
 

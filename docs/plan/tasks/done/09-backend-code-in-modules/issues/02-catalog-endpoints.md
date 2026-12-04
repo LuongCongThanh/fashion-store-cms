@@ -51,7 +51,7 @@ Người dùng yêu cầu làm hết task 09 (04/12/2026).
   - checklist: dòng colors, sizes, dashboard;
   - `architecture/README.md` (public entry);
   - `module-boundaries.md` (endpoint của module);
-  - `feature-structure.md` (khung có `api/`);
+  - `module-structure.md` (khung có `api/`);
   - `project-structure.md`, `data-flow.md` (đường dẫn);
   - link trong `archive/`, `research/`.
 - **Coverage API:** 56 `typed`, 10 `blocked-no-contract`, 1 `external`, không đổi.
