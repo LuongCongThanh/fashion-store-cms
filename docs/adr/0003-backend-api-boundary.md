@@ -1,6 +1,6 @@
 # Ranh giới Backend ở integrations, query ở module, endpoint kiểm kiểu theo API Contract
 
-Status: accepted — Q10/Q11/Q18 duyệt ngày 26/11/2026. Chưa triển khai source. Tách ra từ [ADR 0001](0001-domain-workflows-and-vue-naming.md).
+Status: accepted — Q10/Q11/Q18 duyệt ngày 26/11/2026. Tách ra từ [ADR 0001](0001-domain-workflows-and-vue-naming.md). Phần **vị trí code** (`integrations/backend`, `@integrations/*`) bị thay bởi [ADR 0005](0005-backend-code-in-owning-module.md) ngày 03/12/2026: lõi ở `shared/api/`, endpoint và mapper ở `lib/api/` của module sở hữu; `src/integrations` xoá ở task 09. Các phần khác giữ nguyên.
 
 `integrations/backend` sở hữu transport, endpoints, Generated API (`integrations/backend/generated`) và mapping dữ liệu API. `queries` trong module sở hữu Vue Query/cache/refetch/invalidation. Schema form thuộc chức năng. Type đi theo owner, không khai báo trùng DTO chỉ để đủ tầng.
 

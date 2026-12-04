@@ -82,7 +82,7 @@ const noGenerated: Restriction = {
   group: ['@shared/api/generated', '@shared/api/generated/**'],
   message: 'Generated API types stay in shared/api and Backend endpoints; use the types an endpoint exports (ADR 0005).',
 }
-const noIntegrationUpward: Restriction = {
+const noApiCoreUpward: Restriction = {
   group: [
     '@app/*',
     '@app/**',
@@ -95,50 +95,47 @@ const noIntegrationUpward: Restriction = {
     '@shared/composables/*',
     '@shared/composables/**',
   ],
-  message: 'shared/api/ and integrations/ must not import app/, layouts/, modules/ or shared UI (ADR 0005).',
+  message: 'shared/api/ is the Backend core: it must not import app/, layouts/, modules/ or shared UI (ADR 0005).',
 }
 /**
- * Public entry của phần gọi Backend = allowlist đường dẫn file (không đuôi; kết thúc bằng `/` là mọi file trong thư
- * mục), tính từ `@shared/api/` (lõi: client, errors, session, generated) và từ `@integrations/backend/` (endpoint,
- * mapper chờ chuyển về module ở task 09). Mọi nơi dùng được INTEGRATION_PUBLIC; một số nơi có thêm quyền riêng qua
- * integrationBoundary([...]). Bên trong shared/api/ và integrations/ import tự do.
+ * Public entry của lõi gọi Backend = allowlist đường dẫn file (không đuôi; kết thúc bằng `/` là mọi file trong thư
+ * mục), tính từ `@shared/api/` (client, errors, session, generated). Mọi nơi dùng được API_CORE_PUBLIC; một số nơi có
+ * thêm quyền riêng qua apiCoreBoundary([...]). Bên trong shared/api/ import tự do. Endpoint nằm ở lib/api/ của module
+ * sở hữu, do MODULE_PUBLIC quyết định (ADR 0005).
  */
-export const INTEGRATION_PUBLIC = ['endpoints/', 'errors/apiError', 'errors/errorCode']
-/** Quyền riêng của module (ngoài INTEGRATION_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
-export const MODULE_INTEGRATION_EXTRA: Record<string, string[]> = { auth: ['session/session'] }
+export const API_CORE_PUBLIC = ['errors/apiError', 'errors/errorCode']
+/** Quyền riêng của module (ngoài API_CORE_PUBLIC): modules/auth điều phối login/logout qua session (ADR 0002). */
+export const MODULE_API_CORE_EXTRA: Record<string, string[]> = { auth: ['session/session'] }
 // File test được thêm `session/session` (dựng session giả), chốt khi triage issue 03.
-const TEST_INTEGRATION_EXTRA = ['session/session']
+const TEST_API_CORE_EXTRA = ['session/session']
 
-const integrationRegex = (entries: string[]) => {
+const apiCoreRegex = (entries: string[]) => {
   const alternatives = entries.map((entry) => (entry.endsWith('/') ? `${escapeRegex(entry)}.+` : escapeRegex(entry)))
   const allowed = `(?:${alternatives.join('|')})$`
-  return `^@(?:integrations/(?!backend/${allowed})|shared/api/(?!${allowed})).+`
+  return `^@shared/api/(?!${allowed}).+`
 }
-/** Bản cho file test của từng rule integration; toFlatConfig thay rule bằng bản này ở block test. */
+/** Bản cho file test của từng rule lõi; toFlatConfig thay rule bằng bản này ở block test. */
 const TEST_VARIANT = new Map<Restriction, Restriction>()
-const integrationBoundary = (extra: string[] = []): Restriction => {
+const apiCoreBoundary = (extra: string[] = []): Restriction => {
   // generated/ do noGenerated quyết định riêng (DTO), allowlist này không chặn trùng.
-  const base = [...INTEGRATION_PUBLIC, 'generated/', ...extra]
-  const message =
-    'Only import a public entry of shared/api or integrations/backend (INTEGRATION_PUBLIC in eslint.config.ts, ADR 0005).'
-  const rule = { regex: integrationRegex(base), message }
-  TEST_VARIANT.set(rule, { regex: integrationRegex([...base, ...TEST_INTEGRATION_EXTRA]), message })
+  const base = [...API_CORE_PUBLIC, 'generated/', ...extra]
+  const message = 'Only import a public entry of shared/api (API_CORE_PUBLIC in eslint.config.ts, ADR 0005).'
+  const rule = { regex: apiCoreRegex(base), message }
+  TEST_VARIANT.set(rule, { regex: apiCoreRegex([...base, ...TEST_API_CORE_EXTRA]), message })
   return rule
 }
-const integrationPublic = integrationBoundary()
+const apiCorePublic = apiCoreBoundary()
 // app/runtime.ts dựng runtime: tạo HTTP client, nối session (ADR 0002, Q13/Q17).
-const integrationForRuntime = integrationBoundary(['client/httpClient', 'session/session'])
+const apiCoreForRuntime = apiCoreBoundary(['client/httpClient', 'session/session'])
 // app/providers và shared/ hiển thị/xử lý lỗi theo policy; module thì không đọc policy.
-const integrationForErrorPolicy = integrationBoundary(['errors/errorPolicy'])
+const apiCoreForErrorPolicy = apiCoreBoundary(['errors/errorPolicy'])
 
-// Phần gọi Backend của integrations; type (kể cả type endpoint export) vẫn lấy được (ADR 0003: type đi theo owner).
+// Phần gọi Backend (endpoint của module, client, session); type endpoint export vẫn lấy được (ADR 0003: type đi theo owner).
 const BACKEND_CALLS = [
   '@modules/*/lib/api/*',
   '@modules/*/lib/api/**',
   '@shared/api/client/*',
   '@shared/api/client/**',
-  '@integrations/backend/endpoints/*',
-  '@integrations/backend/endpoints/**',
   '@shared/api/session/*',
   '@shared/api/session/**',
 ]
@@ -203,10 +200,6 @@ const noSharedUiInI18n: Restriction = {
   group: SHARED_UI,
   message: 'i18n/ is infrastructure: must not import shared components/ or composables/ (§A).',
 }
-const noBackendEndpoints: Restriction = {
-  group: ['@integrations/*', '@integrations/**'],
-  message: 'shared/api/ is the Backend core: it must not import endpoints or mappers (ADR 0005).',
-}
 const noHttpInSharedUi: Restriction = {
   group: BACKEND_CALLS,
   message: 'shared/components/ must not call the API (§A).',
@@ -224,17 +217,17 @@ type Boundary = { files: string[]; forbid: Restriction[]; name: string }
  * trong API Contract qua HTTP client cho tới khi Backend công bố Contract (ADR 0004). Dòng sau thay dòng chung.
  */
 const moduleRows = (module: string): Boundary[] => {
-  const extra = MODULE_INTEGRATION_EXTRA[module] ?? []
+  const extra = MODULE_API_CORE_EXTRA[module] ?? []
   const owner = [moduleBoundaryFor(module), moduleTypeOnly(module), noApp, noLayouts]
   const common = [...owner, noGenerated]
-  const base = [...common, integrationBoundary(extra)]
+  const base = [...common, apiCoreBoundary(extra)]
   return [
     { name: `modules/${module}`, files: [`src/modules/${module}/**/*.{ts,vue}`], forbid: base },
     {
       // Endpoint và mapper của module (ADR 0005): dùng Generated API và client của shared/api.
       name: `modules/${module}/lib/api (DTO ok)`,
       files: [`src/modules/${module}/lib/api/**/*.ts`],
-      forbid: [...owner, integrationBoundary(['client/', ...extra])],
+      forbid: [...owner, apiCoreBoundary(['client/', ...extra])],
     },
     {
       name: `modules/${module}/lib/components`,
@@ -244,7 +237,7 @@ const moduleRows = (module: string): Boundary[] => {
     {
       name: `modules/${module}/lib/api/*.pending-api`,
       files: [`src/modules/${module}/lib/api/*.pending-api.ts`],
-      forbid: [...common, integrationBoundary(['client/httpClient', ...extra])],
+      forbid: [...common, apiCoreBoundary(['client/httpClient', ...extra])],
     },
   ]
 }
@@ -259,66 +252,60 @@ export const BOUNDARIES: Boundary[] = [
   {
     name: 'default',
     files: ['src/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, apiCorePublic],
   },
   {
     name: 'app',
     files: ['src/app/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, apiCorePublic],
   },
   {
     // runtime dựng auth API cho refresh của session (ADR 0002): được gọi endpoint của auth, endpoint khác chỉ type.
     name: 'app/runtime',
     files: ['src/app/runtime.ts'],
-    forbid: [moduleBoundary, moduleTypeOnly('auth'), noGenerated, integrationForRuntime],
+    forbid: [moduleBoundary, moduleTypeOnly('auth'), noGenerated, apiCoreForRuntime],
   },
   {
     name: 'app/providers',
     files: ['src/app/providers/**/*.ts'],
-    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, noRuntime, integrationForErrorPolicy],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noGenerated, noRuntime, apiCoreForErrorPolicy],
   },
   {
     name: 'layouts',
     files: ['src/layouts/**/*.{ts,vue}'],
-    forbid: [moduleBoundary, anyModuleTypeOnly, noApp, noGenerated, integrationPublic],
+    forbid: [moduleBoundary, anyModuleTypeOnly, noApp, noGenerated, apiCorePublic],
   },
   ...MODULES.flatMap(moduleRows),
-  { name: 'integrations', files: ['src/integrations/**/*.ts'], forbid: [noIntegrationUpward, noGenerated] },
-  {
-    name: 'integrations/backend (DTO ok)',
-    files: ['src/integrations/backend/**/*.ts'],
-    forbid: [noIntegrationUpward],
-  },
   {
     name: 'i18n',
     files: ['src/i18n/**/*.ts'],
-    forbid: [noUpper, noGenerated, integrationPublic, noSharedUiInI18n],
+    forbid: [noUpper, noGenerated, apiCorePublic, noSharedUiInI18n],
   },
   {
     name: 'shared',
     files: ['src/shared/**/*.{ts,vue}'],
-    forbid: [noUpper, noGenerated, integrationForErrorPolicy],
+    forbid: [noUpper, noGenerated, apiCoreForErrorPolicy],
   },
   {
     name: 'shared/components',
     files: ['src/shared/components/**/*.{ts,vue}'],
-    forbid: [noUpper, noGenerated, integrationForErrorPolicy, noHttpInSharedUi],
+    forbid: [noUpper, noGenerated, apiCoreForErrorPolicy, noHttpInSharedUi],
   },
   {
     name: 'shared helpers (form, formatting)',
     files: ['src/shared/form/**/*.ts', 'src/shared/formatting/**/*.ts'],
-    forbid: [noUpper, noGenerated, integrationForErrorPolicy, libIsBottom],
+    forbid: [noUpper, noGenerated, apiCoreForErrorPolicy, libIsBottom],
   },
   {
-    // Lõi gọi Backend (ADR 0005): dùng generated, không biết endpoint hay nghiệp vụ.
+    // Lõi gọi Backend (ADR 0005): dùng generated, không biết endpoint (nằm ở modules/) hay nghiệp vụ.
     name: 'shared/api (DTO ok)',
     files: ['src/shared/api/**/*.ts'],
-    forbid: [noIntegrationUpward, noBackendEndpoints],
+    forbid: [noApiCoreUpward],
   },
   {
     name: 'router routes',
     files: ['src/app/router/routes.ts'],
-    forbid: [moduleBoundaryForRoutes, anyModuleTypeOnly, noGenerated, integrationPublic],
+    forbid: [moduleBoundaryForRoutes, anyModuleTypeOnly, noGenerated, apiCorePublic],
   },
 ]
 
@@ -329,7 +316,7 @@ const TEST_TS_FILES = TEST_FILES.map((glob) => (glob.endsWith('/**') ? `${glob}/
 /**
  * Chuyển bảng thành các block flat config. noParentImport và noTest áp cho MỌI dòng nên thêm ở đây,
  * không lặp trong bảng. Mỗi dòng sinh 2 block: code thường, và file test (giao `files` × TEST_FILES)
- * không có noTest và rule integration đổi sang TEST_VARIANT — test được import @testing/* và session.
+ * không có noTest và rule lõi đổi sang TEST_VARIANT — test được import @testing/* và session.
  */
 const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
   rows.flatMap(({ files, forbid, name }) => [
@@ -352,7 +339,6 @@ const NEW_ROOTS = [
   'app',
   'layouts',
   'modules',
-  'integrations',
   'i18n',
   'testing',
   'pwa',
@@ -408,7 +394,7 @@ export default defineConfig(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^@(app|assets|i18n|integrations|layouts|modules|pwa|shared|testing)/'],
+          internalPattern: ['^@(app|assets|i18n|layouts|modules|pwa|shared|testing)/'],
           // built-in → ngoài → alias nội bộ → tương đối; `import type` cuối mỗi nhóm (§N).
           groups: [
             'side-effect',

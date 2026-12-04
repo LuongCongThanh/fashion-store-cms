@@ -6,7 +6,7 @@ Vue Query sở hữu server state; URL sở hữu filter/search/page; form/compo
 
 Giữ một factory tại `app/runtime.ts` dùng cho cả production và test với overrides. Factory nối router, i18n, Pinia, Vue Query, HTTP và session; không tạo runtime/singleton thứ hai.
 
-`integrations/backend/session` sở hữu token/refresh/kết thúc phiên; `modules/auth` sở hữu thông tin tài khoản/quyền và interface đăng nhập. `app/runtime` nối session với HTTP/router/cache.
+`shared/api/session` (trước là `integrations/backend/session`, chuyển theo [ADR 0005](0005-backend-code-in-owning-module.md)) sở hữu token/refresh/kết thúc phiên; `modules/auth` sở hữu thông tin tài khoản/quyền và interface đăng nhập. `app/runtime` nối session với HTTP/router/cache.
 
 ## Các phương án đã cân nhắc
 
@@ -18,6 +18,6 @@ Giữ một factory tại `app/runtime.ts` dùng cho cả production và test v�
 ## Hệ quả
 
 - Khi migrate phải giữ refresh single-flight, phân biệt Hết phiên với Mất kết nối và xoá token/cache khi đăng xuất.
-- Một thay đổi về vòng đời phiên chạm `integrations/backend/session` và wiring ở `app/runtime`; `modules/auth` chỉ đổi khi dữ liệu tài khoản/quyền đổi. Đây là đánh đổi có chủ đích để HTTP không phụ thuộc module nghiệp vụ.
+- Một thay đổi về vòng đời phiên chạm `shared/api/session` và wiring ở `app/runtime`; `modules/auth` chỉ đổi khi dữ liệu tài khoản/quyền đổi. Đây là đánh đổi có chủ đích để HTTP không phụ thuộc module nghiệp vụ.
 - Form có draft phải có test chứng minh refetch không ghi đè draft dirty (gate chung mục 4).
 - GLOSSARY cập nhật vị trí của Session và App runtime khi issue 05 chuyển source.

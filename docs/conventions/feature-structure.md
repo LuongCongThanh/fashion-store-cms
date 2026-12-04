@@ -1,6 +1,6 @@
 # Tổ chức một module
 
-Mọi nghiệp vụ nằm trong `src/modules/<module>/` theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò file) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`). Endpoint, mapper và type trả về của Backend nằm ở `integrations/backend` ([ADR 0003](../adr/0003-backend-api-boundary.md)).
+Mọi nghiệp vụ nằm trong `src/modules/<module>/` theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò file) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`). Endpoint, mapper và type trả về của Backend nằm ở `lib/api/` của module sở hữu, lõi gọi Backend ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)).
 
 ## Khung module
 
@@ -43,7 +43,7 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 
 ## Thứ tự phụ thuộc
 
-`View → lib/components` (props/emits) và `View → lib/composables → lib/queries → integrations/backend/endpoints` ([§T.1](../architecture/data-flow.md)). `lib/components` chỉ lấy type, schema và `@shared/components`; `import type` model từ endpoint được phép. Map trạng thái → màu (`<Entity>StatusBadge.vue`) đặt trong `lib/components/` ([§L.4](ui-components.md)).
+`View → lib/components` (props/emits) và `View → lib/composables → lib/queries → lib/api → shared/api/client` ([§T.1](../architecture/data-flow.md)). `lib/components` chỉ lấy type, schema và `@shared/components`; `import type` model từ endpoint được phép. Map trạng thái → màu (`<Entity>StatusBadge.vue`) đặt trong `lib/components/` ([§L.4](ui-components.md)).
 
 **Module tối thiểu** = một view + `<module>.routes.ts`; mọi thư mục khác thêm khi cần. Tách `composables/` khi logic màn hình đủ dày hoặc có từ 2 view dùng.
 

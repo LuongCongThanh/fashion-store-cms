@@ -20,7 +20,7 @@ Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan
 
 ### Recommended Project Structure
 
-Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); `integrations/backend` giữ endpoint và mapper cho tới khi chuyển về `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md), task 09); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
+Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); endpoint và mapper nằm ở `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../plan/tasks/done/06-cms-architecture-design/spec.md).
 
 13 module trong `src/modules/`:
 
@@ -30,9 +30,9 @@ Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` d�
 
 ### API Layer
 
-Endpoint và mapping thuộc `integrations/backend`; module chia query theo vai trò trong `lib/queries/` (`useXxxQuery.ts`, `useXxxMutations.ts`, `xxxKeys.ts`), không ép về một file duy nhất. View/composable điều phối; component dùng props/emits. Quy tắc chi tiết: [CONVENTIONS §T](../conventions/README.md).
+Endpoint và mapping nằm ở `lib/api/` của module sở hữu, lõi (client, session, lỗi API, Generated API) ở `shared/api/`; module chia query theo vai trò trong `lib/queries/` (`useXxxQuery.ts`, `useXxxMutations.ts`, `xxxKeys.ts`), không ép về một file duy nhất. View/composable điều phối; component dùng props/emits. Quy tắc chi tiết: [CONVENTIONS §T](../conventions/README.md).
 
-Endpoint/mapping thuộc integration và query thuộc module theo [ADR 0003](../adr/0003-backend-api-boundary.md). Public entry của module là allowlist `MODULE_PUBLIC` trong [ESLint](../../eslint.config.ts), giải thích ở [ranh giới module](../conventions/module-boundaries.md#ranh-giới-module).
+Query thuộc module theo [ADR 0003](../adr/0003-backend-api-boundary.md); vị trí endpoint theo [ADR 0005](../adr/0005-backend-code-in-owning-module.md). Public entry của module là allowlist `MODULE_PUBLIC` trong [ESLint](../../eslint.config.ts), giải thích ở [ranh giới module](../conventions/module-boundaries.md#ranh-giới-module).
 
 ### Shared Modules
 

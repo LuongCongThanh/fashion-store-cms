@@ -7,7 +7,7 @@ import { ESLint } from 'eslint'
 import tseslint from 'typescript-eslint'
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import { INTEGRATION_PUBLIC, MODULE_LIB_DIRS, MODULE_PUBLIC, MODULES } from './eslint.config.ts'
+import { API_CORE_PUBLIC, MODULE_LIB_DIRS, MODULE_PUBLIC, MODULES } from './eslint.config.ts'
 
 // lintText() dùng đường dẫn giả không thuộc tsconfig → tắt lint có type, chỉ kiểm rule cú pháp.
 const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
@@ -44,7 +44,7 @@ const CASES: [string, string, boolean][] = [
   ['src/shared/components/feedback/ErrorState.vue', '@shared/composables/useNotify', false],
 ]
 
-// Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, integrations, testing và cũ/mới cùng chạy.
+// Cây đích (ADR 0001/0003, issue 02): module, workflow lồng, shared/api, testing.
 const MODULE_CASES: [string, string, boolean][] = [
   // Public entry = allowlist đường dẫn file
   ['src/layouts/components/UserMenu.vue', '@modules/auth/lib/composables/useAuth', false],
@@ -111,11 +111,10 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/generated/api.generated', true],
   ['src/modules/vouchers/lib/api/vouchers.api.ts', '@shared/api/generated/api.generated', false],
   ['src/modules/auth/lib/types/permission.types.ts', '@shared/api/generated/api.generated', true],
-  ['src/integrations/storage/storageUpload.ts', '@shared/api/generated/api.generated', true],
   ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/generated/api.generated', true],
-  // shared/api và integrations/ không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
+  // shared/api không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
   ['src/shared/api/client/httpClient.ts', '@shared/api/generated/api.generated', false],
-  ['src/shared/api/session/session.ts', '@integrations/backend/endpoints/auth.api', true],
+  ['src/shared/api/session/session.ts', '@modules/auth/lib/api/auth.api', true],
   ['src/shared/api/errors/errorPolicy.ts', '@modules/auth/lib/api/auth.mapper', true],
   ['src/shared/api/client/httpClient.ts', '@modules/auth/lib/types/permission.types', true],
   ['src/modules/products/lib/api/products.api.ts', '@shared/api/client/contractClient', false],
@@ -147,15 +146,15 @@ describe('ranh giới import (BOUNDARIES)', () => {
   })
 })
 
-describe('ranh giới import của cây đích (modules/integrations/testing)', () => {
+describe('ranh giới import của cây đích (modules/shared/testing)', () => {
   it.each(MODULE_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
     expect(await isBlocked(from, path)).toBe(blocked)
   })
 })
 
-// Public entry của integrations/backend (issue 03): allowlist chung và quyền riêng theo nơi import.
-const INTEGRATION_CASES: [string, string, boolean][] = [
-  // Mọi nơi: endpoints/, errors/apiError, errors/errorCode, permission
+// Public entry của lõi shared/api và endpoint của module: allowlist chung và quyền riêng theo nơi import.
+const API_CORE_CASES: [string, string, boolean][] = [
+  // Mọi nơi: errors/apiError, errors/errorCode; endpoint của module khác chỉ qua MODULE_PUBLIC
   ['src/layouts/navigation.ts', '@modules/auth/lib/types/permission.types', false],
   ['src/app/runtime.ts', '@modules/auth/lib/api/auth.api', false],
   ['src/app/runtime.ts', '@modules/roles/lib/api/roles.api', true],
@@ -195,8 +194,7 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/composables/useProductEditor.ts', '@shared/api/errors/errorPolicy', true],
   ['src/modules/auth/composables/useAuth.ts', '@shared/api/session/session', false],
   ['src/modules/auth/composables/useAuth.ts', '@shared/api/session/session.store', true],
-  // Endpoint cũ gọi HTTP client
-  // Bên trong shared/api và integrations: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
+  // Bên trong shared/api: tự do. File test: thêm session/session, phần riêng khác vẫn chặn
   ['src/shared/api/client/httpClient.ts', '@shared/api/errors/apiError', false],
   ['src/shared/api/client/httpClient.spec.ts', '@shared/api/session/session.store', false],
   ['src/testing/render.ts', '@shared/api/session/session', false],
@@ -207,17 +205,14 @@ const INTEGRATION_CASES: [string, string, boolean][] = [
   ['src/modules/vouchers/VoucherListView.spec.ts', '@modules/products/lib/api/product.mapper', true],
 ]
 
-describe('public entry của integrations/backend', () => {
-  it.each(INTEGRATION_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
+describe('public entry của shared/api', () => {
+  it.each(API_CORE_CASES)('%s import %s → chặn=%s', async (from, path, blocked) => {
     expect(await isBlocked(from, path)).toBe(blocked)
   })
 
   it('allowlist dạng đường dẫn file trỏ tới file có thật', () => {
-    const missing = INTEGRATION_PUBLIC.filter((entry) => !entry.endsWith('/')).filter(
-      (entry) =>
-        !['./src/shared/api/', './src/integrations/backend/'].some((root) =>
-          existsSync(new URL(`${root}${entry}.ts`, import.meta.url)),
-        ),
+    const missing = API_CORE_PUBLIC.filter((entry) => !entry.endsWith('/')).filter(
+      (entry) => !existsSync(new URL(`./src/shared/api/${entry}.ts`, import.meta.url)),
     )
     expect(missing).toEqual([])
   })
@@ -288,7 +283,7 @@ describe('components/ lấy type của endpoint nhưng không gọi Backend', ()
   it.each([
     ["import type { ProductStatus } from '@modules/products/lib/api/products.api'", false],
     ["import { useProductsApi } from '@modules/products/lib/api/products.api'", true],
-    // client/ không phải public entry của integrations/backend, kể cả type
+    // client/ không phải public entry của shared/api, kể cả type
     ["import type { HttpClient } from '@shared/api/client/httpClient'", true],
     ["import { useHttpClient } from '@shared/api/client/httpClient'", true],
     ["import type { X } from '@modules/products/lib/queries/useProductQuery'", true],

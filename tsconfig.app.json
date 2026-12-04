@@ -16,7 +16,6 @@
       "@app/*": ["./src/app/*"],
       "@assets/*": ["./src/assets/*"],
       "@i18n/*": ["./src/i18n/*"],
-      "@integrations/*": ["./src/integrations/*"],
       "@layouts/*": ["./src/layouts/*"],
       "@modules/*": ["./src/modules/*"],
       "@pwa/*": ["./src/pwa/*"],
