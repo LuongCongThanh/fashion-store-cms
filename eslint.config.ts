@@ -39,13 +39,14 @@ export const MODULE_LIB_DIRS = ['api', 'components', 'composables', 'queries', '
  * Public entry của module = allowlist đường dẫn file (không đuôi, tính từ gốc module), không có file re-export
  * (ADR 0003, chốt 30/11/2026). Module khác, app/, layouts/, testing/ chỉ được import các file này.
  * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
- * Entry trong `lib/api/` (endpoint) chỉ cho `import type`: module khác lấy model, không gọi endpoint (ADR 0005).
+ * Entry `lib/api/<x>.api` (endpoint) chỉ cho `import type`: module khác lấy model, không gọi endpoint (ADR 0005).
+ * `lib/api/<m>.pending-api` export Vue Query hook (query), nên module khác được gọi như query public.
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
   auth: ['lib/api/auth.api', 'lib/composables/useAuth', 'lib/types/permission.types'],
   categories: ['lib/api/categories.api', 'lib/queries/useCategoriesQuery'],
   colors: ['lib/api/colors.api', 'lib/queries/useColorsQuery'],
-  orders: ['lib/orders.pending-api', 'lib/types/order.types'],
+  orders: ['lib/api/orders.pending-api', 'lib/types/order.types'],
   products: ['lib/queries/useProductCountQuery'],
   roles: ['lib/api/roles.api', 'lib/queries/useRolesQuery'],
   sizes: ['lib/api/sizes.api', 'lib/queries/useSizesQuery'],
@@ -68,7 +69,11 @@ const moduleBoundaryFor = (module: string): Restriction => ({
 const moduleTypeOnly = (module?: string): Restriction => ({
   group: Object.entries(MODULE_PUBLIC)
     .filter(([owner]) => owner !== module)
-    .flatMap(([owner, files]) => files.filter((file) => file.startsWith('lib/api/')).map((file) => `@modules/${owner}/${file}`)),
+    .flatMap(([owner, files]) =>
+      files
+        .filter((file) => file.startsWith('lib/api/') && !file.endsWith('.pending-api'))
+        .map((file) => `@modules/${owner}/${file}`),
+    ),
   allowTypeImports: true,
   message: "Another module's endpoint is type-only: use `import type`, or its public query (ADR 0005).",
 })
@@ -215,7 +220,7 @@ const moduleBoundaryForRoutes: Restriction = {
 type Boundary = { files: string[]; forbid: Restriction[]; name: string }
 
 /**
- * Ba dòng cho một module: chung; lib/components/ (presentational); lib/<module>.pending-api.ts gọi endpoint chưa có
+ * Bốn dòng cho một module: chung; lib/api/ (endpoint, DTO ok); lib/components/ (presentational); lib/api/<module>.pending-api.ts gọi endpoint chưa có
  * trong API Contract qua HTTP client cho tới khi Backend công bố Contract (ADR 0004). Dòng sau thay dòng chung.
  */
 const moduleRows = (module: string): Boundary[] => {
@@ -237,8 +242,8 @@ const moduleRows = (module: string): Boundary[] => {
       forbid: [...base, modulePresentational, modulePresentationalBackend],
     },
     {
-      name: `modules/${module}/lib/*.pending-api`,
-      files: [`src/modules/${module}/lib/*.pending-api.ts`],
+      name: `modules/${module}/lib/api/*.pending-api`,
+      files: [`src/modules/${module}/lib/api/*.pending-api.ts`],
       forbid: [...common, integrationBoundary(['client/httpClient', ...extra])],
     },
   ]

@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
+import { useOrdersQuery } from '@modules/orders/lib/api/orders.pending-api'
 import OrderFilters from '@modules/orders/lib/components/OrderFilters.vue'
 import OrderTable from '@modules/orders/lib/components/OrderTable.vue'
-import { useOrdersQuery } from '@modules/orders/lib/orders.pending-api'
 import { orderListSchema } from '@modules/orders/lib/schemas/orderList.schema'
 import ActiveFilterTags from '@shared/components/list/ActiveFilterTags.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'

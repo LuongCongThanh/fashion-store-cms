@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 
 import { useT } from '@i18n/i18n'
+import { useOrderQuery } from '@modules/orders/lib/api/orders.pending-api'
 import OrderStatusBadge from '@modules/orders/lib/components/common/OrderStatusBadge.vue'
 import PaymentStatusBadge from '@modules/orders/lib/components/common/PaymentStatusBadge.vue'
 import OrderCustomerInfo from '@modules/orders/lib/components/OrderCustomerInfo.vue'
@@ -10,7 +11,6 @@ import OrderPaymentInfo from '@modules/orders/lib/components/OrderPaymentInfo.vu
 import OrderShippingInfo from '@modules/orders/lib/components/OrderShippingInfo.vue'
 import OrderSummary from '@modules/orders/lib/components/OrderSummary.vue'
 import OrderTimeline from '@modules/orders/lib/components/OrderTimeline.vue'
-import { useOrderQuery } from '@modules/orders/lib/orders.pending-api'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import FormSection from '@shared/components/form/FormSection.vue'

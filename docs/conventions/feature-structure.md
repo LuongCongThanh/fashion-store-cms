@@ -7,7 +7,7 @@ Mọi nghiệp vụ nằm trong `src/modules/<module>/` theo [ADR 0001](../adr/0
 ```text
 modules/<module>/
 ├── lib/
-│   ├── api/                   # <entity>.api.ts, <entity>.mapper.ts: endpoint của module (ADR 0005)
+│   ├── api/                   # <entity>.api.ts, <entity>.mapper.ts, <module>.pending-api.ts (ADR 0005)
 │   ├── components/
 │   │   ├── common/            # component từ 2 màn hình trở lên dùng được tới (kể cả gián tiếp)
 │   │   └── <Entity>Table.vue  # component chỉ 1 màn hình dùng, để phẳng
@@ -16,7 +16,6 @@ modules/<module>/
 │   ├── schemas/               # <entity>.schema.ts: Zod cho form và tham số danh sách
 │   ├── types/                 # <entity>.types.ts: type nội bộ có nhiều consumer
 │   ├── services/  stores/     # chỉ khi có lý do
-│   ├── <module>.pending-api.ts  # chỉ khi gọi endpoint chưa có trong API Contract
 │   └── *.ts                   # file lẻ (helper riêng của module)
 ├── <Entity>ListView.vue       # màn hình (container), cùng spec của nó
 ├── <Entity>ListView.spec.ts
@@ -56,10 +55,10 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 - `categories`, `sizes`, `colors` đã chuyển sang `src/modules/` (issue 08); endpoint ở `lib/api/` của từng module (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`; tách từ `productOptions.api.ts` ở task 09).
 - `accounts`, `roles` đã chuyển sang `src/modules/` (issue 09); endpoint ở `accounts/lib/api/accounts.api.ts` (gồm gán Vai trò cho tài khoản, chuyển từ `roles.api.ts` ở task 09) và `roles/lib/api/roles.api.ts`.
 - `vouchers` đã chuyển sang `src/modules/vouchers` (issue 10); endpoint `modules/vouchers/lib/api/vouchers.api.ts`.
-- `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/orders.pending-api`, `lib/types/order.types` cho `customers`.
-- `inventory` đã chuyển sang `src/modules/inventory` (issue 12). Chưa có API Contract nên gọi Backend qua `lib/inventory.pending-api.ts`, route chặn bằng `PendingPermission` (`inventory:read`, `inventory:write`); không có public entry.
-- `customers` đã chuyển sang `src/modules/customers` (issue 13). Chưa có API Contract nên gọi Backend qua `lib/customers.pending-api.ts`, route chặn bằng `PendingPermission` (`customer:read`); dùng `orders` qua public entry `orders/lib/orders.pending-api`, `orders/lib/types/order.types`; không có public entry riêng.
-- `settings`, `dashboard` đã chuyển sang `src/modules/` (issue 14). Chưa có API Contract nên gọi Backend qua `lib/settings.pending-api.ts`, `lib/dashboard.pending-api.ts` (widget `products` đọc tổng số qua endpoint `products.api.ts` đã typed); route và widget giữ `PendingPermission`; không có public entry.
+- `orders` đã chuyển sang `src/modules/orders` (issue 11). Chưa có API Contract nên gọi Backend qua `lib/api/orders.pending-api.ts`, route chặn bằng `PendingPermission` (`order:read`); public entry `lib/api/orders.pending-api`, `lib/types/order.types` cho `customers`.
+- `inventory` đã chuyển sang `src/modules/inventory` (issue 12). Chưa có API Contract nên gọi Backend qua `lib/api/inventory.pending-api.ts`, route chặn bằng `PendingPermission` (`inventory:read`, `inventory:write`); không có public entry.
+- `customers` đã chuyển sang `src/modules/customers` (issue 13). Chưa có API Contract nên gọi Backend qua `lib/api/customers.pending-api.ts`, route chặn bằng `PendingPermission` (`customer:read`); dùng `orders` qua public entry `orders/lib/api/orders.pending-api`, `orders/lib/types/order.types`; không có public entry riêng.
+- `settings`, `dashboard` đã chuyển sang `src/modules/` (issue 14). Chưa có API Contract nên gọi Backend qua `lib/api/settings.pending-api.ts`, `lib/api/dashboard.pending-api.ts` (widget `products` đọc tổng số qua query public `useProductCountQuery` của products); route và widget giữ `PendingPermission`; không có public entry.
 - `orders`, `inventory`, `customers`, `dashboard`, `settings` giữ phạm vi/readiness theo [restructure plan](../archive/initiatives/api-restructure/map.md); không suy từ sự tồn tại của UI rằng đã tích hợp đầy đủ.
 - `auth` sở hữu thông tin tài khoản/quyền; token lifecycle ở Session, nối bằng runtime ([§M](../architecture/http-session.md)).
 
