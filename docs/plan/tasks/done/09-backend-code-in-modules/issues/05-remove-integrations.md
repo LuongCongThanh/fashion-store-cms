@@ -1,7 +1,8 @@
 # Xoá `src/integrations` và đối chiếu cuối
 
 Type: task
-Status: in-progress
+Status: done
+PR: #167
 Blocked by: 04
 
 ## Công việc

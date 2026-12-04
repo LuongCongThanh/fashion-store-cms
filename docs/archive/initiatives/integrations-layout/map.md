@@ -44,7 +44,7 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 
 ## Not yet specified
 
-- Không còn: cách chia issue, file ngoài `src/` và docs bị ảnh hưởng đã vào [task 09](../../../plan/tasks/todo/09-backend-code-in-modules/spec.md) (ticket 05). Map đạt đích khi người dùng duyệt ADR 0005 và task 09.
+- Không còn: cách chia issue, file ngoài `src/` và docs bị ảnh hưởng đã vào [task 09](../../../plan/tasks/done/09-backend-code-in-modules/spec.md) (ticket 05). Map đạt đích khi người dùng duyệt ADR 0005 và task 09.
 
 ## Out of scope
 

@@ -10,7 +10,7 @@ Viết ADR mới (thay phần vị trí code của ADR 0003; cập nhật GLOSSA
 
 ## Progress
 
-03/12/2026: đã viết [ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md) (`proposed`) và [task 09](../../../../plan/tasks/todo/09-backend-code-in-modules/spec.md) (5 issue tuần tự: lõi → catalog → tài khoản → `pending-api` → xoá `integrations`); thêm `cms#09/NN` vào dòng `Cross-repo blocked by:` của các issue task 07. Chờ người dùng duyệt để resolve.
+03/12/2026: đã viết [ADR 0005](../../../../adr/0005-backend-code-in-owning-module.md) (`proposed`) và [task 09](../../../../plan/tasks/done/09-backend-code-in-modules/spec.md) (5 issue tuần tự: lõi → catalog → tài khoản → `pending-api` → xoá `integrations`); thêm `cms#09/NN` vào dòng `Cross-repo blocked by:` của các issue task 07. Chờ người dùng duyệt để resolve.
 
 ## Answer
 
