@@ -2,13 +2,13 @@
 
 Status: needs-triage
 Blocked by: none
-Cross-repo blocked by: cms#06/08, cms#09/02
+Cross-repo blocked by: none
 
 Work Item `P1-CAT-CMS-ACC`. Checklist chung: workspace `docs/business-implementation/catalog-flow.md` (mục Acceptance checklist).
 
 ## Công việc
 
-Sau khi Products và Categories đã chuyển cấu trúc (06/07, 06/08), chạy toàn bộ phần CMS của catalog workflow trên Backend thật và ghi bằng chứng.
+Products và Categories đã hoàn tất chuyển cấu trúc (06/07, 06/08); chạy toàn bộ phần CMS của catalog workflow trên Backend thật và ghi bằng chứng.
 
 ## Tiêu chí hoàn tất
 

@@ -2,7 +2,7 @@
 
 Status: accepted — người dùng duyệt ngày 03/12/2026. Kết quả của map [integrations-layout](../../supporting/archive/initiatives/integrations-layout/map.md). Thay phần **vị trí code** của [ADR 0003](0003-backend-api-boundary.md). Phần còn lại của ADR 0003 vẫn giữ: DTO không ra khỏi tầng gọi Backend, mapper chỉ tạo khi DTO lệch model, ContractClient gõ theo `paths`.
 
-CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)) và như Storefront ([ADR 0004](../../../../fe-ecommerce-nike-style/docs/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md) của Storefront):
+CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)) và như Storefront ([ADR 0004](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md) của Storefront):
 
 ```text
 src/shared/api/                  # lõi, không biết nghiệp vụ

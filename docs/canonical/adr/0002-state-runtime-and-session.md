@@ -1,6 +1,6 @@
 # Một runtime chung, state theo owner, session tách khỏi tài khoản
 
-Status: accepted — Q12/Q13/Q17 duyệt ngày 26/11/2026. Chưa triển khai source. Tách ra từ [ADR 0001](0001-domain-workflows-and-vue-naming.md).
+Status: accepted — Q12/Q13/Q17 duyệt ngày 26/11/2026. Source hiện triển khai các quyết định này; wiring runtime và vị trí Session ở [canonical architecture guide](../architecture/README.md). Tách ra từ [ADR 0001](0001-domain-workflows-and-vue-naming.md).
 
 Vue Query sở hữu server state; URL sở hữu filter/search/page; form/composable sở hữu draft/dirty/errors; component hoặc màn hình sở hữu UI state cục bộ. Pinia chỉ giữ state chia sẻ có lý do, không sao chép query cache; refetch không ghi đè draft đang sửa.
 

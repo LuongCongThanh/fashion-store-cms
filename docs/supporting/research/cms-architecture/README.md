@@ -4,7 +4,7 @@
 
 Nguồn và đánh đổi được chia thành ba chủ đề. Quyết định đã duyệt nằm trong ADR; không áp riêng ví dụ research lên source.
 
-> Tài liệu research hiện hành. Quyết định nằm ở [ADR 0001](../../../canonical/adr/0001-domain-workflows-and-vue-naming.md), [0002](../../../canonical/adr/0002-state-runtime-and-session.md), [0003](../../../canonical/adr/0003-backend-api-boundary.md); tài liệu này giữ nguồn và đánh đổi. [Nghiên cứu ngày 25/11](../../archive/architecture-research/README.md) đã superseded. Các phương án bị loại bên dưới được ghi để tra lý do; source/lint chưa migrate.
+> **Ảnh chụp research ngày 26/11/2026 (nhãn được rà soát 04/12/2026) — không phải inventory hay policy hiện hành.** Nội dung giữ bằng chứng và phương án tại thời điểm ghi nhận; một số cây và ví dụ `integrations/` mô tả cấu trúc trước migration hoặc đích đề xuất cũ. Không dùng chúng để xác định source hiện tại. Tham khảo [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc hiện hành](../../../canonical/architecture/README.md) và [conventions hiện hành](../../../canonical/conventions/README.md). [Nghiên cứu ngày 25/11](../../archive/architecture-research/README.md) đã superseded.
 
 Ngày đối chiếu: **26/11/2026**. Phạm vi: toàn repository CMS, giữ Vue SPA + Vite và baseline UI/hành vi.
 Đây là nghiên cứu và đề xuất migration; không phải báo cáo đã refactor, kiểm API thật hoặc đo hiệu năng.

@@ -1,6 +1,6 @@
 # Bằng chứng và lựa chọn boundary
 
-> Research bổ trợ ADR; không phải policy độc lập hoặc báo cáo refactor đã chạy. Phần thư mục workflow đã bị [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md) thay.
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Bằng chứng, đề xuất và các ví dụ `integrations/` ghi lại bối cảnh trước migration; phần thư mục workflow đã bị [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md) thay. Vị trí hiện hành được xác định bởi [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../canonical/architecture/README.md) và [conventions](../../../canonical/conventions/README.md), không phải ví dụ trong trang này.
 
 ## Quyết định đích và nguồn hiện hành
 
@@ -69,12 +69,12 @@ Baseline giao diện thuộc [DESIGN.md](../../../../DESIGN.md); thay tổ chứ
 ## Nghiệp vụ quyết định boundary
 
 Tài liệu business là **yêu cầu đích**, không chứng minh endpoint đã release.
-Nguồn scope: [01 vision/scope](../../../../../be-demo/docs/business/01-vision-scope.md),
-[02 actors/permissions](../../../../../be-demo/docs/business/02-actors-permissions.md),
-[03 user stories](../../../../../be-demo/docs/business/03-user-stories.md),
-[04 rules](../../../../../be-demo/docs/business/04-business-rules.md),
-[05 order lifecycle](../../../../../be-demo/docs/business/05-order-lifecycle.md),
-[06 compliance](../../../../../be-demo/docs/business/06-compliance.md).
+Nguồn scope: [01 vision/scope](../../../../../be-demo/docs/canonical/business/01-vision-scope.md),
+[02 actors/permissions](../../../../../be-demo/docs/canonical/business/02-actors-permissions.md),
+[03 user stories](../../../../../be-demo/docs/canonical/business/03-user-stories.md),
+[04 rules](../../../../../be-demo/docs/canonical/business/04-business-rules.md),
+[05 order lifecycle](../../../../../be-demo/docs/canonical/business/05-order-lifecycle.md),
+[06 compliance](../../../../../be-demo/docs/canonical/business/06-compliance.md).
 
 | Nghiệp vụ                        | Owner/workflow đề xuất                                       | CMS giữ gì                            | Backend quyết định gì                                 |
 | -------------------------------- | ------------------------------------------------------------ | ------------------------------------- | ----------------------------------------------------- |
@@ -97,13 +97,13 @@ Nguồn: [plan CMS C17 và dependency](../../archive/initiatives/api-restructure
 
 Có drift tài liệu cần giữ rõ: scope còn dòng “back-office Next.js”, trong khi source CMS dùng Vue/Vite;
 scope loại nội dung sản phẩm đa ngôn ngữ, nhưng rule category cụ thể có yêu cầu vi/en và bảo toàn bản dịch thủ công.
-Không suy rộng category thành mọi product content. Nguồn: [scope](../../../../../be-demo/docs/business/01-vision-scope.md),
-[rules category](../../../../../be-demo/docs/business/04-business-rules.md), [config CMS](../../../../vite.config.ts).
+Không suy rộng category thành mọi product content. Nguồn: [scope](../../../../../be-demo/docs/canonical/business/01-vision-scope.md),
+[rules category](../../../../../be-demo/docs/canonical/business/04-business-rules.md), [config CMS](../../../../vite.config.ts).
 Tài liệu actors mô tả STAFF/ADMIN; glossary/backend và CMS RBAC có mô hình role/permission riêng.
 Không rút gọn quyền UI thành so sánh tên role trong migration.
-Nguồn: [actors](../../../../../be-demo/docs/business/02-actors-permissions.md),
+Nguồn: [actors](../../../../../be-demo/docs/canonical/business/02-actors-permissions.md),
 [glossary Backend](../../../../../be-demo/GLOSSARY.md), [UseAuth.ts](../../../../src/modules/auth/lib/composables/useAuth.ts).
 Compliance ở đây là yêu cầu thiết kế nội bộ; báo cáo này không xác minh hiệu lực pháp luật.
-Nguồn: [nhãn cần xác minh của compliance](../../../../../be-demo/docs/business/06-compliance.md).
+Nguồn: [nhãn cần xác minh của compliance](../../../../../be-demo/docs/canonical/business/06-compliance.md).
 
 Tra cứu: [Mục lục chủ đề](README.md) · [Toàn bộ tài liệu](../../../README.md).

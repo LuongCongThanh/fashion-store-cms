@@ -12,7 +12,7 @@ Viết lại các luật ESLint của [ADR 0003](../../../../../canonical/adr/00
 - Ai được import `httpClient` trực tiếp (endpoint, `pending-api`)?
 - Component có được `import type` model từ endpoint không?
 - `MODULE_PUBLIC` mở endpoint thế nào?
-- Có cần một "Endpoint list" chung như [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md), hay `ContractClient` gõ theo `paths` đã đủ?
+- Có cần một "Endpoint list" chung như [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md), hay `ContractClient` gõ theo `paths` đã đủ?
 
 Bổ sung từ [ticket 01](01-core-classification.md):
 
@@ -23,7 +23,7 @@ Bổ sung từ [ticket 01](01-core-classification.md):
 
 Từ [ticket 02](02-shared-endpoint-owners.md): ESLint có chặn được "module khác chỉ `import type` từ endpoint của module sở hữu, không gọi hàm" không (vd `no-restricted-imports` với `allowTypeImports`, hay `@typescript-eslint/no-restricted-imports`)?
 
-Từ [ticket 03](03-module-api-shape.md): người dùng muốn theo mẫu Storefront, nên câu "có cần Endpoint list chung" xét theo [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md). Ở Storefront, list này tồn tại vì có MSW và API mock cũ; CMS không có hai thứ đó, và ContractClient đã gõ path theo `paths`.
+Từ [ticket 03](03-module-api-shape.md): người dùng muốn theo mẫu Storefront, nên câu "có cần Endpoint list chung" xét theo [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md). Ở Storefront, list này tồn tại vì có MSW và API mock cũ; CMS không có hai thứ đó, và ContractClient đã gõ path theo `paths`.
 
 ## Answer
 

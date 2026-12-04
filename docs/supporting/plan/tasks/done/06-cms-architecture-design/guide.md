@@ -365,6 +365,6 @@ Endpoint phải kiểm kiểu method/path/path params/query/body/response từ g
 - Inventory/spec delivery phải chốt mapping tất cả file/consumer, public symbols/import allowlist, generator output paths và thứ tự slice dựa trên checkout mới nhất. Đây là việc khảo sát triển khai, không phải yêu cầu người dùng tự tìm facts.
 - Module tương lai như Đổi trả/Hoàn tiền/audit/compliance được theo dõi qua business và API Contract readiness trong tracker; không tạo folder rỗng hoặc coi research là quyền mở tính năng mới. Ranh giới chi tiết sẽ được thiết kế khi có scope/contract cụ thể.
 
-Tham khảo [nghiên cứu Vue](../../../../research/cms-architecture/README.md), [nghiên cứu ban đầu](../../../../archive/architecture-research/README.md), [business](../../../../../../../be-demo/docs/business/04-business-rules.md). Không ghi các quyết định thư mục kỹ thuật vào glossary nghiệp vụ.
+Tham khảo [nghiên cứu Vue](../../../../research/cms-architecture/README.md), [nghiên cứu ban đầu](../../../../archive/architecture-research/README.md), [business](../../../../../../../be-demo/docs/canonical/business/04-business-rules.md). Không ghi các quyết định thư mục kỹ thuật vào glossary nghiệp vụ.
 
 Tra cứu: [Mục lục chủ đề](#thiết-kế-đích-của-migration-cms) · [Toàn bộ tài liệu](../../../../../../README.md).

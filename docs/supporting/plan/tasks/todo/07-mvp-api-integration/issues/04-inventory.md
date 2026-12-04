@@ -2,13 +2,13 @@
 
 Status: needs-triage
 Blocked by: 02
-Cross-repo blocked by: cms#06/12, openapi-v0.7.1, cms#09/04
+Cross-repo blocked by: be-demo#65
 
 Work Item `P2-INV-CMS`.
 
 ## Công việc
 
-Sau slice 06/12, pin Contract Version có API tồn kho (be-demo task 27, 50) và nối màn hình Inventory.
+Slice 06/12 đã hoàn tất. Contract hiện pin (`openapi-v0.9.0`) có API tồn kho theo Biến thể, điều chỉnh và kiểm kê, nhưng chưa có API danh sách tồn theo Biến thể hoặc lịch sử biến động; chờ Backend Ticket 65 phát hành các operation còn thiếu rồi pin Contract Version đó và nối màn hình Inventory.
 
 ## Tiêu chí hoàn tất
 

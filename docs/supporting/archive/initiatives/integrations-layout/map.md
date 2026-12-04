@@ -12,7 +12,7 @@ Một ADR mới của CMS (thay phần vị trí code của [ADR 0003](../../../
 - Người dùng duyệt ngày 03/12/2026:
   - đích là ADR + task spec;
   - hướng **module sở hữu**: mỗi endpoint thuộc một module ở `modules/<m>/lib/api/`, module khác dùng qua `MODULE_PUBLIC`; chỉ phần lõi lên `src/shared/api/`;
-  - không chép nguyên [ADR 0004 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/adr/0004-backend-code-shared-or-module.md) vì [project-structure](../../../../canonical/conventions/project-structure.md) cấm code nghiệp vụ trong `shared/`;
+  - không chép nguyên [ADR 0004 của Storefront](../../../../../../fe-ecommerce-nike-style/docs/canonical/adr/0004-backend-code-shared-or-module.md) vì [project-structure](../../../../canonical/conventions/project-structure.md) cấm code nghiệp vụ trong `shared/`;
   - chốt và chuyển trước [task 07](../../../plan/tasks/todo/07-mvp-api-integration/spec.md) để endpoint mới viết thẳng vào chỗ cuối.
 - Mỗi phiên đọc skill wayfinder, grilling, domain-modeling; đọc [ADR 0003](../../../../canonical/adr/0003-backend-api-boundary.md), [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md), [module-boundaries](../../../../canonical/conventions/module-boundaries.md).
 - Hiện trạng (03/12/2026, quét import tĩnh, không tính spec):

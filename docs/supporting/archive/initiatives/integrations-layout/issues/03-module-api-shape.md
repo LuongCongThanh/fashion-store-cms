@@ -19,7 +19,7 @@ Từ [ticket 01](01-core-classification.md): tên `api/` chưa có trong `MODULE
 
 ## Answer
 
-Ngày 03/12/2026 người dùng chọn "làm tương tự mẫu của Storefront". Mẫu đó: `_lib/api/` của route chứa request function, mapper DTO và test cạnh nhau (`products/_lib/api/catalog.api.ts`, `catalog.mapper.ts`, `catalog.mapper.test.ts`), theo [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/adr/0005-one-endpoint-list-request-functions-in-routes.md). Áp vào CMS:
+Ngày 03/12/2026 người dùng chọn "làm tương tự mẫu của Storefront". Mẫu đó: `_lib/api/` của route chứa request function, mapper DTO và test cạnh nhau (`products/_lib/api/catalog.api.ts`, `catalog.mapper.ts`, `catalog.mapper.test.ts`), theo [ADR 0005 của Storefront](../../../../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md). Áp vào CMS:
 
 ```text
 modules/<m>/lib/

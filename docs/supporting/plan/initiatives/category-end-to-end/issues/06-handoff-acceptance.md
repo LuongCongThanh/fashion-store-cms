@@ -23,4 +23,4 @@ Chốt ma trận create root/child, rename, move, sort, hide parent, blocked del
 
 ## Implementation handoff
 
-2026-11-19 — Người dùng yêu cầu hoàn plan và implement BE. Đã tạo [Hoàn thiện hợp đồng category cho CMS và store](../../../../../../../be-demo/docs/plan/tasks/done/24-category-content/spec.md), plan/guide/report cùng thư mục. BE phát hành contract additive trước; CMS và store cần regenerate client và tích hợp locale/media/trạng thái dịch sau đó. Test HTTP BE không được xem là nghiệm thu UI xuyên ba repo.
+2026-11-19 — Người dùng yêu cầu hoàn plan và implement BE. Đã tạo [Hoàn thiện hợp đồng category cho CMS và store](../../../../../../../be-demo/docs/supporting/plan/tasks/done/24-category-content/spec.md), plan/guide/report cùng thư mục. BE phát hành contract additive trước; CMS và store cần regenerate client và tích hợp locale/media/trạng thái dịch sau đó. Test HTTP BE không được xem là nghiệm thu UI xuyên ba repo.

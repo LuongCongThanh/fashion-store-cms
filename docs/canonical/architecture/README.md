@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi viết code và xây tính năng.
 
-Tổng quan source đối chiếu ngày 26/11/2026. [Guide](../conventions/README.md) giữ policy chi tiết; toàn bộ `src/` đã theo ADR 0001–0005. [Navigation](navigation.md) giữ route và permission.
+Tổng quan source đối chiếu ngày 04/12/2026. [Guide](../conventions/README.md) giữ policy chi tiết; toàn bộ `src/` đã theo ADR 0001–0005. [Navigation](navigation.md) giữ route và permission.
 
 ## Tổng quan kiến trúc CMS
 
@@ -108,7 +108,7 @@ Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build
 
 ## Trạng thái tài liệu và tích hợp
 
-### Trạng thái tài liệu và tích hợp — 2026-11-26
+### Trạng thái tài liệu và tích hợp — 2026-12-04
 
 Route/permission hiện tại ở [navigation-flow](navigation.md). Cấu trúc source theo ADR 0001–0005 và [quy ước](../conventions/README.md). Bối cảnh (tài liệu bổ trợ): phân loại feature theo API ở [restructure plan](../../supporting/archive/initiatives/api-restructure/map.md), thiết kế migration đã làm xong ở [task 06](../../supporting/plan/tasks/done/06-cms-architecture-design/guide.md).
 

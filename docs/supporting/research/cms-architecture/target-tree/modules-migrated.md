@@ -1,6 +1,6 @@
 # Cây đích: 7 module đã chuyển
 
-> Phần của [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md); `products` ở [file riêng](modules-products.md). [Mục lục](README.md).
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Đây là cây đích ghi cho [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md), không phải danh sách file hiện tại; xem [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../../canonical/architecture/README.md) và [conventions](../../../../canonical/conventions/README.md) để biết nguồn hiện hành. `products` ở [file riêng](modules-products.md). [Mục lục research](README.md).
 
 Cách đọc:
 

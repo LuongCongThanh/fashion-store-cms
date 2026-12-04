@@ -2,13 +2,13 @@
 
 Status: needs-triage
 Blocked by: none
-Cross-repo blocked by: cms#06/09, cms#09/03
+Cross-repo blocked by: none
 
 Work Item `P2-IDN-CMS`. Hành trình J7 (phần CMS) ở workspace `docs/canonical/testing/critical-journeys.md`.
 
 ## Công việc
 
-Sau slice 06/09 (accounts, roles), kiểm đăng nhập, refresh, đăng xuất và phân quyền của Tài khoản nội bộ trên Backend thật.
+Accounts và roles đã hoàn tất chuyển cấu trúc (06/09); kiểm đăng nhập, refresh, đăng xuất và phân quyền của Tài khoản nội bộ trên Backend thật.
 
 ## Tiêu chí hoàn tất
 

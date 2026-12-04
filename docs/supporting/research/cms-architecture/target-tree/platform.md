@@ -1,6 +1,6 @@
 # Cây đích: phần ngoài modules/
 
-> Các thư mục này giữ nguyên vị trí và tên file; ADR 0004 không áp cho chúng. Chỉ nội dung một số file đổi theo migration: `app/router/routes.ts` import route từ `@modules/`, `eslint.config.ts` (ngoài `src/`) đổi allowlist. [Mục lục](README.md).
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Cây và ví dụ `integrations/backend/` bên dưới ghi lại cấu trúc được giả định trước migration, không phải source hiện tại. ADR 0004 không quyết định các thư mục này; xem [ADR 0005](../../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../../canonical/architecture/README.md) và [conventions](../../../../canonical/conventions/README.md) để biết vị trí hiện hành. [Mục lục research](README.md).
 
 ```text
 src/

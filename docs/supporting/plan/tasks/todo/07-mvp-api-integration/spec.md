@@ -6,15 +6,14 @@ Status: needs-triage
 
 ## Vấn đề
 
-Màn hình và API caller của CMS đã có, nhưng chưa được chứng minh chạy với API thật theo Contract Version đã phát hành. [06-cms-architecture-design](../../done/06-cms-architecture-design/spec.md) chuyển cấu trúc từng module và giữ nguyên hành vi: nó không mở tính năng mới. Tính năng nghiệp vụ còn thiếu (thao tác đơn COD, tồn kho trên API thật) cần issue riêng.
+Các module CMS đã hoàn tất chuyển cấu trúc ở [06-cms-architecture-design](../../done/06-cms-architecture-design/spec.md) và chuyển endpoint sang `lib/api/` ở [09-backend-code-in-modules](../../done/09-backend-code-in-modules/spec.md). Năm Work Item dưới đây hiện tập trung vào tích hợp API thật và các operation Backend còn thiếu; chúng không còn chờ migration CMS.
 
 ## Cách làm
 
-- Mỗi module làm sau slice chuyển cấu trúc của chính module đó trong 06, để không sửa một màn hình hai lần.
-- Endpoint mới viết thẳng vào `lib/api/` của module sở hữu ([ADR 0005](../../../../../canonical/adr/0005-backend-code-in-owning-module.md)), nên mỗi issue chờ issue tương ứng của [task 09](../../done/09-backend-code-in-modules/spec.md).
-- Mỗi issue pin Contract Version chứa API mình cần, chạy `gen:api`, nối caller có kiểu theo contract và có test với lỗi/quyền thật.
+- Migration CMS 06/09 đã hoàn tất; mỗi issue nối caller trong `lib/api/` của module sở hữu ([ADR 0005](../../../../../canonical/adr/0005-backend-code-in-owning-module.md)) mà không chờ các slice đó.
+- Chỉ pin Contract Version khi operation cần thiết đã được phát hành; chạy `gen:api`, nối caller có kiểu theo contract và kiểm thử lỗi/quyền thật. Giữ blocker Backend khi operation chưa có; không đoán API.
 - Backend là nguồn sự thật cho trạng thái và hành động; CMS hiển thị `allowedActions[]`, không tự dựng state machine.
-- Phụ thuộc ngoài thư mục này (slice của 06, Ticket Backend, Contract Version) ghi ở dòng `Cross-repo blocked by:` của từng issue; workspace audit đọc dòng đó.
+- Phụ thuộc ngoài thư mục này (Ticket Backend hoặc operation/Contract Version chưa phát hành) ghi ở dòng `Cross-repo blocked by:` của từng issue; workspace audit đọc dòng đó.
 
 ## Issues
 

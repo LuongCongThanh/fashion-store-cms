@@ -1,6 +1,8 @@
 # Best practices cây thư mục Vue/Vite cho CMS
 
-Ngày đối chiếu: **03/12/2026**. Đây là research bổ trợ; quyết định kiến trúc hiện hành vẫn thuộc ADR và conventions của repository.
+> **Ảnh chụp research ngày 03/12/2026 (nhãn được rà soát 04/12/2026) — không phải inventory hay policy hiện hành.** Cây `integrations/` và các khuyến nghị migration bên dưới ghi lại đề xuất cũ, không phải đường dẫn source hiện tại. Tham khảo [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../canonical/architecture/README.md) và [conventions](../../../canonical/conventions/README.md) để biết cấu trúc và quy tắc hiện hành.
+
+Ngày đối chiếu của research: **03/12/2026**.
 
 ## Kết luận
 
@@ -8,7 +10,7 @@ CMS là Vue 3 SPA chạy trực tiếp bằng Vite, không phải ứng dụng N
 
 Vue và Vite không ban hành một cây thư mục ứng dụng bắt buộc. Vue khuyến nghị Vite cho project mới và Single-File Components cho SPA không tầm thường; vì vậy cây dưới đây là thiết kế suy ra cho CMS dựa trên ownership và dependency boundary, không phải convention bắt buộc của framework ([Vue tooling](https://vuejs.org/guide/scaling-up/tooling), [Vue SFC](https://vuejs.org/guide/scaling-up/sfc)).
 
-Khuyến nghị cho CMS là **domain-first, mỗi module một `lib/`** ([ADR 0004](../../../canonical/adr/0004-module-lib-layout.md)), với một root domain duy nhất là `modules/`. Gốc module chỉ chứa view và route; mọi file hỗ trợ nằm trong `lib/`, không chia thư mục theo workflow. Giữ các trách nhiệm xuyên domain ở `app/`, `layouts/`, `integrations/`, `shared/`, `i18n/` và `testing/`.
+Khuyến nghị tại thời điểm research là **domain-first, mỗi module một `lib/`** ([ADR 0004](../../../canonical/adr/0004-module-lib-layout.md)), với một root domain duy nhất là `modules/`. Gốc module chỉ chứa view và route; mọi file hỗ trợ nằm trong `lib/`, không chia thư mục theo workflow. Cây minh họa khi đó giữ các trách nhiệm xuyên domain ở `app/`, `layouts/`, `integrations/`, `shared/`, `i18n/` và `testing/`; `integrations/` trong phần này là cấu trúc lịch sử/đề xuất, không source hiện tại.
 
 ## Cây khuyến nghị
 
@@ -64,7 +66,7 @@ cms/
 2. **Mỗi module một `lib/`, view ở gốc.** Cây và quy tắc chi tiết nằm ở [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md).
 3. **Chỉ có một root domain.** `features/` và `modules/` hiện cùng biểu diễn ownership. Vì boundary đích của repo đã chọn `modules/`, nên hoàn tất migration theo slice thay vì duy trì hai taxonomy lâu dài.
 4. **`app/` chỉ chứa composition và policy toàn app.** Nghiệp vụ cụ thể thuộc module.
-5. **`integrations/` sở hữu external boundary.** Transport, generated DTO, endpoint adapter, mapper và session không lan vào UI. Module giữ query/workflow orchestration và chỉ dùng interface được phép.
+5. **Trong cây research lịch sử, `integrations/` được đề xuất làm external boundary.** Đây là ví dụ cấu trúc cũ, không phải inventory hiện tại; xem [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md) về vị trí hiện hành. Khi đó, transport, generated DTO, endpoint adapter, mapper và session không lan vào UI; module giữ query/workflow orchestration và chỉ dùng interface được phép.
 6. **`shared/` không biết domain.** Không chuyển code vào đây chỉ vì muốn “dùng chung”; component shared nhận props/phát emits, còn orchestration nằm ở module.
 7. **Composable chỉ là stateful Composition API logic.** Vue định nghĩa composable là hàm đóng gói và tái sử dụng stateful logic, với convention `useCamelCase`; helper thuần nên có folder/tên theo trách nhiệm ([Vue composables](https://vuejs.org/guide/reusability/composables), [Vue glossary](https://vuejs.org/glossary/#composable)).
 8. **Một component mỗi file, PascalCase và tên nhiều từ.** Đây là convention chính thức được Vue khuyến nghị khi có build system ([component files](https://vuejs.org/style-guide/rules-strongly-recommended#component-files), [component casing](https://vuejs.org/guide/components/registration#component-name-casing), [multi-word names](https://vuejs.org/style-guide/rules-essential#use-multi-word-component-names)).

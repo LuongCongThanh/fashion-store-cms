@@ -1,6 +1,6 @@
 # Tổ chức CMS theo nghiệp vụ, workflow và tên phù hợp Vue
 
-Status: accepted — các quyết định bắt đầu ngày 25/11/2026; thiết kế tổng hợp Q19 được duyệt ngày 26/11/2026. Chưa triển khai source. Phần "workflow đủ lớn được gom các file liên quan gần nhau" bị thay bởi [ADR 0004](0004-module-lib-layout.md) ngày 03/12/2026; thư mục `integrations/backend` và alias `@integrations` bị thay bởi [ADR 0005](0005-backend-code-in-owning-module.md) (lõi ở `shared/api`, endpoint ở module sở hữu); các phần khác giữ nguyên.
+Status: accepted — các quyết định bắt đầu ngày 25/11/2026; thiết kế tổng hợp Q19 được duyệt ngày 26/11/2026. Source hiện tuân theo các phần còn hiệu lực của ADR; migration đã hoàn tất. Phần "workflow đủ lớn được gom các file liên quan gần nhau" bị thay bởi [ADR 0004](0004-module-lib-layout.md) ngày 03/12/2026; thư mục `integrations/backend` và alias `@integrations` bị thay bởi [ADR 0005](0005-backend-code-in-owning-module.md) (lõi ở `shared/api`, endpoint ở module sở hữu); các phần khác giữ nguyên.
 
 CMS tiếp tục dùng Vue/Vite, tổ chức code theo nghiệp vụ; ~~workflow đủ lớn được gom các file liên quan gần nhau, còn chức năng nhỏ giữ phẳng. Không bắt buộc đồng nhất cây với Storefront.~~ (thay bởi ADR 0004: mỗi module một `lib/`, cùng quy tắc với `_lib/` của Storefront). Cách này ưu tiên tìm và phát triển trọn tính năng thay vì phân tán mọi file vào các nhóm kỹ thuật lớn.
 
@@ -23,7 +23,7 @@ Giữ toàn bộ PascalCase sẽ ít churn hơn nhưng không phân biệt rõ f
 
 ## Phần CONVENTIONS bị thay thế
 
-ADR này và ADR 0002/0003 thay thế các mục sau của [CONVENTIONS](../conventions/README.md) **cho source đã chuyển**. Source chưa chuyển vẫn theo CONVENTIONS hiện hành; mỗi slice cập nhật guide sở hữu policy tương ứng trong cùng thay đổi (gate chung mục 2 trong [spec delivery](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md#gate-chung-cho-slice)).
+ADR này và ADR 0002/0003 thay thế các mục sau của [CONVENTIONS](../conventions/README.md) **cho toàn bộ source**. Source hiện theo các quy tắc còn hiệu lực và ADR thay thế; guide hiện hành ở [CONVENTIONS](../conventions/README.md), lịch sử delivery/gate theo slice ở mục 2 của [spec delivery](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md#gate-chung-cho-slice).
 
 | Mục CONVENTIONS                            | Quy định hiện hành                                               | Thay bằng                                                                                 |
 | ------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |

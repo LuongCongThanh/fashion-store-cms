@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử CMS
 
-**Trạng thái:** thiết kế đã duyệt, chưa triển khai (2026-11-28). Luật chung cho ba ứng dụng (mức rủi ro, ma trận trách nhiệm Backend – CMS – Storefront, hành trình E2E full-stack, gate, audit) nằm ở `docs/canonical/testing/` của repo workspace [fashion-store](https://github.com/LuongCongThanh/fashion-store/tree/main/docs/testing). Cách dựng test (runtime, `renderWithPlugins()`, fake HTTP) nằm ở [testing.md](runtime.md) mục "Cấu hình unit / component test"; file này nói **test gì, ở tầng nào**. Danh sách kịch bản: [testing-traceability.md](traceability.md).
+**Trạng thái:** thiết kế đã duyệt (2026-11-28), triển khai một phần. CMS hiện có unit/component tests và CI chạy `test:coverage` cùng Playwright E2E với API mock; workspace có runner E2E full-stack, hiện có hành trình J0. Sàn coverage 50% chưa bật (`vitest.config.ts` chưa khai báo threshold), và các dòng traceability vẫn là `Not assessed`. Xem [runtime](runtime.md) để biết cách dựng test; file này nói **test gì, ở tầng nào**. Luật chung cho ba ứng dụng (mức rủi ro, ma trận trách nhiệm Backend – CMS – Storefront, hành trình E2E full-stack, gate, audit) nằm ở `docs/canonical/testing/` của repo workspace [fashion-store](https://github.com/LuongCongThanh/fashion-store/tree/main/docs/testing). Cách dựng test (runtime, `renderWithPlugins()`, fake HTTP) nằm ở [testing.md](runtime.md) mục "Cấu hình unit / component test"; file này nói **test gì, ở tầng nào**. Danh sách kịch bản: [testing-traceability.md](traceability.md).
 
 ## CMS bảo vệ gì
 

@@ -19,4 +19,4 @@ Blocked by:
 
 ## Answer
 
-2026-11-19 — Triển khai BE theo lựa chọn giữ slug ổn định của người dùng. Một slug chung cho vi/en, sinh từ tên Việt khi tạo; đổi tên/cha/locale không đổi slug. Giữ mọi slug hiện có, không có rename migration, lịch sử redirect hay API sửa slug. Tên hiển thị sau rename không phải unique identity; tạo mới va chạm slug đang được giữ trả 409 như hiện tại. URL category không tồn tại hoặc nhánh ẩn trả 404. Hợp đồng và acceptance BE: [Hoàn thiện hợp đồng category cho CMS và store](../../../../../../../be-demo/docs/plan/tasks/done/24-category-content/spec.md).
+2026-11-19 — Triển khai BE theo lựa chọn giữ slug ổn định của người dùng. Một slug chung cho vi/en, sinh từ tên Việt khi tạo; đổi tên/cha/locale không đổi slug. Giữ mọi slug hiện có, không có rename migration, lịch sử redirect hay API sửa slug. Tên hiển thị sau rename không phải unique identity; tạo mới va chạm slug đang được giữ trả 409 như hiện tại. URL category không tồn tại hoặc nhánh ẩn trả 404. Hợp đồng và acceptance BE: [Hoàn thiện hợp đồng category cho CMS và store](../../../../../../../be-demo/docs/supporting/plan/tasks/done/24-category-content/spec.md).

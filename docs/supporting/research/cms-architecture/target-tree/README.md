@@ -1,6 +1,6 @@
 # Cây đích của `src/` theo ADR 0004
 
-> Research bổ trợ [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md). Vẽ vị trí đích của từng file trong `src/` sau migration, tính từ source tại commit d37fdaf. Đây là đề xuất để review trước khi chuyển source; issue thực hiện kiểm lại trên source mới nhất.
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Cây này ghi đề xuất vị trí file tính từ source tại commit d37fdaf để review trước migration; các issue đã thực hiện và kiểm lại trên source mới hơn. Mọi ví dụ `integrations/` ở các trang con chỉ phản ánh cấu trúc cũ/đề xuất cũ. Tham khảo [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../../canonical/architecture/README.md) và [conventions](../../../../canonical/conventions/README.md) cho nguồn hiện hành.
 
 ## Cây cấp 1
 
