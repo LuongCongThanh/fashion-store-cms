@@ -1,6 +1,6 @@
 # Ảnh chụp cây module CMS ngày 03/12/2026
 
-> Research bổ trợ [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md): ghi hiện trạng `src/` tại commit 83f1adc trước khi chuyển sang mẫu `lib/`. Không phải cây đích. Cây đầy đủ đọc bằng `git ls-tree -r --name-only <commit> src`.
+> **Ảnh chụp research ngày 03/12/2026 (nhãn được rà soát 04/12/2026), không phải inventory hiện hành.** Ghi hiện trạng `src/` tại commit 83f1adc trước khi chuyển sang mẫu `lib/`; danh sách `integrations/` bên dưới chỉ phản ánh cây ở commit đó. Không dùng làm mô tả source hiện tại. Tham khảo [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc hiện hành](../../../canonical/architecture/README.md) và [conventions hiện hành](../../../canonical/conventions/README.md). Cây đầy đủ ở thời điểm đó đọc bằng `git ls-tree -r --name-only <commit> src`.
 
 ## Thư mục cấp 1 của `src/`
 

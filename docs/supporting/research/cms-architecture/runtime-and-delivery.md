@@ -1,6 +1,6 @@
 # API, state và migration
 
-> Research bổ trợ ADR; không phải policy độc lập hoặc báo cáo refactor đã chạy.
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Các phân tích và ví dụ `integrations/` dưới đây lưu lại đề xuất/bối cảnh trước migration, không xác định vị trí source hiện tại. Xem [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../canonical/architecture/README.md) và [conventions](../../../canonical/conventions/README.md) cho cấu trúc và quy tắc hiện hành.
 
 ## API, query, mapper và dependency inversion
 
@@ -70,7 +70,7 @@ Nguồn: [query invalidation](https://tanstack.com/query/v5/docs/framework/vue/g
 Giữ dirty draft khi refresh; đổi id phải reset có chủ đích; khóa submit trùng và xử lý lỗi field/local rõ.
 Không hứa multi-request editor atomic nếu contract Backend chỉ cung cấp mutation rời.
 Nguồn baseline: [ProductEditor.api.ts](../../../../src/modules/products/lib/api/products.api.ts),
-[quy tắc Backend](../../../../../be-demo/docs/business/04-business-rules.md).
+[quy tắc Backend](../../../../../be-demo/docs/canonical/business/04-business-rules.md).
 Đề xuất mỗi lỗi có một owner hiển thị: field/form hoặc global toast, không cả hai.
 Giữ retry classification, local mutation meta và session handling hiện có.
 Nguồn: [ErrorPolicy.ts](../../../../src/shared/api/errors/errorPolicy.ts), [queryClient.ts](../../../../src/app/providers/queryClient.ts).
@@ -85,7 +85,7 @@ Nguồn: [lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.htm
 [navigation guards](https://router.vuejs.org/guide/advanced/navigation-guards.html).
 Đề xuất giữ route names/paths/redirect/permission baseline; guard UI không thay Backend authorization.
 Riêng orders tiếp tục hiển thị `allowedActions[]`, không dựng lại state machine quyết định hành động ở CMS.
-Nguồn: [plan C8](../../archive/initiatives/api-restructure/map.md), [actors control](../../../../../be-demo/docs/business/02-actors-permissions.md).
+Nguồn: [plan C8](../../archive/initiatives/api-restructure/map.md), [actors control](../../../../../be-demo/docs/canonical/business/02-actors-permissions.md).
 
 Vue phân biệt unit/component/E2E và khuyến khích kiểm hành vi observable thay vì chi tiết implementation.
 Nguồn: [Vue testing](https://vuejs.org/guide/scaling-up/testing.html).

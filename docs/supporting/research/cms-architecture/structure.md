@@ -1,6 +1,6 @@
 # Cấu trúc root và workflow Sản phẩm
 
-> Research bổ trợ ADR; không phải policy độc lập hoặc báo cáo refactor đã chạy. Phần thư mục workflow đã bị [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md) thay.
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Cây `features/` và các ví dụ `integrations/` dưới đây là đề xuất trước migration, không phải đường dẫn source hiện tại. Phần thư mục workflow đã bị [ADR 0004](../../../canonical/adr/0004-module-lib-layout.md) thay; xem thêm [ADR 0005](../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../canonical/architecture/README.md) và [conventions](../../../canonical/conventions/README.md) để biết hướng dẫn hiện hành.
 
 ## Cây root đích thực dụng
 

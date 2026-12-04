@@ -22,7 +22,7 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 2         | Còn issue mở.                               |
+| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
 | [tasks/done/](tasks/done)           | 6         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
@@ -31,8 +31,9 @@ docs/supporting/plan/
 
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md)                   | [guide](tasks/todo/01-ui-ux-hardening/guide.md)                 | 07 `ready-for-human`; 01, 02, 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 03–06, 16                |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; mỗi issue chờ slice 06 của cùng module (dòng `Cross-repo blocked by:`) |
+| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
+| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
+| [10-cms-docs-review](tasks/todo/10-cms-docs-review/spec.md) | [Kế hoạch rà soát docs](tasks/todo/10-cms-docs-review/plan.md) | 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong) |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -59,25 +60,19 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
 
-## Thứ tự thực hiện
+## Hiện hành: issue còn mở
 
-Cập nhật ngày 02/12/2026. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Trạng thái chỉ ghi trong từng issue. CMS xong nền móng (Phase 0) rồi mới làm Feature; chuyển cấu trúc trước, việc giao diện sau, để không sửa một màn hình hai lần. Agent chạy song song tối đa năm worktree.
+Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Thứ tự liên repo, các Phase và điểm chờ được quản lý trong mục "Execution plan" của `docs/business-implementation/roadmap.md` ở workspace.
 
-**Phase 0 (Foundation)**
+- **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
+- **07 API MVP:** 01–05 đều `needs-triage`. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01–02 không có blocker.
+- **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
 
-1. **Đợt 1 (làm ngay, song song):**
-   - [08/01 Pin Contract Version mới nhất](tasks/done/08-phase-0-foundation/issues/01-contract-pin-latest.md): merge trước 06/06.
-   - [06/04d Styles và PWA](tasks/done/06-cms-architecture-design/issues/04d-styles-pwa.md) và [06/05a Runtime, providers](tasks/done/06-cms-architecture-design/issues/05a-runtime-providers.md): mở đầu chuỗi restructure.
-   - Độc lập, xen vào khi rảnh: [08/02 Call-site không có contract](tasks/done/08-phase-0-foundation/issues/02-no-contract-call-sites.md), [08/03 Node 24](tasks/done/08-phase-0-foundation/issues/03-node-24.md), [08/04 Test chạm timeout](tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md), [08/05 Hướng dẫn kiểm UI local](tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md), [01/01 Đối chiếu baseline](tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md), [01/02 Formatter dùng chung](tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md).
-2. **Đợt 2 (lần lượt):** [05b Session](tasks/done/06-cms-architecture-design/issues/05b-session.md) → [05c Auth module](tasks/done/06-cms-architecture-design/issues/05c-auth-module.md) → [05d Layouts và router](tasks/done/06-cms-architecture-design/issues/05d-layouts-router.md).
-3. **Đợt 3:** [06 Typed endpoint](tasks/done/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) (cần 05d và 08/01) → [07 Products pilot](tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) → song song [08 Categories và options](tasks/done/06-cms-architecture-design/issues/08-categories-options.md), [09 Accounts và roles](tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md), [10 Vouchers](tasks/done/06-cms-architecture-design/issues/10-vouchers.md).
-4. **Quyết định của người dùng:** duyệt [Product list reference](tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md) trên code sau 06/07 (map `phase-0-decisions` của workspace). [05/07 Nhu cầu Tier 1](tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md) đã giải ngày 2026-12-02 (`resolved`).
+## Lịch sử Phase 0–5
 
-**Phase 1:** [07/01 Nghiệm thu catalog trên API thật](tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) sau 06/08; [category-end-to-end 06](initiatives/category-end-to-end/issues/06-handoff-acceptance.md); UI hardening [01/08](tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md) (sau 01/07), [01/10](tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md), [01/11](tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md), [01/13](tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md).
+Các Phase 0–5 và thứ tự theo đợt dưới đây là lịch sử lập kế hoạch, không phải hàng đợi hiện hành. Phần lớn Foundation, migration cấu trúc và các lát cắt chuyển module đã hoàn tất; các issue đã xong vẫn ở đúng effort và vị trí, không đưa lại vào kế hoạch tương lai. Tham khảo hồ sơ hoàn tất: [Phase 0 foundation](tasks/done/08-phase-0-foundation/spec.md), [CMS architecture design](tasks/done/06-cms-architecture-design/spec.md), [three-repo restructure](tasks/done/05-three-repo-restructure/issues/) và [Backend code in modules](tasks/done/09-backend-code-in-modules/spec.md).
 
-**Phase 2:** restructure [06/11 Orders](tasks/done/06-cms-architecture-design/issues/11-orders.md) và [06/12 Inventory](tasks/done/06-cms-architecture-design/issues/12-inventory.md) sau 06/07; [07/02 Login và quyền](tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) sau 06/09; [07/03 Đơn COD](tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) sau 06/11 và be-demo task 53; [07/04 Tồn kho](tasks/todo/07-mvp-api-integration/issues/04-inventory.md) sau 06/12; [07/05 Vouchers](tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md) sau 06/10; [01/09 Order detail](tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md).
-
-**Phase 3–5:** 06/13–15 đã xong (#155–#157); các issue UI hardening còn lại theo Phase của màn hình trong workspace.
+Thứ tự Phase ban đầu: Phase 0 (Foundation), Phase 1 (catalog/UI), Phase 2 (identity, orders, inventory, vouchers), rồi Phase 3–5. Không xem các mục hoặc quan hệ phụ thuộc trong thứ tự cũ là kế hoạch mở; dùng danh sách issue còn mở ở trên và execution plan tại workspace để xác định công việc hiện tại.
 
 ## Quy tắc cập nhật
 

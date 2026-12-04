@@ -1,6 +1,6 @@
 # Cây đích: module products
 
-> Phần của [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md). Bỏ 5 thư mục workflow `product-list/`, `product-editor/`, `images/`, `variants/`, `sale-prices/`. [Mục lục](README.md).
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Đây là cây đích ghi cho [issue 16](../../../plan/tasks/done/06-cms-architecture-design/issues/16-module-lib-layout.md), không phải danh sách file hiện tại. Tham khảo [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../../canonical/architecture/README.md) và [conventions](../../../../canonical/conventions/README.md). [Mục lục research](README.md).
 
 Cách đọc:
 

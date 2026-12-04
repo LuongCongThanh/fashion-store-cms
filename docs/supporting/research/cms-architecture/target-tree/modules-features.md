@@ -1,6 +1,6 @@
 # Cây đích: 5 module còn ở features/
 
-> Đề xuất cho [issue 11](../../../plan/tasks/done/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md); mỗi issue kiểm lại khi làm. Mọi file chuyển từ `features/<module>/`. [Mục lục](README.md).
+> **Ảnh chụp research lịch sử (nhãn được rà soát 04/12/2026), không phải inventory hay policy hiện hành.** Đây là cây đề xuất cho [issue 11](../../../plan/tasks/done/06-cms-architecture-design/issues/11-orders.md)–[14](../../../plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md), trước khi các issue kiểm lại và thực hiện migration; không mô tả `features/` hiện tại. Xem [ADR 0004](../../../../canonical/adr/0004-module-lib-layout.md), [ADR 0005](../../../../canonical/adr/0005-backend-code-in-owning-module.md), [kiến trúc CMS](../../../../canonical/architecture/README.md) và [conventions](../../../../canonical/conventions/README.md). [Mục lục research](README.md).
 
 Cách đọc:
 

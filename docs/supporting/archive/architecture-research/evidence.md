@@ -31,8 +31,8 @@ Tài liệu này không ghi đè các nguồn đó.
 Đã đọc ba tài liệu của repository bên cạnh:
 
 - Kế hoạch migration Storefront (`fe-ecommerce-nike-style/docs/plan/storefront-structure-migration.md`, đã gỡ khỏi Storefront).
-- [Nghiên cứu naming Next.js](../../../../../fe-ecommerce-nike-style/docs/research/nextjs-naming-conventions.md).
-- [Nghiên cứu cấu trúc Next.js](../../../../../fe-ecommerce-nike-style/docs/research/nextjs-storefront-structure.md).
+- [Nghiên cứu naming Next.js](../../../../../fe-ecommerce-nike-style/docs/supporting/research/nextjs-naming-conventions.md).
+- [Nghiên cứu cấu trúc Next.js](../../../../../fe-ecommerce-nike-style/docs/supporting/research/nextjs-storefront-structure.md).
 
 Plan và phần quyết định cập nhật trong nghiên cứu naming sở hữu đích Storefront:
 `modules`, `providers`, `layouts`, `integrations/backend`, `shared/components`, `testing`.

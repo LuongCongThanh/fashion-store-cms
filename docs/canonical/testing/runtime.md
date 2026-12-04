@@ -1,6 +1,6 @@
 # Kiểm thử và runtime dùng chung
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](../adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
+> Cấu hình unit/component test của source hiện tại. Phạm vi và tầng test: [chiến lược](strategy.md); trạng thái bằng chứng theo kịch bản: [traceability](traceability.md).
 
 ## Cấu hình unit / component test (Vitest)
 
