@@ -50,6 +50,6 @@ Theo mẫu của pilot 07.
 - **Coverage API (gate 1):** 14 dòng Slice 09 `typed`. Enable/disable và gán/gỡ Vai trò dùng path cố định theo contract thay vì ghép chuỗi. `endpoints/staffRoles.api.spec.ts` (mới): method/path/body, query, mapping.
 - **Lỗi tìm thấy và sửa (gate 4):** màn sửa Tài khoản nội bộ ghi đè tên đang sửa khi refetch nền trả tên khác (`watch` gán lại mỗi lần tên server đổi). Sửa trong `useInternalAccountEditor.ts`: chỉ nhận tên mới khi ô còn giữ tên server trước đó. Test "preserves an unsaved name when a background refresh returns a changed server name" fail trước khi sửa, đạt sau; thêm "takes the refreshed server name while the field is untouched". Sửa Vai trò: thêm ca draft dirty trong `RoleEditView.spec.ts` (đạt, không cần sửa code).
 - **Quyền:** vẫn lấy từ Backend, không suy theo tên STAFF/ADMIN; chính sách tạo tài khoản không đổi.
-- **Docs (gate 2):** `architecture/README.md`, `navigation.md`, `conventions/feature-structure.md`, `naming.md`, `project-structure.md`.
+- **Docs (gate 2):** `architecture/README.md`, `navigation.md`, `conventions/module-structure.md`, `naming.md`, `project-structure.md`.
 - **ESLint spec:** ví dụ cây cũ dời từ `features/roles` sang `features/orders` (slice 11).
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (56 file, 452 test), `build`, `knip`, `docs:check`, `format:check`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.

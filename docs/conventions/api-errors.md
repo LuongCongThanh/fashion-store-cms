@@ -19,7 +19,7 @@ Hai nguồn mã:
 
 > Nguồn: [`src/shared/api/errors/errorCode.ts`](../../src/shared/api/errors/errorCode.ts) — tài liệu không chép lại code, đọc file.
 
-**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của feature cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `useNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
+**Hiển thị:** không bao giờ show `error.message` của BE. Text lấy từ i18n theo thứ tự: `errors.<code>` → `errors.<codeFromStatus(status)>` → `errors.UNKNOWN`. Mã nghiệp vụ của module cũng nằm trong nhóm `errors.*` (`errors.PRODUCT_SLUG_TAKEN`). Thứ tự tra cứu này là `messageKeyOf(error)` trong `errorPolicy.ts` ([§O.4](#xử-lý-lỗi-global-hay-internal)); `useNotify` chỉ gọi `t(messageKeyOf(e))`, không component nào tự tra.
 
 ## Xử lý trong HttpClient
 
@@ -31,7 +31,7 @@ Toàn bộ là **chi tiết nội bộ** trong `httpClient.ts`; interface vẫn 
 | 2      | `retryAfterRefresh(error)`         | response interceptor | 401 → chờ **một** `session.refresh()` đang chạy, gắn token mới, gửi lại request; refresh trả null → ném lỗi (Session đã phát `authFailure`); bỏ qua request có `skipAuth` |
 | 3      | `toApiError(error)`                | response interceptor | Mọi lỗi còn lại → `throw ApiError` (bảng dưới); đăng ký **cuối cùng** để chạy sau bước 2                                                                                  |
 
-Mọi ca dưới đây được test trong `HttpClient.spec.ts` qua interface (`createHttpClient({ transport: mock.adapter() })`), không test hàm private — refactor bên trong không làm vỡ test.
+Mọi ca dưới đây được test trong `httpClient.spec.ts` qua interface (`createHttpClient({ transport: mock.adapter() })`), không test hàm private — refactor bên trong không làm vỡ test.
 
 `HttpClientDeps` xem [§M.1](../architecture/http-session.md). Timeout mặc định 15s.
 
@@ -97,7 +97,7 @@ Component **không** tự `try/catch` để toast lỗi mutation (đã có globa
 Quy tắc:
 
 - Dialog global **không** chứa nghiệp vụ, không gọi API, chỉ nhận text / màu qua tham số. Text truyền vào là i18n key đã dịch.
-- Feature không đăng ký dialog global mới. Cần dùng lại modal nghiệp vụ ở feature khác → export hàm mở từ `Use<Feature>.ts` (VD `useMedia().pickImages(): Promise<Media[]>`), không import component.
+- Module không đăng ký dialog global mới. Cần dùng lại modal nghiệp vụ ở module khác → module sở hữu export hàm mở từ một composable trong `lib/composables/` có trong allowlist `MODULE_PUBLIC` ([ranh giới module](module-boundaries.md#ranh-giới-module)); module dùng không import component.
 - Một dialog = một Promise: hàm mở trả về kết quả (`boolean`, dữ liệu đã chọn hoặc `null` khi đóng), caller `await`, không dùng event bus / store để điều khiển dialog.
 - Rời trang khi form có thay đổi chưa lưu: `onBeforeRouteLeave` + `useConfirm()`.
 - Mọi dialog phải đóng được bằng Esc, focus quay về nút mở (Nuxt UI lo sẵn, không tắt).

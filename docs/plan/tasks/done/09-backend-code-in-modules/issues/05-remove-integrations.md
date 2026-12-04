@@ -38,7 +38,7 @@ Tiêu chí kết thúc của [spec](../spec.md); report ghi lệnh thực sự c
 - **Docs:**
   - ADR 0003 ghi phần vị trí code bị ADR 0005 thay; ADR 0001, 0002, 0004 thêm ghi chú trỏ ADR 0005; ADR 0005 đã `accepted`;
   - `architecture/README.md`, `data-flow.md` (sơ đồ, bảng tầng, mục DTO), `http-session.md`;
-  - `conventions/feature-structure.md`, `module-boundaries.md`, `project-structure.md` (bỏ dòng alias);
+  - `conventions/module-structure.md`, `module-boundaries.md`, `project-structure.md` (bỏ dòng alias);
   - `GLOSSARY.md`, `docs/testing/` không nhắc `integrations`;
   - `docs/research/`, `docs/archive/` và task 06 không sửa.
 - **Đối chiếu:**

@@ -52,7 +52,7 @@ Map màu ngữ nghĩa khai báo một lần trong `src/app/config/ui.config.ts`;
 
 - `primary` dùng step 400 (light dùng 600) — [§L.9](#cấu-hình).
 - Nền: `neutral` = slate → nền dark `slate-950`, khối phụ `slate-900` (token `--ui-bg`, `--ui-bg-muted` của Nuxt UI).
-- ECharts: 2 theme `cms-light` / `cms-dark` đăng ký từ token, tự đổi theo `useColorMode` (làm ở Phase 4).
+- ECharts: **chưa làm**. Biểu đồ dashboard (`modules/dashboard/lib/components/`) đang dùng màu mặc định của ECharts. Khi làm: đăng ký 2 theme `cms-light` / `cms-dark` từ token, tự đổi theo `useColorMode`.
 
 **Mặc định component**
 

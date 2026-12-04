@@ -2,7 +2,7 @@
 
 ## Tên trong `src/`
 
-Theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md); áp cho mọi thư mục trong `NEW_ROOTS` của [`eslint.config.ts`](../../eslint.config.ts) (toàn bộ `src/` trừ `assets/`). Cách xếp file trong module: [ADR 0004](../adr/0004-module-lib-layout.md), [tổ chức một module](feature-structure.md).
+Theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md); áp cho mọi thư mục trong `NEW_ROOTS` của [`eslint.config.ts`](../../eslint.config.ts) (toàn bộ `src/` trừ `assets/`). Cách xếp file trong module: [ADR 0004](../adr/0004-module-lib-layout.md), [tổ chức một module](module-structure.md).
 
 | Loại                    | Quy tắc                                                                                                       | Ví dụ                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |

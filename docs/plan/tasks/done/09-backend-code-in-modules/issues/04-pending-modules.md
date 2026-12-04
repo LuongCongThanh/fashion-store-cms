@@ -14,7 +14,7 @@ Mọi code gọi Backend của module nằm ở `lib/api/` ([ticket 03 của map
 - `git mv modules/<m>/lib/<m>.pending-api.ts modules/<m>/lib/api/` cho `orders`, `inventory`, `customers`, `settings`, `dashboard`; giữ hậu tố `.pending-api`.
 - `MODULE_PUBLIC`: `orders/lib/orders.pending-api` → `orders/lib/api/orders.pending-api`.
 - Luật ESLint `pending-api` (được dùng `httpClient`, component không import) đổi glob sang `lib/api/*.pending-api.ts`.
-- Docs: `docs/conventions/feature-structure.md` (khung module), ADR 0004 dòng nói `pending-api` nằm ở `lib/` và sẽ "thay bằng endpoint trong `integrations/backend`".
+- Docs: `docs/conventions/module-structure.md` (khung module), ADR 0004 dòng nói `pending-api` nằm ở `lib/` và sẽ "thay bằng endpoint trong `integrations/backend`".
 
 ## Tiêu chí hoàn tất
 
@@ -32,7 +32,7 @@ Gate chung của [spec](../spec.md). Route vẫn giữ `PendingPermission`; 10 d
   - spec: đổi đường dẫn, thêm 1 ca (`pending-api` không dùng `contractClient`).
 - **Docs:**
   - ADR 0004 (vị trí `pending-api` và thứ thay nó khi có Contract);
-  - `module-boundaries.md`, `feature-structure.md` (khung, từng module), `architecture/README.md`, `data-flow.md`;
+  - `module-boundaries.md`, `module-structure.md` (khung, từng module), `architecture/README.md`, `data-flow.md`;
   - checklist: 10 dòng `blocked-no-contract` trỏ đường mới.
 - **Coverage API:** 56 `typed`, 10 `blocked-no-contract`, 1 `external`; route vẫn giữ `PendingPermission`.
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (462 pass), `knip`, `build`, `docs:check`, `npx prettier --check .`, `git diff --check`, `npm run test:e2e` (6 pass): đạt.

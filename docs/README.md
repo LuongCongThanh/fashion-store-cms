@@ -7,7 +7,7 @@
 | Bạn đang làm gì?                 | Đọc trước                                                                                                         |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Làm quen kiến trúc CMS           | [Tổng quan](architecture/README.md), [cấu trúc source](conventions/project-structure.md)                               |
-| Thêm hoặc sửa một feature        | [Naming](conventions/naming.md), [khung feature](conventions/feature-structure.md), [boundary](conventions/module-boundaries.md) |
+| Thêm hoặc sửa một module         | [Naming](conventions/naming.md), [khung module](conventions/module-structure.md), [boundary](conventions/module-boundaries.md) |
 | Sửa API, Session hoặc cache      | [HTTP/Session](architecture/http-session.md), [luồng dữ liệu](architecture/data-flow.md), [xử lý lỗi](conventions/api-errors.md)   |
 | Sửa form hoặc upload ảnh         | [Form và ảnh](architecture/README.md#form-và-ảnh-sản-phẩm), [luồng dữ liệu](architecture/data-flow.md)                  |
 | Sửa route hoặc quyền truy cập    | [Navigation flow](architecture/navigation.md), [auth và state](architecture/README.md#auth-permission-và-state)   |

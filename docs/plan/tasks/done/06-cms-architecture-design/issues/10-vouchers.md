@@ -46,7 +46,7 @@ Theo mẫu của pilot 07.
 - **Lệch inventory (cùng lý do 05c/07):** model ở endpoint, không có `modules/vouchers/types/`. Không module nào dùng vouchers nên không có public entry.
 - **Coverage API (gate 1):** 5 dòng Slice 10 `typed`. `useSaveVoucherMutation` bỏ `as`: sửa khi có id, tạo khi body có `code` (thu hẹp kiểu bằng `'code' in body`); không có cả hai là lỗi lập trình, ném lỗi trước khi gửi. `endpoints/vouchers.api.spec.ts` (mới).
 - **Giữ nguyên:** mã in hoa, validation, giới hạn sửa Voucher đã dùng (editor gửi body rút gọn), invalidation (xoá bỏ cache chi tiết rồi làm mới danh sách); không trộn với giá khuyến mãi của products.
-- **Docs (gate 2):** `architecture/README.md`, `navigation.md`, `conventions/feature-structure.md`.
+- **Docs (gate 2):** `architecture/README.md`, `navigation.md`, `conventions/module-structure.md`.
 - **Public entry (gate 3):** không áp dụng (không consumer ngoài router).
 - **Draft dirty (gate 4):** `VoucherEditView.spec.ts` "preserves unsaved edits when a background refresh returns changed server data" (giá trị giảm đang sửa giữ nguyên sau refetch).
 - **Lệnh:** `npm run lint`, `typecheck`, `test` (58 file, 457 test), `build`, `knip`, `docs:check`, `format:check`, `git diff --check`, `npm run test:e2e` (6 pass) đạt.
