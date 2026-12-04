@@ -23,5 +23,5 @@ playwright-report/
 .DS_Store
 *.sw?
 
-# Playwright MCP screenshots and logs (docs/testing/local-ui-check.md)
+# Playwright MCP screenshots and logs (docs/supporting/guides/local-ui-check.md)
 .playwright-mcp/

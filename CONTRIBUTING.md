@@ -1,6 +1,6 @@
 # Git, commit và pull request
 
-> Policy hiện hành cho source chưa migrate; xem [ADR](docs/adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
+> Policy hiện hành cho source chưa migrate; xem [ADR](docs/canonical/adr/0001-domain-workflows-and-vue-naming.md) cho phần đã chuyển.
 
 Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và bảo vệ branch đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` được chép từ workspace; sửa ở workspace rồi chạy `scripts/sync.sh`, không sửa bản chép ở đây.
 
@@ -20,4 +20,4 @@ Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/a
 
 `.github/ISSUE_TEMPLATE/feature_request.md`: Bối cảnh · Yêu cầu · Tiêu chí chấp nhận · Quyền (role nào dùng) · Thiết kế (link Figma).
 
-Tra cứu: [Mục lục chủ đề](docs/conventions/README.md) · [Toàn bộ tài liệu](docs/README.md).
+Tra cứu: [Mục lục chủ đề](docs/canonical/conventions/README.md) · [Toàn bộ tài liệu](docs/README.md).
