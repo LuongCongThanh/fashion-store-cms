@@ -22,8 +22,8 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 4         | Còn issue mở.                               |
-| [tasks/done/](tasks/done)           | 6         | Mọi issue đã đóng.                          |
+| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
+| [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
@@ -33,8 +33,7 @@ docs/supporting/plan/
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
-| [10-cms-docs-review](tasks/todo/10-cms-docs-review/spec.md) | [Kế hoạch rà soát docs](tasks/todo/10-cms-docs-review/plan.md) | 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong) |
-| [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Khuôn ADR ở workspace `docs-structure.md` | 05, 06 `needs-triage` (test mapper; đóng issue tổng của Ticket 10). Đã xong 01–04 |
+| [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Khuôn ADR ở workspace `docs-structure.md` | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -48,6 +47,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | 02/12/2026 | [08-phase-0-foundation](tasks/done/08-phase-0-foundation/spec.md) | Phase 0 của kế hoạch release ở workspace (`docs/business-implementation/phases/phase-0.md`) | #117–#127 |
 | 03/12/2026 | [06-cms-architecture-design](tasks/done/06-cms-architecture-design/spec.md) | Migration cấu trúc CMS sang `modules/` + `integrations/` (ADR 0001, 0003, 0004) | #82–#157 |
 | 04/12/2026 | [09-backend-code-in-modules](tasks/done/09-backend-code-in-modules/spec.md) | Code gọi Backend: lõi ở `shared/api/`, endpoint ở `lib/api/` của module sở hữu; bỏ `src/integrations` (ADR 0005) | #163–#167 |
+| 07/12/2026 | [10-cms-docs-review](tasks/done/10-cms-docs-review/spec.md) | Rà soát và đồng bộ tài liệu CMS; issue tổng 01 đóng `superseded` (cms#11/06) | #174 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 

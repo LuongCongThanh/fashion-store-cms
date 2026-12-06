@@ -4,7 +4,7 @@ Status: in-progress
 
 Cross-repo blocked by: — (khuôn ADR ở workspace#07; merge theo thứ tự nào cũng được)
 
-Nguồn: rà soát tài liệu bốn repo ngày 07/12/2026. Ticket cùng đợt: workspace#07, be-demo#85, storefront#79. Ticket này làm tiếp [10-cms-docs-review](../10-cms-docs-review/spec.md) ở những chỗ đợt đó chưa chạm tới.
+Nguồn: rà soát tài liệu bốn repo ngày 07/12/2026. Ticket cùng đợt: workspace#07, be-demo#85, storefront#79. Ticket này làm tiếp [10-cms-docs-review](../../done/10-cms-docs-review/spec.md) ở những chỗ đợt đó chưa chạm tới.
 
 ## Vấn đề
 

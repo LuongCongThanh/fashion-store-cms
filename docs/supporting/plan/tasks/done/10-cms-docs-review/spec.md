@@ -1,6 +1,6 @@
 # Rà soát và đồng bộ tài liệu CMS
 
-Status: needs-triage
+Status: done
 
 ## Problem Statement
 
