@@ -1,6 +1,18 @@
+---
+status: accepted
+date: 2026-12-03
+implementation: done
+supersedes: [0001]
+superseded-by: [0005]
+---
+
 # Mỗi module một `lib/`, view ở gốc module
 
-Status: accepted — người dùng duyệt ngày 03/12/2026. Thay thế phần "workflow đủ lớn được gom các file liên quan gần nhau" của [ADR 0001](0001-domain-workflows-and-vue-naming.md). Source hiện áp dụng mẫu này cho cả 13 module trong `src/modules/`. Tám module ban đầu theo issue 16; các slice 11–14 đi thẳng vào mẫu này.
+## Bối cảnh
+
+[ADR 0001](0001-domain-workflows-and-vue-naming.md) gom file theo workflow khi workflow "đủ lớn". Người dùng duyệt quyết định thay phần đó ngày 03/12/2026.
+
+## Quyết định
 
 Mỗi module trong `src/modules/` có đúng một thư mục `lib/` chứa mọi file hỗ trợ. Gốc module chỉ còn các màn hình (`*View.vue`, `*View.spec.ts`) và `<module>.routes.ts`. Không chia thư mục theo màn hình hay workflow. Cách này chọn để CMS và Storefront dùng chung một quy tắc (Storefront gom file hỗ trợ của một nhóm route vào `_lib/`) và để quy tắc áp được máy móc, không phải phán đoán workflow nào "đủ lớn".
 
@@ -35,11 +47,14 @@ Cây đích của từng file trong `src/` theo quyết định này nằm ở [
 - **Mỗi route một thư mục với đủ thư mục con**: quy tắc máy móc, nhưng sinh nhiều thư mục rỗng; form dùng chung giữa Create và Edit vẫn không thuộc route nào.
 - **`lib/` có thư mục con theo màn hình trong `components/`, `composables/`, `queries/`**: gần workflow hơn, nhưng lệch khỏi mẫu Storefront nên mất lợi ích đồng nhất.
 
-## Đánh đổi
+## Hệ quả
 
 Với module lớn, file của một workflow bị trải ra nhiều thư mục kỹ thuật: sửa giá khuyến mãi của products chạm `lib/components/`, `lib/composables/`, `lib/queries/`, `lib/schemas/`. Nếu `lib/components/` của một module vượt khoảng 15 file thì xem lại quyết định này.
 
-## Hệ quả
-
 - Các module đã chuyển theo ADR 0001 (`accounts`, `auth`, `categories`, `colors`, `products`, `roles`, `sizes`, `vouchers`) đã chuyển lại sang mẫu `lib/`, cùng lint boundary, glob, allowlist public entry, mock và docs owner còn mô tả cây workflow (`architecture/README.md`, `conventions/module-structure.md`, `conventions/module-boundaries.md`, `conventions/project-structure.md`, `conventions/naming.md`, `guide.md` của spec migration). Việc này hoàn tất ở issue 16 của [spec migration](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md).
 - Các slice orders, inventory, customers, settings, dashboard hiện dùng mẫu `lib/`. Endpoint chưa có trong API Contract hiện nằm ở `lib/api/<module>.pending-api.ts`, không thành `lib/queries/` hay endpoint trong `integrations/backend` (ADR 0003; [ADR 0005](0005-backend-code-in-owning-module.md) chuyển file vào `lib/api/`); route giữ gating cho tới khi Backend công bố Contract. Barrel `features/orders/UseOrders.ts` bị xoá; `customers` dùng public entry `orders/lib/api/orders.pending-api.ts` và `orders/lib/types/order.types.ts`.
+
+## Trạng thái triển khai
+
+- Source áp dụng mẫu này cho cả 13 module trong `src/modules/`. Tám module ban đầu theo issue 16; các slice 11–14 đi thẳng vào mẫu này.
+- Vị trí file pending đổi theo [ADR 0005](0005-backend-code-in-owning-module.md): `lib/<module>.pending-api.ts` thành `lib/api/<module>.pending-api.ts`. Câu ở mục Quyết định đã ghi vị trí mới.

@@ -1,5 +1,7 @@
 # Dựng CMS ban đầu — hồ sơ hợp nhất
 
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
+
 Hợp nhất archive ngày 26/11/2026. Hai giai đoạn vẫn giữ ranh giới: **F — Foundation** dựng nền tảng; **P — Pages** dựng màn hình prototype. Đây là lịch sử, không phải backlog hoặc policy hiện hành.
 
 ## Chọn phần cần đọc

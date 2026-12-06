@@ -1,40 +1,34 @@
 # Navigation và tiện ích vận hành
 
-## Tính năng & tool bổ trợ cho CMS
+Trang này chỉ ghi những gì đã có trong `src/` và config. Tính năng chưa làm (command palette, bảng phím tắt, xem gần đây, xuất CSV, sao chép nhanh, bộ lọc đã lưu, thao tác hàng loạt, thời gian tương đối) là đề xuất ở [tài liệu bổ trợ](../../supporting/research/app-capabilities-proposal.md), không phải luật.
 
-## Tính năng tăng tốc thao tác (làm sẵn ở Foundation, phần nghiệp vụ gắn dần theo Phase)
+## Navigation
 
-| Tính năng                           | Cách làm                                                                                                                                                                                                                                                                                                                                                                        | Phase                                         |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| **Navigation module**               | `layouts/navigation.ts` — **một nơi duy nhất** suy ra từ route meta: `buildNavigation(routes, can)` (hàm thuần) → `{ sidebar, commands, shortcuts, titleOf }`; `useNavigation()` bọc reactive với `useAuth().can`. Sidebar, palette, bảng phím tắt, `document.title` chỉ render kết quả, không tự đọc `meta`. Test: `Navigation.spec.ts`, không mount (D38)                     | Foundation                                    |
-| **Command palette** (`Ctrl/⌘ + K`)  | `UCommandPalette` của Nuxt UI trong `layouts/components/CommandPalette.vue`, render `useNavigation().commands`. Nhóm "Đi tới" từ route có `meta.command` (đã lọc theo `can()` trong Navigation); nhóm "Hành động nhanh" (Tạo sản phẩm, Tạo danh mục…) cũng khai báo bằng `meta.command` của route create; nhóm "Tìm kiếm" gọi qua `Use<Feature>.ts` (`useProducts().search(q)`) | P5 (Phase đầu có ≥ 2 route có `meta.command`) |
-| **Phím tắt**                        | `defineShortcuts` của Nuxt UI, đọc `useNavigation().shortcuts` — Navigation gộp phím từ `meta.command.shortcut` (`g d`, `g p`, `g o`, `n`) với phím toàn cục không gắn route (`/`, `?`, `Ctrl/⌘+K`)                                                                                                                                                                             | P5                                            |
-| Bảng phím tắt                       | `layouts/components/ShortcutsHelpModal.vue`, render `useNavigation().shortcuts`                                                                                                                                                                                                                                                                                                 | P5                                            |
-| **Cảnh báo rời trang khi chưa lưu** | `shared/composables/useUnsavedGuard.ts`: `onBeforeRouteLeave` + `beforeunload` + `useConfirm()`                                                                                                                                                                                                                                                                                 | P5                                            |
-| **Bộ lọc đã lưu**                   | Trong `useListState.ts`: lưu/đặt tên tổ hợp filter vào `localStorage` theo route (`cms.views.<routeName>`)                                                                                                                                                                                                                                                                      | P5                                            |
-| **Xem gần đây**                     | `shared/composables/UseRecentItems.ts` lưu 10 bản ghi vừa mở (id, title, route), hiện trong command palette                                                                                                                                                                                                                                                                     | P5                                            |
-| **Thao tác hàng loạt**              | `DataTable.vue` hỗ trợ chọn nhiều + thanh bulk action (xoá, đổi trạng thái), luôn qua `useConfirm()`                                                                                                                                                                                                                                                                            | P5                                            |
-| **Xuất CSV**                        | `shared/lib/export/ExportCsv.ts` (không dùng thư viện), xuất theo filter hiện tại                                                                                                                                                                                                                                                                                               | P10                                           |
-| **Sao chép nhanh**                  | `shared/components/display/CopyText.vue` (SKU, mã đơn) dùng `useClipboard` của VueUse                                                                                                                                                                                                                                                                                           | P5                                            |
-| **Tương đối thời gian**             | `dayjs/plugin/relativeTime` + tooltip ngày giờ đầy đủ                                                                                                                                                                                                                                                                                                                           | P5                                            |
+- `layouts/navigation.ts` là **nơi duy nhất** đọc route meta để dựng điều hướng. `buildNavigation(routes, can)` là hàm thuần, trả `{ sidebar, sidebarGroups, commands, shortcuts, titleOf, breadcrumbs }`. `useNavigation()` bọc nó reactive với `useAuth().can`.
+- Sidebar (`SidebarNav.vue`), breadcrumb (`AppBreadcrumb.vue`) và `document.title` chỉ render kết quả này, không tự đọc `meta`.
+- `router.ts` đặt `document.title` từ `titleOf(route)` sau mỗi lần điều hướng, không tự đọc `meta.titleKey`.
+- `commands` và `shortcuts` đã được tính từ `meta.command` nhưng chưa có component nào render chúng.
+- Test: `src/layouts/navigation.spec.ts`, gọi thẳng `buildNavigation`, không mount.
 
 Route meta dùng chung (khai báo kiểu trong `src/app/router/routeMeta.d.ts`):
 
 > Nguồn: [`src/app/router/routeMeta.d.ts`](../../../src/app/router/routeMeta.d.ts) — tài liệu không chép lại code, đọc file.
 
-`router.ts` đặt `document.title` từ `titleOf(route)` của Navigation sau mỗi lần điều hướng (không tự đọc `meta.titleKey`).
+## Cảnh báo rời trang khi chưa lưu
+
+`shared/composables/useUnsavedGuard.ts` nhận cờ dirty: `onBeforeRouteLeave`, `onBeforeRouteUpdate` (đổi record) và `beforeunload`, hỏi qua `useConfirm()`. Composable editor của các module gọi nó (ví dụ `useProductEditor.ts`, `useStoreSettingsEditor.ts`).
 
 ## Tool cho dev
 
-| Tool                           | Vai trò                                                                              | Có từ      |
-| ------------------------------ | ------------------------------------------------------------------------------------ | ---------- |
-| `vite-plugin-checker`          | Hiện lỗi `vue-tsc` + ESLint ngay trên overlay trình duyệt khi `npm run dev`          | Foundation |
-| `vite-plugin-vue-devtools`     | Vue devtools trong trang                                                             | Foundation |
-| `@tanstack/vue-query-devtools` | Xem cache query, chỉ load khi dev                                                    | Foundation |
-| `@faker-js/faker`              | Factory dữ liệu test: `src/testing/factories/<entity>.factory.ts`                       | Foundation |
-| `.github/dependabot.yml`       | PR cập nhật dependency hằng tuần, gom nhóm theo `vue`, `nuxt-ui`, `eslint`, `vitest` | Foundation |
-| `knip`                         | Tìm file/export/dependency thừa — chạy `npm run knip` trong CI (không chặn merge)    | Foundation |
-| `rollup-plugin-visualizer`     | `npm run analyze` xem kích thước bundle                                              | Foundation |
+| Tool | Vai trò |
+| --- | --- |
+| `vite-plugin-checker` | Hiện lỗi `vue-tsc` và ESLint trên overlay trình duyệt khi `npm run dev` |
+| `vite-plugin-vue-devtools` | Vue devtools trong trang, chỉ khi dev server |
+| `@tanstack/vue-query-devtools` | Xem cache query; `App.vue` chỉ load khi `import.meta.env.DEV` |
+| `@faker-js/faker` | Factory dữ liệu test: `src/testing/factories/<entity>.factory.ts` |
+| `.github/dependabot.yml` | Hằng tháng, mỗi ecosystem (`npm`, `github-actions`) một PR gom mọi bản minor và patch; bản major không tự động (workspace ADR 0006) |
+| `knip` | Tìm file, export, dependency thừa; job CI `knip` không chặn merge |
+| `rollup-plugin-visualizer` | `npm run analyze` xem kích thước bundle (`dist/stats.html`) |
 
 ---
 

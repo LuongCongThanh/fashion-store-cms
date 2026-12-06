@@ -2,7 +2,7 @@
 
 ## HTTP client và seam với auth
 
-`shared/api/` không được import `modules/`. HttpClient nhận auth qua một collaborator `Session` (`shared/api/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, D37).
+`shared/api/` không được import `modules/`. HttpClient nhận auth qua một collaborator `Session` (`shared/api/session/`) và locale qua `getLocale`; mọi thứ được nối trong `createAppRuntime()` (`app/runtime.ts`, [ADR 0002](../adr/0002-state-runtime-and-session.md)).
 
 ## Interface hẹp, không lộ axios
 
@@ -11,10 +11,10 @@
 - Không trả `AxiosInstance`: caller không đổi được `validateStatus`, không gắn interceptor riêng, không đi vòng qua chuẩn hoá lỗi. Thay transport tập trung ở `httpClient.ts`, giữ interface của caller.
 - `HTTP_CLIENT_KEY` và `useHttpClient()` nằm chung `httpClient.ts` (một module, một file interface).
 - `HttpClientDeps` không có kiểu axios. Test thay transport bằng `deps.transport` (qua `createAppRuntime({ transport })`), không có hàm nội bộ riêng cho test.
-- **Một module** (`httpClient.ts`): không tách `AxiosTransport` / `RefreshQueue` / `NormalizeError`, không cần rule ESLint `noClientInternals` (D40). Chỉ tách khi file > ~300 dòng **và** phần tách ra có spec riêng có ích.
+- **Một module** (`httpClient.ts`): không tách `AxiosTransport` / `RefreshQueue` / `NormalizeError`, không cần rule ESLint `noClientInternals`. Chỉ tách khi file > ~300 dòng **và** phần tách ra có spec riêng có ích.
 - `skipAuth` là cách duy nhất để gọi API không kèm token; refresh vì thế vẫn có `Accept-Language` và lỗi vẫn là `ApiError`.
-- Endpoint đã chuyển gọi Backend qua [`ContractClient`](../../../src/shared/api/client/contractClient.ts) (`createContractClient(http)`, issue 06): method, path (bỏ tiền tố `/api/v1` vì `baseURL` đã có), path params, query, body và response 2xx suy từ `paths` của Generated API đang pin. Path lạ, method sai, thiếu body/path param, field lạ đều lỗi lúc `npm run typecheck`; ca mẫu ở [`contractClient.spec.ts`](../../../src/shared/api/client/contractClient.spec.ts). Không ép kiểu `as DTO` ở endpoint: kiểu response lấy từ `ContractResponse`, kiểu body từ `ContractBody`. Transport, refresh 401, `ApiError`, `signal`, `skipAuth`, `noRefresh` vẫn là của HttpClient.
-- Endpoint chưa chuyển vẫn gọi HttpClient với `HasPaths = false` (path tự do, body/response `unknown`) cho tới slice của nó; slice 07–14 đổi endpoint của mình sang `createContractClient` và đánh dấu dòng checklist `typed`. Chạy generator không tự bật kiểm kiểu caller. Quyết định nằm ở [ADR 0003](../adr/0003-backend-api-boundary.md).
+- Mọi `lib/api/<entity>.api.ts` gọi Backend qua [`ContractClient`](../../../src/shared/api/client/contractClient.ts) (`createContractClient(http)`, issue 06): method, path (bỏ tiền tố `/api/v1` vì `baseURL` đã có), path params, query, body và response 2xx suy từ `paths` của Generated API đang pin. Path lạ, method sai, thiếu body/path param, field lạ đều lỗi lúc `npm run typecheck`; ca mẫu ở [`contractClient.spec.ts`](../../../src/shared/api/client/contractClient.spec.ts). Không ép kiểu `as DTO` ở endpoint: kiểu response lấy từ `ContractResponse`, kiểu body từ `ContractBody`. Transport, refresh 401, `ApiError`, `signal`, `skipAuth`, `noRefresh` vẫn là của HttpClient.
+- Endpoint chưa có trong API Contract nằm ở `lib/api/<module>.pending-api.ts` và gọi HttpClient trực tiếp với `HasPaths = false` (path tự do, body/response `unknown`); route giữ `PendingPermission`. Chạy generator không tự bật kiểm kiểu caller. Quyết định nằm ở [ADR 0003](../adr/0003-backend-api-boundary.md) và [ADR 0005](../adr/0005-backend-code-in-owning-module.md).
 - `OPENAPI_URL` trong `.env.development` pin asset `openapi.json` của một tag `openapi-v*` của be-demo. Đổi hợp đồng = đổi tag ở đây rồi chạy `npm run gen:api`; job CI `openapi-contract` sinh lại và fail khi `api.generated.ts` lệch. Muốn sinh từ BE local thì ghi đè `OPENAPI_URL` trong `.env.local`.
 - Flow Contract Version/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Automation thực thi ở [contract-bump.yml](../../../.github/workflows/contract-bump.yml) và [contract-bump.sh](../../../scripts/contract-bump.sh); không chép thêm một policy bump tag khác ở đây.
 - Quyền: `Permission` là enum của API (khai báo trong `modules/auth/lib/api/auth.api.ts`, ADR 0005). `meta.permission`, `can()` và widget chỉ nhận `Permission` hoặc `PendingPermission` (quyền của màn hình chưa có API, không bao giờ được cấp). Không tự đặt chuỗi quyền mới, không kiểm theo tên Vai trò.
@@ -31,15 +31,15 @@
 - Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất: `logout()` gọi `clearCache`, runtime nối nó với `queryClient.clear()`.
 - Composable lấy Session qua `useSession()` (inject); Vue component không gọi `useSessionStore` trực tiếp.
 
-**Composition root — `createAppRuntime()` (D37):**
+**Composition root — `createAppRuntime()` ([ADR 0002](../adr/0002-state-runtime-and-session.md)):**
 
 > Nguồn: [`src/app/runtime.ts`](../../../src/app/runtime.ts) — tài liệu không chép lại code, đọc file.
 
 > Nguồn: [`src/main.ts`](../../../src/main.ts) — tài liệu không chép lại code, đọc file.
 
 - `transport` là override nội bộ dành cho test (không lộ kiểu axios ra feature).
-- Một cách duy nhất: `*.api.ts` lấy client bằng `useHttpClient()` trong composable; không nhận client làm tham số, không import singleton.
-- `Runtime.spec.ts`: dựng runtime với transport mock → request có token + `Accept-Language`; `authFailure` điều hướng về `auth.login`. Đây là test cho wiring prod.
+- Một cách duy nhất cho `*.api.ts`: `createXxxApi(http)` nhận HttpClient làm tham số (`app/runtime.ts` và test truyền client vào), còn `useXxxApi()` gọi `createXxxApi(useHttpClient())` cho composable và query. Không import singleton.
+- `runtime.spec.ts`: dựng runtime với transport mock → request có token + `Accept-Language`; `authFailure` điều hướng về `auth.login`. Đây là test cho wiring prod.
 
 ## Một Store, không có header Store
 

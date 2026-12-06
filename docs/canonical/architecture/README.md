@@ -1,6 +1,6 @@
 # Kiến trúc CMS
 
-> **Tài liệu chính thống**: phải tuân theo khi viết code và xây tính năng.
+> **Tài liệu chính thống**: phải tuân theo khi code.
 
 Tổng quan source đối chiếu ngày 04/12/2026. [Guide](../conventions/README.md) giữ policy chi tiết; toàn bộ `src/` đã theo ADR 0001–0005. [Navigation](navigation.md) giữ route và permission.
 
@@ -18,11 +18,11 @@ Stack và phiên bản thực tế nằm ở [package.json](../../../package.jso
 - Form hiện dùng vee-validate + Zod 4 `safeParse`, không cài adapter `@vee-validate/zod` dành cho Zod 3. Xem [form](#form-validation).
 - Format ngày/tiền/số qua `Intl` và helper của repo; không thêm dayjs chỉ để format.
 
-Các phương án scaffold và lý do D1–D41 được giữ ở [scaffold plan](../../supporting/archive/cms-initial-build/README.md).
+Các phương án scaffold và lý do của chúng được giữ ở [scaffold plan](../../supporting/archive/cms-initial-build/README.md).
 
 ### Recommended Project Structure
 
-Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); endpoint và mapper nằm ở `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [CONVENTIONS §A, §B, §N, §Q](../conventions/README.md), thực thi bởi [ESLint](../../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend) và [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`); lịch sử migration ở [spec 06](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md).
+Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); endpoint và mapper nằm ở `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [cấu trúc và alias](../conventions/project-structure.md), [naming](../conventions/naming.md), [ranh giới module](../conventions/module-boundaries.md) và [khung module](../conventions/module-structure.md), thực thi bởi [ESLint](../../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend), [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`) và [ADR 0005](../adr/0005-backend-code-in-owning-module.md) (code gọi Backend ở module sở hữu); lịch sử migration ở [spec 06](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md).
 
 13 module trong `src/modules/`:
 
@@ -32,23 +32,23 @@ Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` d�
 
 ### API Layer
 
-Endpoint và mapping nằm ở `lib/api/` của module sở hữu, lõi (client, session, lỗi API, Generated API) ở `shared/api/`; module chia query theo vai trò trong `lib/queries/` (`useXxxQuery.ts`, `useXxxMutations.ts`, `xxxKeys.ts`), không ép về một file duy nhất. View/composable điều phối; component dùng props/emits. Quy tắc chi tiết: [CONVENTIONS §T](../conventions/README.md).
+Endpoint và mapping nằm ở `lib/api/` của module sở hữu, lõi (client, session, lỗi API, Generated API) ở `shared/api/`; module chia query theo vai trò trong `lib/queries/` (`useXxxQuery.ts`, `useXxxMutations.ts`, `xxxKeys.ts`), không ép về một file duy nhất. View/composable điều phối; component dùng props/emits. Quy tắc chi tiết: [luồng dữ liệu](data-flow.md).
 
 Query thuộc module theo [ADR 0003](../adr/0003-backend-api-boundary.md); vị trí endpoint theo [ADR 0005](../adr/0005-backend-code-in-owning-module.md). Public entry của module là allowlist `MODULE_PUBLIC` trong [ESLint](../../../eslint.config.ts), giải thích ở [ranh giới module](../conventions/module-boundaries.md#ranh-giới-module).
 
 ### Shared Modules
 
-Shared không biết nghiệp vụ, chỉ tách khi có consumer dùng lại thật. Interface và consumer: [CONVENTIONS §Q.3](../conventions/README.md). Upload ảnh hiện thuộc products (xem [upload ảnh](#media-upload)); không còn feature `media` dùng chung.
+Shared không biết nghiệp vụ, chỉ tách khi có consumer dùng lại thật. Interface và consumer: [ranh giới module](../conventions/module-boundaries.md). Upload ảnh hiện thuộc products (xem [upload ảnh](#media-upload)); không còn feature `media` dùng chung.
 
 ### HTTP Client
 
-HTTP client và refresh seam có một nguồn chuẩn tại [CONVENTIONS §M, §O](../conventions/README.md), cùng [httpClient.ts](../../../src/shared/api/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
+HTTP client và refresh seam có một nguồn chuẩn tại [HTTP/Session](http-session.md) và [lỗi API](../conventions/api-errors.md), cùng [httpClient.ts](../../../src/shared/api/client/httpClient.ts). Client nhận Session/locale qua dependency do runtime nối; không singleton hoặc import ngược feature.
 
 ### API Contract — Swagger
 
 [`npm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
-Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; caller typing đang là công việc delivery của ADR 0003.
+Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
 
 ### Architecture Principle
 
@@ -64,7 +64,7 @@ CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đờ
 
 [`useAuth`](../../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
 
-Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [CONVENTIONS §M, §O](../conventions/README.md); [quyết định auth](../../supporting/archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
+Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [HTTP/Session](http-session.md), [lỗi API](../conventions/api-errors.md); [quyết định auth](../../supporting/archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 
 ### RBAC
 
@@ -74,7 +74,7 @@ Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc he
 
 ### State Management
 
-Owner state hiện hành ở [CONVENTIONS §T.2](../conventions/README.md), theo [ADR 0002](../adr/0002-state-runtime-and-session.md). Query key chứa input ảnh hưởng response, không chứa Store ID. Mutation invalidation thuộc query/API owner; UI state cục bộ không cần global store.
+Owner state hiện hành ở [luồng dữ liệu](data-flow.md#ba-loại-dữ-liệu-ba-chỗ-ở), theo [ADR 0002](../adr/0002-state-runtime-and-session.md). Query key chứa input ảnh hưởng response, không chứa Store ID. Mutation invalidation thuộc query/API owner; UI state cục bộ không cần global store.
 
 ## Form và ảnh Sản phẩm
 
@@ -88,7 +88,7 @@ Storage dùng XHR riêng ([`storageUpload.service.ts`](../../../src/modules/prod
 
 Form dùng vee-validate quản lý values/errors/dirty; Zod 4 `safeParse` kiểm input. Quyết định tương thích lịch sử: adapter `@vee-validate/zod@4.15.1` yêu cầu Zod 3 nên repo không cài; không thêm adapter/hạ Zod chỉ theo ví dụ cũ.
 
-[`useHydrateForm`](../../../src/shared/composables/useHydrateForm.ts) chỉ hydrate khi pristine hoặc đổi route context/entity, không ghi đè dirty draft khi refetch. [`useUnsavedGuard`](../../../src/shared/composables/useUnsavedGuard.ts) xử lý rời route/đổi record. Lỗi field từ API qua helper theo [CONVENTIONS §O, §T](../conventions/README.md). Không đưa Store switching trở lại hydration.
+[`useHydrateForm`](../../../src/shared/composables/useHydrateForm.ts) chỉ hydrate khi pristine hoặc đổi route context/entity, không ghi đè dirty draft khi refetch. [`useUnsavedGuard`](../../../src/shared/composables/useUnsavedGuard.ts) xử lý rời route/đổi record. Lỗi field từ API qua helper theo [lỗi API](../conventions/api-errors.md) và [luồng dữ liệu](data-flow.md). Không đưa Store switching trở lại hydration.
 
 HTML rich text cần được xử lý an toàn ở boundary render; việc package Tiptap tồn tại không chứng minh mọi HTML đã sanitize. Không coi DOMPurify là dependency đã cài khi package.json không khai báo.
 
@@ -96,7 +96,7 @@ HTML rich text cần được xử lý an toàn ở boundary render; việc pack
 
 ### Testing
 
-Test seam, render/runtime overrides và mock boundary ở [CONVENTIONS §I](../conventions/README.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
+Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
 
 ### Environment
 
