@@ -1,8 +1,8 @@
 # Traceability CMS: luật → kịch bản → tầng
 
-**Trạng thái:** thiết kế đã duyệt (2026-11-28). Luật gốc nằm trong Backend (`be-demo/docs/business/`: `04-business-rules.md`, `05-order-lifecycle.md`, ma trận quyền và Quy tắc kiểm soát ở `02-actors-permissions.md` mục 3.2 và 4, `06-compliance.md`). Tầng: **U** unit, **C** component/view, **I** integration feature, **E** E2E giao diện (API mock), **J** E2E full-stack ở repo workspace.
+**Trạng thái:** thiết kế đã duyệt (2026-11-28). Luật gốc nằm trong Backend (`be-demo/docs/canonical/business/`: `04-business-rules.md`, `05-order-lifecycle.md`, ma trận quyền và Quy tắc kiểm soát ở `02-actors-permissions.md` mục 3.2 và 4, `06-compliance.md`). Tầng: **U** unit, **C** component/view, **I** integration feature, **E** E2E giao diện (API mock), **J** E2E full-stack ở repo workspace.
 
-Mức theo nhóm luật của workspace: phiên, phân quyền, dữ liệu Khách hàng và lịch sử truy cập dữ liệu (CMP-07) là P0; thao tác Staff trên CMS là P1; danh mục và giao diện là P2. **Phụ thuộc**: task Backend phải xong trước khi test được dòng này (`—` nếu không cần). **Test**: chỉ trạng thái test; `Not assessed` = chưa audit, `PASS` = có test và bằng chứng chạy. Kịch bản handbook không áp dụng: `docs/canonical/testing/handbook-mapping.md` của repo workspace.
+Mức theo nhóm luật của workspace: phiên, phân quyền, dữ liệu Khách hàng và lịch sử truy cập dữ liệu (CMP-07) là P0; thao tác Staff trên CMS là P1; danh mục và giao diện là P2. **Phụ thuộc**: task Backend phải xong trước khi test được dòng này (`—` nếu không cần). **Test**: chỉ trạng thái test; `Not assessed` = chưa audit, `PASS` = có test và bằng chứng chạy. Kịch bản handbook không áp dụng: `docs/testing/handbook-mapping.md` của repo workspace.
 
 | Mã | Luật / US | Kịch bản | Tầng | Mức | Phụ thuộc | Test |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,23 +1,23 @@
-# Git, commits, and pull requests
+# Git, commit và pull request
 
-> For the current source structure conventions, see [canonical architecture](docs/canonical/architecture/README.md) and [conventions](docs/canonical/conventions/README.md); ADRs record architectural decisions and supersession history.
+> Quy ước cấu trúc source hiện hành: [kiến trúc](docs/canonical/architecture/README.md) và [conventions](docs/canonical/conventions/README.md); ADR ghi quyết định kiến trúc và lịch sử thay thế.
 
-This repository follows **one shared Git flow** for the Backend, CMS, and Storefront: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branches, commits, AI attribution, the PR template, merges, releases, hooks, and branch protection are all covered there. The hooks, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml`, and `pr-body.yml` are copied from the workspace; edit them in the workspace and then run `scripts/sync.sh`. Do not edit the copies here.
+Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và bảo vệ branch đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` được chép từ workspace; sửa ở workspace rồi chạy `scripts/sync.sh`. Không sửa bản chép ở đây.
 
-## CMS-specific details
+## Khác biệt của CMS
 
-- Hook commands: `pre-commit` runs `npm run git-policy:test` and `npx lint-staged` (ESLint `--fix` + Prettier; see [`lint-staged.config.ts`](lint-staged.config.ts)); `pre-push` runs `npm run typecheck` and `npm run test`.
-- Required checks on `main` and `dev`: `lint`, `typecheck`, `test`, `build`, `e2e`, `openapi-contract`, `commit-message-policy`, `conventional-title`, `template-sections`.
-- `contract-bump.yml` opens a daily PR to increment the Contract Version (workspace ADR 0002); that PR's body also follows the shared template.
+- Lệnh của hook:
+  - `pre-commit` chạy `npm run git-policy:test` rồi `npx lint-staged` (ESLint `--fix` và Prettier cho file `*.{ts,vue}` đã stage; xem [`lint-staged.config.ts`](lint-staged.config.ts)).
+  - `pre-push` chặn push thẳng vào `main`, `dev`, `master`, kiểm tên branch, rồi chạy `npm run typecheck`. Bỏ qua typecheck khi thay đổi so với `origin/dev` chỉ gồm file nhóm `docs` hoặc `ci`. Hook không chạy test; test chạy trên CI.
+- Check bắt buộc trên `main` và `dev`: `lint`, `typecheck`, `test`, `build`, `e2e`, `openapi-contract`, `commit-message-policy` (job của [`ci.yml`](.github/workflows/ci.yml)), `pr-title / conventional-title` và `pr-body / template-sections`. Trên `main`, hai check cuối còn mang tên cũ `conventional-title` và `template-sections`.
+- `contract-bump.yml` chạy hằng ngày và mở PR nâng Contract Version khi Backend có tag `openapi-v*` mới (workspace ADR 0002); body của PR đó cũng theo template chung.
 
 ## GitHub
 
 `.github/pull_request_template.md`:
 
-> Source: [`.github/pull_request_template.md`](.github/pull_request_template.md) — the documentation does not duplicate code; read the file.
+> Nguồn: [`.github/pull_request_template.md`](.github/pull_request_template.md) — tài liệu không chép lại code, đọc file.
 
-`.github/ISSUE_TEMPLATE/bug_report.md`: Description · Steps to reproduce · Expected result · Actual result · Environment · Screenshots/logs.
+Mẫu issue: [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) và [`.github/ISSUE_TEMPLATE/feature_request.yml`](.github/ISSUE_TEMPLATE/feature_request.yml). Đọc file, tài liệu không chép lại các trường.
 
-`.github/ISSUE_TEMPLATE/feature_request.md`: Context · Requirements · Acceptance criteria · Permissions (which roles can use it) · Design (Figma link).
-
-References: [Topic index](docs/canonical/conventions/README.md) · [All documentation](docs/README.md).
+Tra cứu: [Mục lục chủ đề](docs/canonical/conventions/README.md) · [Toàn bộ tài liệu](docs/README.md).

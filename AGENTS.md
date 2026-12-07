@@ -1,3 +1,3 @@
 # AGENTS.md
 
-Agent instructions are in [CLAUDE.md](CLAUDE.md). Read that file; do not duplicate its contents here.
+Hướng dẫn cho agent nằm ở [CLAUDE.md](CLAUDE.md). Đọc file đó; không chép nội dung của nó vào đây.

@@ -23,7 +23,7 @@ docs/supporting/plan/
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
 | [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
-| [tasks/done/](tasks/done)           | 6         | Mọi issue đã đóng.                          |
+| [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
@@ -33,7 +33,7 @@ docs/supporting/plan/
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
-| [10-cms-docs-review](tasks/todo/10-cms-docs-review/spec.md) | [Kế hoạch rà soát docs](tasks/todo/10-cms-docs-review/plan.md) | 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong) |
+| [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Khuôn ADR ở workspace `docs-structure.md` | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -43,10 +43,11 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | ---------- | --------------------------------------------------- | ------------------------------------------- | -------- |
 | 10/11/2026 | [03-ui-audit-fixes](tasks/done/03-ui-audit-fixes/spec.md) | Sửa lỗi giao diện theo audit 2026-11-10     | #56      |
 | 12/11/2026 | [02-login-page](tasks/done/02-login-page/spec.md)         | Trang đăng nhập, quên mật khẩu, guest guard | #55, #58 |
-| 02/12/2026 | [05-three-repo-restructure](tasks/done/05-three-repo-restructure/issues/) | Bỏ StoreScope, prototype, media; chuyển Generated API; dashboard, menu, vouchers; nhu cầu API Tier 1 ([api-restructure (lưu trữ)](../archive/initiatives/api-restructure/map.md)) | #70–#74; issue 07 giải không cần PR |
+| 02/12/2026 | [05-three-repo-restructure](tasks/done/05-three-repo-restructure/spec.md) | Bỏ StoreScope, prototype, media; chuyển Generated API; dashboard, menu, vouchers; nhu cầu API Tier 1 ([api-restructure (lưu trữ)](../archive/initiatives/api-restructure/map.md)) | #70–#74; issue 07 giải không cần PR |
 | 02/12/2026 | [08-phase-0-foundation](tasks/done/08-phase-0-foundation/spec.md) | Phase 0 của kế hoạch release ở workspace (`docs/business-implementation/phases/phase-0.md`) | #117–#127 |
 | 03/12/2026 | [06-cms-architecture-design](tasks/done/06-cms-architecture-design/spec.md) | Migration cấu trúc CMS sang `modules/` + `integrations/` (ADR 0001, 0003, 0004) | #82–#157 |
 | 04/12/2026 | [09-backend-code-in-modules](tasks/done/09-backend-code-in-modules/spec.md) | Code gọi Backend: lõi ở `shared/api/`, endpoint ở `lib/api/` của module sở hữu; bỏ `src/integrations` (ADR 0005) | #163–#167 |
+| 07/12/2026 | [10-cms-docs-review](tasks/done/10-cms-docs-review/spec.md) | Rà soát và đồng bộ tài liệu CMS; issue tổng 01 đóng `superseded` (cms#11/06) | #174 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 
@@ -67,10 +68,11 @@ Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ t�
 - **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01–02 không có blocker.
 - **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
+- **11 Docs normalization:** 01–04 `in-progress`; 04 còn mục chờ người quyết issue 01 của Ticket 10. 05 `needs-triage` (spec cho bảy mapper).
 
 ## Lịch sử Phase 0–5
 
-Các Phase 0–5 và thứ tự theo đợt dưới đây là lịch sử lập kế hoạch, không phải hàng đợi hiện hành. Phần lớn Foundation, migration cấu trúc và các lát cắt chuyển module đã hoàn tất; các issue đã xong vẫn ở đúng effort và vị trí, không đưa lại vào kế hoạch tương lai. Tham khảo hồ sơ hoàn tất: [Phase 0 foundation](tasks/done/08-phase-0-foundation/spec.md), [CMS architecture design](tasks/done/06-cms-architecture-design/spec.md), [three-repo restructure](tasks/done/05-three-repo-restructure/issues/) và [Backend code in modules](tasks/done/09-backend-code-in-modules/spec.md).
+Các Phase 0–5 và thứ tự theo đợt dưới đây là lịch sử lập kế hoạch, không phải hàng đợi hiện hành. Phần lớn Foundation, migration cấu trúc và các lát cắt chuyển module đã hoàn tất; các issue đã xong vẫn ở đúng effort và vị trí, không đưa lại vào kế hoạch tương lai. Tham khảo hồ sơ hoàn tất: [Phase 0 foundation](tasks/done/08-phase-0-foundation/spec.md), [CMS architecture design](tasks/done/06-cms-architecture-design/spec.md), [three-repo restructure](tasks/done/05-three-repo-restructure/spec.md) và [Backend code in modules](tasks/done/09-backend-code-in-modules/spec.md).
 
 Thứ tự Phase ban đầu: Phase 0 (Foundation), Phase 1 (catalog/UI), Phase 2 (identity, orders, inventory, vouchers), rồi Phase 3–5. Không xem các mục hoặc quan hệ phụ thuộc trong thứ tự cũ là kế hoạch mở; dùng danh sách issue còn mở ở trên và execution plan tại workspace để xác định công việc hiện tại.
 

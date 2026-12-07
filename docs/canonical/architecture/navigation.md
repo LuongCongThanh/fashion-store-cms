@@ -22,7 +22,7 @@ flowchart TD
 
 ## Routes
 
-Đối chiếu ngày 04/12/2026. Route dưới DashboardLayout kế thừa `requiresAuth`; bảng ghi permission khai báo tại route (không đồng nghĩa mọi feature đã nối API). Nguồn là các route module được ghép ở `Routes.ts`.
+Đối chiếu ngày 04/12/2026. Route dưới DashboardLayout kế thừa `requiresAuth`; bảng ghi permission khai báo tại route (không đồng nghĩa mọi feature đã nối API). Nguồn là các route module được ghép ở `routes.ts`.
 
 AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-password` (không guestOnly, để người đang đăng nhập vẫn dùng link email). Auth routes không cần permission. `/403` thuộc DashboardLayout; 404 đứng ngoài layout. Không có route `/settings/localization` hoặc `/design-system` trong danh sách được ghép hiện tại.
 
@@ -62,7 +62,7 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 
 Editor products, internal accounts, roles và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
 
-Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [Permission.ts](../../../src/modules/auth/lib/types/permission.types.ts) và [API readiness](../../supporting/archive/initiatives/api-restructure/map.md).
+Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [permission.types.ts](../../../src/modules/auth/lib/types/permission.types.ts) và [API readiness](../../supporting/archive/initiatives/api-restructure/map.md).
 
 ## URL và Session
 

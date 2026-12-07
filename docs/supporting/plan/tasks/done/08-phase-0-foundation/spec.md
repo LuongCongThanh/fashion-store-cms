@@ -1,6 +1,6 @@
 # Hoàn tất nền móng Phase 0 của CMS
 
-Status: ready-for-agent
+Status: done
 
 **Nguồn:** kế hoạch release ở workspace `docs/business-implementation/` (Phase 0 là Phase "Foundation", quyết định 01/12/2026; review `review-2026-12-01.md` mục 4–7). Mỗi issue dưới đây là một Work Item của workspace.
 

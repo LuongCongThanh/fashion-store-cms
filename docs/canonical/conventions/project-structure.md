@@ -18,7 +18,7 @@ Source thực tế là nguồn chuẩn cho inventory; không duy trì bản sao 
 
 Thiết kế và lịch sử migration nằm ở [spec 06](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md). Cây Phase ban đầu được giữ trong [scaffold plan](../../supporting/archive/cms-initial-build/README.md), chỉ dùng tra lịch sử.
 
-- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()` — D37). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme và PWA ở `shared/`.
+- `@app/*` chỉ được import từ `main.ts` (và `vite.config.ts` cho `ui.config.ts`, test của chính `app/`, và `src/testing/` để gọi `createAppRuntime()`, [ADR 0002](../adr/0002-state-runtime-and-session.md)). Thứ UI cần dùng nằm ngoài `app/`: locale ở `i18n/`, theme ở `shared/composables/useTheme.ts`, PWA ở `src/pwa` (`usePwa()`).
 - `layouts/` không import `app/`; `modules/` không import `app/`, `layouts/`.
 - `shared/` không import `app/`, `layouts/`, `modules/` — điều kiện để tái sử dụng được (ESLint, [§E](module-boundaries.md)).
 - Code đưa vào `shared/` khi có **≥ 2 nơi** dùng thật; trước đó để trong module. Không đưa code nghiệp vụ (biết `Product`, `Order`, endpoint riêng…) vào `shared/` — VD upload ảnh nằm trong `modules/products/lib/services/` vì products là consumer nghiệp vụ hiện tại duy nhất.

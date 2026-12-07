@@ -1,6 +1,6 @@
 # 01 — Đồng bộ tracker và tài liệu CMS
 
-Status: ready-for-agent
+Status: superseded
 Blocked by: none
 
 ## Công việc
@@ -22,3 +22,5 @@ Thực hiện đặc tả [Rà soát và đồng bộ tài liệu CMS](../spec.m
 - [ ] Không sửa source/config, không di chuyển effort/archive và không tách tài liệu dài trong phạm vi issue.
 
 ## Comments
+
+- 07/12/2026: đóng `superseded`. Phần việc của issue tổng này đã làm hết qua issue 02–07 (PR #174). Người dùng quyết định trong cms#11/06.

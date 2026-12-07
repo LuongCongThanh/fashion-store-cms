@@ -1,5 +1,7 @@
 # Plan — tích hợp xác thực với BE
 
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
+
 > **Bản ghi lịch sử:** nội dung, trạng thái PR, API tạm và kết quả kiểm tra dưới đây mô tả đợt triển khai ban đầu, không phải trạng thái hiện tại. Nguồn hiện hành: [mục lục docs](../../../README.md). Không dùng endpoint/quyền mẫu để triển khai mới.
 
 ## Mục tiêu

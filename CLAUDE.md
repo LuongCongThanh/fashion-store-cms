@@ -1,41 +1,41 @@
 # CLAUDE.md
 
-## Documentation: canonical and supporting
+## Tài liệu: chính thống và bổ trợ
 
-- **Canonical documentation** (must be followed when writing code and building features): `docs/canonical/` (ADRs, conventions, architecture, testing), `DESIGN.md`, `GLOSSARY.md`, `CONTRIBUTING.md`.
-- **Supporting documentation** (for reference only, not rules): `docs/supporting/` (plans, research, archive, guides).
-- When documents disagree: source/config is authoritative for current behavior → ADRs are authoritative for decisions → guides. Supporting documentation must never be used as the basis for writing code.
-- Full list: [docs/README.md](docs/README.md). Rationale: workspace ADR 0007.
+- **Tài liệu chính thống** (phải tuân theo khi viết code và xây tính năng): `docs/canonical/` (ADR, conventions, architecture, testing), `DESIGN.md`, `GLOSSARY.md`, `CONTRIBUTING.md`.
+- **Tài liệu bổ trợ** (chỉ tham khảo, không phải luật): `docs/supporting/` (plan, research, archive, guides).
+- Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại → ADR đúng về quyết định → guide. Không bao giờ lấy tài liệu bổ trợ làm căn cứ để viết code.
+- Danh sách đầy đủ: [docs/README.md](docs/README.md). Lý do: workspace ADR 0007.
 
 ## UI
 
-Read `DESIGN.md` before changing the UI. It is the design contract; external design skills are for feedback or audits only.
+Đọc `DESIGN.md` trước khi sửa UI. Đây là hợp đồng thiết kế; skill thiết kế bên ngoài chỉ dùng để góp ý hoặc audit.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues and specs are Markdown files in `docs/supporting/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`; Wayfinder maps are in `docs/supporting/plan/initiatives/`. See `docs/agents/issue-tracker.md`.
+Issue và spec là file Markdown trong `docs/supporting/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`; map Wayfinder ở `docs/supporting/plan/initiatives/`. Xem `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-One context, one `GLOSSARY.md` at the repository root. ADRs are in `docs/canonical/adr/`. See `docs/agents/domain.md`.
+Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`. Xem `docs/agents/domain.md`.
 
-## Working in this repository
+## Làm việc trong repo này
 
-- Read `docs/canonical/conventions/README.md` before changing application code, and `docs/canonical/architecture/README.md` when a change crosses a feature or API boundary.
-- Read `DESIGN.md` before changing the UI; it remains the UI contract.
-- Check the UI in a browser (Playwright MCP or Playwright: run the app, sign in, take screenshots) according to `docs/supporting/guides/local-ui-check.md`.
-- Use `feature` for implementation work, `vitest` for test-related work, and `api-security-review` only for static, read-only reviews of API contracts or client-side security handling.
-- `api-security-review` does not permit sending requests to a running service, active scanning, or the use of credentials. Review only client-side code and contracts; Backend authorization must be checked in the Backend repository.
-- Use `.agents/skills/ship-pr/` only when the user asks to ship a change. Otherwise, do not commit, push, or open a PR.
-- Never include the name of an AI tool, model, or agent, or AI attribution (`Co-Authored-By`, "Generated with …") in commits, PR titles or bodies, reviews, or comments, consistent with the Backend and Storefront. When referring to agents, write "every agent." Hooks and CI enforce this ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
-- Use the npm scripts declared in this repository and the existing test/config patterns. Do not infer commands or framework conventions from a neighboring repository.
-- Language: write names, code, commits, and PR titles in English; write documentation prose, comments, and PR bodies in Vietnamese; keep one English name for each term as defined in `GLOSSARY.md` ([documentation conventions](docs/canonical/conventions/documentation.md)).
+- Đọc `docs/canonical/conventions/README.md` trước khi sửa code ứng dụng, và `docs/canonical/architecture/README.md` khi thay đổi vượt ranh giới module hoặc API.
+- Đọc `DESIGN.md` trước khi sửa UI; nó vẫn là hợp đồng UI.
+- Kiểm UI trên trình duyệt (Playwright MCP hoặc Playwright: chạy app, đăng nhập, chụp màn hình) theo `docs/supporting/guides/local-ui-check.md`.
+- Dùng `feature` cho việc triển khai, `vitest` cho việc liên quan tới test, và `api-security-review` chỉ để review tĩnh, chỉ đọc, API Contract hoặc phần xử lý bảo mật phía client.
+- `api-security-review` không cho gửi request tới service đang chạy, quét chủ động, hay dùng credentials. Chỉ review code phía client và contract; authorization của Backend phải kiểm ở repo Backend.
+- Chỉ dùng `.agents/skills/ship-pr/` khi người dùng yêu cầu ship một thay đổi. Ngoài ra, không commit, không push, không mở PR.
+- Không bao giờ ghi tên công cụ AI, model hay agent, hoặc AI attribution (`Co-Authored-By`, "Generated with …") vào commit, tiêu đề hay nội dung PR, review, comment; giống Backend và Storefront. Khi nhắc tới agent, viết "every agent". Hook và CI thực thi luật này ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
+- Dùng npm script khai báo trong repo này và mẫu test/config sẵn có. Không suy lệnh hay quy ước framework từ repo bên cạnh.
+- Ngôn ngữ: tên, code, commit và tiêu đề PR viết tiếng Anh; lời văn tài liệu, comment và nội dung PR viết tiếng Việt; mỗi thuật ngữ giữ một tên tiếng Anh theo `GLOSSARY.md` ([quy chuẩn tài liệu](docs/canonical/conventions/documentation.md)).
 
-## AI and skill configuration
+## Cấu hình AI và skill
 
-- Shared instructions for the entire repository live in this file; `AGENTS.md` points here. Each platform's entry file links to these files instead of duplicating the rules.
-- `.agents/skills/` is the source of truth for project skills. Skills enabled for Claude Code and GitHub Copilot have mirrors under `.claude/skills/` and `.github/skills/`.
-- Edit skills in `.agents/skills/`, then update the selected mirrors in the same change. Do not edit a mirror independently. Before finishing, compare each mirror with the source skill, including referenced files.
-- Claude settings/hooks, Codex settings/hooks, and Copilot-specific files retain their native formats. Preserve existing permissions, hooks, and workflows; do not copy local settings or machine-specific absolute paths between platforms.
+- Hướng dẫn chung cho cả repo nằm ở file này; `AGENTS.md` trỏ về đây. File đầu vào của từng nền tảng link tới các file này, không chép lại luật.
+- `.agents/skills/` là nguồn chuẩn của skill dự án. Skill bật cho Claude Code và GitHub Copilot có bản mirror ở `.claude/skills/` và `.github/skills/`.
+- Sửa skill ở `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng một mirror. Trước khi xong, so từng mirror với skill nguồn, gồm cả file được tham chiếu.
+- Settings/hooks của Claude, settings/hooks của Codex và file riêng của Copilot giữ định dạng gốc. Giữ nguyên permission, hook và workflow đang có; không chép settings local hay đường dẫn tuyệt đối của máy giữa các nền tảng.

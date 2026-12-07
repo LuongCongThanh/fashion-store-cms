@@ -1,6 +1,6 @@
 # Hướng dẫn phát triển CMS
 
-> **Tài liệu chính thống**: phải tuân theo khi viết code và xây tính năng.
+> **Tài liệu chính thống**: phải tuân theo khi code.
 
 Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một module. Toàn bộ `src/` đã theo [ADR 0001–0005](../adr/0001-domain-workflows-and-vue-naming.md): nghiệp vụ trong `src/modules/` với một `lib/` mỗi module ([ADR 0004](../adr/0004-module-lib-layout.md)), code gọi Backend ở `lib/api/` của module sở hữu và lõi ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)). Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
 
@@ -21,7 +21,7 @@ Quy ước hiện hành được chia theo chủ đề bên dưới; không cầ
 | HTTP và Session | [HTTP client và Session](../architecture/http-session.md) | Request, authentication và vòng đời Session |
 | Lỗi và phản hồi | [Lỗi API, dialog và toast](api-errors.md) | Chuẩn hóa lỗi và thông báo cho người dùng |
 | PWA | [PWA và chặn index](../architecture/pwa.md) | Cài đặt, cache và khả năng được index |
-| Navigation | [Navigation và tiện ích vận hành](../architecture/app-capabilities.md) | Route, quyền truy cập và capabilities |
+| Navigation | [Sơ đồ điều hướng](../architecture/navigation.md), [Navigation và tiện ích vận hành](../architecture/app-capabilities.md) | Route và quyền truy cập; sidebar, title suy từ route meta; cảnh báo rời trang; tool cho dev |
 | Luồng dữ liệu | [Luồng dữ liệu và trách nhiệm code](../architecture/data-flow.md) | Hướng dữ liệu và vị trí xử lý |
 | Tài liệu và tích hợp | [Trạng thái tài liệu và tích hợp](../architecture/README.md) | Tình trạng hiện hành và readiness tích hợp |
 

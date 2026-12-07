@@ -47,7 +47,7 @@ Toàn bộ `src/` đã theo ADR 0001–0005.
 | Thư mục | Giữ gì |
 | --- | --- |
 | [supporting/plan/](supporting/plan/README.md) | Tracker: Ticket đang làm, đã làm và Initiative (`tasks/{todo,done,wontfix}`, `initiatives/`) |
-| [supporting/research/](supporting/research/cms-architecture/README.md) | Nguồn và đánh đổi của thiết kế Vue; chỉ thành luật khi ADR chấp nhận |
+| [supporting/research/](supporting/research/cms-architecture/README.md) | Nguồn và đánh đổi của thiết kế Vue; [đề xuất tiện ích vận hành chưa làm](supporting/research/app-capabilities-proposal.md). Chỉ thành luật khi Ticket hoặc ADR chấp nhận |
 | [supporting/guides/](supporting/guides/local-ui-check.md) | Hướng dẫn thao tác: mở CMS thật trong trình duyệt, đăng nhập, chụp màn hình |
 | [supporting/archive/](supporting/archive/README.md) | Lịch sử các đợt đã xong: dựng CMS ban đầu, auth, research cũ, các Initiative đã đóng. Tên quyền, API mẫu, số đo trong đó là snapshot |
 
@@ -64,7 +64,7 @@ docs/
 │   └── testing/        # strategy, traceability, runtime
 └── supporting/         # TÀI LIỆU BỔ TRỢ
     ├── plan/           # README, tasks/{todo,done,wontfix}, initiatives/<slug>/map.md
-    ├── research/       # cms-architecture
+    ├── research/       # cms-architecture, app-capabilities-proposal.md
     ├── guides/         # local-ui-check
     └── archive/        # cms-initial-build, auth-integration, architecture-research, initiatives
 ```
@@ -73,7 +73,13 @@ Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Ini
 
 ## Khác biệt của repo này
 
-- Một Ticket có thể có `audit.md` cho kết quả rà soát, và `issues/` chứa Ticket con `<NN>-<slug>.md` đánh số riêng trong effort.
+- Trạng thái nằm ở dòng `Status:` của từng file `issues/<NN>-<slug>.md`; mỗi issue là một Ticket con, đánh số riêng trong effort.
+- Ngoài bộ file chung (`spec.md`, `plan.md`, `guide.md`, `issues/`…), Ticket của CMS có thể có:
+  - `map.md`: nhật ký câu hỏi và quyết định thiết kế (ví dụ `done/06-cms-architecture-design/map.md`).
+  - `inventory.md`, `baseline.md`: kiểm kê và số đo trước khi làm.
+  - `api-contract-checklist.md`: checklist operation của API Contract.
+  - `audit.md`, `audit-*.md`: kết quả rà soát (ví dụ `todo/01-ui-ux-hardening/audit-taste.md`).
+  - `mockup-decision.md`, `design-skills.md`: quyết định và công cụ thiết kế của Ticket UI.
 - `canonical/testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`.
 - Chưa có `canonical/business/` vì luật nghiệp vụ thuộc Backend.
 - `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.

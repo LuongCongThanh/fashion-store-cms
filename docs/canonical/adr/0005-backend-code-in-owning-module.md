@@ -1,6 +1,18 @@
+---
+status: accepted
+date: 2026-12-03
+implementation: partial
+supersedes: [0001, 0002, 0003, 0004]
+superseded-by: []
+---
+
 # Code gọi Backend nằm ở module sở hữu, phần lõi ở `shared/api`
 
-Status: accepted — người dùng duyệt ngày 03/12/2026. Kết quả của map [integrations-layout](../../supporting/archive/initiatives/integrations-layout/map.md). Thay phần **vị trí code** của [ADR 0003](0003-backend-api-boundary.md). Phần còn lại của ADR 0003 vẫn giữ: DTO không ra khỏi tầng gọi Backend, mapper chỉ tạo khi DTO lệch model, ContractClient gõ theo `paths`.
+## Bối cảnh
+
+Kết quả của map [integrations-layout](../../supporting/archive/initiatives/integrations-layout/map.md); người dùng duyệt ngày 03/12/2026. Thay phần **vị trí code** của [ADR 0003](0003-backend-api-boundary.md) (kéo theo vị trí `integrations/backend` ở ADR 0001, Session ở ADR 0002 và file pending ở ADR 0004). Phần còn lại của ADR 0003 vẫn giữ: type đi theo owner, mapper chỉ tạo khi DTO lệch model, ContractClient gõ theo `paths`. (Ghi chú 07/12/2026: bản trước ghi "DTO không ra khỏi tầng gọi Backend", lệch [ADR 0001](0001-domain-workflows-and-vue-naming.md) mục §T.3 và [ADR 0003](0003-backend-api-boundary.md) "type đi theo owner, không khai báo trùng DTO chỉ để đủ tầng". Endpoint vẫn export type lấy thẳng từ Contract, ví dụ `CreateColorBody` trong `colors.api.ts`.)
+
+## Quyết định
 
 CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)) và như Storefront ([ADR 0004](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md) của Storefront):
 
@@ -33,8 +45,14 @@ src/modules/<m>/lib/api/         # code gọi Backend của module
 - **Chép nguyên Storefront: endpoint nhiều module dùng ở `shared/api/`.** Trái quy tắc `shared/` không chứa nghiệp vụ ([project-structure](../conventions/project-structure.md)); `categories.api`, `roles.api` sẽ nằm ở `shared/`.
 - **Endpoint list chung như ADR 0005 của Storefront.** Thêm một file phải giữ đồng bộ mà không bắt thêm lỗi nào `tsc` chưa bắt.
 
-## Đánh đổi
+## Hệ quả
 
 - Nâng Contract Version chạm `shared/api/generated/` và `lib/api/` của các module có endpoint đổi; `tsc` chỉ ra từng chỗ qua kiểu `paths`.
 - Một endpoint nhiều module cần gọi thật (không chỉ dùng type) phải chọn một module sở hữu và mở query public; nếu thành chuyện thường gặp thì xem lại quyết định này.
 - Triển khai: [task 09](../../supporting/plan/tasks/done/09-backend-code-in-modules/spec.md).
+
+## Trạng thái triển khai
+
+- Cây `src/shared/api/` và `lib/api/` của 13 module đã theo ADR này; `src/integrations` không còn (task 09). ESLint thực thi ranh giới (`noGenerated`, `noApiCoreUpward`, `MODULE_API_CORE_EXTRA` trong `eslint.config.ts`).
+- **Chưa đủ:** luật "mapper có spec" mới có ở `auth` (`auth.mapper.spec.ts`). Bảy mapper chưa có spec, theo dõi ở [issue 05 của Ticket 11](../../supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md). Không coi bảy mapper đó là đã có test.
+- Kiểu `Permission` khai báo ở `modules/auth/lib/api/auth.api.ts` (lấy từ Generated API); `modules/auth/lib/types/permission.types.ts` giữ `PendingPermission` và `RequiredPermission`.
