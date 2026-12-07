@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Đối chiếu ngày 01/12/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Dòng `Status:` trong từng file là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../../agents/issue-tracker.md).
+Đối chiếu ngày 01/12/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Trạng thái ở dòng `Status:` của từng issue (effort kiểu thư mục) hoặc ở frontmatter `status` (Ticket một file) là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../../agents/issue-tracker.md).
 
 ## Cấu trúc
 
@@ -14,6 +14,7 @@ docs/supporting/plan/
     ├── todo/               # effort còn ít nhất một issue mở
     ├── done/               # mọi issue đã done, resolved hoặc superseded
     └── wontfix/            # effort đã quyết định không làm, lý do ghi trong spec
+        ├── <NN>-<slug>.md  # Ticket một file (từ 12): frontmatter status/pr/blocked-by, ## Yêu cầu, ## Kết quả
         └── <NN>-<feature-slug>/
             ├── spec.md     # mục tiêu, phạm vi, trạng thái effort
             ├── guide.md    # thiết kế đích của effort (khi có)
@@ -22,7 +23,7 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 3 + 5 Ticket | Còn issue mở; 5 Ticket một file (12–16).   |
+| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
 | [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
@@ -37,15 +38,15 @@ docs/supporting/plan/
 
 ### Ticket một file (`tasks/todo/NN-<slug>.md`)
 
-Ticket mới viết theo khuôn một file của workspace (`docs/agents/docs-structure.md`, ADR 0008 của workspace): trạng thái ở frontmatter `status`, không có thư mục `issues/`. Effort kiểu thư mục ở trên giữ nguyên tới PR chuyển Ticket của CMS.
+Ticket mới viết theo khuôn một file ở ADR 0008 của workspace (`docs/canonical/adr/0008-document-types-and-one-file-tickets.md`; bản chép `docs/agents/docs-structure.md` có khuôn này từ Sync PR kế tiếp): trạng thái ở frontmatter `status`, không có thư mục `issues/`. Effort kiểu thư mục ở trên giữ nguyên tới PR chuyển Ticket của CMS.
 
 | Ticket | Nội dung | Trạng thái | Phụ thuộc |
 | --- | --- | --- | --- |
-| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | be-demo 94 |
-| [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo 96, 97 |
-| [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo 97 |
-| [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo 99, 100 |
-| [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo 101 |
+| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | be-demo#94 |
+| [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo#96, #97 |
+| [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
+| [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
+| [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo#101 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -79,7 +80,7 @@ Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ t�
 
 - **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
-- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (xoá caller route đã gỡ, đổi path); màn hình mới nằm ở từng Ticket.
+- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (đổi path, xoá caller route đã gỡ); riêng bump chứa be-demo#94 là nơi làm Ticket 12, vì gỡ path Vai trò kéo theo gỡ màn hình Vai trò. Màn hình mới nằm ở từng Ticket.
 - **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
 - **11 Docs normalization:** 01–04 `in-progress`; 04 còn mục chờ người quyết issue 01 của Ticket 10. 05 `needs-triage` (spec cho bảy mapper).
 

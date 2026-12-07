@@ -8,10 +8,6 @@ blocked-by: [12-remove-role-screens, 13-set-password-page]
 
 Cross-repo blocked by: be-demo#97
 
-Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
-
-Work Item: `P2-IDN-CMS-14` trong Phase 2.
-
 ## Yêu cầu
 
 **Vấn đề.** Form tạo Tài khoản nội bộ (`InternalAccountCreateView`, `InternalAccountForm`) đang bắt Admin nhập họ tên và mật khẩu ban đầu. Theo US-1001, Admin chỉ nhập email, người được mời tự đặt mật khẩu qua Lời mời. Trạng thái và luồng: be-demo `business/07-identity-access.md` §2.2, §2.3, §3.3. API: be-demo `architecture/modules/identity.md` §4.4.

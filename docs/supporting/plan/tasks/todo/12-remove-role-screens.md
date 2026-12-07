@@ -8,9 +8,7 @@ blocked-by: []
 
 Cross-repo blocked by: be-demo#94
 
-Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
-
-Work Item: `P2-IDN-CMS-12` trong Phase 2 (workspace `docs/supporting/business-implementation/phases/phase-2.md`).
+Làm trên nhánh của PR bump minor chứa be-demo#94 (`chore/contract-openapi-v*`, workspace `docs/agents/workspace.md` bước 3): path Vai trò biến mất khỏi client sinh ra nên build đỏ tới khi màn hình Vai trò được gỡ.
 
 ## Yêu cầu
 
@@ -29,6 +27,6 @@ Work Item: `P2-IDN-CMS-12` trong Phase 2 (workspace `docs/supporting/business-im
 
 **Tiêu chí hoàn tất.**
 
-- [ ] Pin Contract Version chứa be-demo 94; `gen:api` không còn path Vai trò.
+- [ ] Client sinh từ Contract Version chứa be-demo#94 không còn path Vai trò.
 - [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.

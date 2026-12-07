@@ -8,10 +8,6 @@ blocked-by: []
 
 Cross-repo blocked by: be-demo#99, be-demo#100
 
-Các Ticket be-demo ở dòng trên phải nằm trong cùng một Contract Version đã phát hành.
-
-Work Item: `P2-IDN-CMS-15` trong Phase 2.
-
 ## Yêu cầu
 
 **Vấn đề.** CMS tự chặn Tài khoản `CUSTOMER` sau khi đăng nhập (`assertCmsUser` trong `useAuth.ts`, trả 403 riêng) và đọc Quyền từ `GET /auth/me`. Backend nay từ chối sai bề mặt ngay ở `POST /auth/login` bằng lỗi chung khi client khai `X-Client-Surface: backoffice` (BR-AUTH-08), gỡ `GET /auth/me` và thêm `GET`/`PATCH /me`, `PUT /me/password`. Chưa có trang để Quản lý shop và Admin tự sửa họ tên, đổi mật khẩu (US-1204), đăng xuất mọi thiết bị (US-1205).

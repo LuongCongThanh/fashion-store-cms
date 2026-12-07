@@ -8,9 +8,7 @@ blocked-by: []
 
 Cross-repo blocked by: be-demo#96, be-demo#97
 
-Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành. Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-demo#96.
-
-Work Item: `P2-IDN-CMS-13` trong Phase 2.
+Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-demo#96.
 
 ## Yêu cầu
 
@@ -21,7 +19,7 @@ Work Item: `P2-IDN-CMS-13` trong Phase 2.
 - [ ] Route công khai `set-password` (guest guard như `login`), đọc `token` từ query. Thay route `reset-password` và `ResetPasswordView`.
 - [ ] Form: mật khẩu và nhập lại. Kiểm ở client theo BR-AUTH-03 (ít nhất 15 ký tự, có chữ hoa, chữ thường, chữ số, ký tự đặc biệt), hiện từng điều kiện còn thiếu; Backend vẫn là nơi kiểm cuối.
 - [ ] Thành công: Backend cấp phiên như đăng nhập; CMS lưu session và vào trang chủ back-office. Tài khoản chưa có họ tên thì header hiện email (US-1201 AC3).
-- [ ] Link không còn hiệu lực (`400`): hiện "Link không còn hiệu lực. Nếu bạn được mời, liên hệ Admin để được gửi lại Lời mời; nếu bạn quên mật khẩu, yêu cầu link mới." kèm nút tới `forgot-password`. Không có nút tự gửi lại Lời mời (US-1201 AC2).
+- [ ] Link không còn hiệu lực (`400`): hiện "Link không còn hiệu lực. Nếu bạn được mời, liên hệ Admin để được gửi lại Lời mời; nếu bạn quên mật khẩu, yêu cầu link mới." kèm nút "Yêu cầu link đặt lại" tới `forgot-password`, ghi rõ nút này chỉ dành cho Tài khoản đã đặt mật khẩu: người được mời chưa đặt mật khẩu sẽ không nhận thư nào (US-1203 AC2). Không có nút tự gửi lại Lời mời (US-1201 AC2). Backend trả cùng một mã lỗi cho mọi loại link, nên CMS không tách hai nhánh.
 - [ ] Không có token trong URL: cùng màn hình link không còn hiệu lực.
 - [ ] Token không được ghi vào log, analytics hay Web Storage; xoá `token` khỏi thanh địa chỉ sau khi đọc.
 - [ ] `ForgotPasswordView` giữ thông báo chung (BR-AUTH-01), không đổi.
