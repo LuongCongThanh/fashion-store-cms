@@ -22,7 +22,7 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở.                               |
+| [tasks/todo/](tasks/todo)           | 3 + 5 Ticket | Còn issue mở; 5 Ticket một file (12–16).   |
 | [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
@@ -34,6 +34,18 @@ docs/supporting/plan/
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Khuôn ADR ở workspace `docs-structure.md` | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
+
+### Ticket một file (`tasks/todo/NN-<slug>.md`)
+
+Ticket mới viết theo khuôn một file của workspace (`docs/agents/docs-structure.md`, ADR 0008 của workspace): trạng thái ở frontmatter `status`, không có thư mục `issues/`. Effort kiểu thư mục ở trên giữ nguyên tới PR chuyển Ticket của CMS.
+
+| Ticket | Nội dung | Trạng thái | Phụ thuộc |
+| --- | --- | --- | --- |
+| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | be-demo 94 |
+| [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo 96, 97 |
+| [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo 97 |
+| [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo 99, 100 |
+| [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo 101 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -66,7 +78,8 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Thứ tự liên repo, các Phase và điểm chờ được quản lý trong mục "Execution plan" của `docs/business-implementation/roadmap.md` ở workspace.
 
 - **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
-- **07 API MVP:** 01–05 đều `needs-triage`. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01–02 không có blocker.
+- **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
+- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (xoá caller route đã gỡ, đổi path); màn hình mới nằm ở từng Ticket.
 - **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
 - **11 Docs normalization:** 01–04 `in-progress`; 04 còn mục chờ người quyết issue 01 của Ticket 10. 05 `needs-triage` (spec cho bảy mapper).
 
