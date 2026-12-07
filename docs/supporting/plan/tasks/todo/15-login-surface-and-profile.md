@@ -6,7 +6,9 @@ blocked-by: []
 
 # Send X-Client-Surface, read /me, and add my profile and password page
 
-Cross-repo blocked by: be-demo Ticket 99 (`99-client-surface-header`), Ticket 100 (`100-me-for-every-account`) và Contract Version chứa cả hai.
+Cross-repo blocked by: be-demo#99, be-demo#100
+
+Các Ticket be-demo ở dòng trên phải nằm trong cùng một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-CMS-15` trong Phase 2.
 

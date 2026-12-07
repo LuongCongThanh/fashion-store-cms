@@ -6,7 +6,9 @@ blocked-by: []
 
 # Add one set-password page for invitations and password resets
 
-Cross-repo blocked by: be-demo Ticket 96 (`96-link-activation-and-set-password`) và Contract Version chứa nó; be-demo Ticket 97 cho nhánh Lời mời.
+Cross-repo blocked by: be-demo#96, be-demo#97
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành. Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-demo#96.
 
 Work Item: `P2-IDN-CMS-13` trong Phase 2.
 

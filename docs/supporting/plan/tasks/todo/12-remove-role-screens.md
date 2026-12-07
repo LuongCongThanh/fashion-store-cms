@@ -6,7 +6,9 @@ blocked-by: []
 
 # Remove custom role screens and use the two fixed roles
 
-Cross-repo blocked by: be-demo Ticket 94 (`94-two-fixed-roles`) và Contract Version đầu tiên chứa nó.
+Cross-repo blocked by: be-demo#94
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-CMS-12` trong Phase 2 (workspace `docs/supporting/business-implementation/phases/phase-2.md`).
 

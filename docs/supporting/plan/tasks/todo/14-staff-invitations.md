@@ -6,7 +6,9 @@ blocked-by: [12-remove-role-screens, 13-set-password-page]
 
 # Invite shop managers by email and manage their invitations
 
-Cross-repo blocked by: be-demo Ticket 97 (`97-staff-invitations`) và Contract Version chứa nó.
+Cross-repo blocked by: be-demo#97
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-CMS-14` trong Phase 2.
 

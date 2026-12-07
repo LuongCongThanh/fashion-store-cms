@@ -6,7 +6,9 @@ blocked-by: []
 
 # View customers and lock their accounts on the real API
 
-Cross-repo blocked by: be-demo Ticket 101 (`101-back-office-customers`) và Contract Version chứa nó.
+Cross-repo blocked by: be-demo#101
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-CMS-16` trong Phase 2.
 
