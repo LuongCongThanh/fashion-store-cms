@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('scripts/check-pr-command.mjs')\"",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/RunHook.cjs')('scripts/check-pr-command.mjs')\"",
             "timeout": 10
           }
         ]
