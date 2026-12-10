@@ -370,6 +370,8 @@ export default defineConfig(
       'scripts/git-policy.mjs',
       'scripts/git-policy.test.mjs',
       'scripts/check-pr-command.mjs',
+      // Plain Node hook launcher, outside the TS project; tested by scripts/RunHook.spec.ts.
+      'scripts/run-hook.cjs',
     ],
   },
   ...tseslint.configs.strictTypeChecked,
