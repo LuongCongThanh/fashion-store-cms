@@ -4,7 +4,7 @@ Status: needs-triage
 Blocked by: none
 Cross-repo blocked by: none
 
-Work Item `P1-CAT-CMS-ACC`. Checklist chung: workspace `docs/business-implementation/catalog-flow.md` (mục Acceptance checklist).
+Nghiệm thu caller và giao diện CMS theo Contract Version đang pin; không thay thế kiểm thử API của Backend.
 
 ## Công việc
 

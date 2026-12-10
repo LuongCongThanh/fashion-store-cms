@@ -11,6 +11,7 @@ Issues and specs for this repo live as markdown files in `docs/supporting/plan/t
 - Implementation issues are one file per ticket at `<feature-dir>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file. An issue split after triage keeps its number with a letter suffix (`04a-<slug>.md`, `04b-…`) and the parent becomes `superseded`
 - Triage state is recorded as a `Status:` line near the top of each issue file (e.g. `needs-triage`, `ready-for-agent`, `wontfix`)
 - Status words: implementation issues use the triage labels plus `done` (merged) and `superseded`; Wayfinder tickets use `claimed`/`resolved`. Do not use synonyms such as `completed`.
+- CMS sở hữu mọi issue trong tracker này. Ghi prerequisite trong cùng một effort bằng `Blocked by: <issue numbers>`, prerequisite từ effort CMS khác bằng `CMS blocked by: cms#<number>`, và prerequisite từ Backend bằng `Cross-repo blocked by: be-demo#<number>`. Tham chiếu contract hoặc rule của Backend bằng URL GitHub ổn định, không dùng đường dẫn checkout sibling.
 - When every issue of a feature is `done`, `superseded` or `wontfix`, `git mv` the whole feature directory to `done/`, update links to it and the index in the same change. Dropped features move to `wontfix/`.
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 

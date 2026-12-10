@@ -33,7 +33,7 @@ Cập nhật report với file đổi, lý do, lệnh thực sự chạy và k�
 ## Tham chiếu
 
 - [Spec](../spec.md)
-- [Quy trình API Contract](../../../../../../agents/workspace.md)
+- [Quy trình API Contract](../../../../../../canonical/architecture/http-session.md)
 - `scripts/contract-bump.sh`, `scripts/GenApi.ts`, `.github/workflows/contract-bump.yml`
 - [Checklist operation](../../06-cms-architecture-design/api-contract-checklist.md)
 

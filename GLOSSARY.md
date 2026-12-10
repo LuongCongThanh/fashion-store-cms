@@ -1,6 +1,6 @@
 # Glossary
 
-Thuật ngữ **kỹ thuật** của app CMS. Nghĩa nghiệp vụ (Product, Variant, Voucher, Order, Internal account, …) lấy từ [`be-demo/GLOSSARY.md`](../be-demo/GLOSSARY.md), theo [glossary của workspace](../GLOSSARY.md); không định nghĩa lại ở đây.
+Thuật ngữ **kỹ thuật** của app CMS. Nghĩa nghiệp vụ (Product, Variant, Voucher, Order, Internal account, …) do Backend sở hữu và được ghi trong [GLOSSARY.md của Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/GLOSSARY.md); CMS không định nghĩa lại các thuật ngữ đó.
 
 | Thuật ngữ | Nghĩa |
 | --- | --- |

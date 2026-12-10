@@ -1,4 +1,3 @@
-// Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -61,13 +60,12 @@ test('requires the ticked PR Type to match the title type when a title is given'
   assert.equal(validatePullRequestBody(bodyWithType('docs'), { title: 'Update docs' }).valid, false);
 });
 
-// CI runs shared/git/git-policy.mjs; applications run scripts/git-policy.mjs. Both must block.
-test('the CLI blocks an invalid body from any folder name', () => {
+test('the CLI blocks an invalid body when invoked from an alternate directory', () => {
   const policy = fileURLToPath(new URL('./git-policy.mjs', import.meta.url));
   const dir = mkdtempSync(join(tmpdir(), 'git-policy-'));
   try {
-    const copy = join(dir, 'shared', 'git', 'git-policy.mjs');
-    mkdirSync(join(dir, 'shared', 'git'), { recursive: true });
+    const copy = join(dir, 'alternate', 'scripts', 'git-policy.mjs');
+    mkdirSync(join(dir, 'alternate', 'scripts'), { recursive: true });
     copyFileSync(policy, copy);
     const bad = join(dir, 'bad.md');
     const good = join(dir, 'good.md');

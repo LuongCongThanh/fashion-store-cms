@@ -70,7 +70,7 @@ Nguồn: [query invalidation](https://tanstack.com/query/v5/docs/framework/vue/g
 Giữ dirty draft khi refresh; đổi id phải reset có chủ đích; khóa submit trùng và xử lý lỗi field/local rõ.
 Không hứa multi-request editor atomic nếu contract Backend chỉ cung cấp mutation rời.
 Nguồn baseline: [ProductEditor.api.ts](../../../../src/modules/products/lib/api/products.api.ts),
-[quy tắc Backend](../../../../../be-demo/docs/canonical/business/04-business-rules.md).
+[quy tắc Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/04-business-rules.md).
 Đề xuất mỗi lỗi có một owner hiển thị: field/form hoặc global toast, không cả hai.
 Giữ retry classification, local mutation meta và session handling hiện có.
 Nguồn: [ErrorPolicy.ts](../../../../src/shared/api/errors/errorPolicy.ts), [queryClient.ts](../../../../src/app/providers/queryClient.ts).
@@ -85,7 +85,7 @@ Nguồn: [lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.htm
 [navigation guards](https://router.vuejs.org/guide/advanced/navigation-guards.html).
 Đề xuất giữ route names/paths/redirect/permission baseline; guard UI không thay Backend authorization.
 Riêng orders tiếp tục hiển thị `allowedActions[]`, không dựng lại state machine quyết định hành động ở CMS.
-Nguồn: [plan C8](../../archive/initiatives/api-restructure/map.md), [actors control](../../../../../be-demo/docs/canonical/business/02-actors-permissions.md).
+Nguồn: [plan C8](../../archive/initiatives/api-restructure/map.md), [actors control](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/02-actors-permissions.md).
 
 Vue phân biệt unit/component/E2E và khuyến khích kiểm hành vi observable thay vì chi tiết implementation.
 Nguồn: [Vue testing](https://vuejs.org/guide/scaling-up/testing.html).
@@ -107,8 +107,9 @@ DTO allowlist, mocks/dynamic imports, test setup, generator output, knip, CI và
 Nested `product-editor/**/api` hiện không được phép DTO theo glob `features/<domain>/api/**`;
 component boundary hiện cũng không tự bao phủ mọi nested workflow. Phải cập nhật/test rule trước khi di chuyển.
 Nguồn: [ESLint](../../../../eslint.config.ts), [generator](../../../../scripts/GenApi.ts), [Vite](../../../../vite.config.ts).
-Đề xuất kiểm Generated API không lệch và theo [workspace contract flow](../../../../../shared/agents/workspace.md)
-khi thay API xuyên repo; không bump contract chỉ vì rename client files.
+Đề xuất kiểm Generated API không lệch và pin Contract Version trong CMS; khi thay API, đối chiếu contract chính thức từ
+[Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md).
+Không bump contract chỉ vì rename client files.
 Giữ một PR/slice review được; không tuyên bố bundle nhanh hơn nếu chỉ đổi naming/folder.
 Báo cáo này chỉ tạo tài liệu; các gate implementation trên chưa được chạy.
 

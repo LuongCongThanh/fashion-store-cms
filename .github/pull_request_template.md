@@ -1,4 +1,3 @@
-<!-- Synced from the fashion-store workspace (shared/git/github/). Edit it there, not here. -->
 # Pull Request
 
 > Chỉ mô tả những thay đổi thực tế trong PR này.
@@ -72,7 +71,7 @@
 - [ ] Integration tests:
 - [ ] E2E/API tests:
 - [ ] Build:
-- [ ] Browser / UI (CMS, Storefront): vi + en, light + dark, quyền theo vai trò
+- [ ] Browser / UI (CMS): vi + en, light + dark, quyền theo vai trò
 - [ ] Manual testing:
 - [ ] Code review:
 

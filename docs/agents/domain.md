@@ -39,4 +39,4 @@ If the concept you need isn't in the glossary yet, that's a signal: either you'r
 
 ## ADR
 
-ADR của repo này nằm ở `docs/canonical/adr/` (workspace ADR 0007), không phải `docs/adr/` như skill mặc định ghi. Tạo ADR mới ở đó, đánh số tiếp theo số lớn nhất.
+ADR của repo này nằm ở `docs/canonical/adr/`, không phải `docs/adr/` như skill mặc định ghi. Tạo ADR mới ở đó, đánh số tiếp theo số lớn nhất.

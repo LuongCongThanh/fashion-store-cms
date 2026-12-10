@@ -4,8 +4,6 @@ Status: needs-triage
 Blocked by: 02
 Cross-repo blocked by: none
 
-Work Item `P2-VCH-CMS` (Phase 2, Feature F07 "Staff manages Vouchers").
-
 ## Công việc
 
 Vouchers đã hoàn tất chuyển cấu trúc (06/10); chạy toàn bộ màn hình Voucher của CMS trên Backend thật theo Contract Version đang pin và ghi bằng chứng. Endpoint: `GET`/`POST /admin/vouchers`, `GET`/`PATCH`/`DELETE /admin/vouchers/{id}` (có từ `openapi-v0.7.0`).

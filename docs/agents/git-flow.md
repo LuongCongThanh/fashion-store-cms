@@ -1,8 +1,6 @@
 # Git flow
 
-<!-- Synced from the fashion-store workspace repository (shared/agents/git-flow.md). Edit it there, not here. -->
-
-Một quy trình Git cho Backend, CMS và Storefront (workspace ADR 0005). Quy trình lấy Backend làm chuẩn. Hook, commitlint, policy và PR template nằm ở `shared/git/` của workspace và được `scripts/sync.sh` chép vào từng repo; đừng sửa bản chép. `CONTRIBUTING.md` của mỗi repo chỉ thêm lệnh và job CI riêng của nó.
+Quy trình Git và PR do repo CMS sở hữu. Hook, commitlint, policy, template và workflow nằm trong repo này; sửa cùng nhau khi quy tắc thay đổi.
 
 ## 1. Branch
 
@@ -68,7 +66,7 @@ Mỗi commit và mỗi PR có đúng một type. Chọn theo thứ tự dưới 
 4. Đổi code chạy được (sản phẩm hoặc script tooling): `feat`, `fix`, `perf`, `architecture` hoặc `refactor` theo bảng.
 5. Còn lại: `chore`.
 
-Khi PR đụng nhiều vùng, chọn theo lý do chính ghi ở mục `Lý do` của body. Hai lý do ngang nhau thì tách PR. "Người dùng" tính theo từng repository: với repository workspace, tool mới cho dev là `feat`. Commit của Dependabot giữ type nó tự đặt.
+Khi PR đụng nhiều vùng, chọn theo lý do chính ghi ở mục `Lý do` của body. Hai lý do ngang nhau thì tách PR. "Người dùng" ở đây là người dùng CMS hoặc client API của CMS; công cụ chỉ phục vụ dev phân loại theo bảng type. Commit của Dependabot giữ type nó tự đặt.
 
 | Type | Dùng khi | Không dùng khi |
 |---|---|---|
@@ -98,12 +96,12 @@ Commit, tiêu đề PR và PR body không được nhắc tên công cụ AI, mo
 
 - Feature, fix, chore, docs nhắm vào `dev`; release và hotfix nhắm vào `main`.
 - Tiêu đề PR theo Conventional Commits và không chứa tên công cụ AI (`pr-title.yml`), vì squash dùng nó làm commit message.
-- Body theo `.github/pull_request_template.md` (`pr-body.yml`). PR `chore`, `docs`, `ci`, `test`, `style`, `build`, `revert` chỉ cần `# Pull Request`, `## 1. Type`, `## 2. Summary` và `## 5. Verification`; các type khác phải đủ các mục `# Pull Request`, `## 1. Type` (tick đúng một ô, trùng type trong tiêu đề), `## 2. Summary`, `## 3. Input / Output` (`### Input`, `### Output`), `## 4. Changes`, `## 5. Verification` (có dòng `- [x] Code review: <kết quả>`). Kiểm ở máy: `BODY="$(cat body.md)" TITLE="<tiêu đề PR>" bash scripts/check-pr-body.sh`. Với agent, hook PreToolUse `check-pr-command.mjs` (workspace: `shared/git/`, repo: `scripts/`) tự chạy kiểm tra này trước `gh pr create` / `gh pr edit` và chặn lệnh khi body sai, nên body phải nằm trong file và truyền bằng `--body-file`.
+- Body theo `.github/pull_request_template.md` và được `pr-body.yml` kiểm tra. PR `chore`, `docs`, `ci`, `test`, `style`, `build`, `revert` chỉ cần `# Pull Request`, `## 1. Type`, `## 2. Summary` và `## 5. Verification`; các type khác phải đủ các mục `# Pull Request`, `## 1. Type` (tick đúng một ô, trùng type trong tiêu đề), `## 2. Summary`, `## 3. Input / Output` (`### Input`, `### Output`), `## 4. Changes`, `## 5. Verification` (có dòng `- [x] Code review: <kết quả>`). Kiểm ở máy: `BODY="$(cat body.md)" TITLE="<tiêu đề PR>" bash scripts/check-pr-body.sh`. Hook PreToolUse `scripts/check-pr-command.mjs` kiểm tra body trước `gh pr create` / `gh pr edit` và chặn lệnh khi body sai; truyền body qua `--body-file`.
 - Mở PR ở trạng thái ready for review. Chỉ để draft khi người dùng yêu cầu.
-- Workflow `PR metadata` áp dụng cho PR do người dùng mở từ nhánh cùng repo, kể cả draft. Khi PR được mở, mở lại, chỉnh sửa hoặc cập nhật nhánh, workflow gán tác giả nếu chưa có assignee và thêm label GitHub `type:<type>` theo tiêu đề. Workflow giữ các label đã gắn, kể cả khi loại trong tiêu đề thay đổi. Tạo các label `type:*` trong từng repository trước khi bật workflow.
+- Workflow `PR metadata` áp dụng cho PR do người dùng mở từ nhánh cùng repo, kể cả draft. Khi PR được mở, mở lại, chỉnh sửa hoặc cập nhật nhánh, workflow gán tác giả nếu chưa có assignee và thêm label GitHub `type:<type>` theo tiêu đề. Workflow giữ các label đã gắn, kể cả khi loại trong tiêu đề thay đổi. Tạo các label `type:*` trong repo CMS trước khi bật workflow.
 - Merge khi không còn conflict, review không còn yêu cầu sửa và mọi check bắt buộc xanh.
 - PR chồng nhau (base là branch của một PR khác): merge lần lượt từ PR có base là `dev`. Sau mỗi lần merge, đổi base của PR kế tiếp sang `dev`, rebase phần riêng của nó lên `dev` (`git rebase --onto origin/dev <branch cũ làm base>`), push bằng `--force-with-lease`, chờ check xanh rồi mới merge. Không merge một PR khi PR làm base của nó chưa vào `dev`.
-- `pr-title.yml` và `pr-body.yml` trong mỗi repo chỉ gọi reusable workflow cùng tên ở repo workspace (`LuongCongThanh/fashion-store`), nên luật kiểm PR chỉ có một bản.
+- Repo CMS tự sở hữu các kiểm tra PR trong `.github/workflows/`; workflow dùng script và cấu hình ngay trong repo này.
 
 ## 7. Merge
 
@@ -125,7 +123,9 @@ Commit, tiêu đề PR và PR body không được nhắc tên công cụ AI, mo
    git push origin vX.Y.Z
    ```
 
-Production chỉ deploy từ `main`. Tag `openapi-vX.Y.Z` của Backend là Contract Version, do workflow của Backend gắn (workspace ADR 0002), không phải tag release.
+Production chỉ deploy từ `main`.
+
+Tag `openapi-vX.Y.Z` của Backend là Contract Version, do Backend phát hành theo [ADR 0002](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md); đây không phải tag release của CMS.
 
 ## 9. Hook local (husky)
 
@@ -153,14 +153,9 @@ Script mà build hoặc test của app gọi tới tính là `code`; mỗi repo 
 
 ## 10. Bảo vệ branch trên GitHub
 
-Cả ba repo, cho `main` và `dev`:
+Các thiết lập bảo vệ branch không nằm trong source/config của repo này; maintainer cần xác minh trực tiếp trong GitHub. Quy tắc dự kiến cho CMS:
 
-- Bắt buộc Pull Request; chặn force push và xoá branch.
-- Check bắt buộc: các job CI của repo, `pr-title / conventional-title` và `pr-body / template-sections`.
-- Không bắt buộc review (một người phát triển); không bật linear history, vì release dùng merge commit.
-- Repo cho phép squash và merge commit, tắt rebase merge, bật tự xoá branch sau merge.
-- Default branch là `dev` cho tới lần release đầu tiên; sau release đó đổi sang `main`.
-
-Repo workspace `fashion-store` theo mục 2, 4, 5 và tiêu đề PR ở mục 6, nhưng chỉ có `main`: không có `dev`, không release, không có hook npm. Workflow `Workspace` của nó chạy mỗi ngày trên `dev` của cả ba repo: `scripts/sync.sh --check` (bản chép phải giống hệt `shared/`), `audit.mjs --strict` (mọi Ticket mở thuộc một Phase), test policy và kiểm link. Check `sync.sh --check` không chạy trên PR, nên PR workspace sửa `shared/` và các **Sync PR** merge theo thứ tự nào cũng được.
-
-Đồng bộ `shared/` sang các repo: sau khi PR workspace sửa `shared/` đã merge, người dùng chạy `bash scripts/sync.sh --pr`. Script mở hoặc cập nhật một Sync PR vào `dev` ở mỗi repo, dùng tài khoản `gh` trên máy. Agent không tự chạy script này; agent ghi lệnh đó vào mục Deployment của PR workspace và chỉ chạy khi người dùng bảo. Sync PR đỏ thì sửa bằng cách push thêm commit vào branch `chore/shared-sync`.
+- Bắt buộc Pull Request vào `main` và `dev`; chặn force push và xoá branch.
+- Yêu cầu CI của CMS cùng `conventional-title` và `template-sections` xanh trước khi merge (danh sách đầy đủ ở [CONTRIBUTING](../../CONTRIBUTING.md)).
+- Cho phép squash merge và merge commit; tắt rebase merge để giữ quy ước release.
+- Chỉ đổi default branch theo kế hoạch release của CMS sau khi xác minh các workflow đang chạy từ default branch.

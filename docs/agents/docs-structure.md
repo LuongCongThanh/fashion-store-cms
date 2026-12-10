@@ -1,8 +1,6 @@
 # Chuẩn thư mục tài liệu
 
-<!-- Synced from the fashion-store workspace repository (shared/agents/docs-structure.md). Edit it there, not here. -->
-
-Mọi repo trong workspace Fashion Store xếp `docs/` cùng một kiểu. Nội dung khác nhau theo repo; tên thư mục và tên file thì không. Lý do: ADR 0004 và ADR 0007 của workspace.
+Quy ước này áp dụng cho tài liệu của repo Fashion Store CMS. Nội dung và cấu trúc được quản lý tại chính repo này.
 
 ## Hai nhóm tài liệu
 
@@ -26,7 +24,7 @@ Chỉ tạo thư mục khi có nội dung. Đã có thì dùng đúng tên và v
 | Thư mục | Giữ gì |
 |---|---|
 | `docs/README.md` | Bảng hai nhóm, mục lục các thư mục dưới đây, và mục **"Khác biệt của repo này"** liệt kê mọi thư mục hoặc luật chỉ repo này có. |
-| `agents/` | Hướng dẫn cho agent: issue tracker, nhãn triage, workflow. Được có thư mục con. File sync từ workspace nằm ở đây. Đứng ngoài hai nhóm. |
+| `agents/` | Hướng dẫn agent dùng tracker, glossary và workflow của CMS. Đứng ngoài hai nhóm. |
 | `canonical/adr/` | Quyết định kiến trúc, `NNNN-<slug>.md`. |
 | `canonical/architecture/` | Hệ thống được dựng thế nào: module, runtime, luồng dữ liệu, tích hợp. |
 | `canonical/conventions/` | Cách viết code ở repo này: naming, cấu trúc, ranh giới, tooling. |
@@ -43,7 +41,7 @@ Mỗi file mục lục (`README.md`) trong `canonical/` mở đầu bằng dòng
 
 ## ADR
 
-Một file `canonical/adr/NNNN-<slug>.md` (workspace: `docs/adr/`), số tăng dần, không đánh lại. Khuôn chung cho mọi repo:
+Một file `canonical/adr/NNNN-<slug>.md`, số tăng dần và không đánh lại. Dùng khuôn sau:
 
 ```markdown
 ---
@@ -73,7 +71,7 @@ superseded-by: []
 - Khi `implementation` khác `done`, phải có mục `## Trạng thái triển khai` ghi phần chưa có, phần code đang làm khác, và Ticket theo dõi. Agent đọc ADR `partial` hoặc `not-started` không được coi phần chưa có là hành vi hiện tại.
 - Repo được thêm heading (ví dụ `## Migration`), nhưng không bỏ bốn heading đầu. Trạng thái và ngày chỉ ghi ở frontmatter.
 - Không viết lại ADR đã `accepted`. Muốn đổi quyết định thì viết ADR mới thay nó. Được sửa frontmatter, mục `## Trạng thái triển khai`, link hỏng, và thêm ghi chú thay thế hoặc ghi chú sự thật đã đổi tại câu liên quan (ví dụ "Ticket 66 đã đổi sang header").
-- ADR viết trước luật ngôn ngữ (ADR 0007 của workspace) giữ nguyên lời văn tiếng Anh. Chỉ đổi heading sang khuôn trên và thêm frontmatter.
+- ADR đã chấp nhận là lịch sử quyết định; không viết lại nội dung để phản ánh thay đổi về sau. Sửa liên kết hỏng và bổ sung ghi chú triển khai khi cần.
 
 ## `supporting/plan/`
 
@@ -111,7 +109,7 @@ Viết cho agent đọc: file agent đọc mọi phiên giữ ngắn; luật là
 
 ## File ở gốc repo
 
-`README.md`, `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md` và `CONTRIBUTING.md` (luật Git, commit và PR) ở mọi ứng dụng. `DESIGN.md` ở CMS và Storefront. `SECURITY.md` ở Backend. Tên viết hoa.
+Các entrypoint hiện có của CMS gồm `README.md`, `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `CONTRIBUTING.md` và `DESIGN.md`. Không tạo bản sao các quy tắc đã có ở những file này.
 
 ## Dời một tài liệu
 

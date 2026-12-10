@@ -24,7 +24,7 @@ Endpoint kiểm kiểu method/path/params/body/response theo Generated API của
 
 - **Giữ `features/<x>/api/*.api.ts` gộp request, mapping và Vue Query**: ít file, nhưng một file đổi vì cả contract lẫn chiến lược cache.
 - **Model độc lập bắt buộc cho mọi DTO (CONVENTIONS §T.3)**: cách ly hoàn toàn Backend, nhưng sinh type trùng khi DTO khớp model.
-- **Runtime schema (Zod) cho mọi response**: kiểm dữ liệu lúc chạy đầy đủ, nhưng tốn công khi contract đã sinh kiểu và Backend nằm trong cùng workspace.
+- **Runtime schema (Zod) cho mọi response**: kiểm dữ liệu lúc chạy đầy đủ, nhưng tốn công khi contract đã sinh kiểu và Backend nằm trong cùng workspace. Thông tin vị trí này phản ánh bối cảnh khi ADR được chấp nhận; hiện CMS pin Contract Version và lấy kiểu từ contract Backend, không làm thay đổi quyết định.
 - **Integration sở hữu request/mapping, module sở hữu query, typing theo Generated API (chọn)**: contract đổi chỉ chạm integration; cache đổi chỉ chạm module.
 
 ## Hệ quả

@@ -2,9 +2,9 @@
 
 Status: in-progress
 
-Cross-repo blocked by: — (khuôn ADR ở workspace#07; merge theo thứ tự nào cũng được)
+Cross-repo blocked by: none
 
-Nguồn: rà soát tài liệu bốn repo ngày 07/12/2026. Ticket cùng đợt: workspace#07, be-demo#85, storefront#79. Ticket này làm tiếp [10-cms-docs-review](../../done/10-cms-docs-review/spec.md) ở những chỗ đợt đó chưa chạm tới.
+Nguồn: rà soát tài liệu CMS ngày 07/12/2026. Ticket này làm tiếp [10-cms-docs-review](../../done/10-cms-docs-review/spec.md) ở những chỗ đợt đó chưa chạm tới.
 
 ## Vấn đề
 
@@ -16,13 +16,13 @@ Nguồn: rà soát tài liệu bốn repo ngày 07/12/2026. Ticket cùng đợt:
   - ADR 0005 và `data-flow.md` (mọi mapper có test; thực tế 7/8 chưa có).
   - `module-boundaries.md:44` (component sanitize DOMPurify chưa có).
   - `project-structure.md:21` (PWA nằm ở `src/pwa`, không phải `shared/`).
-- `testing/strategy.md` và `traceability.md` trỏ sai path sang workspace và Backend; `testing/runtime.md` ví dụ tên spec cũ.
+- `testing/strategy.md` và `traceability.md` trỏ sai đường dẫn tài liệu ngoài repo; `testing/runtime.md` ví dụ tên spec cũ.
 - ADR không có trạng thái, và heading không đều.
 - Trạng thái Ticket lệch:
   - Spec của `done/08` ghi `ready-for-agent`.
   - `done/02` dùng `resolved`.
   - `done/05` thiếu `spec.md`.
-  - `todo/10` còn issue tổng 01 ở `ready-for-agent`, nằm ngoài mọi Phase, dù issue 02–07 đã `done`.
+  - `todo/10` còn issue tổng 01 ở `ready-for-agent`, ngoài danh sách việc hiện hành, dù issue 02–07 đã `done`.
 
 ## Issue
 

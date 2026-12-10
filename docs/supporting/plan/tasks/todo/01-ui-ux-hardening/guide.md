@@ -50,7 +50,7 @@ Plan này không thay thế inventory page/component hiện tại. Nó xác đ�
 - 3D scroll experience, WebGL/WebGPU decoration hoặc video scroll-scrubbing trong CMS core.
 - Sao chép theme, brand asset hoặc hình ảnh từ các repo tham khảo.
 - Thay đổi business flow, API contract hoặc kiến trúc feature không cần thiết cho UI hardening.
-- Cài ngay cả 12 repo, viết ngay `DESIGN.md` hoặc sửa UI trong phase planning này.
+- Không mở rộng công việc sang repo khác, viết lại `DESIGN.md` hoặc sửa UI trong giai đoạn lập kế hoạch.
 
 ### Khoảng trống ghi nhận khi lập kế hoạch
 

@@ -2,7 +2,7 @@
 # Nâng API Contract (tag openapi-v* của be-demo) lên bản mới nhất rồi mở PR vào dev.
 # Chạy bởi .github/workflows/contract-bump.yml. Thử ở local, không push: DRY_RUN=1 scripts/contract-bump.sh
 #
-# Backend tăng minor khi có Breaking Change, patch khi không (ADR 0002 của repo fashion-store):
+# Quy tắc tăng Contract Version thuộc Backend ([ADR 0002](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md)):
 #   patch → PR tự merge (squash) khi mọi check CI xanh.
 #   minor → PR gắn nhãn breaking-contract, chờ người sửa code theo type mới rồi merge.
 #
@@ -86,7 +86,7 @@ cat >"$body" <<EOF
 ## 2. Summary
 
 - **Thay đổi:** Nâng API Contract từ \`openapi-v$current\` lên \`$tag\` và sinh lại type từ hợp đồng.
-- **Lý do:** Backend vừa phát hành \`$tag\`. Workflow \`contract-bump.yml\` mở PR này tự động (workspace ADR 0002).
+- **Lý do:** Backend vừa phát hành \`$tag\`. Workflow \`contract-bump.yml\` mở PR này tự động theo [quy tắc Contract Version của Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md).
 - **Kết quả:** $result
 
 ## 3. Input / Output
@@ -120,8 +120,8 @@ cat >"$body" <<EOF
 
 ## 7. References
 
-- **ADR / Documentation:** [fashion-store ADR 0002](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/adr/0002-automatic-contract-versioning.md)
-- **Related PR:** Tạo bởi \`scripts/contract-bump.sh\`; các check bắt buộc: lint, typecheck, test, build, e2e, openapi-contract.
+- **ADR / Documentation:** [Backend ADR 0002](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md)
+- **Related PR:** Tạo bởi \`scripts/contract-bump.sh\`; các check CMS bắt buộc gồm lint, typecheck, test, build, e2e và openapi-contract.
 EOF
 bash scripts/check-pr-body.sh "$body"
 

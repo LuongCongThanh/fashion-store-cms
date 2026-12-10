@@ -1,7 +1,5 @@
-# Synced from the fashion-store workspace (shared/git/github/). Edit it there, not here.
-# Workspace ADR 0006: security updates open as soon as an advisory is published (repository
-# setting, not this file). Version updates run once a month, one PR per ecosystem for every
-# minor and patch update. A major version is planned work with its own Ticket, never automatic.
+# Cập nhật bảo mật được cấu hình trong cài đặt repository. Cập nhật phiên bản chạy hằng tháng;
+# nâng major cần có Ticket CMS riêng.
 version: 2
 updates:
   - package-ecosystem: npm

@@ -4,7 +4,7 @@
 
 ## Cấu trúc và tên file
 
-Cây thư mục theo [chuẩn tài liệu chung của workspace](../../agents/docs-structure.md).
+Cây thư mục theo [quy ước tài liệu của CMS](../../agents/docs-structure.md).
 
 | Thư mục | Nhóm | Giữ nội dung gì? |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Cây thư mục theo [chuẩn tài liệu chung của workspace](../../agents/do
 | `supporting/research/` | Bổ trợ | Nguồn, bằng chứng và phương án hỗ trợ quyết định |
 | `supporting/guides/` | Bổ trợ | Hướng dẫn thao tác: chạy app, đăng nhập, chụp màn hình |
 | `supporting/archive/` | Bổ trợ | Bằng chứng và quyết định lịch sử không còn làm policy hiện hành |
-| `agents/` | Ngoài hai nhóm | Cách agent dùng tracker và glossary; file sync từ workspace |
+| `agents/` | Ngoài hai nhóm | Hướng dẫn agent dùng tracker, glossary và workflow của CMS |
 
 - Luật mới hoặc luật còn dùng lâu dài viết vào `canonical/` (hoặc `DESIGN.md`, `GLOSSARY.md`, `CONTRIBUTING.md`). Ticket xong thì chuyển quy tắc của nó sang đó; Ticket chỉ còn là lịch sử.
 - Không viết luật chỉ ở `supporting/`. Tài liệu chính thống không dẫn tài liệu bổ trợ làm nguồn của luật, chỉ làm bối cảnh.
@@ -63,7 +63,7 @@ Báo cáo và metrics là dữ liệu lịch sử: giữ kết quả cũ, ghi th
 ## Kiểm tra trước khi bàn giao
 
 1. Đọc lại từ [mục lục docs](../../README.md) theo công việc cụ thể.
-2. Chạy `npm run docs:check`: kiểm link tương đối và heading anchor trong mọi file Markdown (trừ skill vendored trong `skills-lock.json`). Link sang `be-demo`, Storefront hoặc workspace chỉ được kiểm khi thư mục đó có mặt cạnh repo; CI chỉ checkout CMS nên bỏ qua chúng. Code fence vẫn kiểm bằng mắt.
+2. Chạy `npm run docs:check`: kiểm link tương đối và heading anchor trong mọi file Markdown (trừ skill vendored trong `skills-lock.json`). Liên kết giữa repo phải dùng URL; đường dẫn tương đối ra ngoài CMS trong tài liệu hiện hành bị báo lỗi. Tài liệu lịch sử trong `supporting/archive/`, `supporting/plan/tasks/done/` và `supporting/plan/tasks/wontfix/` có thể giữ đường dẫn cũ; checker bỏ qua các liên kết ra ngoài repo trong những file này. Ưu tiên thay tham chiếu còn dùng bằng URL ổn định. Code fence vẫn kiểm bằng mắt.
 3. Kiểm độ dài từng file, policy trùng, câu “sẽ tạo” cho phần đã tồn tại và trạng thái migration.
 4. Sửa liên kết bên trong repo và tracker cùng thay đổi; giữ các entrypoint repo còn sử dụng.
 5. Chạy `git diff --check`; khi cần format Markdown, dùng Prettier với ignore path riêng vì cấu hình repo chỉ format source.

@@ -2,31 +2,29 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Dành cho người và agent cần mở CMS thật trong trình duyệt (Playwright MCP hoặc Playwright), đăng nhập và chụp màn hình. CMS không còn mock auth: chỉ đăng nhập được với Backend thật.
+Dành cho người và agent cần mở CMS trong trình duyệt (Playwright MCP hoặc Playwright), đăng nhập và chụp màn hình. CMS dùng Backend thật; repo này không khởi động hoặc seed Backend.
 
-## 1. Khởi động
+## 1. Khởi động CMS
 
-Ở repo workspace `fashion-store`:
+Khởi động Backend riêng theo hướng dẫn của [repo Backend](https://github.com/LuongCongThanh/be-demo) và chờ health check thành công:
 
 ```bash
-mprocs          # Redis, Mailpit, Backend :8080, CMS :3001, Storefront :3000
+curl -f http://localhost:8080/api/v1/health/ready
 ```
 
-Chỉ cần CMS khi Backend đã chạy ở cổng 8080: trong repo này `npm run dev` (http://localhost:3001; Vite proxy `/api/v1` sang `http://localhost:8080`).
+Từ root repo CMS:
 
-Kiểm Backend đã sẵn sàng: `curl -f http://localhost:8080/api/v1/health/ready`.
+```bash
+npm run dev
+```
+
+Mở http://localhost:3001. Vite proxy `/api/v1` sang `http://localhost:8080`.
 
 ## 2. Tài khoản để đăng nhập
 
-Backend tạo Admin khi seed, từ `ADMIN_BOOTSTRAP_EMAIL` và `ADMIN_BOOTSTRAP_PASSWORD` trong `be-demo/.env`:
+Dùng tài khoản Admin local được tạo theo hướng dẫn của Backend. Cách cấu hình bootstrap credentials và seed thuộc [repo Backend](https://github.com/LuongCongThanh/be-demo); không ghi mật khẩu thật vào tài liệu, commit hay prompt.
 
-```bash
-cd ../be-demo && npm run db:seed     # upsert Admin; không ghi đè mật khẩu đã đổi
-```
-
-Cần thêm một Admin khác: `npm run build && npm run cli -- create-admin --email <email> --name <name>` trong `be-demo` (lệnh hỏi mật khẩu trên terminal, nên người chạy, không phải agent). Tài khoản Staff tạo trong CMS ở **Quản trị > Tài khoản nội bộ** sau khi đăng nhập bằng Admin.
-
-Không ghi mật khẩu thật vào tài liệu, commit hay prompt.
+Cần thêm Tài khoản Staff thì tạo trong CMS tại **Quản trị > Tài khoản nội bộ** sau khi đăng nhập bằng Admin.
 
 ## 3. Đăng nhập
 
