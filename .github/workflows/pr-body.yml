@@ -1,4 +1,4 @@
-name: PR body
+name: pr-body
 
 on:
   pull_request:
