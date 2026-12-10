@@ -7,17 +7,17 @@ import { fileURLToPath } from 'node:url';
 
 import { afterAll, describe, expect, it } from 'vitest';
 
-// Copilot reads .claude/settings.json but ignores a hook's `args`. A hook written as
-// `command: "node"` + `args: [script]` ran a bare `node`, which parsed the hook payload on
-// stdin as JavaScript and exited 1, so Copilot blocked every tool call as "hook errored".
-// In a multi-root VS Code workspace Copilot also sets CLAUDE_PROJECT_DIR to one folder for
-// the hooks of every folder, so the hooks must not depend on it.
+// Copilot đọc .claude/settings.json nhưng bỏ qua `args` của hook. Hook dùng `command: "node"`
+// cùng `args: [script]` sẽ chạy `node` trống; Node parse hook payload từ stdin như JavaScript
+// rồi thoát mã 1 ("hook errored"), khiến Copilot chặn mọi tool call.
+// Trong workspace VS Code nhiều root, CLAUDE_PROJECT_DIR cũng chỉ trỏ đến một thư mục dùng chung
+// cho hook của mọi folder; vì vậy hook không được phụ thuộc vào biến này.
 
 type HookEntry = { type: string; command: string; args?: unknown };
 type HookGroup = { matcher?: string; hooks: HookEntry[] };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const launcher = join(root, 'scripts/run-hook.cjs');
+const launcher = join(root, 'scripts/RunHook.cjs');
 const settings = JSON.parse(readFileSync(join(root, '.claude/settings.json'), 'utf8')) as {
   hooks: Record<string, HookGroup[]>;
 };
@@ -29,9 +29,9 @@ afterAll(() => {
   rmSync(otherFolder, { recursive: true, force: true });
 });
 
-const scriptOf = (command: string) => /run-hook\.cjs'\)\('([^']+)'\)/.exec(command)?.[1] ?? '';
+const scriptOf = (command: string) => /RunHook\.cjs'\)\('([^']+)'\)/.exec(command)?.[1] ?? '';
 
-// A harmless call per event; edits and reads target an already formatted file.
+// Gọi an toàn cho từng event; thao tác sửa/đọc chỉ nhắm đến file đã được format.
 function harmlessPayload(event: string) {
   const file = join(root, '.claude/settings.json');
   if (event === 'Stop') return { hook_event_name: event, cwd: root, stop_reason: 'end_turn', stop_hook_active: true };
@@ -39,7 +39,7 @@ function harmlessPayload(event: string) {
   return { hook_event_name: event, cwd: root, tool_name: 'Bash', tool_input: { command: 'git status --short' } };
 }
 
-/** Run a registered hook as Copilot does: the command string alone, from the repository root. */
+/** Chạy hook đã đăng ký như runtime thực tế: chỉ truyền command string, từ repository root. */
 function runAsCopilot(command: string, payload: object) {
   return spawnSync(command, {
     shell: true,
@@ -77,7 +77,7 @@ describe('hook registrations in .claude/settings.json', () => {
   });
 });
 
-describe('run-hook.cjs', () => {
+describe('RunHook.cjs', () => {
   const runLauncher = (script: string, fixtureRoot: string) =>
     spawnSync(process.execPath, ['-e', `process.exitCode = require(${JSON.stringify(launcher)}).runHook(${JSON.stringify(script)}, { root: ${JSON.stringify(fixtureRoot)} })`], {
       encoding: 'utf8',
