@@ -9,7 +9,7 @@ Repo này sở hữu Git flow, hook, commit policy và quy trình PR của CMS. 
 - Lệnh của hook:
   - `pre-commit` chạy `npm run git-policy:test` rồi `npx lint-staged` (ESLint `--fix` và Prettier cho file `*.{ts,vue}` đã stage; xem [`lint-staged.config.ts`](lint-staged.config.ts)).
   - `pre-push` chặn push thẳng vào `main`, `dev`, `master`, kiểm tên branch, rồi chạy `npm run typecheck`. Bỏ qua typecheck khi thay đổi so với `origin/dev` chỉ gồm file nhóm `docs` hoặc `ci`. Hook không chạy test; test chạy trên CI.
-- Check bắt buộc trên `main` và `dev`: `lint`, `typecheck`, `test`, `build`, `e2e`, `openapi-contract`, `commit-message-policy` (job của [`ci.yml`](.github/workflows/ci.yml)), `pr-title / conventional-title` và `pr-body / template-sections`. Trên `main`, hai check cuối còn mang tên cũ `conventional-title` và `template-sections`.
+- Check bắt buộc trên `main` và `dev`: `lint`, `typecheck`, `test`, `build`, `e2e`, `openapi-contract`, `knip`, `dependency-review`, `commit-message-policy` (job của [`ci.yml`](.github/workflows/ci.yml)), `conventional-title` (job của [`pr-title.yml`](.github/workflows/pr-title.yml)) và `template-sections` (job của [`pr-body.yml`](.github/workflows/pr-body.yml)). `dev` bắt buộc thêm `triage` (job của [`pr-metadata.yml`](.github/workflows/pr-metadata.yml)). Đổi tên job là đổi tên check: cập nhật required checks của branch protection trong cùng thay đổi, nếu không mọi PR sẽ bị chặn vì chờ một check không bao giờ chạy.
 - `contract-bump.yml` chạy hằng ngày và mở PR nâng Contract Version khi Backend có tag `openapi-v*` mới; body của PR đó được kiểm tra bằng template và policy của CMS.
 
 ## GitHub

@@ -156,6 +156,6 @@ Script mà build hoặc test của app gọi tới tính là `code`; mỗi repo 
 Các thiết lập bảo vệ branch không nằm trong source/config của repo này; maintainer cần xác minh trực tiếp trong GitHub. Quy tắc dự kiến cho CMS:
 
 - Bắt buộc Pull Request vào `main` và `dev`; chặn force push và xoá branch.
-- Yêu cầu CI của CMS cùng `pr-title / conventional-title` và `pr-body / template-sections` xanh trước khi merge.
+- Yêu cầu CI của CMS cùng `conventional-title` và `template-sections` xanh trước khi merge (danh sách đầy đủ ở [CONTRIBUTING](../../CONTRIBUTING.md)).
 - Cho phép squash merge và merge commit; tắt rebase merge để giữ quy ước release.
 - Chỉ đổi default branch theo kế hoạch release của CMS sau khi xác minh các workflow đang chạy từ default branch.
