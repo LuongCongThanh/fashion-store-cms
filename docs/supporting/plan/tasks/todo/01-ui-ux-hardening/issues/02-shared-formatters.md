@@ -3,8 +3,6 @@
 Status: done
 Blocked by: —
 
-Work Item: `P0-FND-CMS-UI02` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
-
 Formatter dùng chung nằm ở `src/shared/formatting/format.ts` (cms#06/04c đã chuyển từ `shared/lib/format/`; `dateTimeLocal.ts` cùng thư mục). File đã có `formatMoney`, `formatNumber`, `formatDateTime` và `useFormat()`; đối chiếu và bổ sung cho đủ:
 
 - `formatMoney(value)` → `1.890.000 ₫` (vi) / `₫1,890,000` (en), theo locale hiện tại.

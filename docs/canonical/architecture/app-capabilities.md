@@ -26,7 +26,7 @@ Route meta dùng chung (khai báo kiểu trong `src/app/router/routeMeta.d.ts`):
 | `vite-plugin-vue-devtools` | Vue devtools trong trang, chỉ khi dev server |
 | `@tanstack/vue-query-devtools` | Xem cache query; `App.vue` chỉ load khi `import.meta.env.DEV` |
 | `@faker-js/faker` | Factory dữ liệu test: `src/testing/factories/<entity>.factory.ts` |
-| `.github/dependabot.yml` | Hằng tháng, mỗi ecosystem (`npm`, `github-actions`) một PR gom mọi bản minor và patch; bản major không tự động (workspace ADR 0006) |
+| `.github/dependabot.yml` | Cập nhật hằng tháng, gom bản minor và patch theo ecosystem; bản major không tự động |
 | `knip` | Tìm file, export, dependency thừa; job CI `knip` không chặn merge |
 | `rollup-plugin-visualizer` | `npm run analyze` xem kích thước bundle (`dist/stats.html`) |
 

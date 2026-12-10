@@ -2,7 +2,7 @@
 
 Status: done
 
-**What to build:** ADR 0001–0005 theo khuôn ADR trong `docs/agents/docs-structure.md` (workspace#07): frontmatter `status`, `date`, `implementation`, `superseded-by`, `supersedes`; heading `Bối cảnh / Quyết định / Các phương án đã cân nhắc / Hệ quả`.
+**What to build:** ADR 0001–0005 theo khuôn CMS trong `docs/agents/docs-structure.md`: frontmatter `status`, `date`, `implementation`, `superseded-by`, `supersedes`; heading `Bối cảnh / Quyết định / Các phương án đã cân nhắc / Hệ quả`.
 
 **Blocked by:** —
 

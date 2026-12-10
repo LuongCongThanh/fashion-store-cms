@@ -1,9 +1,7 @@
 // Kiểm tra link và anchor trong mọi file Markdown của repo (`npm run docs:check`).
-// Link ra ngoài repo (sang be-demo, Storefront, workspace) chỉ được kiểm khi thư mục đó có mặt cạnh repo,
-// nên CI chỉ checkout CMS vẫn chạy được; trong workspace thì kiểm cả link chéo repo.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { dirname, extname, relative, resolve, sep } from 'node:path'
+import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path'
 
 const ROOT = resolve(process.argv[2] ?? process.cwd())
 
@@ -25,6 +23,16 @@ function markdownFiles(): string[] {
     .split('\n')
     .filter((file) => file && !file.startsWith('node_modules/') && existsSync(resolve(ROOT, file)))
     .filter((file) => !vendored.some((dir) => file.startsWith(dir)))
+}
+
+/** Tài liệu lịch sử có thể giữ đường dẫn sibling; tài liệu hiện hành phải dùng URL ổn định. */
+function isHistoricalDocument(source: string): boolean {
+  const file = relative(ROOT, source).split(sep).join('/')
+  return (
+    file.startsWith('docs/supporting/archive/') ||
+    file.startsWith('docs/supporting/plan/tasks/done/') ||
+    file.startsWith('docs/supporting/plan/tasks/wontfix/')
+  )
 }
 
 function withoutFencedCode(text: string): string {
@@ -76,14 +84,6 @@ function targetsOf(text: string): string[] {
   return targets
 }
 
-/** Link ra ngoài repo: chỉ kiểm khi thư mục cấp đầu tiên ngoài repo (vd `../be-demo`) tồn tại. */
-function isUncheckableOutside(target: string): boolean {
-  const outside = relative(ROOT, target)
-  if (!outside.startsWith(`..${sep}`)) return false
-  const firstOutside = resolve(dirname(ROOT), outside.split(sep).slice(1)[0] ?? '')
-  return !existsSync(firstOutside)
-}
-
 function check(): string[] {
   const problems: string[] = []
   for (const file of markdownFiles()) {
@@ -101,7 +101,12 @@ function check(): string[] {
       const path = hash === -1 ? decoded : decoded.slice(0, hash)
       const fragment = hash === -1 ? '' : decodeURIComponent(decoded.slice(hash + 1)).toLowerCase()
       const target = path === '' ? source : resolve(dirname(source), path)
-      if (isUncheckableOutside(target)) continue
+      const outside = relative(ROOT, target)
+      if (outside === '..' || outside.startsWith(`..${sep}`) || isAbsolute(outside)) {
+        if (isHistoricalDocument(source)) continue
+        problems.push(`${file}: không thể dùng liên kết tương đối ra ngoài repo: ${raw}`)
+        continue
+      }
       if (!existsSync(target)) {
         problems.push(`${file}: không tìm thấy ${raw}`)
         continue

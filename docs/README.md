@@ -1,12 +1,12 @@
 # Tài liệu CMS
 
-Tài liệu chia hai nhóm theo [chuẩn tài liệu chung](agents/docs-structure.md) (workspace ADR 0004, ADR 0007).
+Tài liệu chia hai nhóm theo [quy ước tài liệu của CMS](agents/docs-structure.md).
 
 | Nhóm | Ở đâu | Dùng thế nào |
 | --- | --- | --- |
 | **Tài liệu chính thống** | [canonical/](canonical/), [DESIGN.md](../DESIGN.md), [GLOSSARY.md](../GLOSSARY.md), [CONTRIBUTING.md](../CONTRIBUTING.md) | Luật phải tuân theo khi viết code và xây tính năng |
 | **Tài liệu bổ trợ** | [supporting/](supporting/) | Thiết kế từng tính năng, nghiên cứu, hướng dẫn thao tác, lịch sử. Chỉ tham khảo, không phải luật |
-| Hướng dẫn agent | [agents/](agents/) | Issue tracker, glossary, Git flow; một phần sync từ workspace |
+| Hướng dẫn agent | [agents/](agents/) | Issue tracker, glossary, Git flow và quy tắc tài liệu của CMS |
 
 Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại → ADR đúng về quyết định → guide trong `canonical/`. Tài liệu bổ trợ không bao giờ là căn cứ để viết code. Ticket đang mở là căn cứ cho riêng tính năng của nó; khi xong, quy tắc còn dùng lâu dài phải chuyển vào `canonical/`.
 
@@ -56,7 +56,7 @@ Toàn bộ `src/` đã theo ADR 0001–0005.
 ```text
 docs/
 ├── README.md
-├── agents/             # tracker, glossary, git-flow, ticket-flow, workspace, docs-structure (một phần sync từ workspace)
+├── agents/             # issue tracker, glossary, git-flow, docs-structure
 ├── canonical/          # TÀI LIỆU CHÍNH THỐNG
 │   ├── adr/            # quyết định đã chấp nhận
 │   ├── architecture/   # README, navigation, data-flow, http-session, app-capabilities, pwa
@@ -82,4 +82,4 @@ Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Ini
   - `mockup-decision.md`, `design-skills.md`: quyết định và công cụ thiết kế của Ticket UI.
 - `canonical/testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`.
 - Chưa có `canonical/business/` vì luật nghiệp vụ thuộc Backend.
-- `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.
+- `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor trong repo này; tài liệu hiện hành phải dùng URL cho tài liệu bên ngoài. Hồ sơ lịch sử được miễn kiểm tra liên kết tương đối thoát khỏi repo để giữ nguyên snapshot.

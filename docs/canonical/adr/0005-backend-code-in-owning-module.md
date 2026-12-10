@@ -14,7 +14,7 @@ Kết quả của map [integrations-layout](../../supporting/archive/initiatives
 
 ## Quyết định
 
-CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)) và như Storefront ([ADR 0004](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../fe-ecommerce-nike-style/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md) của Storefront):
+CMS bỏ thư mục `src/integrations`. Code gọi Backend được đặt theo người dùng nó, như màn hình ([ADR 0004](0004-module-lib-layout.md)); ADR của Storefront được giữ làm bối cảnh lịch sử ([ADR 0004](https://github.com/LuongCongThanh/store/blob/dev/docs/canonical/adr/0004-backend-code-shared-or-module.md), [ADR 0005](https://github.com/LuongCongThanh/store/blob/dev/docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md)):
 
 ```text
 src/shared/api/                  # lõi, không biết nghiệp vụ

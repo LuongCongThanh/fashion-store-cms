@@ -6,8 +6,7 @@
 !/src/**/*.vue
 src/shared/api/generated/api.generated.ts
 
-# Synced from the fashion-store workspace by scripts/sync.sh: keep byte-identical.
-docs/agents/workspace.md
+# File policy và tooling của repo giữ nguyên cách định dạng đã khai báo.
 docs/agents/docs-structure.md
 docs/agents/git-flow.md
 scripts/git-policy.mjs
@@ -20,12 +19,11 @@ commitlint.config.mjs
 .github/pull_request_template.md
 .github/workflows/pr-title.yml
 .github/workflows/pr-body.yml
-docs/agents/ticket-flow.md
 .github/workflows/pr-metadata.yml
 .github/dependabot.yml
 scripts/check-pr-command.mjs
 
-# Skills from the fashion-store workspace (shared/skills.txt): keep identical to upstream.
+# Source skill và các bản mirror giữ nguyên định dạng đã khai báo.
 .agents/skills/code-review/
 .claude/skills/code-review/
 .github/skills/code-review/

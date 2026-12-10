@@ -1,9 +1,7 @@
-# 01 — Phase 0: reconcile inventory + baseline
+# 01 — Reconcile inventory + baseline
 
 Status: done
 Blocked by: —
-
-Work Item: `P0-FND-CMS-UI01` trong Phase 0 (workspace `docs/business-implementation/phases/phase-0.md`).
 
 Đối chiếu `docs/supporting/archive/cms-initial-build/catalog/README.md` với code. Mỗi mục được đánh dấu `implemented` / `partial` / `missing` / `backlog`; visual rule thì trỏ sang `DESIGN.md` thay vì chép lại.
 

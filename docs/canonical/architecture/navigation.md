@@ -68,7 +68,7 @@ Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore 
 
 - List filter/sort/page: `useListState`, Zod parse từng field, debounce search, reset page khi đổi filter. Back/forward khôi phục list.
 - Customer tabs: `?tab=profile|addresses|orders|activity`; tab Orders cần `order:read`, phân trang cũng ở URL và query bị giới hạn theo customer ID.
-- Đổi locale/theme không đổi URL. Locale CMS là ngôn ngữ giao diện, không tự tạo route cấu hình localization Storefront.
+- Đổi locale/theme không đổi URL. Locale CMS chỉ điều khiển ngôn ngữ giao diện.
 - Đăng nhập về safe redirect hoặc `/`; logout phát sự kiện Session và App runtime điều hướng `/login`.
 - Session xoá cache khi logout; không có StoreScope hoặc đổi Store. Query key không chứa Store ID.
 

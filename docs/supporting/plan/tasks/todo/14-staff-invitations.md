@@ -10,7 +10,7 @@ Cross-repo blocked by: be-demo#97
 
 ## Yêu cầu
 
-**Vấn đề.** Form tạo Tài khoản nội bộ (`InternalAccountCreateView`, `InternalAccountForm`) đang bắt Admin nhập họ tên và mật khẩu ban đầu. Theo US-1001, Admin chỉ nhập email, người được mời tự đặt mật khẩu qua Lời mời. Trạng thái và luồng: be-demo `business/07-identity-access.md` §2.2, §2.3, §3.3. API: be-demo `architecture/modules/identity.md` §4.4.
+**Vấn đề.** Form tạo Tài khoản nội bộ (`InternalAccountCreateView`, `InternalAccountForm`) đang bắt Admin nhập họ tên và mật khẩu ban đầu. Theo US-1001, Admin chỉ nhập email, người được mời tự đặt mật khẩu qua Lời mời. Trạng thái và luồng: [Backend identity/access rules](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md) §2.2, §2.3, §3.3. API: [Backend identity module](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/architecture/modules/identity.md) §4.4.
 
 **Phạm vi.**
 

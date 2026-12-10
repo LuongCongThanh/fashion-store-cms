@@ -27,4 +27,4 @@ Ticket còn mở cho nhà cung cấp, cấu hình vận hành và cách backfill
 
 ## Answer
 
-2026-12-01 — Đóng theo quyết định ngày 2026-11-19 ở "Implementation handoff" (không có quyết định mới). Lưu tên Việt trước, dịch nền bằng Google Cloud Translation Basic v2; không có key thì worker tắt, bản dịch giữ `PENDING` và Storefront fallback tên Việt. Lỗi dịch là `FAILED`, ADMIN thử lại; bản Anh sửa tay được giữ khi đổi tên Việt và chuyển `REVIEW`. Category cũ được backfill từ `PENDING` theo batch khi bật key. Có bật key khi ra mắt hay không là câu hỏi Release Gate ở workspace, không thuộc ticket này.
+2026-12-01 — Đóng theo quyết định ngày 2026-11-19 ở "Implementation handoff" (không có quyết định mới). Lưu tên Việt trước, dịch nền bằng Google Cloud Translation Basic v2; không có key thì worker tắt, bản dịch giữ `PENDING` và Storefront fallback tên Việt. Lỗi dịch là `FAILED`, ADMIN thử lại; bản Anh sửa tay được giữ khi đổi tên Việt và chuyển `REVIEW`. Category cũ được backfill từ `PENDING` theo batch khi bật key. Có bật key khi ra mắt hay không là câu hỏi Release Gate trước rollout, không thuộc ticket này.

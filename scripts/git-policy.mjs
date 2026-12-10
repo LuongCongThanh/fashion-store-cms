@@ -1,4 +1,3 @@
-// Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
 import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -25,8 +24,7 @@ const REQUIRED_PR_SECTIONS = [
   '## 5. Verification',
 ];
 
-// The Conventional Commits types of docs/agents/git-flow.md section 4. commitlint reads this list;
-// .github/workflows/pr-title.yml and pr-metadata.yml in the workspace keep their own copy.
+// Giữ danh sách type đồng bộ với commitlint.config.mjs, pr-title.yml và pr-metadata.yml.
 export const COMMIT_TYPES = [
   'feat',
   'fix',
@@ -217,9 +215,7 @@ async function main() {
   }
 }
 
-// Run the CLI only when this file is the entry point, wherever it lives: scripts/ in an
-// application, shared/git/ in the workspace and in CI. Compare real paths so Windows
-// separators and short (8.3) names do not hide the match.
+// So sánh real path để nhận diện entry point đúng cả khi dùng dấu phân cách Windows hoặc tên đường dẫn 8.3.
 function isEntryPoint() {
   if (!process.argv[1]) return false;
   try {

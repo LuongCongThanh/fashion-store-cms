@@ -13,7 +13,7 @@ Stack và phiên bản thực tế nằm ở [package.json](../../../package.jso
 - Vue 3 + Vite + TypeScript; CMS là ứng dụng vận hành, không cần SEO/SSR.
 - Nuxt UI + Tailwind dùng chung token; [DESIGN.md](../../../DESIGN.md) sở hữu thiết kế. Không thêm bộ UI song song.
 - Vue Query giữ server state; Pinia giữ state chia sẻ có lifecycle riêng. Không sao chép response thành cache thứ hai.
-- Axios giữ transport/refresh seam và `axios-mock-adapter` dùng trong test; không chuyển sang MSW chỉ để đồng nhất Storefront.
+- Axios giữ transport/refresh seam và `axios-mock-adapter` dùng trong test; giữ cách mock hiện tại trừ khi có yêu cầu cụ thể để đổi.
 - ECharts/vue-echarts phục vụ biểu đồ; Tiptap phục vụ rich text. Chỉ thêm thư viện khi có consumer thực tế.
 - Form hiện dùng vee-validate + Zod 4 `safeParse`, không cài adapter `@vee-validate/zod` dành cho Zod 3. Xem [form](#form-validation).
 - Format ngày/tiền/số qua `Intl` và helper của repo; không thêm dayjs chỉ để format.
@@ -48,7 +48,7 @@ HTTP client và refresh seam có một nguồn chuẩn tại [HTTP/Session](http
 
 [`npm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
-Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
+Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../.github/workflows/ci.yml). CMS dùng [contract-bump workflow](../../../.github/workflows/contract-bump.yml) và [script](../../../scripts/contract-bump.sh) để theo dõi tag do Backend phát hành; quy tắc version thuộc [ADR 0002 của Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/adr/0002-uri-versioned-api-contract.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
 
 ### Architecture Principle
 
@@ -56,7 +56,7 @@ Contract Version pin trong [cấu hình development](../../../.env.development).
 
 ### Final Architecture
 
-CMS dùng Vue/Vite; Backend và Storefront có repo, tài liệu và vòng đời riêng. Tên ứng dụng và API Contract theo [glossary workspace](../../../../GLOSSARY.md). Tài liệu CMS không quyết định ORM, kiến trúc hoặc stack của ứng dụng khác.
+CMS dùng Vue/Vite và tích hợp với Backend qua API Contract. Nghĩa nghiệp vụ do Backend sở hữu trong [glossary Backend](https://github.com/LuongCongThanh/be-demo/blob/dev/GLOSSARY.md); tài liệu CMS chỉ mô tả kiến trúc và hành vi của CMS.
 
 ## Auth, permission và state
 

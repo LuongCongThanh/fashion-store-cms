@@ -8,11 +8,11 @@ blocked-by: []
 
 Cross-repo blocked by: be-demo#94
 
-Làm trên nhánh của PR bump minor chứa be-demo#94 (`chore/contract-openapi-v*`, workspace `docs/agents/workspace.md` bước 3): path Vai trò biến mất khỏi client sinh ra nên build đỏ tới khi màn hình Vai trò được gỡ.
+Thực hiện cùng thay đổi CMS pin Contract Version có chứa be-demo#94: path Vai trò biến mất khỏi client sinh ra nên build đỏ tới khi màn hình Vai trò được gỡ.
 
 ## Yêu cầu
 
-**Vấn đề.** Backend bỏ Vai trò tuỳ biến theo ADR 0022 của be-demo: chỉ còn Admin và Quản lý shop, không còn 9 route `/admin/permissions`, `/admin/roles*`, `/admin/internal-accounts/:accountId/roles*`. CMS vẫn có module `roles` (danh sách, tạo, sửa Vai trò) và `InternalAccountRoles.vue` (gán Vai trò cho Tài khoản nội bộ).
+**Vấn đề.** Backend bỏ Vai trò tuỳ biến theo [ADR 0022](https://github.com/LuongCongThanh/be-demo/tree/dev/docs/canonical/adr): chỉ còn Admin và Quản lý shop, không còn 9 route `/admin/permissions`, `/admin/roles*`, `/admin/internal-accounts/:accountId/roles*`. CMS vẫn có module `roles` (danh sách, tạo, sửa Vai trò) và `InternalAccountRoles.vue` (gán Vai trò cho Tài khoản nội bộ).
 
 **Phạm vi.**
 

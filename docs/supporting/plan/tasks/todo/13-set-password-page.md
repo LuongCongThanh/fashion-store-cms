@@ -12,7 +12,7 @@ Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-
 
 ## Yêu cầu
 
-**Vấn đề.** Backend gộp đặt lại mật khẩu và nhận Lời mời vào một endpoint `POST /auth/set-password { token, password }` và gửi link `{CMS_URL}/set-password?token=…` cho Tài khoản nội bộ. CMS đang có `ResetPasswordView` gọi `POST /auth/reset-password` (bị gỡ). Nghiệp vụ: US-1201, US-1203 và luồng ở be-demo `docs/canonical/business/07-identity-access.md` §3.3, §3.5.
+**Vấn đề.** Backend gộp đặt lại mật khẩu và nhận Lời mời vào một endpoint `POST /auth/set-password { token, password }` và gửi link `{CMS_URL}/set-password?token=…` cho Tài khoản nội bộ. CMS đang có `ResetPasswordView` gọi `POST /auth/reset-password` (bị gỡ). Nghiệp vụ: US-1201, US-1203 và luồng trong [Backend identity/access rules](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md) §3.3, §3.5.
 
 **Phạm vi.**
 

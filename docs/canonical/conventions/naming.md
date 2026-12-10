@@ -25,7 +25,7 @@ Ngoại lệ (giữ tên do tool quy định): `main.ts`, `env.d.ts`, `App.vue`,
 | `e2e/`, `scripts/`                      | PascalCase, thư mục một từ thường hoặc PascalCase                          | `Smoke.spec.ts`, `GenApi.ts`                                                                     |
 | File do tool quy định                   | Giữ nguyên tên tool yêu cầu                                                | `package.json`, `vite.config.ts`, `.github/ISSUE_TEMPLATE/bug_report.md`, `pwa-assets.config.ts` |
 
-File đồng bộ từ workspace (`scripts/git-policy.mjs`, `scripts/git-policy.test.mjs`, `scripts/check-pr-body.sh`, `commitlint.config.mjs`, `.husky/*`) giữ tên của bản gốc, vì ba repo dùng chung một bản (`docs/agents/git-flow.md`).
+Tên file trong repo theo chủ đề và vai trò của CMS; script, hook và cấu hình được sở hữu tại chính repo này.
 
 ## Trong code
 

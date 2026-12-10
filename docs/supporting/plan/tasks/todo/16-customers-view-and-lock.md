@@ -10,7 +10,7 @@ Cross-repo blocked by: be-demo#101
 
 ## Yêu cầu
 
-**Vấn đề.** Module `customers` đã có màn hình danh sách và chi tiết nhưng gọi API giả (`customers.pending-api.ts`, path `/customers` không có ở Backend), và chi tiết hiện cả sổ địa chỉ và hoạt động. Nghiệp vụ mới: US-1301, US-1302 ở be-demo `docs/canonical/business/03-user-stories.md` E13, luồng ở `business/08-customer-account.md` §4.1. API: be-demo `architecture/modules/identity.md` §4.6.
+**Vấn đề.** Module `customers` đã có màn hình danh sách và chi tiết nhưng gọi API giả (`customers.pending-api.ts`, path `/customers` không có ở Backend), và chi tiết hiện cả sổ địa chỉ và hoạt động. Nghiệp vụ mới: US-1301, US-1302 trong [Backend user stories](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/03-user-stories.md) E13, luồng trong [Backend customer account rules](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/08-customer-account.md) §4.1. API: [Backend identity module](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/architecture/modules/identity.md) §4.6.
 
 **Phạm vi.**
 
