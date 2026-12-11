@@ -1,7 +1,7 @@
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
-import { useLoadSessionAccountMutation } from '@modules/auth/lib/queries/useAuthMutations'
+import { useLoadSessionAccount } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
 import { ApiError, isApiError } from '@shared/api/errors/apiError'
 import { ErrorCode } from '@shared/api/errors/errorCode'
@@ -23,7 +23,7 @@ export function useAuth() {
   const api = useAuthApi()
   // Nạp Tài khoản của phiên đang có (guard, F5). Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
   // (`X-Client-Surface: backoffice`, BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
-  const loadSessionAccount = useLoadSessionAccountMutation()
+  const loadSessionAccount = useLoadSessionAccount()
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -59,7 +59,7 @@ export function useAuth() {
    */
   async function loadUserOrEndSession() {
     try {
-      await store.loadUser(() => loadSessionAccount.mutateAsync())
+      await store.loadUser(loadSessionAccount)
       return true
     } catch (error) {
       if (!isRejected(error)) throw error

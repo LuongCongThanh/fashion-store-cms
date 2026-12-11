@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/vue-query'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
 import { ErrorCode } from '@shared/api/errors/errorCode'
@@ -11,13 +11,23 @@ import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modu
  * Tài khoản trong store) do `useAuth` truyền vào, nên `lib/queries` không phụ thuộc ngược lên `lib/composables`.
  */
 
-/** Nạp Tài khoản của phiên đang có (guard, F5); `useAuth` gọi. Lỗi (Expired session, 403, mạng) toast một lần. */
-export function useLoadSessionAccountMutation() {
+/**
+ * Nạp Tài khoản của phiên đang có (guard, F5); `useAuth` gọi. Lỗi (Expired session, 403, mạng) toast một lần.
+ * Không dùng `useMutation`: `useAuth` chạy cả trong navigation guard (ngoài `setup()`), nơi observer của
+ * `useMutation` không bao giờ được huỷ. Dựng mutation thẳng trên mutation cache vẫn qua `MutationCache.onError`
+ * (ErrorPolicy, ADR 0006) mà không giữ observer nào.
+ */
+export function useLoadSessionAccount() {
+  const queryClient = useQueryClient()
   const api = useAuthApi()
-  return useMutation({
-    meta: { errorContext: 'errorContext.auth.loadAccount' },
-    mutationFn: () => api.me(),
-  })
+  return () =>
+    queryClient
+      .getMutationCache()
+      .build(queryClient, {
+        meta: { errorContext: 'errorContext.auth.loadAccount' },
+        mutationFn: () => api.me(),
+      })
+      .execute(undefined)
 }
 
 /**

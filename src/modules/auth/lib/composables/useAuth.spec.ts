@@ -75,6 +75,22 @@ describe('useAuth', () => {
     expect(auth().can('CATALOG_CATEGORY_VIEW')).toBe(true)
   })
 
+  // Router guard gọi useAuth() ngoài setup(): không được để lại observer nào trên mutation cache mỗi lần điều hướng.
+  it('loads the account from outside setup() without leaving a mutation observer behind', async () => {
+    const { http, wrapper, runtime } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(200, ME)
+    const observerEvents: string[] = []
+    runtime.queryClient.getMutationCache().subscribe((event) => {
+      if (event.type === 'observerAdded') observerEvents.push(event.type)
+    })
+
+    const auth = wrapper.vm.$.appContext.app.runWithContext(() => useAuth())
+    await auth.ensureUser()
+
+    expect(auth.can('CATALOG_CATEGORY_VIEW')).toBe(true)
+    expect(observerEvents).toEqual([])
+  })
+
   it('keeps the session when GET /me fails for a network reason', async () => {
     const { http, auth } = renderAuth({ accessToken: 'at' })
     http.onGet(/\/me$/).networkError()

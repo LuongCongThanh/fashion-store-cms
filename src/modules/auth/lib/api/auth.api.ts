@@ -62,10 +62,14 @@ export function createAuthApi(http: HttpClient) {
       const result = await api.put('/me/password', { body: payload })
       return { accessToken: result.accessToken }
     },
-    /** Chống dò email: 4xx (VD email không có) coi như đã gửi, không cho biết email nào có trong hệ thống. */
+    /**
+     * Chống dò email: 4xx (VD email không có) coi như đã gửi, không cho biết email nào có trong hệ thống.
+     * Trừ 429: bị giới hạn tần suất thì email chưa được gửi, phải báo để người dùng thử lại sau.
+     */
     forgotPassword: async (payload: ContractBody<'/auth/forgot-password', 'post'>) => {
       await api.post('/auth/forgot-password', { body: payload, skipAuth: true }).catch((error: unknown) => {
-        if (!(isApiError(error) && error.status >= 400 && error.status < 500)) throw error
+        const hidesAccount = isApiError(error) && error.status >= 400 && error.status < 500 && error.status !== 429
+        if (!hidesAccount) throw error
       })
     },
     setPassword: async (payload: SetPasswordPayload) => {

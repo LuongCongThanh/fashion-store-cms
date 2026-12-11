@@ -113,11 +113,11 @@ describe('createAuthApi', () => {
     await expect(api.forgotPassword({ email: 'ghost@shop.vn' })).resolves.toBeUndefined()
   })
 
-  it('still fails forgot password on a server or network error', async () => {
+  it.each([429, 500])('still fails forgot password on a %i, since no email was sent', async (status) => {
     const { mock, api } = setup()
-    mock.onPost(`${BASE}/auth/forgot-password`).reply(500, {})
+    mock.onPost(`${BASE}/auth/forgot-password`).reply(status, {})
 
-    await expect(api.forgotPassword({ email: 'lan@shop.vn' })).rejects.toMatchObject({ status: 500 })
+    await expect(api.forgotPassword({ email: 'lan@shop.vn' })).rejects.toMatchObject({ status })
   })
 
   it('logoutAll keeps the token and does not refresh on 401', async () => {

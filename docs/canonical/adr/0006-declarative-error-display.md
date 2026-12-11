@@ -24,11 +24,12 @@ Người dùng duyệt ngày 11/12/2026, sau khi sửa lỗi toast lặp ở tra
   }
   ```
 
-  Khoá tra theo thứ tự: mã lỗi BE → HTTP status → `aborted` (huỷ) / `network` (không có response) → `default`. Giá trị: `{ field, message }`, `{ form }`, `{ state }`, `'toast'`, `'silent'`.
+  Khoá tra theo thứ tự: mã lỗi BE → HTTP status → `network` (không có response) → `default`. Request bị huỷ chỉ tra `aborted`, không rơi xuống `default`; không khai `aborted` thì im lặng. Giá trị: `{ field, message }`, `{ form }`, `{ state }`, `'toast'`, `'silent'`.
+- **Chỉ mutation khai `errors`.** Query chỉ khai `errorContext`: lỗi query luôn toast và trang giữ `ErrorState`. `useApiErrors` đọc lỗi của mutation; chưa có view nào đọc lỗi khai báo của query nên `queryMeta` không có `errors` (khai mà không ai hiển thị thì lỗi mất).
 - **Mặc định khi không khai báo** (bảng §O.4): mọi lỗi API của query lẫn mutation → `toast` (tiêu đề thao tác, mô tả lý do), kể cả 400/422 có `fields`; request bị huỷ → `silent`. Người dùng chốt ngày 11/12/2026 khi review PR #186: lỗi API nào cũng toast, chỉ lỗi FE muốn hiện khác mới khai báo riêng. Query lỗi vẫn để `ErrorState` (tiêu đề thao tác + nút Retry) giữ chỗ trong trang, không lặp lại lý do.
 - **Cache là adapter:** `QueryCache`/`MutationCache.onError` chạy trước khi Vue Query cập nhật `error`; nó gắn thao tác và cách hiển thị vào object lỗi, chỉ `toast` mới gọi notifier.
 - **View chỉ hiển thị:** gọi `mutate(...)`, đọc `useApiErrors(mutation)` (`shared/composables/`) → `{ fieldErrors, formError, state }`, dẫn xuất từ `mutation.error` nên tự xoá khi gửi lại. View và composable của view không `try/catch`, không kiểm `status`/`code`, không `notify.error`; vẫn được toast **thành công**.
-- **Luật nghiệp vụ về lỗi ở tầng API/service:** ví dụ `auth.api.forgotPassword` coi 4xx là đã gửi (chống dò email); `useAuth.login` đổi `/me` 401/403 thành `ApiError` mã `ErrorCode.ACCOUNT_UNAVAILABLE`. Service được `catch` để hoàn tác hoặc best-effort (logout), không để hiển thị.
+- **Luật nghiệp vụ về lỗi ở tầng API/service:** ví dụ `auth.api.forgotPassword` coi 4xx là đã gửi (chống dò email), trừ 429 vì khi bị giới hạn tần suất email chưa được gửi; `useAuth.login` đổi `/me` 401/403 thành `ApiError` mã `ErrorCode.ACCOUNT_UNAVAILABLE`. Service được `catch` để hoàn tác hoặc best-effort (logout), không để hiển thị.
 - Mỗi object lỗi hiện tối đa một toast; lỗi của các API khác nhau không gộp.
 
 ## Các phương án đã cân nhắc

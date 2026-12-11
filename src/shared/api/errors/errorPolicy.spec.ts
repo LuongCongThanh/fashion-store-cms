@@ -78,7 +78,7 @@ describe('ErrorPolicy.resolveErrorDisplay — defaults', () => {
   })
 })
 
-// Khai báo riêng (meta.errors, ADR 0006): mã BE → status → aborted/network → default; thắng mặc định.
+// Khai báo riêng (meta.errors, ADR 0006): mã BE → status → network → default, huỷ chỉ tra aborted; thắng mặc định.
 describe('ErrorPolicy.resolveErrorDisplay — declared rules', () => {
   it('maps a status to a field message', () => {
     const rules = { 409: { field: 'code', message: 'colors.codeTaken' } }

@@ -53,7 +53,10 @@ export function resolveErrorDisplay(e: unknown, rules: ErrorRules | undefined): 
   return isSilent(e) ? { kind: 'silent' } : { kind: 'toast' }
 }
 
-/** Thứ tự tra: mã BE → status → `aborted`/`network` → `default`. */
+/**
+ * Thứ tự tra: mã BE → status → `network` → `default`. Request bị huỷ chỉ tra `aborted` (không rơi xuống
+ * `default`): huỷ là do người dùng hoặc điều hướng, không phải lỗi cần báo.
+ */
 function ruleFor(e: unknown, rules: ErrorRules | undefined): ErrorRule | undefined {
   if (!rules) return undefined
   if (isSilent(e)) return rules.aborted
