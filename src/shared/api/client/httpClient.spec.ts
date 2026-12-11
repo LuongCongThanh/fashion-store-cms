@@ -34,7 +34,7 @@ function setup(
 }
 
 describe('HttpClient', () => {
-  it('returns response data and sends auth and language headers', async () => {
+  it('returns response data and sends auth, language and client surface headers', async () => {
     const { mock, http } = setup()
     mock.onGet(`${BASE}/products`).reply(200, [{ id: 1 }])
 
@@ -44,6 +44,7 @@ describe('HttpClient', () => {
     const headers = mock.history.get[0]?.headers ?? {}
     expect(headers.Authorization).toBe('Bearer token-1')
     expect(headers['Accept-Language']).toBe('vi')
+    expect(headers['X-Client-Surface']).toBe('backoffice')
     expect(mock.history.get[0]?.withCredentials).toBe(true)
   })
 
@@ -56,6 +57,7 @@ describe('HttpClient', () => {
     const headers = mock.history.post[0]?.headers ?? {}
     expect(headers.Authorization).toBeUndefined()
     expect(headers['Accept-Language']).toBe('vi')
+    expect(headers['X-Client-Surface']).toBe('backoffice')
   })
 
   it('refreshes once for concurrent 401s and retries each request with the new token', async () => {

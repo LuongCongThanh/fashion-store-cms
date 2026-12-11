@@ -17,10 +17,10 @@ async function render(query: Record<string, string> = { token: 'tok-1' }) {
       { path: '/', name: 'home', component: Blank },
       { path: '/login', name: 'auth.login', component: Blank },
       { path: '/forgot-password', name: 'auth.forgot-password', component: Blank },
-      { path: '/reset-password', name: 'auth.reset-password', component: Blank },
+      { path: '/set-password', name: 'auth.set-password', component: Blank },
     ],
   })
-  await router.push({ name: 'auth.reset-password', query })
+  await router.push({ name: 'auth.set-password', query })
   return renderWithPlugins(ResetPasswordView, { session: {}, router })
 }
 
@@ -49,21 +49,20 @@ describe('ResetPasswordView', () => {
 
   it('sends the token from the link with the new password', async () => {
     const { wrapper, http } = await render()
-    http.onPost(/\/auth\/reset-password$/).reply(204)
+    http.onPost(/\/auth\/set-password$/).reply(204)
 
     await fill(wrapper, 'secret-1', 'secret-1')
 
     expect(JSON.parse(http.history.post[0]?.data as string)).toEqual({
       token: 'tok-1',
       password: 'secret-1',
-      confirmPassword: 'secret-1',
     })
     expect(wrapper.text()).toContain(DONE)
   })
 
   it('explains an expired link inline and offers a new email instead of a toast', async () => {
     const { wrapper, http, notifier } = await render()
-    http.onPost(/\/auth\/reset-password$/).reply(400, { code: 'VALIDATION_FAILED', message: 'expired' })
+    http.onPost(/\/auth\/set-password$/).reply(400, { code: 'VALIDATION_FAILED', message: 'expired' })
 
     await fill(wrapper, 'secret-1', 'secret-1')
 
@@ -74,7 +73,7 @@ describe('ResetPasswordView', () => {
 
   it('shows a loading submit button while resetting', async () => {
     const { wrapper, http } = await render()
-    http.onPost(/\/auth\/reset-password$/).reply(() => new Promise(() => {}))
+    http.onPost(/\/auth\/set-password$/).reply(() => new Promise(() => {}))
 
     await fill(wrapper, 'secret-1', 'secret-1')
 
@@ -83,7 +82,7 @@ describe('ResetPasswordView', () => {
 
   it('hands server errors to the notifier', async () => {
     const { wrapper, http, notifier } = await render()
-    http.onPost(/\/auth\/reset-password$/).reply(500)
+    http.onPost(/\/auth\/set-password$/).reply(500)
 
     await fill(wrapper, 'secret-1', 'secret-1')
 

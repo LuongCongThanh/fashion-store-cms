@@ -1,7 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 import { internalAccountRoutes } from '@modules/accounts/accounts.routes'
-import { authRoutes } from '@modules/auth/auth.routes'
+import { authRoutes, profileRoutes } from '@modules/auth/auth.routes'
 import { categoryRoutes } from '@modules/categories/categories.routes'
 import { colorRoutes } from '@modules/colors/colors.routes'
 import { customerRoutes } from '@modules/customers/customers.routes'
@@ -10,7 +10,6 @@ import { dashboardRoutes } from '@modules/dashboard/dashboard.routes'
 import { inventoryRoutes } from '@modules/inventory/inventory.routes'
 import { orderRoutes } from '@modules/orders/orders.routes'
 import { productRoutes } from '@modules/products/products.routes'
-import { roleRoutes } from '@modules/roles/roles.routes'
 import { settingsRoutes } from '@modules/settings/settings.routes'
 import { sizeRoutes } from '@modules/sizes/sizes.routes'
 import { voucherRoutes } from '@modules/vouchers/vouchers.routes'
@@ -31,8 +30,8 @@ export const routes: RouteRecordRaw[] = [
       ...inventoryRoutes,
       ...customerRoutes,
       ...internalAccountRoutes,
-      ...roleRoutes,
       ...settingsRoutes,
+      ...profileRoutes,
       { path: '403', name: 'forbidden', component: () => import('@app/views/ForbiddenView.vue') },
     ],
   },

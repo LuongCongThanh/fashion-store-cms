@@ -7,6 +7,7 @@ import { computed } from 'vue'
 
 import { useLocale, useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useTheme } from '@shared/composables/useTheme'
 
 import type { AppLocale } from '@i18n/i18n'
@@ -15,7 +16,21 @@ import type { ThemeMode } from '@shared/composables/useTheme'
 const { t } = useT()
 const { mode } = useTheme()
 const { locale, setLocale } = useLocale()
-const { user, logout } = useAuth()
+const { user, logout, logoutAll } = useAuth()
+const confirm = useConfirm()
+/** Người được mời chưa nhập họ tên thì hiện email (US-1201 AC3). */
+const displayName = computed(() => user.value?.name ?? user.value?.email ?? '')
+
+/** Đăng xuất mọi thiết bị, kể cả thiết bị này (US-1205); hỏi lại vì ảnh hưởng mọi phiên. */
+async function confirmLogoutAll() {
+  const ok = await confirm({
+    title: t('auth.logoutAll.title'),
+    description: t('auth.logoutAll.description'),
+    confirmLabel: t('auth.logoutAll.action'),
+    color: 'error',
+  })
+  if (ok) await logoutAll()
+}
 
 const THEMES: { icon: string; value: ThemeMode }[] = [
   { value: 'light', icon: 'i-lucide-sun' },
@@ -53,11 +68,12 @@ const languageGroup = computed(() =>
 const items = computed(() => [
   [
     {
-      label: user.value?.name ?? '',
+      label: displayName.value,
       description: user.value?.email,
-      avatar: { alt: user.value?.name, icon: 'i-lucide-user-round' },
+      avatar: { alt: displayName.value, icon: 'i-lucide-user-round' },
       type: 'label' as const,
     },
+    { label: t('auth.profile.title'), icon: 'i-lucide-user-pen', to: { name: 'profile' } },
   ],
   ...(isDesktop.value ? [] : [themeGroup.value, languageGroup.value]),
   [
@@ -66,6 +82,12 @@ const items = computed(() => [
       icon: 'i-lucide-log-out',
       color: 'error' as const,
       onSelect: (): void => void logout(),
+    },
+    {
+      label: t('auth.logoutAll.action'),
+      icon: 'i-lucide-monitor-x',
+      color: 'error' as const,
+      onSelect: (): void => void confirmLogoutAll(),
     },
   ],
 ])
@@ -80,8 +102,8 @@ const items = computed(() => [
       :aria-label="t('common.userMenu')"
       :ui="{ base: 'cursor-pointer gap-2 ps-1', trailingIcon: 'hidden size-4 text-dimmed lg:inline-block' }"
     >
-      <UAvatar :alt="user?.name" icon="i-lucide-user-round" size="sm" />
-      <span class="hidden max-w-32 truncate text-sm font-medium lg:inline">{{ user?.name }}</span>
+      <UAvatar :alt="displayName" icon="i-lucide-user-round" size="sm" />
+      <span class="hidden max-w-32 truncate text-sm font-medium lg:inline">{{ displayName }}</span>
     </UButton>
   </UDropdownMenu>
 </template>

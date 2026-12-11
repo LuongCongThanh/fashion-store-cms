@@ -24,7 +24,7 @@ flowchart TD
 
 Đối chiếu ngày 04/12/2026. Route dưới DashboardLayout kế thừa `requiresAuth`; bảng ghi permission khai báo tại route (không đồng nghĩa mọi feature đã nối API). Nguồn là các route module được ghép ở `routes.ts`.
 
-AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-password` (không guestOnly, để người đang đăng nhập vẫn dùng link email). Auth routes không cần permission. `/403` thuộc DashboardLayout; 404 đứng ngoài layout. Không có route `/settings/localization` hoặc `/design-system` trong danh sách được ghép hiện tại.
+AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/set-password` (không guestOnly, để người đang đăng nhập vẫn dùng link email; Backend dùng chung link này cho Lời mời và đặt lại mật khẩu). Auth routes không cần permission. `/403` thuộc DashboardLayout; 404 đứng ngoài layout. Không có route `/settings/localization` hoặc `/design-system` trong danh sách được ghép hiện tại.
 
 | URL                           | Permission route                         | View / redirect                                                                     |
 | ----------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -47,9 +47,7 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/products`                   | `CATALOG_PRODUCT_VIEW`                   | [ProductListView](../../../src/modules/products/products.routes.ts)                   |
 | `/products/new`               | `CATALOG_PRODUCT_MANAGE`                 | [ProductCreateView](../../../src/modules/products/products.routes.ts)                 |
 | `/products/:id/edit`          | `CATALOG_PRODUCT_VIEW`                   | [ProductEditView](../../../src/modules/products/products.routes.ts)                   |
-| `/roles`                      | `ADMINISTRATION_ROLE_VIEW`               | [RoleListView](../../../src/modules/roles/roles.routes.ts)                            |
-| `/roles/new`                  | `ADMINISTRATION_ROLE_MANAGE`             | [RoleCreateView](../../../src/modules/roles/roles.routes.ts)                          |
-| `/roles/:id/edit`             | `ADMINISTRATION_ROLE_VIEW`               | [RoleEditView](../../../src/modules/roles/roles.routes.ts)                            |
+| `/profile`                    | `—`                                      | [ProfileView](../../../src/modules/auth/auth.routes.ts)                               |
 | `/settings`                   | `settings:read`                          | [Redirect /settings/store](../../../src/modules/settings/settings.routes.ts)          |
 | `/settings/store`             | `settings:write`                         | [StoreSettingsView](../../../src/modules/settings/settings.routes.ts)                 |
 | `/sizes`                      | `CATALOG_PRODUCT_OPTION_VIEW`            | [SizeListView](../../../src/modules/sizes/sizes.routes.ts)                            |
@@ -60,7 +58,7 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/reset-passwor
 | `/vouchers/:id/edit`          | `PRICING_VOUCHER_VIEW`                   | [VoucherEditView](../../../src/modules/vouchers/vouchers.routes.ts)                   |
 | `/products/:id`               | Kiểm tại route đích                      | Redirect `/products/:id/edit`                                                       |
 
-Editor products, internal accounts, roles và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
+Editor products, internal accounts và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
 
 Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [permission.types.ts](../../../src/modules/auth/lib/types/permission.types.ts) và [API readiness](../../supporting/archive/initiatives/api-restructure/map.md).
 

@@ -1,26 +1,20 @@
 import type { Page, Route } from '@playwright/test'
 
-type Role = 'ADMIN' | 'STAFF' | 'CUSTOMER'
+type Role = 'ADMIN' | 'STAFF'
 
-/** Vai trò và Quyền mà `/auth/me` của BE trả cho từng loại tài khoản (theo seed Vai trò hệ thống). */
-const ME_BY_ROLE: Record<Role, { roles: string[]; permissions: string[] }> = {
-  ADMIN: {
-    roles: ['Admin'],
-    permissions: [
-      'CATALOG_PRODUCT_VIEW',
-      'CATALOG_PRODUCT_MANAGE',
-      'CATALOG_CATEGORY_VIEW',
-      'CATALOG_CATEGORY_MANAGE',
-      'CATALOG_PRODUCT_OPTION_VIEW',
-      'CATALOG_PRODUCT_OPTION_MANAGE',
-      'ADMINISTRATION_ROLE_VIEW',
-      'ADMINISTRATION_ROLE_MANAGE',
-      'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW',
-      'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE',
-    ],
-  },
-  STAFF: { roles: ['Staff'], permissions: ['CATALOG_PRODUCT_VIEW', 'CATALOG_CATEGORY_VIEW', 'CATALOG_PRODUCT_OPTION_VIEW'] },
-  CUSTOMER: { roles: [], permissions: [] },
+/** Quyền mà `GET /me` của BE trả cho từng Vai trò cố định của Tài khoản nội bộ. */
+const PERMISSIONS_BY_ROLE: Record<Role, string[]> = {
+  ADMIN: [
+    'CATALOG_PRODUCT_VIEW',
+    'CATALOG_PRODUCT_MANAGE',
+    'CATALOG_CATEGORY_VIEW',
+    'CATALOG_CATEGORY_MANAGE',
+    'CATALOG_PRODUCT_OPTION_VIEW',
+    'CATALOG_PRODUCT_OPTION_MANAGE',
+    'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW',
+    'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE',
+  ],
+  STAFF: ['CATALOG_PRODUCT_VIEW', 'CATALOG_CATEGORY_VIEW', 'CATALOG_PRODUCT_OPTION_VIEW'],
 }
 
 /**
@@ -38,15 +32,15 @@ export async function mockApi(
         ? route.fulfill({ json: { accessToken: 'e2e-access-token' } })
         : route.fulfill({ status: 401, json: { statusCode: 401, message: 'Unauthorized', requestId: 'e2e' } })
     }
-    if (path.endsWith('/auth/me')) {
+    if (path.endsWith('/me')) {
       return route.fulfill({
         json: {
           id: 'e2e-user',
           email: 'e2e@example.com',
           fullName: 'E2E User',
+          accountType: options.role,
           role: options.role,
-          emailVerified: true,
-          ...(options.role ? ME_BY_ROLE[options.role] : { roles: [], permissions: [] }),
+          permissions: options.role ? PERMISSIONS_BY_ROLE[options.role] : [],
         },
       })
     }

@@ -8,6 +8,8 @@ blocked-by: [12-remove-role-screens, 13-set-password-page]
 
 Cross-repo blocked by: be-demo#97
 
+**Đã làm cùng Ticket 15 (nâng Contract `openapi-v0.14.1`).** Form mời chỉ còn ô email, thành công về danh sách và báo "Đã gửi Lời mời"; `409` báo dưới ô email. Danh sách và chi tiết hiện trạng thái Chờ kích hoạt, Vai trò cố định Quản lý shop, và email thay họ tên khi chưa có. Các mục còn lại (cột trạng thái Lời mời, gửi lại Lời mời, sửa email kèm xác nhận, báo khi bật lại Tài khoản chưa có mật khẩu) vẫn mở.
+
 ## Yêu cầu
 
 **Vấn đề.** Form tạo Tài khoản nội bộ (`InternalAccountCreateView`, `InternalAccountForm`) đang bắt Admin nhập họ tên và mật khẩu ban đầu. Theo US-1001, Admin chỉ nhập email, người được mời tự đặt mật khẩu qua Lời mời. Trạng thái và luồng: [Backend identity/access rules](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md) §2.2, §2.3, §3.3. API: [Backend identity module](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/architecture/modules/identity.md) §4.4.

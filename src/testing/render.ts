@@ -24,8 +24,8 @@ export interface RenderOptions {
   /** Router riêng; mặc định memory history với route `auth.login`. */
   router?: Router
   /**
-   * User đã đăng nhập, gán thẳng vào auth store (bỏ qua `/auth/me`).
-   * Dùng khi test cần quyền tuỳ ý mà ma trận role chưa có; test luồng `/auth/me` thì stub DTO bằng `buildUserDto`.
+   * User đã đăng nhập, gán thẳng vào auth store (bỏ qua `GET /me`).
+   * Dùng khi test cần quyền tuỳ ý mà ma trận role chưa có; test luồng `GET /me` thì stub DTO bằng `buildUserDto`.
    */
   user?: CurrentUser
   /** Props cho component được render. */

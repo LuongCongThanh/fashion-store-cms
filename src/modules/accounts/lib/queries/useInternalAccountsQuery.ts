@@ -60,15 +60,3 @@ export function useSetInternalAccountStatusMutation(id: MaybeRefOrGetter<string>
     status === 'ACTIVE' ? api.enable(toValue(id)) : api.disable(toValue(id)),
   )
 }
-
-/** Gán / gỡ một Vai trò. API trả danh sách Vai trò, không trả tài khoản, nên làm mới chi tiết và danh sách. */
-export function useToggleInternalAccountRoleMutation(id: MaybeRefOrGetter<string>) {
-  const api = useAccountsApi()
-  const client = useQueryClient()
-  return useMutation({
-    meta: { errorHandling: 'local' },
-    mutationFn: ({ roleId, assigned }: { roleId: string; assigned: boolean }) =>
-      assigned ? api.assignRole(toValue(id), roleId) : api.removeRole(toValue(id), roleId),
-    onSuccess: () => client.invalidateQueries({ queryKey: [KEY] }),
-  })
-}

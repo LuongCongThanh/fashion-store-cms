@@ -34,10 +34,13 @@ function last(mock: MockAdapter) {
 const staffDto = {
   id: 'u1',
   email: 'lan@shop.vn',
-  name: 'Lan',
+  fullName: 'Lan',
+  role: 'STAFF',
   status: 'ACTIVE',
-  roles: [{ id: 'r1', name: 'Staff', isSystem: true }],
+  invitationStatus: 'ACCEPTED',
+  invitationExpiresAt: null,
   createdAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-01T00:00:00.000Z',
 }
 
 describe('createAccountsApi', () => {
@@ -57,17 +60,17 @@ describe('createAccountsApi', () => {
   it.each([
     [
       'create',
-      (api: ReturnType<typeof setup>['accounts']) => api.create({ email: 'a@b.vn', name: 'A', password: 'Abc12345!' }),
+      (api: ReturnType<typeof setup>['accounts']) => api.create({ email: 'a@b.vn' }),
       'post',
       '/admin/staff',
-      { email: 'a@b.vn', name: 'A', password: 'Abc12345!' },
+      { email: 'a@b.vn' },
     ],
     [
       'rename',
-      (api: ReturnType<typeof setup>['accounts']) => api.rename('u1', { name: 'B' }),
+      (api: ReturnType<typeof setup>['accounts']) => api.rename('u1', { fullName: 'B' }),
       'patch',
       '/admin/staff/u1',
-      { name: 'B' },
+      { fullName: 'B' },
     ],
     [
       'enable',
@@ -81,7 +84,7 @@ describe('createAccountsApi', () => {
       (api: ReturnType<typeof setup>['accounts']) => api.disable('u1'),
       'post',
       '/admin/staff/u1/disable',
-      undefined,
+      {},
     ],
   ] as const)('%s sends %s %s and maps the returned account', async (_name, call, method, url, body) => {
     const { mock, accounts } = setup()
@@ -91,27 +94,16 @@ describe('createAccountsApi', () => {
     expect(last(mock)).toEqual({ method, url, body })
   })
 
-  it.each([
-    [
-      'assignRole',
-      (api: ReturnType<typeof setup>['accounts']) => api.assignRole('u1', 'r1'),
-      'put',
-      '/admin/internal-accounts/u1/roles/r1',
-      undefined,
-    ],
-    [
-      'removeRole',
-      (api: ReturnType<typeof setup>['accounts']) => api.removeRole('u1', 'r1'),
-      'delete',
-      '/admin/internal-accounts/u1/roles/r1',
-      undefined,
-    ],
-  ] as const)('%s sends %s %s', async (_name, call, method, url, body) => {
+  it('maps an invited account without a name and in PENDING status', async () => {
     const { mock, accounts } = setup()
-    mock.onAny().reply(200, [])
+    mock.onGet(`${BASE}/admin/staff/u2`).reply(200, { ...staffDto, id: 'u2', fullName: null, status: 'PENDING' })
 
-    await call(accounts)
-
-    expect(last(mock)).toEqual({ method, url, body })
+    await expect(accounts.detail('u2')).resolves.toEqual({
+      id: 'u2',
+      name: null,
+      email: 'lan@shop.vn',
+      status: 'PENDING',
+      createdAt: '2026-12-01T00:00:00.000Z',
+    })
   })
 })

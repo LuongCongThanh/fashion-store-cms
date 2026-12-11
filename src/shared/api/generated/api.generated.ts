@@ -177,41 +177,6 @@ export interface paths {
         patch: operations["AdminProductOptionController_updateColor_v1"];
         trace?: never;
     };
-    "/api/v1/admin/internal-accounts/{accountId}/roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List the roles held by an internal account (requires ADMINISTRATION_INTERNAL_ACCOUNT_VIEW) */
-        get: operations["AdminRoleController_findAccountRoles_v1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/internal-accounts/{accountId}/roles/{roleId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Assign a role to an internal account; idempotent (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE). Accounts holding the role must log in again: their access tokens stop working and their refresh tokens are revoked. The Admin role cannot be assigned to a second account. */
-        put: operations["AdminRoleController_assignRole_v1"];
-        post?: never;
-        /** Remove a role from an internal account (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE). Accounts holding the role must log in again: their access tokens stop working and their refresh tokens are revoked. The sole active Admin cannot lose the Admin role. */
-        delete: operations["AdminRoleController_removeRoleFromAccount_v1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/admin/inventory/counts/{countId}/confirm": {
         parameters: {
             query?: never;
@@ -312,23 +277,6 @@ export interface paths {
         head?: never;
         /** Enable or disable a category content language (ADMIN only) */
         patch: operations["AdminCategoryLanguageController_update_v1"];
-        trace?: never;
-    };
-    "/api/v1/admin/permissions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List every Permission, grouped by prefix (requires ADMINISTRATION_ROLE_VIEW) */
-        get: operations["AdminRoleController_listPermissions_v1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/v1/admin/products": {
@@ -548,43 +496,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List roles with their permissions, by name (requires ADMINISTRATION_ROLE_VIEW) */
-        get: operations["AdminRoleController_findAllRoles_v1"];
-        put?: never;
-        /** Create a role with a set of permissions (requires ADMINISTRATION_ROLE_MANAGE) */
-        post: operations["AdminRoleController_createRole_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/roles/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get one role (requires ADMINISTRATION_ROLE_VIEW) */
-        get: operations["AdminRoleController_findOneRole_v1"];
-        put?: never;
-        post?: never;
-        /** Delete a role (requires ADMINISTRATION_ROLE_MANAGE). Rejected for system roles and for roles still assigned to accounts */
-        delete: operations["AdminRoleController_removeRole_v1"];
-        options?: never;
-        head?: never;
-        /** Edit a role's description, name or permissions (requires ADMINISTRATION_ROLE_MANAGE). Accounts holding the role must log in again: their access tokens stop working and their refresh tokens are revoked. The Admin role is read-only; system roles cannot be renamed. */
-        patch: operations["AdminRoleController_updateRole_v1"];
-        trace?: never;
-    };
     "/api/v1/admin/sale-prices/{id}": {
         parameters: {
             query?: never;
@@ -662,10 +573,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List staff accounts, newest first (requires ADMINISTRATION_INTERNAL_ACCOUNT_VIEW) */
+        /** List staff accounts with their latest invitation, newest first (requires ADMINISTRATION_INTERNAL_ACCOUNT_VIEW) */
         get: operations["AdminStaffController_findAll_v1"];
         put?: never;
-        /** Create a staff account with an initial password (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
+        /** Invite a staff member by email: creates a pending account without a password and emails a 24-hour invitation link (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
         post: operations["AdminStaffController_create_v1"];
         delete?: never;
         options?: never;
@@ -680,15 +591,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get one staff account with its roles (requires ADMINISTRATION_INTERNAL_ACCOUNT_VIEW) */
+        /** Get one staff account with its latest invitation (requires ADMINISTRATION_INTERNAL_ACCOUNT_VIEW) */
         get: operations["AdminStaffController_findOne_v1"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Rename a staff account (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
-        patch: operations["AdminStaffController_rename_v1"];
+        /** Change the name and/or email of a staff account; a new email clears the password, ends every session and sends a new invitation (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
+        patch: operations["AdminStaffController_update_v1"];
         trace?: never;
     };
     "/api/v1/admin/staff/{id}/disable": {
@@ -700,7 +611,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Disable a staff account and end all its sessions immediately; idempotent (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
+        /** Disable a staff account: ends all its sessions and pending invitation immediately; idempotent (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
         post: operations["AdminStaffController_disable_v1"];
         delete?: never;
         options?: never;
@@ -717,8 +628,25 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Re-enable a disabled staff account; idempotent (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
+        /** Re-enable a disabled staff account: ACTIVE when it has a password, otherwise PENDING (send a new invitation); idempotent (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
         post: operations["AdminStaffController_enable_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/staff/{id}/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a new invitation to a pending staff account; the previous link stops working (requires ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE) */
+        post: operations["AdminStaffController_resendInvitation_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -791,7 +719,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sign in or create a Customer using a Google ID token */
+        /** Sign in, create or activate a Customer using a Google ID token; asks for missing data-processing consent with consent_required */
         post: operations["AuthController_googleLogin_v1"];
         delete?: never;
         options?: never;
@@ -842,25 +770,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Log out of all sessions (revokes every refresh token of the current user) */
+        /** Log out of every session: all access tokens and refresh tokens of the current user stop working */
         post: operations["AuthController_logoutAll_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get the currently authenticated user */
-        get: operations["AuthController_getMe_v1"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -893,7 +804,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Register a new CUSTOMER account */
+        /** Register a Customer: creates a pending account and emails an activation link (same response for every valid email) */
         post: operations["AuthController_register_v1"];
         delete?: never;
         options?: never;
@@ -901,7 +812,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/resend-verification": {
+    "/api/v1/auth/resend-activation": {
         parameters: {
             query?: never;
             header?: never;
@@ -910,15 +821,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Resend the email verification code */
-        post: operations["AuthController_resendVerification_v1"];
+        /** Email a new activation link to a Customer awaiting activation (same response for every email) */
+        post: operations["AuthController_resendActivation_v1"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/reset-password": {
+    "/api/v1/auth/set-password": {
         parameters: {
             query?: never;
             header?: never;
@@ -927,25 +838,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Reset password using the token received by email */
-        post: operations["AuthController_resetPassword_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/verify-email": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Verify email address using the 6-digit code sent by email */
-        post: operations["AuthController_verifyEmail_v1"];
+        /** Set the password with a one-time email link (activation or reset) and sign in (refresh token is set as an HttpOnly cookie) */
+        post: operations["PasswordController_setPassword_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1216,14 +1110,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get the signed-in customer profile (CUSTOMER only) */
+        /** Get the signed-in account; internal accounts also get their role and permissions */
         get: operations["MeController_getProfile_v1"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Update the signed-in customer profile */
+        /** Update the signed-in account: name for everyone; phone and languages for customers only. Email cannot be changed */
         patch: operations["MeController_updateProfile_v1"];
         trace?: never;
     };
@@ -1261,6 +1155,23 @@ export interface paths {
         head?: never;
         /** Update a customer delivery address */
         patch: operations["MeController_updateAddress_v1"];
+        trace?: never;
+    };
+    "/api/v1/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the password of the signed-in account: every other session ends and this browser gets a new token pair (refresh token as an HttpOnly cookie) */
+        put: operations["AccountPasswordController_changePassword_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/products": {
@@ -1372,10 +1283,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        AccountRolesResponseDto: {
-            accountId: string;
-            roles: components["schemas"]["RoleSummaryResponseDto"][];
-        };
         /** @enum {string} */
         AccountType: "CUSTOMER" | "STAFF" | "ADMIN";
         ActiveSalePriceDto: {
@@ -1405,7 +1312,8 @@ export interface components {
         AuthUserResponseDto: {
             email: string;
             emailVerified: boolean;
-            fullName: string;
+            /** @description null khi Quản lý shop được mời chưa điền họ tên */
+            fullName: string | null;
             id: string;
             /** @example CUSTOMER */
             role: components["schemas"]["AccountType"];
@@ -1424,6 +1332,30 @@ export interface components {
             sku: string;
             /** @description Running Sale Price, else the regular price; integer VND */
             unitPrice: number;
+            /** Format: uuid */
+            variantId: string;
+        };
+        CartMergeResponseDto: {
+            /**
+             * Format: date-time
+             * @description Guest cart expiry; null for a Customer cart
+             */
+            expiresAt: string | null;
+            /** Format: uuid */
+            id: string;
+            items: components["schemas"]["CartItemResponseDto"][];
+            /** @description Guest cart session; send it back in the cart session request header. Null for a Customer cart. */
+            sessionId: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "CHECKED_OUT" | "MERGED";
+            /** @description Sum of the line totals; integer VND */
+            subtotal: number;
+            warnings: components["schemas"]["CartMergeWarningResponseDto"][];
+        };
+        CartMergeWarningResponseDto: {
+            quantity: number;
+            /** @enum {string} */
+            reason: "Variant unavailable" | "Quantity capped";
             /** Format: uuid */
             variantId: string;
         };
@@ -1497,6 +1429,12 @@ export interface components {
             nameVi: string;
             slug: string;
             thumbnailUrl: string | null;
+        };
+        ChangePasswordDto: {
+            /** @example OldAbcde@123456789 */
+            currentPassword: string;
+            /** @example NewAbcde@123456789 */
+            newPassword: string;
         };
         CheckoutLineInputDto: {
             /** @example 2 */
@@ -1663,26 +1601,11 @@ export interface components {
              */
             weightGrams: number;
         };
-        CreateRoleDto: {
-            /** @example Can view the catalog */
-            description?: string;
-            /**
-             * @description Unique, case-insensitive
-             * @example Warehouse
-             */
-            name: string;
-            /**
-             * @description Permissions ticked for this role (may be empty)
-             * @example [
-             *       "CATALOG_PRODUCT_VIEW"
-             *     ]
-             */
-            permissions: components["schemas"]["Permission"][];
-        };
         CreateSalePriceDto: {
             /**
              * Format: date-time
              * @description Exclusive end, after startsAt
+             * @example 2026-12-31T23:59:59.000Z
              */
             endsAt: string;
             /**
@@ -1698,6 +1621,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Defaults to now; may not be in the past
+             * @example 2026-12-08T00:00:00.000Z
              */
             startsAt?: string;
             /**
@@ -1727,13 +1651,6 @@ export interface components {
         CreateStaffDto: {
             /** @example staff@example.com */
             email: string;
-            /** @example Nguyen Van B */
-            name: string;
-            /**
-             * @description Initial password, same policy as registration
-             * @example Abcde@123456789
-             */
-            password: string;
         };
         CreateStockCountDto: {
             /** @example 48 */
@@ -1770,9 +1687,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Exclusive end, after startsAt
+             * @example 2026-12-31T23:59:59.000Z
              */
             endsAt: string;
-            /** @default true */
+            /**
+             * @default true
+             * @example true
+             */
             isActive?: boolean;
             /**
              * @description PERCENT only; cap in VND
@@ -1790,13 +1711,17 @@ export interface components {
              * @example 1
              */
             perBuyerLimit?: number | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @example 2026-12-08T00:00:00.000Z
+             */
             startsAt: string;
             /**
              * @description null = unlimited
              * @example 100
              */
             totalLimit?: number | null;
+            /** @example PERCENT */
             type: components["schemas"]["VoucherType"];
             /**
              * @description PERCENT: 1–100; FIXED: integer VND > 0
@@ -1822,17 +1747,33 @@ export interface components {
             /** @example Phuong X */
             wardName: string;
         };
-        CustomerProfileResponseDto: {
-            email: string;
-            /** @enum {string} */
-            emailLocale: "vi" | "en";
+        CustomerAddressResponseDto: {
+            addressLine: string;
+            /** Format: date-time */
+            createdAt: string;
             fullName: string;
+            /** Format: uuid */
             id: string;
-            /** @enum {string} */
-            interfaceLocale: "vi" | "en";
+            isDefault: boolean;
             phone: string;
+            provinceCode: string;
+            provinceName: string;
+            /** Format: date-time */
+            updatedAt: string;
+            wardCode: string;
+            wardName: string;
+        };
+        DisableStaffDto: {
+            /** @example Đã nghỉ việc */
+            reason?: string;
         };
         ErrorResponseDto: {
+            /**
+             * @description Mã ổn định để client rẽ nhánh giao diện; chỉ có ở vài lỗi (ADR 0025). Rẽ nhánh theo trường này, không theo `message`
+             * @example invalid_link
+             * @enum {string}
+             */
+            code?: "invalid_link" | "consent_required" | "password_not_set" | "current_password_incorrect";
             /**
              * @description Thông báo lỗi; là mảng khi validate DTO thất bại (mỗi phần tử 1 lỗi field)
              * @example Category #3f2a… not found
@@ -1853,8 +1794,22 @@ export interface components {
         /** @enum {string} */
         Gender: "MEN" | "WOMEN" | "KIDS" | "UNISEX";
         GoogleLoginDto: {
-            /** @description Google ID token from GIS/Google OAuth */
+            /**
+             * @description Data-processing consent, required only after a `consent_required` response (new account, or an awaiting-activation account without consent evidence)
+             * @example true
+             */
+            consent?: boolean;
+            /**
+             * @description Google ID token from GIS/Google OAuth
+             * @example eyJhbGciOiJSUzI1NiIsImtpZCI6IjEifQ.payload.signature
+             */
             idToken: string;
+            /**
+             * @description Storefront language, used only when a new account is created (default vi)
+             * @example vi
+             * @enum {string}
+             */
+            locale?: "vi" | "en";
         };
         ImageResponseDto: {
             altText: string | null;
@@ -1880,26 +1835,40 @@ export interface components {
             user: components["schemas"]["AuthUserResponseDto"];
         };
         MeResponseDto: {
+            /** @enum {string} */
+            accountType: "CUSTOMER" | "STAFF" | "ADMIN";
             email: string;
-            emailVerified: boolean;
-            fullName: string;
+            /**
+             * @description Customer accounts only
+             * @enum {string}
+             */
+            emailLocale?: "vi" | "en";
+            /** @description Null for an invited staff account that has not filled it in yet */
+            fullName: string | null;
+            /** @description Customer accounts only. True when a Google account is linked */
+            googleLinked?: boolean;
+            /** @description Customer accounts only. True when the account has a password (forgot password sets one) */
+            hasPassword?: boolean;
             id: string;
             /**
-             * @description Union of the permissions granted by the account roles (empty for customers)
+             * @description Customer accounts only
+             * @enum {string}
+             */
+            interfaceLocale?: "vi" | "en";
+            /**
+             * @description Internal accounts only: every permission for ADMIN, the staff set for STAFF
              * @example [
              *       "CATALOG_PRODUCT_VIEW"
              *     ]
              */
-            permissions: components["schemas"]["Permission"][];
-            /** @example CUSTOMER */
-            role: components["schemas"]["AccountType"];
+            permissions?: components["schemas"]["Permission"][];
+            /** @description Customer accounts only */
+            phone?: string | null;
             /**
-             * @description Names of the RBAC roles assigned to the account
-             * @example [
-             *       "Staff"
-             *     ]
+             * @description Internal accounts only: the fixed role
+             * @enum {string}
              */
-            roles: string[];
+            role?: "STAFF" | "ADMIN";
         };
         MessageResponseDto: {
             message: string;
@@ -1916,10 +1885,6 @@ export interface components {
         };
         PaginatedProductResponseDto: {
             data: components["schemas"]["ProductResponseDto"][];
-            meta: components["schemas"]["PaginationMetaDto"];
-        };
-        PaginatedRoleResponseDto: {
-            data: components["schemas"]["RoleResponseDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
         };
         PaginatedStaffResponseDto: {
@@ -1947,18 +1912,10 @@ export interface components {
         /** @enum {string} */
         PaymentMethod: "COD" | "ONLINE";
         /**
-         * @description Union of the permissions granted by the account roles (empty for customers)
+         * @description Internal accounts only: every permission for ADMIN, the staff set for STAFF
          * @enum {string}
          */
-        Permission: "CATALOG_PRODUCT_VIEW" | "CATALOG_PRODUCT_MANAGE" | "CATALOG_CATEGORY_VIEW" | "CATALOG_CATEGORY_MANAGE" | "CATALOG_PRODUCT_OPTION_VIEW" | "CATALOG_PRODUCT_OPTION_MANAGE" | "PRICING_SALE_PRICE_VIEW" | "PRICING_SALE_PRICE_MANAGE" | "PRICING_VOUCHER_VIEW" | "PRICING_VOUCHER_MANAGE" | "ADMINISTRATION_ROLE_VIEW" | "ADMINISTRATION_ROLE_MANAGE" | "ADMINISTRATION_INTERNAL_ACCOUNT_VIEW" | "ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE";
-        PermissionGroupResponseDto: {
-            /**
-             * @description Prefix of the permission names
-             * @example CATALOG
-             */
-            group: string;
-            permissions: components["schemas"]["Permission"][];
-        };
+        Permission: "CATALOG_PRODUCT_VIEW" | "CATALOG_PRODUCT_MANAGE" | "CATALOG_CATEGORY_VIEW" | "CATALOG_CATEGORY_MANAGE" | "CATALOG_PRODUCT_OPTION_VIEW" | "CATALOG_PRODUCT_OPTION_MANAGE" | "PRICING_SALE_PRICE_VIEW" | "PRICING_SALE_PRICE_MANAGE" | "PRICING_VOUCHER_VIEW" | "PRICING_VOUCHER_MANAGE" | "ADMINISTRATION_INTERNAL_ACCOUNT_VIEW" | "ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE";
         PlaceCodOrderDto: {
             /** @example 0193e4d4-0b53-7a8b-9f2d-c2a4dcab249f */
             quoteId: string;
@@ -2123,52 +2080,25 @@ export interface components {
             accessToken: string;
         };
         RegisterDto: {
-            /** @example user@example.com */
-            email: string;
-            /** @example John Doe */
-            fullName: string;
-            /** @example Abcde@123456789 */
-            password: string;
-            /** @example 0912345678 */
-            phone: string;
-        };
-        RegisterResponseDto: {
-            email: string;
-            id: string;
-        };
-        ResendVerificationDto: {
-            /** @example user@example.com */
-            email: string;
-        };
-        ResetPasswordDto: {
-            /** @example NewAbcde@123456789 */
-            confirmPassword: string;
-            /** @example NewAbcde@123456789 */
-            password: string;
             /**
-             * @description Raw token taken from the reset link in the password-reset email
-             * @example 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+             * @description Must be true: the buyer ticked the data-processing consent checkbox (CMP-01)
+             * @example true
              */
-            token: string;
+            consent: boolean;
+            /** @example user@example.com */
+            email: string;
+            /** @example Nguyen Van A */
+            fullName: string;
+            /**
+             * @description Storefront language at sign-up; used for the interface and emails (BR-AUTH-10)
+             * @example vi
+             * @enum {string}
+             */
+            locale: "vi" | "en";
         };
-        RoleResponseDto: {
-            /** @description Number of accounts currently holding this role */
-            accountCount: number;
-            /** Format: date-time */
-            createdAt: string;
-            description: string | null;
-            id: string;
-            /** @description System roles (Admin, Staff) cannot be deleted or renamed */
-            isSystem: boolean;
-            name: string;
-            permissions: components["schemas"]["Permission"][];
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        RoleSummaryResponseDto: {
-            id: string;
-            isSystem: boolean;
-            name: string;
+        ResendActivationDto: {
+            /** @example user@example.com */
+            email: string;
         };
         SalePriceResponseDto: {
             /** Format: date-time */
@@ -2207,6 +2137,20 @@ export interface components {
              */
             storageKey: string | null;
         };
+        SetPasswordDto: {
+            /**
+             * @description Data-processing consent, required only after a `consent_required` response to an activation link
+             * @example true
+             */
+            consent?: boolean;
+            /** @example NewAbcde@123456789 */
+            password: string;
+            /**
+             * @description Raw token taken from the set-password link sent by email
+             * @example 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+             */
+            token: string;
+        };
         SizeResponseDto: {
             /** @example M */
             code: string;
@@ -2224,14 +2168,31 @@ export interface components {
             /** @example Size M */
             name: string;
         };
+        /**
+         * @description Status of the latest invitation; null when the account was never invited
+         * @enum {string}
+         */
+        StaffInvitationStatus: "PENDING" | "ACCEPTED" | "EXPIRED";
         StaffResponseDto: {
             /** Format: date-time */
             createdAt: string;
             email: string;
+            /** @description null until the invited staff member fills it in; show the email instead */
+            fullName: string | null;
             id: string;
-            name: string;
-            /** @description RBAC roles assigned to the account, sorted by name */
-            roles: components["schemas"]["RoleSummaryResponseDto"][];
+            /**
+             * Format: date-time
+             * @description Expiry of the latest invitation; null when never invited
+             */
+            invitationExpiresAt: string | null;
+            /** @description Status of the latest invitation; null when the account was never invited */
+            invitationStatus: components["schemas"]["StaffInvitationStatus"] | null;
+            /**
+             * @description Fixed role of the account; always STAFF here
+             * @example STAFF
+             * @enum {string}
+             */
+            role: "STAFF";
             status: components["schemas"]["UserStatus"];
             /** Format: date-time */
             updatedAt: string;
@@ -2334,16 +2295,6 @@ export interface components {
             /** @example Trắng */
             name?: string;
         };
-        UpdateCustomerProfileDto: {
-            /** @enum {string} */
-            emailLocale?: "vi" | "en";
-            /** @example Nguyen Van A */
-            fullName?: string;
-            /** @enum {string} */
-            interfaceLocale?: "vi" | "en";
-            /** @example 0912345678 */
-            phone?: string;
-        };
         UpdateImageDto: {
             /** @example Áo thun trắng, mặt trước */
             altText?: string;
@@ -2363,6 +2314,27 @@ export interface components {
              * @example products/tshirt-basic/white-1.jpg
              */
             storageKey?: string;
+        };
+        UpdateMeDto: {
+            /**
+             * @description Customer accounts only
+             * @example en
+             * @enum {string}
+             */
+            emailLocale?: "vi" | "en";
+            /** @example Nguyen Van A */
+            fullName?: string;
+            /**
+             * @description Customer accounts only
+             * @example vi
+             * @enum {string}
+             */
+            interfaceLocale?: "vi" | "en";
+            /**
+             * @description Customer accounts only
+             * @example 0912345678
+             */
+            phone?: string;
         };
         UpdateProductDto: {
             /**
@@ -2393,26 +2365,11 @@ export interface components {
              */
             weightGrams?: number;
         };
-        UpdateRoleDto: {
-            /** @example Can view the catalog */
-            description?: string;
-            /**
-             * @description Unique, case-insensitive
-             * @example Warehouse
-             */
-            name?: string;
-            /**
-             * @description Permissions ticked for this role (may be empty)
-             * @example [
-             *       "CATALOG_PRODUCT_VIEW"
-             *     ]
-             */
-            permissions?: components["schemas"]["Permission"][];
-        };
         UpdateSalePriceDto: {
             /**
              * Format: date-time
              * @description Exclusive end; not in the past
+             * @example 2026-12-31T23:59:59.000Z
              */
             endsAt?: string;
             /**
@@ -2423,6 +2380,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Upcoming only; may not be in the past
+             * @example 2026-12-08T00:00:00.000Z
              */
             startsAt?: string;
         };
@@ -2441,8 +2399,10 @@ export interface components {
             sortOrder?: number;
         };
         UpdateStaffDto: {
+            /** @example new-staff@example.com */
+            email?: string;
             /** @example Nguyen Van C */
-            name: string;
+            fullName?: string;
         };
         UpdateVariantDto: {
             /**
@@ -2457,9 +2417,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Exclusive end, after startsAt
+             * @example 2026-12-31T23:59:59.000Z
              */
             endsAt?: string;
-            /** @default true */
+            /**
+             * @default true
+             * @example true
+             */
             isActive?: boolean;
             /**
              * @description PERCENT only; cap in VND
@@ -2477,13 +2441,17 @@ export interface components {
              * @example 1
              */
             perBuyerLimit?: number | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @example 2026-12-08T00:00:00.000Z
+             */
             startsAt?: string;
             /**
              * @description null = unlimited
              * @example 100
              */
             totalLimit?: number | null;
+            /** @example PERCENT */
             type?: components["schemas"]["VoucherType"];
             /**
              * @description PERCENT: 1–100; FIXED: integer VND > 0
@@ -2492,7 +2460,7 @@ export interface components {
             value?: number;
         };
         /** @enum {string} */
-        UserStatus: "ACTIVE" | "DISABLED";
+        UserStatus: "PENDING" | "ACTIVE" | "DISABLED";
         VariantResponseDto: {
             color: components["schemas"]["ColorSummaryDto"];
             /** Format: date-time */
@@ -2512,15 +2480,6 @@ export interface components {
         };
         /** @enum {string} */
         VariantStatus: "ACTIVE" | "ARCHIVED";
-        VerifyEmailDto: {
-            /**
-             * @description 6-digit code received by email
-             * @example 123456
-             */
-            code: string;
-            /** @example user@example.com */
-            email: string;
-        };
         VoucherResponseDto: {
             /**
              * @description Upper case, immutable
@@ -3564,224 +3523,6 @@ export interface operations {
             };
         };
     };
-    AdminRoleController_findAccountRoles_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccountRolesResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Internal account not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_assignRole_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-                roleId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccountRolesResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Internal account or role not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Admin role is already assigned to another account */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_removeRoleFromAccount_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-                roleId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccountRolesResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Internal account, role, or assignment not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Sole active Admin cannot lose the Admin role */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
     InventoryController_confirmCount_v1: {
         parameters: {
             query?: never;
@@ -3797,7 +3538,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -3825,7 +3568,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -3857,7 +3602,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -3889,7 +3636,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -3978,52 +3727,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_listPermissions_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PermissionGroupResponseDto"][];
                 };
             };
             /** @description Missing, invalid, or expired access token */
@@ -5213,351 +4916,6 @@ export interface operations {
             };
         };
     };
-    AdminRoleController_findAllRoles_v1: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedRoleResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_createRole_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateRoleDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RoleResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Role name is already in use */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_findOneRole_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RoleResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Role not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_removeRole_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Role deleted */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Role not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description System role, or role still assigned to accounts */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AdminRoleController_updateRole_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateRoleDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RoleResponseDto"];
-                };
-            };
-            /** @description Invalid input (validation failed or malformed id) */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Role not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Name in use, Admin role is read-only, or system role rename */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
     AdminSalePriceController_remove_v1: {
         parameters: {
             query?: never;
@@ -6161,7 +5519,7 @@ export interface operations {
             };
         };
     };
-    AdminStaffController_rename_v1: {
+    AdminStaffController_update_v1: {
         parameters: {
             query?: never;
             header?: never;
@@ -6220,6 +5578,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponseDto"];
                 };
             };
+            /** @description Email is already in use */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
                 headers: {
@@ -6240,7 +5607,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisableStaffDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -6345,6 +5716,81 @@ export interface operations {
             };
             /** @description Staff account not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Rate limit exceeded — retry after the window resets */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AdminStaffController_resendInvitation_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffResponseDto"];
+                };
+            };
+            /** @description Invalid input (validation failed or malformed id) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing, invalid, or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Authenticated user lacks the required permission or account type */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Staff account not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Only a pending staff account can be invited again */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6723,7 +6169,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description A password reset email has been sent (if applicable) */
+            /** @description A password reset or activation link has been sent (if applicable) */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -6755,7 +6201,10 @@ export interface operations {
     AuthController_googleLogin_v1: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description The client surface signing in. `storefront` accepts only Customer accounts; `backoffice` accepts only Staff and Admin accounts. An account of the wrong type gets the same 401 as a wrong password. Missing or unknown value: 400. */
+                "X-Client-Surface": "storefront" | "backoffice";
+            };
             path?: never;
             cookie?: never;
         };
@@ -6773,7 +6222,16 @@ export interface operations {
                     "application/json": components["schemas"]["LoginResponseDto"];
                 };
             };
-            /** @description Invalid or unverified Google credentials */
+            /** @description Invalid input, X-Client-Surface header missing or unknown, or `code: consent_required` (new or awaiting-activation account without `consent=true`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Invalid or unverified Google credentials, account not allowed, or the backoffice surface (no Google sign-in there) */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6796,7 +6254,10 @@ export interface operations {
     AuthController_login_v1: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /** @description The client surface signing in. `storefront` accepts only Customer accounts; `backoffice` accepts only Staff and Admin accounts. An account of the wrong type gets the same 401 as a wrong password. Missing or unknown value: 400. */
+                "X-Client-Surface": "storefront" | "backoffice";
+            };
             path?: never;
             cookie?: never;
         };
@@ -6814,7 +6275,7 @@ export interface operations {
                     "application/json": components["schemas"]["LoginResponseDto"];
                 };
             };
-            /** @description Invalid input */
+            /** @description Invalid input, or X-Client-Surface header missing or unknown */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6823,7 +6284,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponseDto"];
                 };
             };
-            /** @description Invalid credentials, account locked, or email not verified */
+            /** @description Invalid credentials, account not active, account type not accepted on this surface, or email not verified */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6917,43 +6378,6 @@ export interface operations {
             };
         };
     };
-    AuthController_getMe_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeResponseDto"];
-                };
-            };
-            /** @description Missing, invalid, or expired access token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
     AuthController_refresh_v1: {
         parameters: {
             query?: never;
@@ -7004,25 +6428,17 @@ export interface operations {
             };
         };
         responses: {
-            201: {
+            /** @description Check your email to activate your account */
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RegisterResponseDto"];
+                    "application/json": components["schemas"]["MessageResponseDto"];
                 };
             };
-            /** @description Invalid input */
+            /** @description Invalid input; `code: consent_required` when `consent` is not true */
             400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Email already exists */
-            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7041,7 +6457,7 @@ export interface operations {
             };
         };
     };
-    AuthController_resendVerification_v1: {
+    AuthController_resendActivation_v1: {
         parameters: {
             query?: never;
             header?: never;
@@ -7050,11 +6466,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ResendVerificationDto"];
+                "application/json": components["schemas"]["ResendActivationDto"];
             };
         };
         responses: {
-            /** @description A new verification email has been sent (if applicable) */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7083,7 +6498,7 @@ export interface operations {
             };
         };
     };
-    AuthController_resetPassword_v1: {
+    PasswordController_setPassword_v1: {
         parameters: {
             query?: never;
             header?: never;
@@ -7092,72 +6507,20 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ResetPasswordDto"];
+                "application/json": components["schemas"]["SetPasswordDto"];
             };
         };
         responses: {
-            /** @description Password has been reset */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MessageResponseDto"];
+                    "application/json": components["schemas"]["LoginResponseDto"];
                 };
             };
-            /** @description Invalid, expired, or already-used token; or invalid input */
+            /** @description Invalid input; `code: invalid_link` when the link is wrong, used, expired, replaced, or not valid for the account; `code: consent_required` when an activation link needs `consent=true` (link left unused) */
             400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Rate limit exceeded — retry after the window resets */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-        };
-    };
-    AuthController_verifyEmail_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VerifyEmailDto"];
-            };
-        };
-        responses: {
-            /** @description Email verified successfully */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MessageResponseDto"];
-                };
-            };
-            /** @description Invalid input, code already used or expired, or too many attempts */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Invalid email or code */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7325,7 +6688,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CartResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -7355,7 +6720,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CartResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -7383,7 +6750,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CartResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -7415,7 +6784,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CartResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -7445,7 +6816,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CartMergeResponseDto"];
+                };
             };
             /** @description X-Cart-Session header is missing */
             400: {
@@ -7746,7 +7119,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        status: string;
+                    };
                 };
             };
             /** @description Rate limit exceeded — retry after the window resets */
@@ -7774,7 +7149,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        details: {
+                            [key: string]: Record<string, never>;
+                        };
+                        error: {
+                            [key: string]: Record<string, never>;
+                        };
+                        info: {
+                            [key: string]: Record<string, never>;
+                        };
+                        status: string;
+                    };
                 };
             };
             /** @description Rate limit exceeded — retry after the window resets */
@@ -7839,20 +7225,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CustomerProfileResponseDto"];
+                    "application/json": components["schemas"]["MeResponseDto"];
                 };
             };
             /** @description Missing, invalid, or expired access token */
             401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponseDto"];
-                };
-            };
-            /** @description Authenticated user lacks the required permission or account type */
-            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7880,7 +7257,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdateCustomerProfileDto"];
+                "application/json": components["schemas"]["UpdateMeDto"];
             };
         };
         responses: {
@@ -7889,7 +7266,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CustomerProfileResponseDto"];
+                    "application/json": components["schemas"]["MeResponseDto"];
+                };
+            };
+            /** @description Invalid input, or a customer-only field sent by an internal account */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing, invalid, or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
                 };
             };
             /** @description Rate limit exceeded — retry after the window resets */
@@ -7916,7 +7311,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CustomerAddressResponseDto"][];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -7946,7 +7343,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CustomerAddressResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {
@@ -8006,7 +7405,59 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CustomerAddressResponseDto"];
+                };
+            };
+            /** @description Rate limit exceeded — retry after the window resets */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AccountPasswordController_changePassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponseDto"];
+                };
+            };
+            /** @description Invalid input; `code: current_password_incorrect` when the current password is wrong; `code: password_not_set` when the account has no password yet (use forgot password) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not signed in, or the session ended meanwhile (logout-all, password reset, disabled) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
             };
             /** @description Rate limit exceeded — retry after the window resets */
             429: {

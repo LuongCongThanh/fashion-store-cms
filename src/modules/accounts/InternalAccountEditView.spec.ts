@@ -10,19 +10,20 @@ it('preserves an unsaved name when a background refresh returns a changed server
   const { wrapper, http } = await renderFeature(InternalAccountEditView, {
     path: '/internal-accounts/u1/edit',
     routePath: '/internal-accounts/:id/edit',
-    permissions: [
-      'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW',
-      'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE',
-      'ADMINISTRATION_ROLE_VIEW',
-    ],
+    permissions: ['ADMINISTRATION_INTERNAL_ACCOUNT_VIEW', 'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE'],
     mock(http) {
-      http
-        .onGet(/\/admin\/staff\/u1$/)
-        .reply(() => [
-          200,
-          { id: 'u1', email: 'lan@shop.vn', name, status: 'ACTIVE', roles: [], createdAt: 'x', updatedAt: 'y' },
-        ])
-      http.onGet(/\/admin\/roles$/).reply(200, { data: [], meta: { page: 1, limit: 100, total: 0, totalPages: 0 } })
+      http.onGet(/\/admin\/staff\/u1$/).reply(() => [
+        200,
+        {
+          id: 'u1',
+          email: 'lan@shop.vn',
+          fullName: name,
+          role: 'STAFF',
+          status: 'ACTIVE',
+          createdAt: 'x',
+          updatedAt: 'y',
+        },
+      ])
     },
   })
   await wrapper.find('input[name="name"]').setValue('Lan đang sửa')
@@ -39,19 +40,20 @@ it('takes the refreshed server name while the field is untouched', async () => {
   const { wrapper, http } = await renderFeature(InternalAccountEditView, {
     path: '/internal-accounts/u1/edit',
     routePath: '/internal-accounts/:id/edit',
-    permissions: [
-      'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW',
-      'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE',
-      'ADMINISTRATION_ROLE_VIEW',
-    ],
+    permissions: ['ADMINISTRATION_INTERNAL_ACCOUNT_VIEW', 'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE'],
     mock(http) {
-      http
-        .onGet(/\/admin\/staff\/u1$/)
-        .reply(() => [
-          200,
-          { id: 'u1', email: 'lan@shop.vn', name, status: 'ACTIVE', roles: [], createdAt: 'x', updatedAt: 'y' },
-        ])
-      http.onGet(/\/admin\/roles$/).reply(200, { data: [], meta: { page: 1, limit: 100, total: 0, totalPages: 0 } })
+      http.onGet(/\/admin\/staff\/u1$/).reply(() => [
+        200,
+        {
+          id: 'u1',
+          email: 'lan@shop.vn',
+          fullName: name,
+          role: 'STAFF',
+          status: 'ACTIVE',
+          createdAt: 'x',
+          updatedAt: 'y',
+        },
+      ])
     },
   })
   name = 'Lan Nguyễn'

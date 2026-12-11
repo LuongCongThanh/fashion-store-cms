@@ -67,17 +67,3 @@ export async function chooseMenuItem(wrapper: VueWrapper, trigger: string, item:
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
   await flushPromises()
 }
-
-/** Checkbox (UCheckbox) theo `id`: reka-ui render `<button role="checkbox">`, nên bấm thay vì setValue. */
-export function findCheckbox(wrapper: VueWrapper, id: string): DOMWrapper<HTMLElement> {
-  const box = wrapper.find<HTMLElement>(`[role="checkbox"][id="${id}"]`)
-  if (!box.exists()) throw new Error(`Không thấy checkbox "${id}"`)
-  return box
-}
-
-/** Đặt checkbox về trạng thái `checked` (bấm nếu đang khác), như người dùng tick/bỏ tick. */
-export async function setChecked(wrapper: VueWrapper, id: string, checked: boolean): Promise<void> {
-  const box = findCheckbox(wrapper, id)
-  if ((box.attributes('aria-checked') === 'true') !== checked) await box.trigger('click')
-  await flushPromises()
-}

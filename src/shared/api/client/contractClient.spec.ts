@@ -33,7 +33,7 @@ describe('ContractClient types (checked by `npm run typecheck`)', () => {
     expectTypeOf<'/auth/login'>().toExtend<ContractPath<'post'>>()
     expectTypeOf<'/admin/products/{id}'>().toExtend<ContractPath<'get'>>()
     expectTypeOf<ContractBody<'/auth/login', 'post'>>().toEqualTypeOf<Schemas['LoginDto']>()
-    expectTypeOf<ContractBody<'/auth/me', 'get'>>().toEqualTypeOf<undefined>()
+    expectTypeOf<ContractBody<'/me', 'get'>>().toEqualTypeOf<undefined>()
     expectTypeOf<ContractResponse<'/auth/login', 'post'>>().toEqualTypeOf<Schemas['LoginResponseDto']>()
     expectTypeOf<ContractResponse<'/auth/refresh', 'post'>>().toEqualTypeOf<Schemas['RefreshResponseDto']>()
     expectTypeOf<ContractResponse<'/admin/products/{id}/images/{imageId}', 'delete'>>().toEqualTypeOf<undefined>()
@@ -43,7 +43,7 @@ describe('ContractClient types (checked by `npm run typecheck`)', () => {
     // Hàm không bao giờ chạy: chỉ để `vue-tsc` kiểm các dòng bên dưới.
     const calls = (api: ContractClient) => [
       api.post('/auth/login', { body: { email: 'a@b.vn', password: 'x' }, skipAuth: true }),
-      api.get('/auth/me'),
+      api.get('/me'),
       api.post('/auth/refresh', { skipAuth: true }),
       api.get('/admin/products', { query: { page: 1, status: 'ACTIVE' } }),
       api.get('/admin/products/{id}', { path: { id: 'p1' } }),
@@ -96,20 +96,20 @@ describe('ContractClient runtime', () => {
 
   it('keeps the HttpClient refresh on 401 and its ApiError mapping', async () => {
     const { mock, api, callRefresh } = setup()
-    mock.onGet(`${BASE}/auth/me`).replyOnce(401, {}).onGet(`${BASE}/auth/me`).replyOnce(200, { id: 'u1' })
+    mock.onGet(`${BASE}/me`).replyOnce(401, {}).onGet(`${BASE}/me`).replyOnce(200, { id: 'u1' })
     mock.onPost(`${BASE}/auth/logout`).reply(500, { statusCode: 500, message: 'boom', requestId: 'r1' })
 
-    await expect(api.get('/auth/me')).resolves.toEqual({ id: 'u1' })
+    await expect(api.get('/me')).resolves.toEqual({ id: 'u1' })
     expect(callRefresh).toHaveBeenCalledTimes(1)
     await expect(api.post('/auth/logout', { noRefresh: true })).rejects.toBeInstanceOf(ApiError)
   })
 
   it('passes the abort signal through', async () => {
     const { mock, api } = setup()
-    mock.onGet(`${BASE}/auth/me`).reply(200, {})
+    mock.onGet(`${BASE}/me`).reply(200, {})
     const controller = new AbortController()
     controller.abort()
 
-    await expect(api.get('/auth/me', { signal: controller.signal })).rejects.toSatisfy(axios.isCancel)
+    await expect(api.get('/me', { signal: controller.signal })).rejects.toSatisfy(axios.isCancel)
   })
 })

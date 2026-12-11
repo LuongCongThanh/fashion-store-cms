@@ -10,29 +10,35 @@ import type { components } from '@shared/api/generated/api.generated'
 export type Permission = components['schemas']['Permission']
 
 /** Loại tài khoản (AccountType của API). Quyền không suy từ đây mà từ `permissions`. */
-export type AuthRole = 'CUSTOMER' | 'STAFF' | 'ADMIN'
+export type AuthRole = components['schemas']['AccountType']
 
-/** Người dùng đang đăng nhập, theo `GET /auth/me` (type đi theo owner là endpoint, ADR 0005). */
+/** Người dùng đang đăng nhập, theo `GET /me` (type đi theo owner là endpoint, ADR 0005). */
 export interface CurrentUser {
   id: string
-  name: string
+  /** Họ tên; `null` khi người được mời chưa nhập (header hiện email thay thế). */
+  name: string | null
   email: string
+  /** Vai trò cố định của Tài khoản nội bộ: `ADMIN` hoặc `STAFF` (Quản lý shop). */
   role: AuthRole
-  /** Tên các Vai trò được gán (vd. `Staff`), chỉ để hiển thị. */
-  roles: string[]
-  /** Hợp các Quyền của mọi Vai trò được gán, do API tính. */
+  /** Quyền của Vai trò cố định, do API tính. */
   permissions: Permission[]
 }
 
 /** Thông tin đăng nhập do form gửi lên: đúng body `POST /auth/login` của contract. */
 export type LoginPayload = ContractBody<'/auth/login', 'post'>
 
-/** Dữ liệu đặt lại mật khẩu (token lấy từ link email): đúng body `POST /auth/reset-password`. */
-export type ResetPasswordPayload = ContractBody<'/auth/reset-password', 'post'>
+/** Đặt mật khẩu từ link email (Lời mời hoặc đặt lại mật khẩu): đúng body `POST /auth/set-password`. */
+export type SetPasswordPayload = ContractBody<'/auth/set-password', 'post'>
+
+/** Sửa hồ sơ của chính mình: đúng body `PATCH /me`. */
+export type UpdateMePayload = ContractBody<'/me', 'patch'>
+
+/** Đổi mật khẩu của chính mình: đúng body `PUT /me/password`. */
+export type ChangePasswordPayload = ContractBody<'/me/password', 'put'>
 
 /**
  * Endpoint auth: chỉ nơi này biết path auth. Method, path, body và response kiểm theo API Contract đang pin qua
- * ContractClient (issue 06), không ép kiểu. Chính sách CMS (chặn tài khoản CUSTOMER) ở `modules/auth`.
+ * ContractClient (issue 06), không ép kiểu. Header `X-Client-Surface` do HttpClient gắn cho mọi request.
  */
 export function createAuthApi(http: HttpClient) {
   const api = createContractClient(http)
@@ -47,15 +53,24 @@ export function createAuthApi(http: HttpClient) {
       const result = await api.post('/auth/refresh', { skipAuth: true })
       return { accessToken: result.accessToken }
     },
-    me: async (signal?: AbortSignal) => toCurrentUser(await api.get('/auth/me', { signal })),
+    me: async (signal?: AbortSignal) => toCurrentUser(await api.get('/me', { signal })),
+    updateMe: async (payload: UpdateMePayload) => toCurrentUser(await api.patch('/me', { body: payload })),
+    /** Backend đăng xuất mọi phiên khác và cấp token mới cho trình duyệt này. */
+    changePassword: async (payload: ChangePasswordPayload) => {
+      const result = await api.put('/me/password', { body: payload })
+      return { accessToken: result.accessToken }
+    },
     forgotPassword: async (payload: ContractBody<'/auth/forgot-password', 'post'>) => {
       await api.post('/auth/forgot-password', { body: payload, skipAuth: true })
     },
-    resetPassword: async (payload: ResetPasswordPayload) => {
-      await api.post('/auth/reset-password', { body: payload, skipAuth: true })
+    setPassword: async (payload: SetPasswordPayload) => {
+      await api.post('/auth/set-password', { body: payload, skipAuth: true })
     },
     logout: async () => {
       await api.post('/auth/logout', { noRefresh: true })
+    },
+    logoutAll: async () => {
+      await api.post('/auth/logout-all', { noRefresh: true })
     },
   }
 }

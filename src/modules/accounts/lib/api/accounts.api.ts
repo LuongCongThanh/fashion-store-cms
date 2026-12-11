@@ -4,22 +4,22 @@ import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { ContractBody, ContractInit } from '@shared/api/client/contractClient'
 import type { HttpClient } from '@shared/api/client/httpClient'
+import type { components } from '@shared/api/generated/api.generated'
 import type { Paginated } from '@shared/types/pagination.types'
 
-/** Vai trò đang gán cho một Tài khoản nội bộ (bản rút gọn). */
-export interface AssignedRole {
-  id: string
-  name: string
-  isSystem: boolean
-}
+/** Trạng thái Tài khoản: `PENDING` là Chờ kích hoạt (đã mời, chưa đặt mật khẩu). */
+export type InternalAccountStatus = components['schemas']['UserStatus']
 
-/** Tài khoản nội bộ (Staff) do Admin quản lý trên CMS. Tài khoản Admin không xuất hiện ở đây. */
+/**
+ * Tài khoản nội bộ có Vai trò cố định Quản lý shop (`STAFF`) do Admin quản lý trên CMS.
+ * Tài khoản Admin không xuất hiện ở đây.
+ */
 export interface InternalAccount {
   id: string
-  name: string
+  /** `null` khi người được mời chưa nhập họ tên. */
+  name: string | null
   email: string
-  status: 'ACTIVE' | 'DISABLED'
-  roles: AssignedRole[]
+  status: InternalAccountStatus
   createdAt: string
 }
 
@@ -28,7 +28,7 @@ export type RenameStaffBody = ContractBody<'/admin/staff/{id}', 'patch'>
 
 type Signal = ContractInit<'/admin/staff/{id}', 'get'>['signal']
 
-/** Endpoint Tài khoản nội bộ và gán Vai trò cho tài khoản, theo API Contract qua ContractClient (ADR 0005). */
+/** Endpoint Tài khoản nội bộ, theo API Contract qua ContractClient (ADR 0005). */
 export function createAccountsApi(http: HttpClient) {
   const api = createContractClient(http)
   return {
@@ -43,12 +43,8 @@ export function createAccountsApi(http: HttpClient) {
     rename: async (id: string, body: RenameStaffBody) =>
       toInternalAccount(await api.patch('/admin/staff/{id}', { path: { id }, body })),
     enable: async (id: string) => toInternalAccount(await api.post('/admin/staff/{id}/enable', { path: { id } })),
-    disable: async (id: string) => toInternalAccount(await api.post('/admin/staff/{id}/disable', { path: { id } })),
-    /** Gán Vai trò (idempotent); API trả danh sách Vai trò của tài khoản. */
-    assignRole: (accountId: string, roleId: string) =>
-      api.put('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
-    removeRole: (accountId: string, roleId: string) =>
-      api.delete('/admin/internal-accounts/{accountId}/roles/{roleId}', { path: { accountId, roleId } }),
+    disable: async (id: string) =>
+      toInternalAccount(await api.post('/admin/staff/{id}/disable', { path: { id }, body: {} })),
   }
 }
 

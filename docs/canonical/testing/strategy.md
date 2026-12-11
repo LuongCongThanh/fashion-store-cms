@@ -6,7 +6,7 @@
 
 CMS không sở hữu luật nghiệp vụ. Backend quyết định mọi quyền, giá, Tồn kho và chuyển trạng thái. CMS chịu trách nhiệm:
 
-1. **Hiển thị đúng theo quyền**: menu, route, nút hành động theo `permissions` từ `/auth/me`. Ẩn nút là UX, không phải bảo mật; Backend vẫn trả 403.
+1. **Hiển thị đúng theo quyền**: menu, route, nút hành động theo `permissions` từ `GET /me`. Ẩn nút là UX, không phải bảo mật; Backend vẫn trả 403.
 2. **Không để Staff làm sai một cách vô tình**: form bắt buộc (lý do huỷ, mã giao dịch hoàn), hộp xác nhận thao tác phá huỷ, chặn bấm hai lần, khoá trường không được sửa theo trạng thái.
 3. **Hiển thị đúng điều Backend trả**: loading, rỗng, lỗi, thành công; map lỗi API vào đúng field; hiện số tối đa giảm được, Biến thể thiếu, xung đột khi sửa cùng lúc.
 4. **Phiên làm việc**: refresh một lần cho nhiều request 401, hết phiên thì về đăng nhập và quay lại đúng trang an toàn (`safeRedirect`).
