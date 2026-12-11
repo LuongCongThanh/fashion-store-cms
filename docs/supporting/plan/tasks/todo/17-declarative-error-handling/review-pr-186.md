@@ -11,7 +11,7 @@ Review phần thay đổi của PR so với `dev` (head `2a86e3d`) trên hai tr�
 | Tài liệu   | `module-structure.md` mâu thuẫn với `data-flow.md` về thứ tự phụ thuộc | Đã sửa |
 | Tài liệu   | ADR 0006 ghi request bị huỷ rơi xuống `default`, code thì không        | Đã sửa |
 | Thiết kế   | Query khai được `meta.errors` nhưng không view nào hiển thị: lỗi mất   | Đã sửa |
-| Kiểm thử   | Chưa kiểm lại luồng auth trên trình duyệt sau khi đổi mặc định sang toast | Còn mở |
+| Kiểm thử   | Chưa kiểm lại luồng auth trên trình duyệt sau khi đổi mặc định sang toast | Đã sửa |
 
 ## Standards
 
@@ -49,17 +49,19 @@ Review phần thay đổi của PR so với `dev` (head `2a86e3d`) trên hai tr�
 5. **`novalidate` trên ba form auth, và sửa định nghĩa Expired session trong GLOSSARY.** Cả hai nằm ngoài mục "What to build" của spec.
    **Giữ nguyên:** ít rủi ro. `novalidate` cần để chỉ còn một thông báo validate, đúng mục tiêu "một lỗi, một thông báo". GLOSSARY chỉ sửa định nghĩa, không thêm thuật ngữ.
 6. **Issue 02 tick "kiểm trên trình duyệt"**, nhưng sau commit `2a86e3d` chưa ai kiểm lại.
-   **Còn mở:** đã bỏ tick và tách thành việc riêng trong issue 02. Cần chạy lại ba kịch bản theo `docs/supporting/guides/local-ui-check.md`:
-   - Sai mật khẩu thì hiện một thông báo trong form.
-   - `/me` trả 401 sau đăng nhập thì giữ `?redirect=`.
-   - Đăng xuất ở tab A thì tab B hiện toast có tiêu đề thao tác rồi về `/login`.
+   **Đã sửa:** thêm E2E `e2e/Auth.spec.ts` (Playwright, API mock `e2e/MockApi.ts`, 9 ca), chạy cả ba kịch bản trên trình duyệt:
+   - Sai mật khẩu thì hiện một thông báo trong form, không toast.
+   - `/me` trả 401/403 sau đăng nhập thì một thông báo trong form, giữ `?redirect=`, không refresh.
+   - Expired session (Backend từ chối request và refresh) thì toast "Không tải được danh sách sản phẩm" rồi về `/login?redirect=/products`.
+
+   Ngoài ra còn các ca: đăng nhập đúng theo `?redirect=`, quên mật khẩu (email không có; 429), link đặt mật khẩu hết hạn, sai mật khẩu hiện tại. Ca 429 đỏ trên code trước khi sửa, xanh sau khi sửa.
 
 ## Kiểm tra sau khi sửa
 
 - `npm run lint`, `npm run typecheck`: pass.
 - `npm test`: 61 file, 521 test pass. Có thêm 2 test so với lúc mở PR: rò observer và `forgotPassword` 429.
 - `npm run build`, `npm run knip`, `npm run format:check`, `npm run docs:check`: pass.
-- Trình duyệt: chưa kiểm (xem Spec 6).
+- E2E: `npx playwright test` 15 ca (Smoke, Auth, UiAudit) pass ba lần liên tiếp ở máy (xem Spec 6).
 
 ## File thay đổi
 

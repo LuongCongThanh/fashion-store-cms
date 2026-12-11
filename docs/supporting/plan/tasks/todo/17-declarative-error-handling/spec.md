@@ -59,5 +59,5 @@ Làm `auth` trước; sau đó mỗi module chuyển xong thì sửa luôn phầ
   - `novalidate` trên ba form auth: cần để mỗi lỗi chỉ còn một thông báo.
   - Sửa định nghĩa Expired session trong GLOSSARY: chỉ sửa, không thêm thuật ngữ.
   - `useProductImages` còn kiểm `status === 422`: để issue 07.
-- Còn mở: kiểm lại luồng auth trên trình duyệt sau khi đổi mặc định sang toast (issue 02).
+- Kiểm lại luồng auth trên trình duyệt: xong bằng E2E `e2e/Auth.spec.ts` (issue 02).
 - Kiểm tra: lint, typecheck, `npm test` (61 file, 521 test), build, knip, format:check, docs:check đều pass.
