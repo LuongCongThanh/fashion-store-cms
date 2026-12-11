@@ -8,6 +8,7 @@ export function useCategoriesQuery() {
   const api = useCategoriesApi()
   return useQuery({
     queryKey: categoryKeys.list(),
+    meta: { errorContext: 'errorContext.categories.list' },
     queryFn: ({ signal }) => api.listAll(signal),
   })
 }

@@ -10,6 +10,7 @@ export function useSalePricesQuery(productId: MaybeRefOrGetter<string>, enabled:
   const api = useSalePricesApi()
   return useQuery({
     queryKey: computed(() => productKeys.salePrices(toValue(productId))),
+    meta: { errorContext: 'errorContext.salePrices.list' },
     enabled: computed(() => !!toValue(productId) && toValue(enabled)),
     queryFn: ({ signal }) => api.list(toValue(productId), signal),
   })

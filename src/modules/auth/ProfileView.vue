@@ -3,16 +3,17 @@ import UButton from '@nuxt/ui/components/Button.vue'
 import UForm from '@nuxt/ui/components/Form.vue'
 import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
-import { computed, reactive, ref, useTemplateRef, watch } from 'vue'
+import { computed, reactive, useTemplateRef, watch } from 'vue'
 
 import type { Form, FormSubmitEvent } from '@nuxt/ui'
 
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { useChangePasswordMutation, useUpdateProfileMutation } from '@modules/auth/lib/queries/useAuthMutations'
 import { changePasswordSchema, profileSchema } from '@modules/auth/lib/schemas/profile.schema'
-import { isApiError } from '@shared/api/errors/apiError'
 import FormSection from '@shared/components/form/FormSection.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 import { useNotify } from '@shared/composables/useNotify'
 
 import type { ChangePasswordInput, ProfileInput } from '@modules/auth/lib/schemas/profile.schema'
@@ -35,43 +36,38 @@ watch(
 )
 const profileSchemaT = computed(() => profileSchema(t))
 const profileDirty = computed(() => profile.fullName.trim() !== (user.value?.name ?? ''))
-const savingProfile = ref(false)
+const updateProfile = useUpdateProfileMutation()
 
-async function saveProfile(event: FormSubmitEvent<ProfileInput>) {
-  savingProfile.value = true
-  try {
-    await auth.updateProfile({ fullName: event.data.fullName })
-    notifier.success('common.saved')
-  } catch (error) {
-    notifier.error(error)
-  } finally {
-    savingProfile.value = false
-  }
+function saveProfile(event: FormSubmitEvent<ProfileInput>) {
+  updateProfile.mutate(
+    { fullName: event.data.fullName },
+    {
+      onSuccess: () => {
+        notifier.success('common.saved')
+      },
+    },
+  )
 }
 
 // --- Đổi mật khẩu (BR-AUTH-03). Backend đăng xuất mọi thiết bị khác, phiên này nhận token mới.
 const passwordForm = useTemplateRef<Form<ReturnType<typeof changePasswordSchema>>>('passwordForm')
 const password = reactive({ currentPassword: '', newPassword: '', confirmPassword: '' })
 const passwordSchemaT = computed(() => changePasswordSchema(t))
-const changingPassword = ref(false)
+const changePasswordMutation = useChangePasswordMutation()
+/** Sai mật khẩu hiện tại: lỗi field do mutation khai báo (ADR 0006). */
+const { fieldErrors: passwordErrors } = useApiErrors(changePasswordMutation)
 
-async function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
-  changingPassword.value = true
-  try {
-    await auth.changePassword({
-      currentPassword: event.data.currentPassword,
-      newPassword: event.data.newPassword,
-    })
-    Object.assign(password, { currentPassword: '', newPassword: '', confirmPassword: '' })
-    passwordForm.value?.clear()
-    notifier.success('auth.profile.passwordChanged')
-  } catch (error) {
-    if (isApiError(error) && error.code === 'current_password_incorrect') {
-      passwordForm.value?.setErrors([{ name: 'currentPassword', message: t('auth.profile.currentPasswordIncorrect') }])
-    } else notifier.error(error)
-  } finally {
-    changingPassword.value = false
-  }
+function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
+  changePasswordMutation.mutate(
+    { currentPassword: event.data.currentPassword, newPassword: event.data.newPassword },
+    {
+      onSuccess: () => {
+        Object.assign(password, { currentPassword: '', newPassword: '', confirmPassword: '' })
+        passwordForm.value?.clear()
+        notifier.success('auth.profile.passwordChanged')
+      },
+    },
+  )
 }
 </script>
 
@@ -90,7 +86,7 @@ async function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
           <dt class="text-muted">{{ t('auth.profile.role') }}</dt>
           <dd>{{ roleLabel }}</dd>
         </dl>
-        <UButton type="submit" :disabled="!profileDirty" :loading="savingProfile">
+        <UButton type="submit" :disabled="!profileDirty" :loading="updateProfile.isPending.value">
           {{ t('common.save') }}
         </UButton>
       </UForm>
@@ -98,7 +94,12 @@ async function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
 
     <FormSection :title="t('auth.profile.changePassword')" :description="t('auth.profile.changePasswordHint')">
       <UForm ref="passwordForm" :schema="passwordSchemaT" :state="password" class="space-y-4" @submit="changePassword">
-        <UFormField name="currentPassword" :label="t('auth.profile.currentPassword')" required>
+        <UFormField
+          name="currentPassword"
+          :label="t('auth.profile.currentPassword')"
+          :error="passwordErrors.currentPassword"
+          required
+        >
           <UInput
             v-model="password.currentPassword"
             name="currentPassword"
@@ -130,7 +131,9 @@ async function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
             class="w-full sm:w-80"
           />
         </UFormField>
-        <UButton type="submit" :loading="changingPassword">{{ t('auth.profile.changePasswordSubmit') }}</UButton>
+        <UButton type="submit" :loading="changePasswordMutation.isPending.value">{{
+          t('auth.profile.changePasswordSubmit')
+        }}</UButton>
       </UForm>
     </FormSection>
   </div>

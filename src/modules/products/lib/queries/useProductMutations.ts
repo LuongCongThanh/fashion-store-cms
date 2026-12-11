@@ -15,7 +15,7 @@ export function useCreateProductMutation() {
   const api = useProductsApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.products.create' },
     mutationFn: (input: ProductInfoInput) =>
       api.create({
         name: input.name,
@@ -32,7 +32,7 @@ export function useUpdateProductMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.products.update' },
     mutationFn: (input: ProductInfoInput) =>
       api.update(toValue(id), {
         name: input.name,
@@ -50,6 +50,7 @@ export function useProductStatusMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
+    meta: { errorContext: 'errorContext.products.status' },
     mutationFn: (target: ProductStatus) =>
       target === 'ARCHIVED' ? api.archive(toValue(id)) : api.update(toValue(id), { status: 'ACTIVE' }),
     onSuccess: invalidate,
@@ -60,6 +61,7 @@ export function useUnarchiveProductMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
+    meta: { errorContext: 'errorContext.products.unarchive' },
     mutationFn: () => api.unarchive(toValue(id)),
     onSuccess: invalidate,
   })

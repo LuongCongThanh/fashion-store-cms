@@ -117,6 +117,23 @@ describe('useAuth', () => {
     expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
   })
 
+  it.each([
+    ['an expired session (401, refresh refused)', 401],
+    ['a refused account (403)', 403],
+  ])('tells the user once why the session ended on %s while loading the account', async (_label, status) => {
+    const { http, auth, notifier } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(status, {})
+    http.onPost(/\/auth\/refresh$/).reply(401, {})
+    http.onPost(/\/auth\/logout$/).reply(204)
+
+    await auth().ensureUser()
+    await flushPromises()
+
+    expect(auth().isAuthenticated.value).toBe(false)
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status })
+  })
+
   it('updates the profile name and keeps the returned account in the store', async () => {
     const { http, wrapper, auth } = renderAuth({ accessToken: 'at' })
     http.onGet(/\/me$/).reply(200, ME)

@@ -1,9 +1,9 @@
+import { useMutation } from '@tanstack/vue-query'
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
-import { useAuthMutations } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
-import { isApiError } from '@shared/api/errors/apiError'
+import { ApiError, isApiError } from '@shared/api/errors/apiError'
 import { useSession } from '@shared/api/session/session'
 
 import type {
@@ -14,15 +14,30 @@ import type {
 } from '@modules/auth/lib/api/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
-/** Interface công khai chính của module auth (public entry, ADR 0003). Bọc Session (§M.2). */
+/**
+ * Mã lỗi khi đăng nhập đúng nhưng Backend từ chối nạp Tài khoản (`GET /me` 401/403). Không phải Expired session
+ * (chưa có phiên) và không phải sai mật khẩu; mutation đăng nhập khai báo cách hiển thị (ADR 0006).
+ */
+export const ACCOUNT_UNAVAILABLE = 'ACCOUNT_UNAVAILABLE'
+
+const isRejected = (error: unknown): error is ApiError =>
+  isApiError(error) && (error.status === 401 || error.status === 403)
+
+/**
+ * Service phiên đăng nhập, interface công khai chính của module auth (public entry, ADR 0003). Bọc Session (§M.2).
+ * Chỉ làm nghiệp vụ (gọi endpoint, giữ state, hoàn tác); hiển thị lỗi do mutation của view khai báo (ADR 0006).
+ */
 export function useAuth() {
   const session = useSession()
   const store = useAuthStore()
   const api = useAuthApi()
-  const mutations = useAuthMutations(api)
-  // Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login` vì CMS khai `X-Client-Surface: backoffice`
-  // (BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
-  const fetchUser = () => api.me()
+  // Nạp Tài khoản của phiên đang có (guard, F5): mutation global để lỗi (Expired session, 403, mạng) toast một lần
+  // dưới thao tác "tải thông tin tài khoản". Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
+  // (`X-Client-Surface: backoffice`, BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
+  const loadSessionAccount = useMutation({
+    meta: { errorContext: 'errorContext.auth.loadAccount' },
+    mutationFn: () => api.me(),
+  })
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -33,21 +48,21 @@ export function useAuth() {
   }
 
   async function login(payload: LoginPayload) {
-    const result = await mutations.login.mutateAsync(payload)
-    session.signIn({ accessToken: result.accessToken })
+    const { accessToken } = await api.login(payload)
+    session.signIn({ accessToken })
     try {
-      // Login không trả Quyền: nạp Tài khoản và Quyền qua `GET /me`.
-      await store.loadUser(fetchUser)
+      // Login không trả Quyền: nạp Tài khoản qua `GET /me`. Chưa có phiên nên không refresh.
+      await store.loadUser(() => api.me({ noRefresh: true }))
     } catch (error) {
       // BE đã cấp refresh cookie → thu hồi ngay để F5 không tự đăng nhập lại.
       await endSession({ revoke: true })
-      throw error
+      throw isRejected(error) ? new ApiError(error.status, ACCOUNT_UNAVAILABLE, error.message) : error
     }
   }
 
   /** Xoá state cục bộ; `revoke` = báo BE thu hồi refresh cookie. Best-effort: lỗi thu hồi không chặn đăng xuất. */
   async function endSession({ revoke }: { revoke: boolean }) {
-    if (revoke) await mutations.logout.mutateAsync().catch(() => undefined)
+    if (revoke) await api.logout().catch(() => undefined)
     store.clearUser()
     await session.logout()
   }
@@ -58,10 +73,10 @@ export function useAuth() {
    */
   async function loadUserOrEndSession() {
     try {
-      await store.loadUser(fetchUser)
+      await store.loadUser(() => loadSessionAccount.mutateAsync())
       return true
     } catch (error) {
-      if (!isApiError(error) || (error.status !== 401 && error.status !== 403)) throw error
+      if (!isRejected(error)) throw error
       await endSession({ revoke: true })
       return false
     }
@@ -81,25 +96,25 @@ export function useAuth() {
     if (!store.user) await loadUserOrEndSession()
   }
 
-  /** Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không. */
-  async function requestPasswordReset(email: string) {
-    await mutations.forgotPassword.mutateAsync({ email })
+  /** Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không (endpoint lo). */
+  function requestPasswordReset(email: string) {
+    return api.forgotPassword({ email })
   }
 
   /** Đặt mật khẩu từ link email (Lời mời hoặc đặt lại mật khẩu). */
-  async function setPassword(payload: SetPasswordPayload) {
-    await mutations.setPassword.mutateAsync(payload)
+  function setPassword(payload: SetPasswordPayload) {
+    return api.setPassword(payload)
   }
 
   /** Sửa hồ sơ của chính mình; Backend trả Tài khoản đã cập nhật. */
   async function updateProfile(payload: UpdateMePayload) {
-    store.setUser(await mutations.updateMe.mutateAsync(payload))
+    store.setUser(await api.updateMe(payload))
   }
 
   /** Đổi mật khẩu: Backend đăng xuất mọi thiết bị khác và cấp token mới cho phiên này. */
   async function changePassword(payload: ChangePasswordPayload) {
-    const result = await mutations.changePassword.mutateAsync(payload)
-    session.signIn({ accessToken: result.accessToken })
+    const { accessToken } = await api.changePassword(payload)
+    session.signIn({ accessToken })
   }
 
   function logout() {
@@ -108,7 +123,7 @@ export function useAuth() {
 
   /** Đăng xuất khỏi mọi thiết bị (US-1205). Best-effort như logout: state cục bộ luôn được xoá. */
   async function logoutAll() {
-    await mutations.logoutAll.mutateAsync().catch(() => undefined)
+    await api.logoutAll().catch(() => undefined)
     store.clearUser()
     await session.logout()
   }

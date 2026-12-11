@@ -104,6 +104,43 @@ describe('LoginView', () => {
     expect(notifier.error).not.toHaveBeenCalled()
   })
 
+  it.each([401, 403])(
+    'shows one account message, no refresh and no toast, and keeps ?redirect= when GET /me answers %i after a valid sign-in',
+    async (status) => {
+      const { wrapper, http, router, notifier } = await renderLogin('?redirect=/products')
+      http.onPost(/\/auth\/login$/).reply(200, { accessToken: 'at-1' })
+      http.onGet(/\/me$/).reply(status, {})
+      http.onPost(/\/auth\/logout$/).reply(204)
+
+      await fill(wrapper, 'lan@shop.vn', 'secret')
+
+      expect(wrapper.text()).toContain('Không thể mở phiên làm việc cho tài khoản này')
+      expect(wrapper.text()).not.toContain('Email hoặc mật khẩu không đúng')
+      expect(http.history.post.some((r) => r.url?.endsWith('/auth/refresh'))).toBe(false)
+      expect(notifier.error).not.toHaveBeenCalled()
+      expect(router.currentRoute.value.fullPath).toBe('/login?redirect=/products')
+    },
+  )
+
+  it('toasts a network failure of GET /me after sign-in, without a form message', async () => {
+    const { wrapper, http, notifier } = await renderLogin()
+    http.onPost(/\/auth\/login$/).reply(200, { accessToken: 'at-1' })
+    http.onGet(/\/me$/).networkError()
+    http.onPost(/\/auth\/logout$/).reply(204)
+
+    await fill(wrapper, 'lan@shop.vn', 'secret')
+
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ code: 'NETWORK_ERROR' })
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  })
+
+  it('leaves validation to the form, not to the browser', async () => {
+    const { wrapper } = await renderLogin()
+
+    expect(wrapper.find('form').attributes('novalidate')).toBeDefined()
+  })
+
   it('hands other errors to the notifier', async () => {
     const { wrapper, http, notifier } = await renderLogin()
     http.onPost(/\/auth\/login$/).reply(500, {})

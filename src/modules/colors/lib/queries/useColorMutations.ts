@@ -12,7 +12,7 @@ export function useSaveColorMutation(id: MaybeRefOrGetter<string>) {
   const api = useColorsApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.colors.save' },
     mutationFn: (input: ColorInput) => {
       const colorId = toValue(id)
       if (colorId) return api.update(colorId, { name: input.name, hex: input.hex, isHidden: input.isHidden })

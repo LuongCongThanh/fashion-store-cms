@@ -1,6 +1,7 @@
 import { toCurrentUser } from '@modules/auth/lib/api/auth.mapper'
 import { createContractClient } from '@shared/api/client/contractClient'
 import { useHttpClient } from '@shared/api/client/httpClient'
+import { isApiError } from '@shared/api/errors/apiError'
 
 import type { ContractBody } from '@shared/api/client/contractClient'
 import type { HttpClient } from '@shared/api/client/httpClient'
@@ -53,15 +54,19 @@ export function createAuthApi(http: HttpClient) {
       const result = await api.post('/auth/refresh', { skipAuth: true })
       return { accessToken: result.accessToken }
     },
-    me: async (signal?: AbortSignal) => toCurrentUser(await api.get('/me', { signal })),
+    /** `noRefresh`: ngay sau đăng nhập, token vừa cấp bị từ chối thì refresh cũng vô ích (không phải Expired session). */
+    me: async (opts: { signal?: AbortSignal; noRefresh?: boolean } = {}) => toCurrentUser(await api.get('/me', opts)),
     updateMe: async (payload: UpdateMePayload) => toCurrentUser(await api.patch('/me', { body: payload })),
     /** Backend đăng xuất mọi phiên khác và cấp token mới cho trình duyệt này. */
     changePassword: async (payload: ChangePasswordPayload) => {
       const result = await api.put('/me/password', { body: payload })
       return { accessToken: result.accessToken }
     },
+    /** Chống dò email: 4xx (VD email không có) coi như đã gửi, không cho biết email nào có trong hệ thống. */
     forgotPassword: async (payload: ContractBody<'/auth/forgot-password', 'post'>) => {
-      await api.post('/auth/forgot-password', { body: payload, skipAuth: true })
+      await api.post('/auth/forgot-password', { body: payload, skipAuth: true }).catch((error: unknown) => {
+        if (!(isApiError(error) && error.status >= 400 && error.status < 500)) throw error
+      })
     },
     setPassword: async (payload: SetPasswordPayload) => {
       await api.post('/auth/set-password', { body: payload, skipAuth: true })
@@ -74,8 +79,6 @@ export function createAuthApi(http: HttpClient) {
     },
   }
 }
-
-export type AuthApi = ReturnType<typeof createAuthApi>
 
 /**
  * Endpoint auth nối với HTTP client của runtime. Đặt ở đây, không ở `modules/auth`, vì chỉ endpoint và runtime

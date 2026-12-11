@@ -14,6 +14,7 @@ export function useMoveCategoryMutation() {
   const api = useCategoriesApi()
   const client = useQueryClient()
   return useMutation({
+    meta: { errorContext: 'errorContext.categories.move' },
     mutationFn: (input: { id: string; parentId: string | null }) => api.update(input.id, { parentId: input.parentId }),
     onMutate: async (input) => {
       await client.cancelQueries({ queryKey: categoryKeys.list() })
@@ -36,7 +37,7 @@ export function useSaveCategoryMutation(id: MaybeRefOrGetter<string>) {
   const api = useCategoriesApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.save' },
     mutationFn: (input: CategoryInput) => {
       const body = {
         name: input.name,
@@ -57,7 +58,7 @@ export function useDeleteCategoryMutation() {
   const api = useCategoriesApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.delete' },
     mutationFn: (id: string) => api.remove(id),
     onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
   })

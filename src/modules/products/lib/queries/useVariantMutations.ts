@@ -13,7 +13,7 @@ export function useCreateVariantMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.products.createVariant' },
     mutationFn: (input: VariantInput) => api.createVariant(toValue(id), input),
     onSuccess: invalidate,
   })
@@ -24,7 +24,7 @@ export function useUpdateVariantMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.products.updateVariant' },
     mutationFn: (input: { variantId: string; price?: number; archived?: boolean }) => {
       const productId = toValue(id)
       if (input.archived === undefined) return api.updateVariant(productId, input.variantId, { price: input.price })

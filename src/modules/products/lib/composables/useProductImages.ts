@@ -11,7 +11,6 @@ import {
 import { StorageUploadError } from '@modules/products/lib/services/storageUpload.service'
 import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
-import { useNotify } from '@shared/composables/useNotify'
 
 import type { ProductDetail, ProductImage } from '@modules/products/lib/api/products.api'
 import type { ColorGallery } from '@modules/products/lib/types/product.types'
@@ -31,7 +30,6 @@ interface UploadState {
 /** Ảnh theo màu (BR-CAT-05): mỗi màu đang có Biến thể có một khung upload và bộ ảnh riêng. */
 export function useProductImages(id: MaybeRefOrGetter<string>, product: MaybeRefOrGetter<ProductDetail | undefined>) {
   const { t } = useT()
-  const notify = useNotify()
   const confirm = useConfirm()
   const upload = useUploadProductImageMutation(id)
   const setPrimary = useUpdateProductImageMutation(id)
@@ -91,12 +89,8 @@ export function useProductImages(id: MaybeRefOrGetter<string>, product: MaybeRef
       confirmLabel: t('common.delete'),
       color: 'error',
     })
-    if (accepted)
-      remove.mutate(image.id, {
-        onError: (error) => {
-          notify.error(error)
-        },
-      })
+    // Mutation global: lỗi đã được MutationCache toast (§O.4), không toast thêm ở đây.
+    if (accepted) remove.mutate(image.id)
   }
 
   return {
@@ -109,11 +103,7 @@ export function useProductImages(id: MaybeRefOrGetter<string>, product: MaybeRef
       if (file) void select(colorId, file)
     },
     makePrimary: (image: ProductImage) => {
-      setPrimary.mutate(image.id, {
-        onError: (error) => {
-          notify.error(error)
-        },
-      })
+      setPrimary.mutate(image.id)
     },
     remove: confirmRemove,
     busy: computed(() => setPrimary.isPending.value || remove.isPending.value),

@@ -5,24 +5,24 @@ import UForm from '@nuxt/ui/components/Form.vue'
 import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 import ULink from '@nuxt/ui/components/Link.vue'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import type { FormSubmitEvent } from '@nuxt/ui'
 
 import { useT } from '@i18n/i18n'
-import { useAuth } from '@modules/auth/lib/composables/useAuth'
+import { useSetPasswordMutation } from '@modules/auth/lib/queries/useAuthMutations'
 import { resetPasswordSchema } from '@modules/auth/lib/schemas/login.schema'
-import { isApiError } from '@shared/api/errors/apiError'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useNotify } from '@shared/composables/useNotify'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 
 import type { ResetPasswordInput } from '@modules/auth/lib/schemas/login.schema'
 
 const { t } = useT()
 const route = useRoute()
-const auth = useAuth()
-const notifier = useNotify()
+const setPassword = useSetPasswordMutation()
+/** Token bị từ chối: trạng thái do mutation khai báo (ADR 0006); lỗi khác đã toast chung. */
+const { state: errorState } = useApiErrors(setPassword)
 const schema = computed(() => resetPasswordSchema(t))
 const token = computed(() => (typeof route.query.token === 'string' ? route.query.token : ''))
 const state = reactive({ token: '', password: '', confirmPassword: '' })
@@ -33,27 +33,12 @@ watch(
   },
   { immediate: true },
 )
-const submitting = ref(false)
-const complete = ref(false)
-/** BE từ chối token (400: sai/hết hạn/đã dùng): báo tại chỗ + dẫn sang yêu cầu link mới, không toast chung chung. */
-const linkRejected = ref(false)
 const requestNewLink = computed(() => [
   { label: t('auth.resetPassword.requestNewLink'), to: { name: 'auth.forgot-password' } },
 ])
 
-async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
-  submitting.value = true
-  linkRejected.value = false
-  try {
-    await auth.setPassword({ token: event.data.token, password: event.data.password })
-    complete.value = true
-  } catch (error) {
-    // BE trả 400 'Invalid or expired token' cho token sai/hết hạn/đã dùng.
-    if (isApiError(error) && error.status === 400) linkRejected.value = true
-    else notifier.error(error)
-  } finally {
-    submitting.value = false
-  }
+function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
+  setPassword.mutate({ token: event.data.token, password: event.data.password })
 }
 </script>
 
@@ -62,7 +47,7 @@ async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
     <PageHeader :title="t('auth.resetPassword.title')" :description="t('auth.resetPassword.subtitle')" />
 
     <UAlert
-      v-if="complete"
+      v-if="setPassword.isSuccess.value"
       color="success"
       variant="subtle"
       icon="i-lucide-circle-check"
@@ -79,7 +64,7 @@ async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
     />
 
     <UAlert
-      v-else-if="linkRejected"
+      v-else-if="errorState === 'linkRejected'"
       role="alert"
       color="error"
       variant="subtle"
@@ -88,7 +73,7 @@ async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
       :actions="requestNewLink"
     />
 
-    <UForm v-else :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
+    <UForm v-else :schema="schema" :state="state" class="space-y-4" novalidate @submit="onSubmit">
       <UFormField name="password" :label="t('auth.resetPassword.password')" required>
         <UInput v-model="state.password" name="password" type="password" autocomplete="new-password" class="w-full" />
       </UFormField>
@@ -101,7 +86,7 @@ async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
           class="w-full"
         />
       </UFormField>
-      <UButton type="submit" block :loading="submitting" :disabled="submitting">
+      <UButton type="submit" block :loading="setPassword.isPending.value" :disabled="setPassword.isPending.value">
         {{ t('auth.resetPassword.submit') }}
       </UButton>
     </UForm>

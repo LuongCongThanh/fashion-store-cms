@@ -10,6 +10,7 @@ export function useCategoryDetailQuery(id: MaybeRefOrGetter<string>) {
   const api = useCategoriesApi()
   return useQuery({
     queryKey: computed(() => categoryKeys.detail(toValue(id))),
+    meta: { errorContext: 'errorContext.categories.detail' },
     enabled: computed(() => !!toValue(id)),
     queryFn: ({ signal }) => api.detail(toValue(id), signal),
   })
