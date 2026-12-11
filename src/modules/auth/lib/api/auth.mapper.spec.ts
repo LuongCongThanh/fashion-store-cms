@@ -3,14 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { toCurrentUser } from '@modules/auth/lib/api/auth.mapper'
 
 describe('toCurrentUser', () => {
-  it('maps the /auth/me DTO to the FE model, taking roles and permissions from the API', () => {
+  it('maps the GET /me DTO to the FE model, taking permissions from the API', () => {
     const dto = {
       id: 'u1',
       email: 'lan@shop.vn',
       fullName: 'Lan',
+      accountType: 'STAFF' as const,
       role: 'STAFF' as const,
-      emailVerified: true,
-      roles: ['Staff'],
       permissions: ['CATALOG_PRODUCT_VIEW' as const],
     }
 
@@ -19,8 +18,13 @@ describe('toCurrentUser', () => {
       name: 'Lan',
       email: 'lan@shop.vn',
       role: 'STAFF',
-      roles: ['Staff'],
       permissions: ['CATALOG_PRODUCT_VIEW'],
     })
+  })
+
+  it('keeps a missing name as null and defaults missing permissions to none', () => {
+    const dto = { id: 'u2', email: 'new@shop.vn', fullName: null, accountType: 'STAFF' as const }
+
+    expect(toCurrentUser(dto)).toMatchObject({ name: null, permissions: [] })
   })
 })

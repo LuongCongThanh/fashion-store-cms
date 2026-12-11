@@ -7,10 +7,9 @@ type StaffResponseDto = components['schemas']['StaffResponseDto']
 export function toInternalAccount(dto: StaffResponseDto): InternalAccount {
   return {
     id: dto.id,
-    name: dto.name,
+    name: dto.fullName,
     email: dto.email,
-    status: dto.status === 'ACTIVE' ? 'ACTIVE' : 'DISABLED',
-    roles: dto.roles.map(({ id, name, isSystem }) => ({ id, name, isSystem })),
+    status: dto.status,
     createdAt: dto.createdAt,
   }
 }

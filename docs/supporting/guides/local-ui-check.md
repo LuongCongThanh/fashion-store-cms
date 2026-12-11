@@ -36,7 +36,7 @@ Trang: http://localhost:3001/login (route `auth.login`, `src/modules/auth/auth.r
 | Ô mật khẩu | `getByLabel('Mật khẩu', { exact: true })` (nút "Hiện mật khẩu" cũng chứa chữ này) |
 | Nút đăng nhập | `getByRole('button', { name: 'Đăng nhập', exact: true })` |
 
-Đăng nhập xong, trang chuyển khỏi `/login` sang `/` (Tổng quan). Tài khoản không phải Staff/Admin nhận thông báo "Tài khoản này không có quyền truy cập CMS.".
+Đăng nhập xong, trang chuyển khỏi `/login` sang `/` (Tổng quan). Tài khoản Khách hàng bị Backend từ chối (CMS gửi `X-Client-Surface: backoffice`) và nhận cùng thông báo "Email hoặc mật khẩu không đúng" như sai mật khẩu.
 
 ## 4. Ảnh chụp và log
 

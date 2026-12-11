@@ -3,20 +3,16 @@ import { computed, readonly } from 'vue'
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
 import { useAuthMutations } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
-import { ApiError, isApiError } from '@shared/api/errors/apiError'
-import { ErrorCode } from '@shared/api/errors/errorCode'
+import { isApiError } from '@shared/api/errors/apiError'
 import { useSession } from '@shared/api/session/session'
 
-import type { CurrentUser, LoginPayload, ResetPasswordPayload } from '@modules/auth/lib/api/auth.api'
+import type {
+  ChangePasswordPayload,
+  LoginPayload,
+  SetPasswordPayload,
+  UpdateMePayload,
+} from '@modules/auth/lib/api/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
-
-/** Chính sách CMS: tài khoản CUSTOMER không vào CMS (403 như BE từ chối quyền). */
-function assertCmsUser(user: CurrentUser) {
-  if (user.role === 'CUSTOMER') {
-    throw new ApiError(403, ErrorCode.FORBIDDEN, 'Customer accounts cannot access the CMS.')
-  }
-  return user
-}
 
 /** Interface công khai chính của module auth (public entry, ADR 0003). Bọc Session (§M.2). */
 export function useAuth() {
@@ -24,7 +20,9 @@ export function useAuth() {
   const store = useAuthStore()
   const api = useAuthApi()
   const mutations = useAuthMutations(api)
-  const fetchCmsUser = async () => assertCmsUser(await api.me())
+  // Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login` vì CMS khai `X-Client-Surface: backoffice`
+  // (BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
+  const fetchUser = () => api.me()
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -38,8 +36,8 @@ export function useAuth() {
     const result = await mutations.login.mutateAsync(payload)
     session.signIn({ accessToken: result.accessToken })
     try {
-      // Nạp Quyền của tài khoản; tài khoản CUSTOMER bị từ chối (assertCmsUser).
-      await store.loadUser(fetchCmsUser)
+      // Login không trả Quyền: nạp Tài khoản và Quyền qua `GET /me`.
+      await store.loadUser(fetchUser)
     } catch (error) {
       // BE đã cấp refresh cookie → thu hồi ngay để F5 không tự đăng nhập lại.
       await endSession({ revoke: true })
@@ -55,12 +53,12 @@ export function useAuth() {
   }
 
   /**
-   * Nạp user hiện tại. 401/403 (phiên chết, tài khoản CUSTOMER) → kết thúc phiên và thu hồi cookie.
+   * Nạp user hiện tại. 401/403 (phiên chết hoặc bị từ chối) → kết thúc phiên và thu hồi cookie.
    * Lỗi khác (mạng, 5xx) ném tiếp: giữ phiên, để router báo lỗi thay vì đăng xuất oan.
    */
   async function loadUserOrEndSession() {
     try {
-      await store.loadUser(fetchCmsUser)
+      await store.loadUser(fetchUser)
       return true
     } catch (error) {
       if (!isApiError(error) || (error.status !== 401 && error.status !== 403)) throw error
@@ -88,12 +86,31 @@ export function useAuth() {
     await mutations.forgotPassword.mutateAsync({ email })
   }
 
-  async function resetPassword(payload: ResetPasswordPayload) {
-    await mutations.resetPassword.mutateAsync(payload)
+  /** Đặt mật khẩu từ link email (Lời mời hoặc đặt lại mật khẩu). */
+  async function setPassword(payload: SetPasswordPayload) {
+    await mutations.setPassword.mutateAsync(payload)
+  }
+
+  /** Sửa hồ sơ của chính mình; Backend trả Tài khoản đã cập nhật. */
+  async function updateProfile(payload: UpdateMePayload) {
+    store.setUser(await mutations.updateMe.mutateAsync(payload))
+  }
+
+  /** Đổi mật khẩu: Backend đăng xuất mọi thiết bị khác và cấp token mới cho phiên này. */
+  async function changePassword(payload: ChangePasswordPayload) {
+    const result = await mutations.changePassword.mutateAsync(payload)
+    session.signIn({ accessToken: result.accessToken })
   }
 
   function logout() {
     return endSession({ revoke: true })
+  }
+
+  /** Đăng xuất khỏi mọi thiết bị (US-1205). Best-effort như logout: state cục bộ luôn được xoá. */
+  async function logoutAll() {
+    await mutations.logoutAll.mutateAsync().catch(() => undefined)
+    store.clearUser()
+    await session.logout()
   }
 
   return {
@@ -101,10 +118,13 @@ export function useAuth() {
     isAuthenticated,
     can,
     ensureUser,
+    changePassword,
     login,
     logout,
+    logoutAll,
     requestPasswordReset,
-    resetPassword,
     restoreSession,
+    setPassword,
+    updateProfile,
   }
 }

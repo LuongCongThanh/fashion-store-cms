@@ -9,7 +9,7 @@ Mức ưu tiên của CMS: phiên, phân quyền giao diện và dữ liệu Kh�
 | CMS-AUTH-01 | Phiên | Chưa đăng nhập vào route bảo vệ → trang đăng nhập; đăng nhập xong quay lại trang an toàn, không theo URL ngoài | U, E | P0 | Not assessed |
 | CMS-AUTH-02 | Phiên | Nhiều request cùng 401 → refresh đúng một lần; refresh fail → về đăng nhập, xoá cache dữ liệu | C | P0 | Not assessed |
 | CMS-AUTH-03 | Phiên | Đăng xuất xoá cache Vue Query và state; tài khoản khác đăng nhập không thấy dữ liệu cũ | I | P0 | Not assessed |
-| CMS-AUTH-04 | `CUSTOMER` | Tài khoản Người mua đăng nhập CMS bị từ chối | C, E | P0 | Not assessed |
+| CMS-AUTH-04 | BR-AUTH-08 | Đăng nhập gửi `X-Client-Surface: backoffice`; Tài khoản Người mua bị Backend từ chối và CMS chỉ hiện lỗi đăng nhập chung | C, E | P0 | Not assessed |
 | CMS-PERM-01 | Ma trận 3.2 | Menu và route theo `permissions`: Admin, Staff, không quyền (bảng đại diện, không đủ ma trận) | U, E | P0 | Not assessed |
 | CMS-PERM-02 | Ma trận 3.2 | Nút tạo/sửa/xoá Sản phẩm, Giá, Voucher, Tài khoản Staff ẩn với Staff | C | P0 | Not assessed |
 | CMS-PERM-03 | Ma trận 3.2 | API mock trả 403 dù nút hiện (quyền đổi giữa phiên): báo lỗi, không cập nhật giao diện như đã lưu | C | P0 | Not assessed |

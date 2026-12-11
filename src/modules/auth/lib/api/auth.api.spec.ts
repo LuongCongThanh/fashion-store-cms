@@ -26,9 +26,8 @@ const me = {
   id: 'u1',
   email: 'lan@shop.vn',
   fullName: 'Lan',
+  accountType: 'STAFF',
   role: 'STAFF',
-  emailVerified: true,
-  roles: ['Staff'],
   permissions: ['CATALOG_PRODUCT_VIEW'],
 }
 
@@ -51,26 +50,68 @@ describe('createAuthApi', () => {
     expect(mock.history.post[0]?.headers?.Authorization).toBeUndefined()
   })
 
-  it('me maps the /auth/me DTO, even for a CUSTOMER (the CMS policy is in useAuth)', async () => {
+  it('login declares the back-office client surface', async () => {
     const { mock, api } = setup()
-    mock.onGet(`${BASE}/auth/me`).reply(200, { ...me, role: 'CUSTOMER' })
+    mock.onPost(`${BASE}/auth/login`).reply(200, { accessToken: 'at', user: { id: 'u1' } })
 
-    await expect(api.me()).resolves.toMatchObject({ id: 'u1', name: 'Lan', role: 'CUSTOMER' })
+    await api.login({ email: 'lan@shop.vn', password: 'x' })
+
+    expect(mock.history.post[0]?.headers?.['X-Client-Surface']).toBe('backoffice')
+  })
+
+  it('me reads GET /me and maps the account type, role and permissions', async () => {
+    const { mock, api } = setup()
+    mock.onGet(`${BASE}/me`).reply(200, me)
+
+    await expect(api.me()).resolves.toEqual({
+      id: 'u1',
+      name: 'Lan',
+      email: 'lan@shop.vn',
+      role: 'STAFF',
+      permissions: ['CATALOG_PRODUCT_VIEW'],
+    })
     expect(mock.history.get[0]?.headers?.Authorization).toBe('Bearer token-1')
   })
 
-  it('forgot and reset password post their bodies without a token', async () => {
+  it('updateMe patches /me and maps the returned account', async () => {
+    const { mock, api } = setup()
+    mock.onPatch(`${BASE}/me`).reply(200, { ...me, fullName: 'Lan Nguyễn' })
+
+    await expect(api.updateMe({ fullName: 'Lan Nguyễn' })).resolves.toMatchObject({ name: 'Lan Nguyễn' })
+    expect(JSON.parse(String(mock.history.patch[0]?.data))).toEqual({ fullName: 'Lan Nguyễn' })
+  })
+
+  it('changePassword puts /me/password with the token and returns the new access token', async () => {
+    const { mock, api } = setup()
+    mock.onPut(`${BASE}/me/password`).reply(200, { accessToken: 'at-2', user: { id: 'u1' } })
+
+    await expect(api.changePassword({ currentPassword: 'old', newPassword: 'new' })).resolves.toEqual({
+      accessToken: 'at-2',
+    })
+    expect(mock.history.put[0]?.headers?.Authorization).toBe('Bearer token-1')
+  })
+
+  it('forgot and set password post their bodies without a token', async () => {
     const { mock, api } = setup()
     mock.onPost(`${BASE}/auth/forgot-password`).reply(200, { message: 'ok' })
-    mock.onPost(`${BASE}/auth/reset-password`).reply(200, { message: 'ok' })
+    mock.onPost(`${BASE}/auth/set-password`).reply(200, { accessToken: 'at', user: { id: 'u1' } })
 
     await api.forgotPassword({ email: 'lan@shop.vn' })
-    await api.resetPassword({ token: 't', password: 'Abc12345!', confirmPassword: 'Abc12345!' })
+    await api.setPassword({ token: 't', password: 'Abcdefgh1234!xy' })
 
     expect(mock.history.post.map((r) => [r.url, JSON.parse(String(r.data)), r.headers?.Authorization])).toEqual([
       ['/auth/forgot-password', { email: 'lan@shop.vn' }, undefined],
-      ['/auth/reset-password', { token: 't', password: 'Abc12345!', confirmPassword: 'Abc12345!' }, undefined],
+      ['/auth/set-password', { token: 't', password: 'Abcdefgh1234!xy' }, undefined],
     ])
+  })
+
+  it('logoutAll keeps the token and does not refresh on 401', async () => {
+    const { mock, api } = setup()
+    mock.onPost(`${BASE}/auth/logout-all`).reply(401, { statusCode: 401, message: 'expired', requestId: 'r1' })
+
+    await expect(api.logoutAll()).rejects.toMatchObject({ status: 401 })
+    expect(mock.history.post).toHaveLength(1)
+    expect(mock.history.post[0]?.headers?.Authorization).toBe('Bearer token-1')
   })
 
   it('logout keeps the token and does not refresh on 401', async () => {

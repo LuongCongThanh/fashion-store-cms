@@ -20,7 +20,6 @@ it.each([
   ['/categories/new', 'CATALOG_CATEGORY_VIEW'],
   ['/vouchers/new', 'PRICING_VOUCHER_VIEW'],
   ['/internal-accounts/new', 'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW'],
-  ['/roles/new', 'ADMINISTRATION_ROLE_VIEW'],
   ['/settings/store', 'settings:read'],
 ])('blocks write route %s for a user with only %s', async (path, permission) => {
   const { wrapper, router } = await renderCms([permission])
@@ -28,6 +27,14 @@ it.each([
   await flushPromises()
   expect(router.currentRoute.value.name).toBe('forbidden')
   expect(wrapper.find('form').exists()).toBe(false)
+})
+
+// Ticket 12: Backend chỉ còn hai Vai trò cố định, không còn màn hình quản lý Vai trò.
+it.each(['/roles', '/roles/new', '/roles/r1/edit'])('has no role screen at %s', async (path) => {
+  const { router } = await renderCms(['ADMINISTRATION_INTERNAL_ACCOUNT_VIEW', 'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE'])
+  await router.push(path)
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('not-found')
 })
 
 it('redirects settings to the Store editor for an authorized user', async () => {

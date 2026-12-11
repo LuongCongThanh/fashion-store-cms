@@ -35,7 +35,7 @@ describe('DashboardView', () => {
       },
     })
     const { wrapper, http } = renderWithPlugins(Host)
-    http.onGet(/\/auth\/me$/).reply(200, buildUserDto())
+    http.onGet(/\/me$/).reply(200, buildUserDto())
     expect(wrapper.find('[role="status"][aria-label="Đang tải…"]').exists()).toBe(true)
     expect(wrapper.text()).not.toContain('Đang tải…')
   })
@@ -61,7 +61,7 @@ describe('DashboardView', () => {
 
 it('loads the current user when opening the dashboard directly after a reload', async () => {
   const { wrapper, http } = renderWithPlugins(DashboardView)
-  http.onGet(/\/auth\/me$/).reply(200, buildUserDto({ role: 'STAFF', permissions: ['CATALOG_PRODUCT_VIEW'] }))
+  http.onGet(/\/me$/).reply(200, buildUserDto({ role: 'STAFF', permissions: ['CATALOG_PRODUCT_VIEW'] }))
   http.onGet(/\/admin\/products$/).reply(200, { data: [], meta: { page: 1, limit: 1, total: 12, totalPages: 12 } })
   await flushPromises()
   expect(wrapper.find('[data-widget="products"]').text()).toContain('12')

@@ -62,7 +62,7 @@ CMS dùng Vue/Vite và tích hợp với Backend qua API Contract. Nghĩa nghi�
 
 ### Authentication
 
-[`useAuth`](../../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. Chặn tài khoản CUSTOMER là chính sách CMS trong `useAuth`, không ở endpoint.
+[`useAuth`](../../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. CMS không tự chặn theo loại tài khoản: HttpClient gửi `X-Client-Surface: backoffice` và Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login` bằng lỗi đăng nhập chung (BR-AUTH-08).
 
 Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [HTTP/Session](http-session.md), [lỗi API](../conventions/api-errors.md); [quyết định auth](../../supporting/archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 

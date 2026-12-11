@@ -14,17 +14,17 @@ Cross-repo blocked by: be-demo#99, be-demo#100
 
 **Phạm vi.**
 
-- [ ] API client dùng chung gắn `X-Client-Surface: backoffice` vào **mọi** request.
-- [ ] Bỏ nhánh tự chặn `CUSTOMER`; lỗi đăng nhập luôn là "Email hoặc mật khẩu không đúng" (US-1202 AC2).
-- [ ] Đọc Tài khoản và `permissions` từ `GET /me` thay cho `GET /auth/me`.
-- [ ] Trang "Hồ sơ của tôi" (từ menu tài khoản): sửa họ tên (`PATCH /me`); email và Vai trò chỉ đọc (US-1204 AC1).
-- [ ] Đổi mật khẩu: mật khẩu hiện tại, mật khẩu mới, nhập lại (BR-AUTH-03). Sai mật khẩu hiện tại: báo dưới ô đó. Thành công: dùng access token mới Backend trả và báo "Các thiết bị khác đã bị đăng xuất".
-- [ ] Nút "Đăng xuất khỏi mọi thiết bị" (`POST /auth/logout-all`) cạnh nút đăng xuất (US-1205).
-- [ ] Test: header có trên mọi request; đăng nhập bằng email Khách hàng hiện lỗi chung; đổi mật khẩu giữ phiên hiện tại.
+- [x] API client dùng chung gắn `X-Client-Surface: backoffice` vào **mọi** request.
+- [x] Bỏ nhánh tự chặn `CUSTOMER`; lỗi đăng nhập luôn là "Email hoặc mật khẩu không đúng" (US-1202 AC2).
+- [x] Đọc Tài khoản và `permissions` từ `GET /me` thay cho `GET /auth/me`.
+- [x] Trang "Hồ sơ của tôi" (từ menu tài khoản): sửa họ tên (`PATCH /me`); email và Vai trò chỉ đọc (US-1204 AC1).
+- [x] Đổi mật khẩu: mật khẩu hiện tại, mật khẩu mới, nhập lại (BR-AUTH-03). Sai mật khẩu hiện tại: báo dưới ô đó. Thành công: dùng access token mới Backend trả và báo "Các thiết bị khác đã bị đăng xuất".
+- [x] Nút "Đăng xuất khỏi mọi thiết bị" (`POST /auth/logout-all`) cạnh nút đăng xuất (US-1205).
+- [x] Test: header có trên mọi request; đăng nhập bằng email Khách hàng hiện lỗi chung; đổi mật khẩu giữ phiên hiện tại.
 
 **Ngoài phạm vi.** Trang đặt mật khẩu từ link (Ticket 13).
 
 **Tiêu chí hoàn tất.**
 
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối; Admin và Quản lý shop.

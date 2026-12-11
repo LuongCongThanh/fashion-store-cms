@@ -2,7 +2,7 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h } from 'vue'
 
-import { buildUser } from '@testing/factories/user.factory'
+import { buildUser, toUserDto } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 
 import type { SessionSnapshot } from '@shared/api/session/session'
@@ -10,16 +10,8 @@ import type { SessionSnapshot } from '@shared/api/session/session'
 import { useAuth } from './useAuth'
 
 const USER = buildUser({ name: 'Lan', role: 'STAFF', permissions: ['CATALOG_CATEGORY_VIEW'] })
-/** Response `/auth/me` của USER: login không trả Quyền nên useAuth nạp lại qua đây. */
-const ME = {
-  id: USER.id,
-  email: USER.email,
-  fullName: USER.name,
-  role: USER.role,
-  emailVerified: true,
-  roles: USER.roles,
-  permissions: USER.permissions,
-}
+/** Response `GET /me` của USER: login không trả Quyền nên useAuth nạp lại qua đây. */
+const ME = toUserDto(USER)
 
 /** Render một component dùng useAuth() và trả ra instance để gọi hành động. */
 function renderAuth(session: SessionSnapshot = {}) {
@@ -41,7 +33,7 @@ describe('useAuth', () => {
       accessToken: 'at-1',
       user: { id: USER.id, email: USER.email, fullName: USER.name, role: 'STAFF', emailVerified: true },
     })
-    http.onGet(/\/auth\/me$/).reply(200, ME)
+    http.onGet(/\/me$/).reply(200, ME)
 
     await auth().login({ email: 'lan@shop.vn', password: 'secret' })
     await flushPromises()
@@ -58,15 +50,7 @@ describe('useAuth', () => {
 
   it('logs out: clears the user and goes back to login', async () => {
     const { http, wrapper, auth, runtime } = renderAuth({ accessToken: 'at' })
-    http.onGet(/\/auth\/me$/).reply(200, {
-      id: USER.id,
-      email: USER.email,
-      fullName: USER.name,
-      role: USER.role,
-      emailVerified: true,
-      roles: USER.roles,
-      permissions: USER.permissions,
-    })
+    http.onGet(/\/me$/).reply(200, ME)
     await auth().ensureUser()
     await flushPromises()
     expect(wrapper.text()).toBe('Lan')
@@ -82,15 +66,7 @@ describe('useAuth', () => {
 
   it('reloads the current user from a restored session only once', async () => {
     const { http, auth } = renderAuth({ accessToken: 'at' })
-    http.onGet(/\/auth\/me$/).reply(200, {
-      id: USER.id,
-      email: USER.email,
-      fullName: USER.name,
-      role: USER.role,
-      emailVerified: true,
-      roles: USER.roles,
-      permissions: USER.permissions,
-    })
+    http.onGet(/\/me$/).reply(200, ME)
 
     await Promise.all([auth().ensureUser(), auth().ensureUser()])
     await auth().ensureUser()
@@ -99,28 +75,9 @@ describe('useAuth', () => {
     expect(auth().can('CATALOG_CATEGORY_VIEW')).toBe(true)
   })
 
-  it('ends the session and revokes the cookie when /auth/me returns a customer', async () => {
+  it('keeps the session when GET /me fails for a network reason', async () => {
     const { http, auth } = renderAuth({ accessToken: 'at' })
-    http.onGet(/\/auth\/me$/).reply(200, {
-      id: USER.id,
-      email: USER.email,
-      fullName: USER.name,
-      role: 'CUSTOMER',
-      emailVerified: true,
-      roles: [],
-      permissions: [],
-    })
-    http.onPost(/\/auth\/logout$/).reply(204)
-
-    await auth().ensureUser()
-
-    expect(auth().isAuthenticated.value).toBe(false)
-    expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
-  })
-
-  it('keeps the session when /auth/me fails for a network reason', async () => {
-    const { http, auth } = renderAuth({ accessToken: 'at' })
-    http.onGet(/\/auth\/me$/).networkError()
+    http.onGet(/\/me$/).networkError()
 
     await expect(auth().ensureUser()).rejects.toBeDefined()
 
@@ -141,12 +98,70 @@ describe('useAuth', () => {
     expect(runtime.router.currentRoute.value.name).toBe('auth.login')
   })
 
-  it('does not call /auth/me without a session', async () => {
+  it('does not call GET /me without a session', async () => {
     const { http, auth } = renderAuth()
     http.onPost(/\/auth\/refresh$/).reply(401, { message: 'Missing refresh token' })
 
     await auth().ensureUser()
 
     expect(http.history.get).toHaveLength(0)
+  })
+  it('ends the session and revokes the cookie when GET /me rejects the token', async () => {
+    const { http, auth } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(403, { statusCode: 403, message: 'Forbidden', requestId: 'r1' })
+    http.onPost(/\/auth\/logout$/).reply(204)
+
+    await auth().ensureUser()
+
+    expect(auth().isAuthenticated.value).toBe(false)
+    expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
+  })
+
+  it('updates the profile name and keeps the returned account in the store', async () => {
+    const { http, wrapper, auth } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(200, ME)
+    http.onPatch(/\/me$/).reply(200, { ...ME, fullName: 'Lan Nguyễn' })
+    await auth().ensureUser()
+
+    await auth().updateProfile({ fullName: 'Lan Nguyễn' })
+    await flushPromises()
+
+    expect(JSON.parse(http.history.patch[0]?.data as string)).toEqual({ fullName: 'Lan Nguyễn' })
+    expect(wrapper.text()).toBe('Lan Nguyễn')
+  })
+
+  it('changes the password and keeps this session on the new access token', async () => {
+    const { http, auth, runtime } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(200, ME)
+    http.onPut(/\/me\/password$/).reply(200, { accessToken: 'at-2', user: { id: USER.id } })
+    await auth().ensureUser()
+
+    await auth().changePassword({ currentPassword: 'old', newPassword: 'new' })
+
+    expect(JSON.parse(http.history.put[0]?.data as string)).toEqual({ currentPassword: 'old', newPassword: 'new' })
+    expect(runtime.session.getAccessToken()).toBe('at-2')
+    expect(auth().user.value?.id).toBe(USER.id)
+  })
+
+  it('logs out of every device: revokes all sessions on BE and clears local state', async () => {
+    const { http, auth, runtime } = renderAuth({ accessToken: 'at' })
+    http.onPost(/\/auth\/logout-all$/).reply(204)
+
+    await auth().logoutAll()
+    await flushPromises()
+
+    expect(http.history.post.map((r) => r.url)).toEqual(['/auth/logout-all'])
+    expect(auth().isAuthenticated.value).toBe(false)
+    expect(runtime.router.currentRoute.value.name).toBe('auth.login')
+  })
+
+  it('sets a password from an email link with only the token and the password', async () => {
+    const { http, auth } = renderAuth()
+    http.onPost(/\/auth\/set-password$/).reply(200, { accessToken: 'at', user: { id: USER.id } })
+
+    await auth().setPassword({ token: 't', password: 'Abcdefgh1234!xy' })
+
+    expect(JSON.parse(http.history.post[0]?.data as string)).toEqual({ token: 't', password: 'Abcdefgh1234!xy' })
+    expect(http.history.post[0]?.headers?.Authorization).toBeUndefined()
   })
 })

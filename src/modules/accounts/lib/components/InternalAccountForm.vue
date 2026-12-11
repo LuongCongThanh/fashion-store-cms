@@ -24,41 +24,16 @@ function set<K extends keyof CreateInternalAccountInput>(key: K, value: CreateIn
 <template>
   <form class="space-y-6" @submit.prevent="emit('submit')">
     <FormSection :title="t('internalAccounts.title')" :description="t('internalAccounts.createHint')">
-      <div class="grid gap-4 sm:grid-cols-2">
-        <UFormField :label="t('common.name')" name="name" :error="errors.name">
-          <UInput
-            name="name"
-            :modelValue="modelValue.name"
-            class="w-full"
-            @update:modelValue="set('name', String($event))"
-          />
-        </UFormField>
-        <UFormField :label="t('auth.login.email')" name="email" :error="errors.email">
-          <UInput
-            name="email"
-            type="email"
-            autocomplete="off"
-            :modelValue="modelValue.email"
-            class="w-full"
-            @update:modelValue="set('email', String($event))"
-          />
-        </UFormField>
-        <UFormField
-          :label="t('internalAccounts.initialPassword')"
-          name="password"
-          :error="errors.password"
-          :help="t('internalAccounts.passwordHint')"
-        >
-          <UInput
-            name="password"
-            type="password"
-            autocomplete="new-password"
-            :modelValue="modelValue.password"
-            class="w-full"
-            @update:modelValue="set('password', String($event))"
-          />
-        </UFormField>
-      </div>
+      <UFormField :label="t('auth.login.email')" name="email" :error="errors.email">
+        <UInput
+          name="email"
+          type="email"
+          autocomplete="off"
+          :modelValue="modelValue.email"
+          class="w-full sm:w-80"
+          @update:modelValue="set('email', String($event))"
+        />
+      </UFormField>
     </FormSection>
     <FormActions :pending="pending" @cancel="emit('cancel')" />
   </form>

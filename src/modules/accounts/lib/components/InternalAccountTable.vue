@@ -4,7 +4,7 @@ import { computed, h } from 'vue'
 import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
 import { useT } from '@i18n/i18n'
-import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
+import InternalAccountStatusBadge from '@modules/accounts/lib/components/InternalAccountStatusBadge.vue'
 import DataTable from '@shared/components/table/DataTable.vue'
 import TableLink from '@shared/components/table/TableLink.vue'
 
@@ -18,18 +18,18 @@ const columns = computed<TableColumn<InternalAccount>[]>(() => [
     accessorKey: 'name',
     header: t('common.name'),
     cell: ({ row }) =>
-      h(TableLink, { to: `/internal-accounts/${encodeURIComponent(row.original.id)}/edit`, label: row.original.name }),
+      // Người được mời chưa nhập họ tên thì hiện email (US-1001 AC3).
+      h(TableLink, {
+        to: `/internal-accounts/${encodeURIComponent(row.original.id)}/edit`,
+        label: row.original.name ?? row.original.email,
+      }),
   },
   { accessorKey: 'email', header: t('auth.login.email') },
-  { id: 'roles', header: t('roles.title'), cell: ({ row }) => row.original.roles.map((role) => role.name).join(', ') },
+  { id: 'role', header: t('internalAccounts.role'), cell: () => t('internalAccounts.roleStaff') },
   {
     accessorKey: 'status',
     header: t('common.status'),
-    cell: ({ row }) =>
-      h(StatusBadge, {
-        label: row.original.status === 'ACTIVE' ? t('common.active') : t('common.inactive'),
-        color: row.original.status === 'ACTIVE' ? 'success' : 'neutral',
-      }),
+    cell: ({ row }) => h(InternalAccountStatusBadge, { status: row.original.status }),
   },
 ])
 </script>

@@ -13,6 +13,10 @@ import type { paths } from '@shared/api/generated/api.generated'
 import type { Session } from '@shared/api/session/session'
 
 type Method = 'delete' | 'get' | 'patch' | 'post' | 'put'
+
+/** CMS luôn là bề mặt back-office; Storefront gửi `storefront`. Giá trị theo header của `POST /auth/login`. */
+const CLIENT_SURFACE_HEADER = 'X-Client-Surface'
+const CLIENT_SURFACE: paths['/api/v1/auth/login']['post']['parameters']['header']['X-Client-Surface'] = 'backoffice'
 // CMS còn có nhiều feature chưa tồn tại trong BE hiện tại. Chỉ feature đã có contract
 // mới dùng DTO generated tại boundary của nó; HttpClient vẫn chấp nhận path tự do.
 type HasPaths = false
@@ -121,6 +125,8 @@ export function createHttpClient(deps: HttpClientDeps): HttpClient {
     const token = session.getAccessToken()
     if (token && !config.skipAuth) config.headers.set('Authorization', `Bearer ${token}`)
     config.headers.set('Accept-Language', deps.getLocale())
+    // Bề mặt client (BR-AUTH-08): Backend chỉ cho Tài khoản nội bộ đăng nhập ở `backoffice`, thiếu header là 400.
+    config.headers.set(CLIENT_SURFACE_HEADER, CLIENT_SURFACE)
     return config
   }
 

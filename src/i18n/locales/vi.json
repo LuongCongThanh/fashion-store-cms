@@ -75,8 +75,7 @@
       "submit": "Đăng nhập",
       "invalidCredentials": "Email hoặc mật khẩu không đúng",
       "capsLock": "Caps Lock đang bật",
-      "submitting": "Đang đăng nhập…",
-      "notStaff": "Tài khoản này không có quyền truy cập CMS."
+      "submitting": "Đang đăng nhập…"
     },
     "forgotPassword": {
       "title": "Quên mật khẩu",
@@ -99,7 +98,13 @@
     "validation": {
       "emailInvalid": "Email không hợp lệ",
       "required": "Không được để trống",
-      "passwordMismatch": "Mật khẩu xác nhận không khớp"
+      "passwordMismatch": "Mật khẩu xác nhận không khớp",
+      "passwordMinLength": "Ít nhất 15 ký tự",
+      "passwordLowercase": "Cần ít nhất một chữ thường",
+      "passwordUppercase": "Cần ít nhất một chữ hoa",
+      "passwordDigit": "Cần ít nhất một chữ số",
+      "passwordSpecial": "Cần ít nhất một ký tự đặc biệt",
+      "passwordPolicy": "Ít nhất 15 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt."
     },
     "brand": {
       "tagline": "Quản lý cửa hàng thời trang của bạn, gọn gàng trong một nơi.",
@@ -109,6 +114,28 @@
         "insights": "Báo cáo doanh thu rõ ràng, dễ hiểu"
       },
       "copyright": "© {year} Fashion Store. Bảo lưu mọi quyền."
+    },
+    "roles": {
+      "admin": "Admin",
+      "staff": "Quản lý shop"
+    },
+    "profile": {
+      "title": "Hồ sơ của tôi",
+      "details": "Thông tin tài khoản",
+      "fullName": "Họ tên",
+      "role": "Vai trò",
+      "changePassword": "Đổi mật khẩu",
+      "changePasswordHint": "Sau khi đổi, các thiết bị khác bị đăng xuất; thiết bị này vẫn đăng nhập.",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "changePasswordSubmit": "Đổi mật khẩu",
+      "passwordChanged": "Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.",
+      "currentPasswordIncorrect": "Mật khẩu hiện tại không đúng"
+    },
+    "logoutAll": {
+      "action": "Đăng xuất khỏi mọi thiết bị",
+      "title": "Đăng xuất khỏi mọi thiết bị?",
+      "description": "Mọi phiên đăng nhập của bạn, kể cả thiết bị này, sẽ kết thúc. Bạn cần đăng nhập lại."
     }
   },
   "pwa": {
@@ -340,46 +367,15 @@
   "internalAccounts": {
     "title": "Tài khoản nội bộ",
     "emailTaken": "Email đã được dùng",
-    "initialPassword": "Mật khẩu ban đầu",
-    "passwordHint": "Ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.",
-    "createHint": "Tài khoản mới có Vai trò Staff. Gán thêm Vai trò ở trang sửa sau khi tạo.",
-    "rolesHint": "Tick hoặc bỏ tick có hiệu lực ngay; tài khoản sẽ phải đăng nhập lại để nhận Quyền mới.",
+    "createHint": "Người được mời nhận email để tự đặt họ tên và mật khẩu. Tài khoản có Vai trò Quản lý shop.",
     "disable": "Vô hiệu hoá",
     "enable": "Kích hoạt lại",
     "disableTitle": "Vô hiệu hoá tài khoản \"{name}\"?",
-    "disableDescription": "Tài khoản bị đăng xuất khỏi mọi thiết bị và không đăng nhập được cho tới khi kích hoạt lại."
-  },
-  "roles": {
-    "title": "Vai trò",
-    "permissions": "Quyền truy cập",
-    "resource": "Tài nguyên",
-    "description": "Mô tả",
-    "system": "Hệ thống",
-    "accounts": "Tài khoản",
-    "nameTaken": "Tên Vai trò đã tồn tại",
-    "deleteTitle": "Xoá Vai trò \"{name}\"?",
-    "deleteDescription": "Tài khoản đang giữ Vai trò này sẽ mất các Quyền của nó.",
-    "readOnly": "Vai trò Admin luôn có mọi Quyền và không sửa được.",
-    "systemNameLocked": "Vai trò hệ thống không đổi tên được.",
-    "groups": {
-      "CATALOG": "Danh mục hàng hoá",
-      "ADMINISTRATION": "Quản trị",
-      "OPERATIONS": "Vận hành",
-      "PRICING": "Giá & khuyến mãi"
-    },
-    "resources": {
-      "PRODUCT": "Sản phẩm",
-      "CATEGORY": "Danh mục",
-      "PRODUCT_OPTION": "Size và màu",
-      "ROLE": "Vai trò",
-      "INTERNAL_ACCOUNT": "Tài khoản nội bộ",
-      "SALE_PRICE": "Giá khuyến mãi",
-      "VOUCHER": "Voucher"
-    },
-    "actions": {
-      "VIEW": "Xem",
-      "MANAGE": "Quản lý"
-    }
+    "disableDescription": "Tài khoản bị đăng xuất khỏi mọi thiết bị và không đăng nhập được cho tới khi kích hoạt lại.",
+    "role": "Vai trò",
+    "roleStaff": "Quản lý shop",
+    "statusPending": "Chờ kích hoạt",
+    "invitationSent": "Đã gửi Lời mời"
   },
   "settings": {
     "title": "Cài đặt",

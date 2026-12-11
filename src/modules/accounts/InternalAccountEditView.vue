@@ -4,27 +4,25 @@ import UFormField from '@nuxt/ui/components/FormField.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
 
 import { useT } from '@i18n/i18n'
-import InternalAccountRoles from '@modules/accounts/lib/components/InternalAccountRoles.vue'
+import InternalAccountStatusBadge from '@modules/accounts/lib/components/InternalAccountStatusBadge.vue'
 import { useInternalAccountEditor } from '@modules/accounts/lib/composables/useInternalAccountEditor'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
-import StatusBadge from '@shared/components/feedback/StatusBadge.vue'
 import FormSection from '@shared/components/form/FormSection.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 const editor = useInternalAccountEditor()
 const { t } = useT()
 function retry() {
   void editor.query.refetch()
-  void editor.roles.refetch()
 }
 </script>
 
 <template>
   <div class="space-y-4">
-    <PageHeader :title="editor.query.data.value?.name ?? t('internalAccounts.title')">
+    <PageHeader :title="editor.query.data.value?.name ?? editor.query.data.value?.email ?? t('internalAccounts.title')">
       <template v-if="editor.canWrite.value && editor.query.data.value" #actions>
         <UButton
-          v-if="editor.query.data.value.status === 'ACTIVE'"
+          v-if="editor.query.data.value.status !== 'DISABLED'"
           color="error"
           variant="outline"
           icon="i-lucide-user-x"
@@ -44,12 +42,8 @@ function retry() {
         </UButton>
       </template>
     </PageHeader>
-    <LoadingState v-if="editor.query.isPending.value || editor.roles.isPending.value" />
-    <ErrorState
-      v-else-if="editor.query.isError.value || editor.roles.isError.value"
-      :error="editor.query.error.value ?? editor.roles.error.value"
-      @retry="retry"
-    />
+    <LoadingState v-if="editor.query.isPending.value" />
+    <ErrorState v-else-if="editor.query.isError.value" :error="editor.query.error.value" @retry="retry" />
     <template v-else-if="editor.query.data.value">
       <FormSection :title="t('internalAccounts.title')">
         <form class="flex flex-wrap items-end gap-3" @submit.prevent="editor.saveName">
@@ -68,23 +62,11 @@ function retry() {
         <dl class="grid gap-2 text-sm sm:grid-cols-[8rem_1fr]">
           <dt class="text-muted">{{ t('auth.login.email') }}</dt>
           <dd>{{ editor.query.data.value.email }}</dd>
+          <dt class="text-muted">{{ t('internalAccounts.role') }}</dt>
+          <dd>{{ t('internalAccounts.roleStaff') }}</dd>
           <dt class="text-muted">{{ t('common.status') }}</dt>
-          <dd>
-            <StatusBadge
-              :label="editor.query.data.value.status === 'ACTIVE' ? t('common.active') : t('common.inactive')"
-              :color="editor.query.data.value.status === 'ACTIVE' ? 'success' : 'neutral'"
-            />
-          </dd>
+          <dd><InternalAccountStatusBadge :status="editor.query.data.value.status" /></dd>
         </dl>
-      </FormSection>
-      <FormSection :title="t('roles.title')">
-        <InternalAccountRoles
-          :options="editor.roles.data.value?.data ?? []"
-          :assigned="editor.query.data.value.roles.map((role) => role.id)"
-          :disabled="!editor.canWrite.value"
-          :pendingRoleId="editor.pendingRoleId.value"
-          @toggle="editor.toggleRole"
-        />
       </FormSection>
       <div class="flex justify-end">
         <UButton type="button" color="neutral" variant="outline" @click="editor.back">{{ t('common.back') }}</UButton>

@@ -12,14 +12,14 @@ import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { CreateInternalAccountInput } from '@modules/accounts/lib/schemas/internalAccount.schema'
 
-/** Tạo tài khoản rồi chuyển sang trang sửa — nơi duy nhất gán Vai trò. */
+/** Mời Quản lý shop bằng email; thành công thì về danh sách và báo đã gửi Lời mời. */
 export function useInternalAccountCreate() {
   const router = useRouter()
   const { t } = useT()
   const notify = useNotify()
   const mutation = useCreateInternalAccountMutation()
   const { values, setValues, setErrors, errors, resetForm, meta } = useForm<CreateInternalAccountInput>({
-    initialValues: { name: '', email: '', password: '' },
+    initialValues: { email: '' },
   })
   const model = computed({
     get: () => values,
@@ -38,9 +38,10 @@ export function useInternalAccountCreate() {
       return
     }
     try {
-      const account = await mutation.mutateAsync(parsed.data)
+      await mutation.mutateAsync(parsed.data)
       resetForm({ values: parsed.data })
-      await router.push(`/internal-accounts/${encodeURIComponent(account.id)}/edit`)
+      notify.success('internalAccounts.invitationSent')
+      await router.push('/internal-accounts')
     } catch (error) {
       if (isApiError(error) && error.status === 409) setErrors({ email: t('internalAccounts.emailTaken') })
       else if (!applyApiErrorToForm(error, setErrors)) notify.error(error)

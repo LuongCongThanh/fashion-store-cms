@@ -75,8 +75,7 @@
       "submit": "Sign in",
       "invalidCredentials": "Incorrect email or password",
       "capsLock": "Caps Lock is on",
-      "submitting": "Signing in…",
-      "notStaff": "This account cannot access the CMS."
+      "submitting": "Signing in…"
     },
     "forgotPassword": {
       "title": "Forgot password",
@@ -99,7 +98,13 @@
     "validation": {
       "emailInvalid": "Invalid email",
       "required": "Required",
-      "passwordMismatch": "Passwords do not match"
+      "passwordMismatch": "Passwords do not match",
+      "passwordMinLength": "At least 15 characters",
+      "passwordLowercase": "Needs at least one lowercase letter",
+      "passwordUppercase": "Needs at least one uppercase letter",
+      "passwordDigit": "Needs at least one number",
+      "passwordSpecial": "Needs at least one special character",
+      "passwordPolicy": "At least 15 characters with upper and lower case letters, a number and a special character."
     },
     "brand": {
       "tagline": "Run your fashion store, neatly in one place.",
@@ -109,6 +114,28 @@
         "insights": "Clear, easy-to-read revenue reports"
       },
       "copyright": "© {year} Fashion Store. All rights reserved."
+    },
+    "roles": {
+      "admin": "Admin",
+      "staff": "Shop manager"
+    },
+    "profile": {
+      "title": "My profile",
+      "details": "Account details",
+      "fullName": "Full name",
+      "role": "Role",
+      "changePassword": "Change password",
+      "changePasswordHint": "Other devices are signed out after the change; this device stays signed in.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "changePasswordSubmit": "Change password",
+      "passwordChanged": "Password changed. Other devices have been signed out.",
+      "currentPasswordIncorrect": "The current password is incorrect"
+    },
+    "logoutAll": {
+      "action": "Sign out of all devices",
+      "title": "Sign out of all devices?",
+      "description": "Every session of yours, including this device, will end. You will need to sign in again."
     }
   },
   "pwa": {
@@ -340,46 +367,15 @@
   "internalAccounts": {
     "title": "Internal accounts",
     "emailTaken": "This email is already in use",
-    "initialPassword": "Initial password",
-    "passwordHint": "At least 8 characters with upper and lower case letters, a number and a symbol.",
-    "createHint": "New accounts get the Staff role. Assign more roles on the edit page after creating.",
-    "rolesHint": "Changes apply immediately; the account must sign in again to get the new permissions.",
+    "createHint": "The invitee gets an email to set their own name and password. The account has the Shop manager role.",
     "disable": "Disable",
     "enable": "Re-enable",
     "disableTitle": "Disable account \"{name}\"?",
-    "disableDescription": "The account is signed out everywhere and cannot sign in until re-enabled."
-  },
-  "roles": {
-    "title": "Roles",
-    "permissions": "Permissions",
-    "resource": "Resource",
-    "description": "Description",
-    "system": "System",
-    "accounts": "Accounts",
-    "nameTaken": "A role with this name already exists",
-    "deleteTitle": "Delete role \"{name}\"?",
-    "deleteDescription": "Accounts holding this role lose its permissions.",
-    "readOnly": "The Admin role always has every permission and cannot be edited.",
-    "systemNameLocked": "System roles cannot be renamed.",
-    "groups": {
-      "CATALOG": "Catalog",
-      "ADMINISTRATION": "Administration",
-      "OPERATIONS": "Operations",
-      "PRICING": "Pricing"
-    },
-    "resources": {
-      "PRODUCT": "Products",
-      "CATEGORY": "Categories",
-      "PRODUCT_OPTION": "Sizes and colors",
-      "ROLE": "Roles",
-      "INTERNAL_ACCOUNT": "Internal accounts",
-      "SALE_PRICE": "Sale prices",
-      "VOUCHER": "Vouchers"
-    },
-    "actions": {
-      "VIEW": "View",
-      "MANAGE": "Manage"
-    }
+    "disableDescription": "The account is signed out everywhere and cannot sign in until re-enabled.",
+    "role": "Role",
+    "roleStaff": "Shop manager",
+    "statusPending": "Awaiting activation",
+    "invitationSent": "Invitation sent"
   },
   "settings": {
     "title": "Settings",

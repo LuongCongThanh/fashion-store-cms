@@ -11,8 +11,11 @@ export function useAuthMutations(api: AuthApi) {
   return {
     login: useLocalMutation(api.login),
     forgotPassword: useLocalMutation(api.forgotPassword),
-    resetPassword: useLocalMutation(api.resetPassword),
+    setPassword: useLocalMutation(api.setPassword),
+    updateMe: useLocalMutation(api.updateMe),
+    changePassword: useLocalMutation(api.changePassword),
     // Logout là best-effort: lỗi không toast, state cục bộ luôn được xoá (useAuth.endSession).
     logout: useLocalMutation(api.logout),
+    logoutAll: useLocalMutation(api.logoutAll),
   }
 }

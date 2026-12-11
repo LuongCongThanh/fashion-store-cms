@@ -47,7 +47,7 @@ describe('LoginView', () => {
       accessToken: 'at-1',
       user: { id: user.id, email: user.email, fullName: user.name, role: user.role, emailVerified: true },
     })
-    http.onGet(/\/auth\/me$/).reply(200, buildUserDto({ id: user.id, email: user.email, fullName: user.name }))
+    http.onGet(/\/me$/).reply(200, buildUserDto({ id: user.id, email: user.email, fullName: user.name }))
 
     await fill(wrapper, 'lan@shop.vn', 'secret')
 
@@ -66,7 +66,7 @@ describe('LoginView', () => {
       accessToken: 'at-1',
       user: { id: user.id, email: user.email, fullName: user.name, role: user.role, emailVerified: true },
     })
-    http.onGet(/\/auth\/me$/).reply(200, buildUserDto({ id: user.id, email: user.email, fullName: user.name }))
+    http.onGet(/\/me$/).reply(200, buildUserDto({ id: user.id, email: user.email, fullName: user.name }))
 
     await fill(wrapper, 'lan@shop.vn', 'secret')
 
@@ -90,19 +90,16 @@ describe('LoginView', () => {
     expect(notifier.error).not.toHaveBeenCalled()
   })
 
-  it('tells a customer account inline that it cannot use the CMS and revokes its cookie', async () => {
+  it('shows the same generic message when BE refuses a customer account on the back-office surface', async () => {
     const { wrapper, http, router, notifier } = await renderLogin()
-    http.onPost(/\/auth\/login$/).reply(200, {
-      accessToken: 'at-1',
-      user: { id: 'c1', email: 'c@shop.vn', fullName: 'Khách', role: 'CUSTOMER', emailVerified: true },
-    })
-    http.onGet(/\/auth\/me$/).reply(200, buildUserDto({ role: 'CUSTOMER', roles: [], permissions: [] }))
-    http.onPost(/\/auth\/logout$/).reply(204)
+    // BR-AUTH-08: sai bề mặt trả cùng 401 như sai mật khẩu, không lộ email đó là Khách hàng.
+    http.onPost(/\/auth\/login$/).reply(401, { statusCode: 401, message: 'Invalid credentials', requestId: 'r1' })
 
     await fill(wrapper, 'c@shop.vn', 'secret')
 
-    expect(wrapper.text()).toContain('Tài khoản này không có quyền truy cập CMS.')
-    expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
+    expect(http.history.post[0]?.headers?.['X-Client-Surface']).toBe('backoffice')
+    expect(wrapper.text()).toContain('Email hoặc mật khẩu không đúng')
+    expect(http.history.get).toHaveLength(0)
     expect(router.currentRoute.value.name).toBe('auth.login')
     expect(notifier.error).not.toHaveBeenCalled()
   })

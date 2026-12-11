@@ -45,7 +45,7 @@ async function onSubmit(event: FormSubmitEvent<ResetPasswordInput>) {
   submitting.value = true
   linkRejected.value = false
   try {
-    await auth.resetPassword(event.data)
+    await auth.setPassword({ token: event.data.token, password: event.data.password })
     complete.value = true
   } catch (error) {
     // BE trả 400 'Invalid or expired token' cho token sai/hết hạn/đã dùng.

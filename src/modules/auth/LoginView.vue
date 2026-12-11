@@ -21,7 +21,7 @@ const router = useRouter()
 
 const submitting = ref(false)
 /** Lỗi hiển thị tại form; lỗi khác (mạng, 5xx) đi qua toast. */
-const formError = ref<'invalidCredentials' | 'notStaff' | null>(null)
+const formError = ref<'invalidCredentials' | null>(null)
 
 async function onSubmit(credentials: LoginInput) {
   submitting.value = true
@@ -30,8 +30,8 @@ async function onSubmit(credentials: LoginInput) {
     await auth.login(credentials)
     await router.push(safeRedirect(route.query.redirect))
   } catch (err) {
+    // 401 gồm cả sai mật khẩu và Tài khoản Khách hàng ở bề mặt back-office (BR-AUTH-08): một thông báo chung.
     if (isApiError(err) && err.status === 401) formError.value = 'invalidCredentials'
-    else if (isApiError(err) && err.status === 403) formError.value = 'notStaff'
     else notifier.error(err)
   } finally {
     submitting.value = false

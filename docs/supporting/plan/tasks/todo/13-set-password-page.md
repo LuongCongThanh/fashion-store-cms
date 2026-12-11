@@ -10,6 +10,8 @@ Cross-repo blocked by: be-demo#96, be-demo#97
 
 Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-demo#96.
 
+**Đã làm cùng Ticket 15 (nâng Contract `openapi-v0.14.1`).** Route đổi thành `set-password` (`auth.set-password`) và `ResetPasswordView` gọi `POST /auth/set-password { token, password }`. Các mục trong Phạm vi chưa đánh dấu vẫn còn nguyên: kiểm BR-AUTH-03 từng điều kiện, cấp phiên sau khi đặt, nội dung lỗi link, xoá token khỏi URL.
+
 ## Yêu cầu
 
 **Vấn đề.** Backend gộp đặt lại mật khẩu và nhận Lời mời vào một endpoint `POST /auth/set-password { token, password }` và gửi link `{CMS_URL}/set-password?token=…` cho Tài khoản nội bộ. CMS đang có `ResetPasswordView` gọi `POST /auth/reset-password` (bị gỡ). Nghiệp vụ: US-1201, US-1203 và luồng trong [Backend identity/access rules](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md) §3.3, §3.5.
