@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử CMS
 
-**Trạng thái:** thiết kế đã duyệt (2026-11-28), triển khai một phần. CMS có unit/component tests, CI chạy `test:coverage` và Playwright E2E với API mock. `vitest.config.ts` chưa đặt ngưỡng coverage; các dòng traceability hiện vẫn là `Not assessed`. Backend sở hữu business rules và API; CMS kiểm tra hành vi giao diện/client trước hợp đồng đã pin, không xác nhận authorization hay dữ liệu lưu ở Backend. Cách dựng test (runtime, `renderWithPlugins()`, fake HTTP) nằm ở [runtime.md](runtime.md) mục "Cấu hình unit / component test"; file này nói **test gì, ở tầng nào**. Danh sách kịch bản CMS: [traceability.md](traceability.md).
+**Trạng thái:** thiết kế đã duyệt (2026-12-11), triển khai một phần. Mục tiêu chính là bảo vệ rủi ro P0/P1 và API Contract; coverage là tín hiệu hỗ trợ. CMS kiểm tra hành vi client trước Contract Version đã pin, không xác nhận authorization hay persistence của Backend. [Traceability](traceability.md) giữ scenario, criterion và bằng chứng; [runtime](runtime.md) giữ cách dựng test.
 
 ## CMS bảo vệ gì
 
@@ -15,11 +15,11 @@ CMS không sở hữu luật nghiệp vụ. Backend quyết định mọi quyề
 
 | Tầng                 | Công cụ và seam                                                          | Dùng cho                                                                                         |
 | -------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Unit                 | Vitest, không fake                                                       | Schema form (zod), định dạng VND và ngày giờ Việt Nam, `buildNavigation` theo quyền, `safeRedirect`, map lỗi API |
+| Unit                 | Vitest; một logic hoặc abstraction độc lập                               | Schema form (zod), định dạng, navigation theo quyền, `safeRedirect`, mapper, HTTP single-flight                  |
 | Component / view     | `renderWithPlugins()` + `axios-mock-adapter`; seam duy nhất là HTTP      | Trạng thái màn hình, form, quyền trên nút, xác nhận, double submit, lỗi Backend                  |
-| Integration feature  | Như component, nhiều component + router + cache Vue Query thật           | Sau khi lưu thì danh sách làm mới; lọc, phân trang đồng bộ URL; request cũ không ghi đè mới     |
-| E2E giao diện        | Playwright + `e2e/MockApi.ts` (API giả theo vai trò)                     | Điều hướng, đăng nhập, menu theo vai trò, một luồng chính mỗi màn hình P1                        |
-| Contract             | CI `gen:api` + `git diff --exit-code` client sinh + `vue-tsc`             | CMS dùng field đã đổi hoặc bị bỏ                                                                 |
+| Integration feature  | Nhiều subsystem thật: HTTP, Session, router, cache Vue Query             | Cache isolation/invalidation; URL state; request cũ không ghi đè mới; Session wiring                             |
+| E2E giao diện        | App qua entrypoint production; Playwright route-mock Backend             | Một tập smoke journey hữu hạn kiểm wiring và navigation                                                         |
+| Contract             | CI sinh lại Generated API và kiểm diff; typecheck chạy ở gate riêng      | Contract Version đổi, field bị bỏ, endpoint/mapper không còn khớp                                                 |
 
 Chọn tầng thấp nhất còn hiệu quả: luật quyền được Backend kiểm ở API test; CMS chỉ kiểm nút hiện đúng theo danh sách quyền nhận được, bằng component test với vài tổ hợp đại diện (Admin, Staff, không quyền), không lặp đủ ma trận.
 
@@ -28,18 +28,39 @@ Chọn tầng thấp nhất còn hiệu quả: luật quyền được Backend k
 Quy ước của CMS:
 
 - Dữ liệu fake trong component test lấy kiểu từ client sinh (`api.generated.ts`); không tự viết kiểu response.
-- Danh sách quyền trong `e2e/MockApi.ts` phải khớp seed Vai trò hệ thống của Backend. Khi Backend đổi seed quyền, cập nhật file này trong cùng đợt.
-- Accessibility: form huỷ đơn, ghi nhận Hoàn tiền và Đổi trả kiểm được bằng bàn phím, có label, lỗi được đọc ra.
+- `e2e/MockApi.ts` mô phỏng permission response của Contract Version đã pin, không phải nguồn sự thật của authorization. Khi Backend đổi contract/seed đã pin, cập nhật mock và đánh giá lại criterion liên quan trong cùng đợt.
+- Accessibility của Cancel Order, Refund và Return là criterion bắt buộc: accessible name/label, keyboard, liên kết validation, thông báo lỗi bất đồng bộ và focus management.
+- Mọi form draft có refetch phải chứng minh dữ liệu dirty không bị ghi đè. Mapper DTO → model phải có spec khi hai shape khác nhau.
+- Mutation phải chứng minh cache được invalidate/cập nhật đúng; đổi Internal account hoặc Expired session phải xoá dữ liệu account trước.
 
 ## CI
 
 | Giai đoạn | Chạy                                                                                  |
 | --------- | ------------------------------------------------------------------------------------- |
-| PR        | `lint`, `format:check`, `typecheck`, `test:coverage`, contract diff, `build`, `test:e2e` (API mock), `knip` |
-`test:coverage` hiện chỉ báo cáo; `vitest.config.ts` chưa đặt ngưỡng. Tài liệu này không đặt một ngưỡng coverage chưa được CMS chấp nhận.
+| Required gate | `lint`, `format:check`, `typecheck`, test suite, contract diff, `build`, `test:e2e` (route-mock Backend) |
+| Informational | Coverage report chưa có threshold; `knip` hiện `continue-on-error`                                         |
+
+Không coi coverage hiện tại là acceptance criterion. Sau khi audit P0/P1, loại test-support/Generated API/declaration khỏi baseline rồi mới quyết định ratchet; không chọn một tỷ lệ tùy ý.
+
+## E2E smoke journeys
+
+1. Protected route → Login → quay lại safe route sau đăng nhập.
+2. Admin đăng nhập → navigation và route quan trọng hiển thị đúng.
+3. Staff đăng nhập → action không có permission bị ẩn.
+4. Một create/edit journey đại diện → lưu thành công → cache/danh sách cập nhật.
+5. Expired session trong lúc thao tác → xoá cache → về Login an toàn.
+
+Chi tiết Order, Refund, Return và Inventory thuộc component/integration tests. E2E route mock không chứng minh Backend authorization hay persistence.
 
 ## Phạm vi theo mức ưu tiên
 
-1. P0: phiên, phân quyền theo vai trò ở menu, route và nút, dữ liệu Khách hàng (CMS-AUTH, CMS-PERM, CMS-CUS).
+1. P0: Session, permission ở navigation/route/action và Customer data (CMS-AUTH, CMS-PERM, CMS-CUS).
 2. P1: huỷ đơn, ghi nhận Hoàn tiền, Đổi trả, lịch sử thao tác, Tồn kho, Kiểm kê, Giá khuyến mãi, Voucher, Sản phẩm, size và màu.
 3. P2: danh mục, dashboard, bộ lọc, giao diện.
+
+## Thứ tự triển khai
+
+1. Giữ traceability đúng cấu trúc và không mâu thuẫn canonical docs.
+2. Audit test hiện có, liên kết bằng chứng P0; viết phần P0 còn thiếu.
+3. Audit/viết P1 theo từng feature; sau đó hoàn thiện E2E smoke journeys.
+4. Chốt coverage baseline production và ratchet; xử lý P2 sau cùng.

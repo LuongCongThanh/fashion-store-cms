@@ -1,44 +1,94 @@
-# Traceability CMS: luật → kịch bản → tầng
+# Traceability CMS: scenario → criterion → bằng chứng
 
-**Trạng thái:** thiết kế đã duyệt (2026-11-28). Backend sở hữu business rules và authorization: [business rules](https://github.com/LuongCongThanh/be-demo/tree/dev/docs/canonical/business), [order lifecycle](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/05-order-lifecycle.md), [actors and permissions](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/02-actors-permissions.md), [compliance](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/06-compliance.md). Bảng này chỉ theo dõi kịch bản CMS và bằng chứng từ test thuộc repo CMS. Tầng: **U** unit, **C** component/view, **I** integration feature, **E** E2E giao diện với API mock.
+**Trạng thái:** thiết kế đã duyệt (2026-12-11), chờ audit bằng chứng. **Contract Version:** [`openapi-v0.14.1`](https://github.com/LuongCongThanh/be-demo/releases/tag/openapi-v0.14.1). Luật Backend được đối chiếu tại cùng tag; không dùng nhánh `dev` làm bằng chứng ổn định.
 
-Mức ưu tiên của CMS: phiên, phân quyền giao diện và dữ liệu Khách hàng là P0; thao tác Staff trên CMS là P1; danh mục và giao diện là P2. CMS không kiểm chứng authorization, giao dịch hay dữ liệu lưu của Backend. **Test** chỉ ghi trạng thái trong repo CMS: `Not assessed` = chưa audit, `PASS` = có test và bằng chứng chạy.
+Backend sở hữu business rules, authorization và persistence. Bảng này chỉ theo dõi hành vi CMS. Tầng: **U** unit, **C** component/view, **I** integration feature, **E** E2E route-mock Backend, **K** contract.
 
-| Mã | Luật / US | Kịch bản CMS | Tầng | Mức | Test |
-| --- | --- | --- | --- | --- | --- |
-| CMS-AUTH-01 | Phiên | Chưa đăng nhập vào route bảo vệ → trang đăng nhập; đăng nhập xong quay lại trang an toàn, không theo URL ngoài | U, E | P0 | Not assessed |
-| CMS-AUTH-02 | Phiên | Nhiều request cùng 401 → refresh đúng một lần; refresh fail → về đăng nhập, xoá cache dữ liệu | C | P0 | Not assessed |
-| CMS-AUTH-03 | Phiên | Đăng xuất xoá cache Vue Query và state; tài khoản khác đăng nhập không thấy dữ liệu cũ | I | P0 | Not assessed |
-| CMS-AUTH-04 | BR-AUTH-08 | Đăng nhập gửi `X-Client-Surface: backoffice`; Tài khoản Người mua bị Backend từ chối và CMS chỉ hiện lỗi đăng nhập chung | C, E | P0 | Not assessed |
-| CMS-PERM-01 | Ma trận 3.2 | Menu và route theo `permissions`: Admin, Staff, không quyền (bảng đại diện, không đủ ma trận) | U, E | P0 | Not assessed |
-| CMS-PERM-02 | Ma trận 3.2 | Nút tạo/sửa/xoá Sản phẩm, Giá, Voucher, Tài khoản Staff ẩn với Staff | C | P0 | Not assessed |
-| CMS-PERM-03 | Ma trận 3.2 | API mock trả 403 dù nút hiện (quyền đổi giữa phiên): báo lỗi, không cập nhật giao diện như đã lưu | C | P0 | Not assessed |
-| CMS-PERM-05 | Ma trận 3.2 | Staff không có nút sửa Vai trò của mình hay người khác; giao diện báo lỗi khi API từ chối | C | P0 | Not assessed |
-| CMS-ACC-01 | US-1001 | Admin tạo, khoá Tài khoản Staff; tài khoản bị khoá mất phiên ngay (Quy tắc kiểm soát) | C | P1 | Not assessed |
-| CMS-ORD-01 | US-601, T6, T8 | Danh sách đơn cần xử lý; nút chuyển trạng thái chỉ hiện cho bước hợp lệ | C | P1 | Not assessed |
-| CMS-ORD-02 | T7, T9, T14 | Huỷ đơn bắt buộc lý do, có hộp xác nhận, chặn bấm hai lần | C | P1 | Not assessed |
-| CMS-ORD-03 | Mục 4.5 | Huỷ khi Vận đơn đang tạo: hiện lỗi Backend và trạng thái Vận đơn | C | P1 | Not assessed |
-| CMS-ORD-04 | US-608, US-609 | Hiện và gỡ Cờ cần xử lý (sai số tiền, phí ship dự phòng, Vận đơn sự cố) | C | P1 | Not assessed |
-| CMS-REF-01 | BR-REF-03, BR-REF-06 | Ghi nhận Hoàn tiền bắt buộc mã giao dịch hoàn; bấm hai lần chỉ gửi một request | C | P1 | Not assessed |
-| CMS-RET-01 | BR-RET-08 | Chấp nhận theo dòng: số lượng 0 tới số gửi trả, chọn nhập lại Tồn kho; vượt bị chặn ở form và API mock báo lỗi | C | P1 | Not assessed |
-| CMS-RET-02 | BR-RET-07 | Hiển thị số hoàn Backend trả, không tự tính | C | P1 | Not assessed |
-| CMS-INV-01 | BR-INV-11 | Giảm vượt Số lượng bán được: hiện số tối đa giảm được từ lỗi Backend | C | P1 | Not assessed |
-| CMS-INV-02 | BR-INV-12 | Kiểm kê: nhập số đếm, xác nhận, hiện chênh lệch Backend trả | C | P1 | Not assessed |
-| CMS-INV-03 | BR-INV-09 | Lịch sử Tồn kho hiển thị loại, số lượng, đơn, người thực hiện | C | P1 | Not assessed |
-| CMS-AUD-01 | Quy tắc kiểm soát, CMP-07 | Lịch sử thao tác hiện ai, lúc nào, giá trị trước và sau; lượt Staff xem dữ liệu Khách hàng có trong lịch sử | C | P0 | Not assessed |
-| CMS-PRD-01 | BR-CAT-01–03 | Form Sản phẩm: ít nhất một Biến thể, size × màu không trùng, SKU đúng định dạng; lỗi trùng SKU từ Backend vào đúng field | U, C | P1 | Not assessed |
-| CMS-PRD-02 | BR-CAT-07, BR-CAT-09 | Đăng bán / ngừng bán; Sản phẩm đã có đơn không có nút xoá | C | P1 | Not assessed |
-| CMS-PRD-03 | BR-CAT-04 | Giá 0, âm, số lẻ bị chặn ở form | U | P1 | Not assessed |
-| CMS-PRC-01 | BR-PRC-01, BR-PRC-05, BR-PRC-06 | Giá khuyến mãi ≥ Giá bán bị chặn; trường bị khoá theo trạng thái sắp / đang / đã kết thúc | U, C | P1 | Not assessed |
-| CMS-VCH-01 | BR-VCH-03, BR-VCH-09 | Form Voucher % kèm mức tối đa hoặc số tiền cố định; mã hiển thị in hoa | U, C | P1 | Not assessed |
-| CMS-VCH-02 | BR-VCH-11 | Voucher đã có lượt: khoá mã và các trường không được sửa, không có nút xoá | C | P1 | Not assessed |
-| CMS-CAT-01 | US-801, BR-CAT-10 | Danh mục: chọn cha không tạo vòng; ẩn danh mục báo ẩn cả nhánh; bản dịch Anh cần rà soát được đánh dấu | C | P2 | Not assessed |
-| CMS-OPT-01 | BR-CAT-11 | Size và màu đã dùng chỉ có nút ẩn, không có nút xoá | C | P1 | Not assessed |
-| CMS-CUS-01 | US-1101, US-1102 | Thông tin Khách hàng: chỉ hiện trường cần thiết; xuất dữ liệu không lộ trường nhạy cảm | C | P0 | Not assessed |
-| CMS-UI-01 | Chung | Mỗi màn hình danh sách: loading, rỗng, lỗi có nút thử lại, thành công | C | P2 | Not assessed |
-| CMS-UI-02 | Chung | Lọc và phân trang đồng bộ URL; request cũ trả về sau không ghi đè kết quả mới | I | P2 | Not assessed |
-| CMS-UI-03 | Chung | Sửa cùng lúc: API mock báo xung đột → hiện lỗi và cho tải lại | C | P2 | Not assessed |
+## Cách ghi bằng chứng
 
-## N/A
+- Mỗi criterion có trạng thái riêng: `Not assessed`, `PARTIAL`, `PASS`, `BLOCKED` hoặc `N/A`.
+- Chỉ ghi `PASS` sau khi đọc assertion, chạy test và đặt link `path#test-name` vào cột Bằng chứng. Tên file hoặc coverage không đủ để suy ra `PASS`.
+- `PARTIAL` ghi rõ phần chưa chứng minh; `BLOCKED` ghi dependency; `N/A` ghi lý do. Không gộp nhiều criterion vào một trạng thái.
+- CI xác nhận bằng chứng tĩnh vẫn chạy. Khi behavior, Contract Version, Backend rule/permission, test path/name hoặc test layer đổi, đánh dấu lại criterion liên quan là `Not assessed` hoặc `PARTIAL`.
+- Metadata đầu file giữ Contract Version và ngày audit gần nhất; không ghi từng CI run/commit vào bảng.
 
-- Cross-browser cho CMS: chỉ Chromium; CMS dùng nội bộ trên trình duyệt đã chọn.
+## P0
+
+| Criterion | Scenario và kết quả quan sát được | Tầng | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| CMS-AUTH-01.a | Protected route khi chưa đăng nhập chuyển tới Login | U, E | Not assessed | — |
+| CMS-AUTH-01.b | Đăng nhập xong quay lại safe route; không nhận external URL | U, E | Not assessed | — |
+| CMS-AUTH-02.a | N request cùng nhận 401 chỉ gọi Session refresh một lần | U, I | Not assessed | — |
+| CMS-AUTH-02.b | Refresh bị Backend từ chối tạo Expired session, xoá cache và về Login | I | Not assessed | — |
+| CMS-AUTH-02.c | Connection loss khi refresh giữ Session và cho thử lại | U, I | Not assessed | — |
+| CMS-AUTH-03.a | Logout xoá Query cache và state thuộc account | I | Not assessed | — |
+| CMS-AUTH-03.b | Account đăng nhập sau không thấy dữ liệu của account trước | I | Not assessed | — |
+| CMS-AUTH-04.a | Login gửi `X-Client-Surface: backoffice` | U, K | Not assessed | — |
+| CMS-AUTH-04.b | Internal account không hợp lệ chỉ nhận lỗi đăng nhập chung | C, E | Not assessed | — |
+| CMS-PERM-01.a | Navigation và route phản ánh permission response cho Admin, Staff và không quyền | U, E | Not assessed | — |
+| CMS-PERM-02.a | Action tạo/sửa/xoá Product, Price, Voucher và Internal account ẩn khi thiếu permission | C | Not assessed | — |
+| CMS-PERM-03.a | Backend trả 403 khi quyền đổi giữa Session: hiện lỗi và không commit optimistic UI | C | Not assessed | — |
+| CMS-PERM-04 | Retired; không tái sử dụng mã, lịch sử chưa xác định | N/A | N/A | Tombstone |
+| CMS-PERM-05.a | Staff không sửa Role của mình hay account khác; API rejection được hiển thị | C | Not assessed | — |
+| CMS-AUD-01.a | Audit history hiện actor, timestamp, before/after và lượt xem Customer data | C | Not assessed | — |
+| CMS-CUS-01.a | Customer view chỉ hiện field cần thiết | C | Not assessed | — |
+| CMS-CUS-01.b | Export Customer data không lộ field nhạy cảm | C | Not assessed | — |
+
+## P1
+
+| Criterion | Scenario và kết quả quan sát được | Tầng | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| CMS-ACC-01.a | Admin tạo/khoá Internal account; account bị khoá đi tới Expired session | C, I | Not assessed | — |
+| CMS-ORD-01.a | Order cần xử lý hiển thị action hợp lệ theo state Backend trả | C | Not assessed | — |
+| CMS-ORD-02.a | Cancel Order bắt buộc reason, confirmation và chặn double submit | C | Not assessed | — |
+| CMS-ORD-02.b | Cancel Order có label/name, keyboard flow, validation announcement và focus đúng | C | Not assessed | — |
+| CMS-ORD-03.a | Huỷ khi shipment đang tạo: hiện lỗi và shipment state Backend trả | C | Not assessed | — |
+| CMS-ORD-04.a | Processing flag được hiển thị và gỡ theo response | C | Not assessed | — |
+| CMS-REF-01.a | Refund bắt buộc transaction reference và chặn double submit | C | Not assessed | — |
+| CMS-REF-01.b | Refund có label/name, keyboard flow, validation announcement và focus đúng | C | Not assessed | — |
+| CMS-RET-01.a | Return line nhận quantity hợp lệ, restock option; chặn vượt giới hạn | C | Not assessed | — |
+| CMS-RET-01.b | Return có label/name, keyboard flow, validation announcement và focus đúng | C | Not assessed | — |
+| CMS-RET-02.a | CMS hiển thị refund amount Backend trả, không tự tính | C | Not assessed | — |
+| CMS-INV-01.a | Vượt sellable quantity: hiện maximum reduction từ API error | C | Not assessed | — |
+| CMS-INV-02.a | Stocktake gửi count/confirmation và hiện variance Backend trả | C | Not assessed | — |
+| CMS-INV-03.a | Inventory history hiện type, quantity, Order và actor | C | Not assessed | — |
+| CMS-PRD-01.a | Product cần ít nhất một Variant; size × color không trùng; SKU đúng format | U, C | Not assessed | — |
+| CMS-PRD-01.b | Duplicate SKU API error map vào đúng field | C | Not assessed | — |
+| CMS-PRD-02.a | Publish/unpublish đúng; Product đã có Order không có delete action | C | Not assessed | — |
+| CMS-PRD-03.a | Price 0, âm hoặc fractional bị form chặn | U | Not assessed | — |
+| CMS-PRC-01.a | Sale price không thấp hơn price bị chặn; field khoá theo promotion state | U, C | Not assessed | — |
+| CMS-VCH-01.a | Voucher percent có cap hoặc fixed amount; code hiển thị uppercase | U, C | Not assessed | — |
+| CMS-VCH-02.a | Voucher đã dùng khoá immutable field và không có delete action | C | Not assessed | — |
+| CMS-OPT-01.a | Size/color đã dùng chỉ có hide action, không có delete action | C | Not assessed | — |
+
+## P2 và nghĩa vụ xuyên feature
+
+| Criterion | Scenario và kết quả quan sát được | Tầng | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| CMS-CAT-01.a | Category parent không tạo cycle; hide áp dụng subtree; translation cần review được đánh dấu | C | Not assessed | — |
+| CMS-UI-01.a | Mỗi list view có loading, empty, retryable error và success | C | Not assessed | — |
+| CMS-UI-02.a | Filter/pagination đồng bộ URL; stale response không ghi đè request mới | I | Not assessed | — |
+| CMS-UI-03.a | Conflict response hiện lỗi và cho reload | C | Not assessed | — |
+| CMS-FORM-01.a | Refetch không ghi đè draft đã dirty | C, I | Not assessed | — |
+| CMS-MAP-01.a | Mỗi DTO → model mapper có spec cho rename, optional/default và normalization | U, K | Not assessed | — |
+| CMS-CACHE-01.a | Mutation invalidates/updates đúng query; không làm mới cache không liên quan | I | Not assessed | — |
+| CMS-CONTRACT-01.a | `gen:api` không tạo diff ngoài Contract Version đã pin; typecheck pass riêng | K | Not assessed | — |
+| CMS-ERROR-01.a | Error policy canonical map status/code tới ownership và presentation đúng | U, C | Not assessed | — |
+
+## E2E smoke journeys
+
+| Criterion | Journey | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- |
+| CMS-E2E-01 | Protected route → Login → safe return sau đăng nhập | Not assessed | — |
+| CMS-E2E-02 | Admin → navigation và route quan trọng | Not assessed | — |
+| CMS-E2E-03 | Staff → action thiếu permission bị ẩn | Not assessed | — |
+| CMS-E2E-04 | Create/edit đại diện → success → cache/list cập nhật | Not assessed | — |
+| CMS-E2E-05 | Expired session khi thao tác → xoá cache → Login | Not assessed | — |
+
+Cross-browser là `N/A`: CMS nội bộ chỉ hỗ trợ Chromium đã chọn. E2E route-mock không chứng minh Backend authorization hay persistence.
+
+## Khi cập nhật bảng
+
+PR phải cập nhật criterion liên quan khi đổi P0/P1 behavior, Contract Version, Backend rule/permission, bằng chứng test hoặc test layer. Giữ ID ổn định; mã đã bỏ trở thành tombstone và không được tái sử dụng.
+
+Tra cứu: [chiến lược](strategy.md) · [runtime](runtime.md) · [toàn bộ tài liệu](../../README.md).

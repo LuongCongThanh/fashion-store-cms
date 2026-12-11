@@ -37,7 +37,7 @@ src/modules/<m>/lib/api/         # code gọi Backend của module
   - `generated` và `client/httpClient` chỉ được import trong `shared/api/**` và `modules/*/lib/api/**`; `app/runtime.ts` vẫn tạo client.
   - Module chỉ lấy `apiError`, `errorCode` từ lõi; `session` chỉ cho `app` và `auth`.
   - `shared/api` không import `app/`, `layouts/`, `modules/`, `shared/components`, `shared/composables`.
-- **Không có Endpoint list chung.** Storefront cần nó cho MSW và API mock cũ; CMS không có hai thứ đó và ContractClient đã báo lỗi `tsc` khi path mất.
+- **Không có Endpoint list chung hay fake Backend dùng chung làm nguồn sự thật nghiệp vụ.** CMS vẫn giả phản hồi Backend tại HTTP transport trong component/integration test và route-mock trong Playwright E2E. Các mock bám Contract Version đã pin; chúng không chứng minh authorization hay persistence của Backend. ContractClient đã báo lỗi `tsc` khi path mất nên CMS không cần thêm Endpoint list để giữ đồng bộ.
 
 ## Các phương án đã cân nhắc
 
