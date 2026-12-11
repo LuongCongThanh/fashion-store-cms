@@ -7,6 +7,7 @@ export function useColorsQuery() {
   const api = useColorsApi()
   return useQuery({
     queryKey: ['colors'],
+    meta: { errorContext: 'errorContext.colors.list' },
     queryFn: ({ signal }) => api.list(signal),
   })
 }

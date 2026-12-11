@@ -33,7 +33,7 @@ function onSubmit(event: FormSubmitEvent<LoginInput>) {
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
+  <UForm :schema="schema" :state="state" class="space-y-4" novalidate @submit="onSubmit">
     <UFormField name="email" :label="t('auth.login.email')" required>
       <UInput
         v-model="state.email"

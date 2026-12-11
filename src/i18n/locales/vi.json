@@ -4,6 +4,7 @@
     "cancel": "Huỷ",
     "confirm": "Xác nhận",
     "retry": "Thử lại",
+    "loadFailed": "Không tải được dữ liệu",
     "userMenu": "Menu tài khoản",
     "theme": {
       "light": "Sáng",
@@ -75,7 +76,8 @@
       "submit": "Đăng nhập",
       "invalidCredentials": "Email hoặc mật khẩu không đúng",
       "capsLock": "Caps Lock đang bật",
-      "submitting": "Đang đăng nhập…"
+      "submitting": "Đang đăng nhập…",
+      "accountUnavailable": "Không thể mở phiên làm việc cho tài khoản này. Vui lòng thử lại hoặc liên hệ quản trị viên."
     },
     "forgotPassword": {
       "title": "Quên mật khẩu",
@@ -155,6 +157,85 @@
     "RATE_LIMITED": "Bạn thao tác quá nhanh. Vui lòng thử lại sau.",
     "SERVER_ERROR": "Máy chủ gặp lỗi. Vui lòng thử lại sau.",
     "UNKNOWN": "Có lỗi xảy ra. Vui lòng thử lại."
+  },
+  "errorContext": {
+    "auth": {
+      "login": "Không đăng nhập được",
+      "loadAccount": "Không tải được thông tin tài khoản",
+      "forgotPassword": "Không gửi được email đặt lại mật khẩu",
+      "setPassword": "Không đặt được mật khẩu",
+      "updateProfile": "Không lưu được hồ sơ",
+      "changePassword": "Không đổi được mật khẩu"
+    },
+    "dashboard": {
+      "widget": "Không tải được số liệu tổng quan"
+    },
+    "products": {
+      "list": "Không tải được danh sách sản phẩm",
+      "count": "Không tải được tổng số sản phẩm",
+      "detail": "Không tải được sản phẩm",
+      "create": "Không tạo được sản phẩm",
+      "update": "Không lưu được sản phẩm",
+      "status": "Không đổi được trạng thái sản phẩm",
+      "unarchive": "Không mở bán lại được sản phẩm",
+      "uploadImage": "Không tải lên được ảnh",
+      "setPrimaryImage": "Không đặt được ảnh chính",
+      "removeImage": "Không xoá được ảnh",
+      "createVariant": "Không thêm được biến thể",
+      "updateVariant": "Không lưu được biến thể"
+    },
+    "salePrices": {
+      "list": "Không tải được giá khuyến mãi",
+      "create": "Không tạo được giá khuyến mãi",
+      "update": "Không lưu được giá khuyến mãi",
+      "end": "Không kết thúc được giá khuyến mãi",
+      "delete": "Không xoá được giá khuyến mãi"
+    },
+    "categories": {
+      "list": "Không tải được danh mục",
+      "detail": "Không tải được danh mục",
+      "move": "Không di chuyển được danh mục",
+      "save": "Không lưu được danh mục",
+      "delete": "Không xoá được danh mục"
+    },
+    "sizes": {
+      "list": "Không tải được danh sách size",
+      "save": "Không lưu được size"
+    },
+    "colors": {
+      "list": "Không tải được bảng màu",
+      "save": "Không lưu được màu"
+    },
+    "vouchers": {
+      "list": "Không tải được danh sách voucher",
+      "detail": "Không tải được voucher",
+      "save": "Không lưu được voucher",
+      "delete": "Không xoá được voucher"
+    },
+    "orders": {
+      "list": "Không tải được danh sách đơn hàng",
+      "detail": "Không tải được đơn hàng"
+    },
+    "customers": {
+      "list": "Không tải được danh sách khách hàng",
+      "detail": "Không tải được khách hàng"
+    },
+    "inventory": {
+      "list": "Không tải được tồn kho",
+      "movements": "Không tải được lịch sử nhập xuất kho",
+      "adjust": "Không điều chỉnh được tồn kho"
+    },
+    "internalAccounts": {
+      "list": "Không tải được danh sách tài khoản nội bộ",
+      "detail": "Không tải được tài khoản nội bộ",
+      "create": "Không tạo được tài khoản nội bộ",
+      "rename": "Không đổi được tên tài khoản",
+      "status": "Không đổi được trạng thái tài khoản"
+    },
+    "settings": {
+      "store": "Không tải được cài đặt cửa hàng",
+      "saveStore": "Không lưu được cài đặt cửa hàng"
+    }
   },
   "dashboard": {
     "revenue": "Doanh thu",

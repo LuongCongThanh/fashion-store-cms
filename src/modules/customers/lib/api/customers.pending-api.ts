@@ -11,6 +11,7 @@ export function useCustomerQuery(id: MaybeRefOrGetter<string>) {
   const http = useHttpClient()
   return useQuery({
     queryKey: computed(() => ['customers', toValue(id)]),
+    meta: { errorContext: 'errorContext.customers.detail' },
     queryFn: ({ signal }) => http.get(`/customers/${encodeURIComponent(toValue(id))}`, { signal }) as Promise<Customer>,
   })
 }
@@ -18,6 +19,7 @@ export function useCustomersQuery(params: MaybeRefOrGetter<Record<string, unknow
   const http = useHttpClient()
   return useQuery({
     queryKey: computed(() => ['customers', toValue(params)]),
+    meta: { errorContext: 'errorContext.customers.list' },
     queryFn: ({ signal }) => http.get('/customers', { signal, query: toValue(params) }) as Promise<Paginated<Customer>>,
   })
 }

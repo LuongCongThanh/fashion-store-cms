@@ -5,6 +5,7 @@ import type { MaybeRefOrGetter } from 'vue'
 
 import { useAccountsApi } from '@modules/accounts/lib/api/accounts.api'
 
+import type { MessageKey } from '@i18n/i18n'
 import type { InternalAccount } from '@modules/accounts/lib/api/accounts.api'
 import type {
   CreateInternalAccountInput,
@@ -18,6 +19,7 @@ export function useInternalAccountsQuery(params: MaybeRefOrGetter<InternalAccoun
   const api = useAccountsApi()
   return useQuery({
     queryKey: computed(() => [KEY, toValue(params)]),
+    meta: { errorContext: 'errorContext.internalAccounts.list' },
     queryFn: ({ signal }) => api.list(toValue(params), signal),
   })
 }
@@ -26,16 +28,17 @@ export function useInternalAccountQuery(id: MaybeRefOrGetter<string>) {
   const api = useAccountsApi()
   return useQuery({
     queryKey: computed(() => [KEY, 'detail', toValue(id)]),
+    meta: { errorContext: 'errorContext.internalAccounts.detail' },
     enabled: computed(() => !!toValue(id)),
     queryFn: ({ signal }) => api.detail(toValue(id), signal),
   })
 }
 
 /** Mọi thay đổi trả lại tài khoản mới nhất: ghi thẳng vào cache chi tiết, làm mới danh sách. */
-function useAccountMutation<TInput>(fn: (input: TInput) => Promise<InternalAccount>) {
+function useAccountMutation<TInput>(errorContext: MessageKey, fn: (input: TInput) => Promise<InternalAccount>) {
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext },
     mutationFn: fn,
     onSuccess: async (account) => {
       client.setQueryData([KEY, 'detail', account.id], account)
@@ -46,17 +49,21 @@ function useAccountMutation<TInput>(fn: (input: TInput) => Promise<InternalAccou
 
 export function useCreateInternalAccountMutation() {
   const api = useAccountsApi()
-  return useAccountMutation((input: CreateInternalAccountInput) => api.create(input))
+  return useAccountMutation('errorContext.internalAccounts.create', (input: CreateInternalAccountInput) =>
+    api.create(input),
+  )
 }
 
 export function useRenameInternalAccountMutation(id: MaybeRefOrGetter<string>) {
   const api = useAccountsApi()
-  return useAccountMutation((input: RenameInternalAccountInput) => api.rename(toValue(id), input))
+  return useAccountMutation('errorContext.internalAccounts.rename', (input: RenameInternalAccountInput) =>
+    api.rename(toValue(id), input),
+  )
 }
 
 export function useSetInternalAccountStatusMutation(id: MaybeRefOrGetter<string>) {
   const api = useAccountsApi()
-  return useAccountMutation((status: InternalAccount['status']) =>
+  return useAccountMutation('errorContext.internalAccounts.status', (status: InternalAccount['status']) =>
     status === 'ACTIVE' ? api.enable(toValue(id)) : api.disable(toValue(id)),
   )
 }

@@ -1,21 +1,87 @@
-import { useMutation } from '@tanstack/vue-query'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
 
-import type { AuthApi } from '@modules/auth/lib/api/auth.api'
+import { useAuthApi } from '@modules/auth/lib/api/auth.api'
+import { ErrorCode } from '@shared/api/errors/errorCode'
 
-/** Mọi mutation auth tự xử lý lỗi tại view (form), không qua notifier toàn cục. */
-function useLocalMutation<TInput, TOutput>(fn: (input: TInput) => Promise<TOutput>) {
-  return useMutation({ meta: { errorHandling: 'local' }, mutationFn: fn })
+import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modules/auth/lib/api/auth.api'
+
+/**
+ * Mutation của module auth. Mỗi mutation khai báo thao tác (`errorContext`) và lỗi nào hiện riêng (`errors`,
+ * ADR 0006); lỗi không khai báo thì toast. Tầng này chỉ gọi xuống `lib/api`: việc cần phiên (đăng nhập, cập nhật
+ * Tài khoản trong store) do `useAuth` truyền vào, nên `lib/queries` không phụ thuộc ngược lên `lib/composables`.
+ */
+
+/**
+ * Nạp Tài khoản của phiên đang có (guard, F5); `useAuth` gọi. Lỗi (Expired session, 403, mạng) toast một lần.
+ * Không dùng `useMutation`: `useAuth` chạy cả trong navigation guard (ngoài `setup()`), nơi observer của
+ * `useMutation` không bao giờ được huỷ. Dựng mutation thẳng trên mutation cache vẫn qua `MutationCache.onError`
+ * (ErrorPolicy, ADR 0006) mà không giữ observer nào.
+ */
+export function useLoadSessionAccount() {
+  const queryClient = useQueryClient()
+  const api = useAuthApi()
+  return () =>
+    queryClient
+      .getMutationCache()
+      .build(queryClient, {
+        meta: { errorContext: 'errorContext.auth.loadAccount' },
+        mutationFn: () => api.me(),
+      })
+      .execute(undefined)
 }
 
-export function useAuthMutations(api: AuthApi) {
-  return {
-    login: useLocalMutation(api.login),
-    forgotPassword: useLocalMutation(api.forgotPassword),
-    setPassword: useLocalMutation(api.setPassword),
-    updateMe: useLocalMutation(api.updateMe),
-    changePassword: useLocalMutation(api.changePassword),
-    // Logout là best-effort: lỗi không toast, state cục bộ luôn được xoá (useAuth.endSession).
-    logout: useLocalMutation(api.logout),
-    logoutAll: useLocalMutation(api.logoutAll),
-  }
+/**
+ * 401 ở `POST /auth/login` gồm cả sai mật khẩu và Tài khoản Khách hàng sai bề mặt (BR-AUTH-08): một thông báo chung.
+ * `signIn` là `useAuth().login` (mở phiên, nạp Tài khoản, hoàn tác khi lỗi).
+ */
+export function useLoginMutation(signIn: (payload: LoginPayload) => Promise<void>) {
+  return useMutation({
+    meta: {
+      errorContext: 'errorContext.auth.login',
+      errors: {
+        [ErrorCode.ACCOUNT_UNAVAILABLE]: { form: 'auth.login.accountUnavailable' },
+        401: { form: 'auth.login.invalidCredentials' },
+      },
+    },
+    mutationFn: signIn,
+  })
+}
+
+/** Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không (endpoint lo). */
+export function useForgotPasswordMutation() {
+  const api = useAuthApi()
+  return useMutation({
+    meta: { errorContext: 'errorContext.auth.forgotPassword' },
+    mutationFn: (email: string) => api.forgotPassword({ email }),
+  })
+}
+
+/** Backend trả 400 cho token sai, hết hạn hoặc đã dùng: màn hình báo link không còn dùng được. */
+export function useSetPasswordMutation() {
+  const api = useAuthApi()
+  return useMutation({
+    meta: { errorContext: 'errorContext.auth.setPassword', errors: { 400: { state: 'linkRejected' } } },
+    mutationFn: api.setPassword,
+  })
+}
+
+/** `save` là `useAuth().updateProfile` (gọi endpoint rồi cập nhật Tài khoản trong store). */
+export function useUpdateProfileMutation(save: (payload: UpdateMePayload) => Promise<void>) {
+  return useMutation({
+    meta: { errorContext: 'errorContext.auth.updateProfile' },
+    mutationFn: save,
+  })
+}
+
+/** `change` là `useAuth().changePassword` (gọi endpoint rồi nhận token mới cho phiên này). */
+export function useChangePasswordMutation(change: (payload: ChangePasswordPayload) => Promise<void>) {
+  return useMutation({
+    meta: {
+      errorContext: 'errorContext.auth.changePassword',
+      errors: {
+        current_password_incorrect: { field: 'currentPassword', message: 'auth.profile.currentPasswordIncorrect' },
+      },
+    },
+    mutationFn: change,
+  })
 }

@@ -11,6 +11,7 @@ export function useProductQuery(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   return useQuery({
     queryKey: computed(() => productKeys.detail(toValue(id))),
+    meta: { errorContext: 'errorContext.products.detail' },
     enabled: computed(() => !!toValue(id)),
     queryFn: ({ signal }) => api.detail(toValue(id), signal),
   })

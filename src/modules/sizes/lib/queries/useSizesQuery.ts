@@ -7,6 +7,7 @@ export function useSizesQuery() {
   const api = useSizesApi()
   return useQuery({
     queryKey: ['sizes'],
+    meta: { errorContext: 'errorContext.sizes.list' },
     queryFn: ({ signal }) => api.list(signal),
   })
 }

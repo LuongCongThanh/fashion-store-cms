@@ -12,6 +12,7 @@ export function useVouchersQuery(params: MaybeRefOrGetter<VoucherListQuery>) {
   const api = useVouchersApi()
   return useQuery({
     queryKey: computed(() => ['vouchers', 'list', toValue(params)]),
+    meta: { errorContext: 'errorContext.vouchers.list' },
     queryFn: ({ signal }) => api.list(toValue(params), signal),
   })
 }
@@ -20,6 +21,7 @@ export function useVoucherQuery(id: MaybeRefOrGetter<string>) {
   const api = useVouchersApi()
   return useQuery({
     queryKey: computed(() => ['vouchers', 'detail', toValue(id)]),
+    meta: { errorContext: 'errorContext.vouchers.detail' },
     enabled: computed(() => !!toValue(id)),
     queryFn: ({ signal }) => api.detail(toValue(id), signal),
   })
@@ -30,7 +32,7 @@ export function useSaveVoucherMutation(id: MaybeRefOrGetter<string>) {
   const api = useVouchersApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.vouchers.save' },
     mutationFn: (body: CreateVoucherBody | UpdateVoucherBody) => {
       const voucherId = toValue(id)
       if (voucherId) return api.update(voucherId, body)
@@ -47,7 +49,7 @@ export function useDeleteVoucherMutation() {
   const api = useVouchersApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.vouchers.delete' },
     mutationFn: (id: string) => api.remove(id),
     // Bỏ cache chi tiết thay vì refetch (Voucher đã xoá → 404), rồi làm mới danh sách.
     onSuccess: (_data, id) => {

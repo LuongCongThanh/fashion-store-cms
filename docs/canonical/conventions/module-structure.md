@@ -43,7 +43,7 @@ Spec mẫu (`<File>.spec.ts`, cạnh file nó kiểm): `describe` theo tên modu
 
 ## Thứ tự phụ thuộc
 
-`View → lib/components` (props/emits) và `View → lib/composables → lib/queries → lib/api → shared/api/client` ([§T.1](../architecture/data-flow.md)). `lib/components` chỉ lấy type, schema và `@shared/components`; `import type` model từ endpoint được phép. Map trạng thái → màu (`<Entity>StatusBadge.vue`) đặt trong `lib/components/` ([§L.4](ui-components.md)).
+`View → lib/components` (props/emits) và `View → lib/composables → lib/queries → lib/api → shared/api/client` ([§T.1](../architecture/data-flow.md)). Ngoại lệ là service của module (VD `useAuth` giữ phiên): service được gọi `lib/api` trực tiếp khi việc đó phải đi cùng state của phiên. Mutation cần việc của service thì nhận hàm của service qua tham số (VD `useLoginMutation(useAuth().login)`), để `lib/queries` vẫn không import `lib/composables`. Service có thể chạy ngoài `setup()` (router guard), nên không tạo `useQuery`/`useMutation` bên trong. `lib/components` chỉ lấy type, schema và `@shared/components`; `import type` model từ endpoint được phép. Map trạng thái → màu (`<Entity>StatusBadge.vue`) đặt trong `lib/components/` ([§L.4](ui-components.md)).
 
 **Module tối thiểu** = một view + `<module>.routes.ts`; mọi thư mục khác thêm khi cần. Tách `composables/` khi logic màn hình đủ dày hoặc có từ 2 view dùng.
 

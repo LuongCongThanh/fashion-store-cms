@@ -11,6 +11,7 @@ export function useProductCountQuery() {
   const api = useProductsApi()
   return queryOptions({
     queryKey: [...productKeys.lists(), 'count'] as const,
+    meta: { errorContext: 'errorContext.products.count' },
     queryFn: async ({ signal }) => (await api.list({ page: 1, pageSize: 1 }, signal)).meta.total,
   })
 }

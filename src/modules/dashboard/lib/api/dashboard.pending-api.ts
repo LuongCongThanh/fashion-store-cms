@@ -28,6 +28,7 @@ export function useDashboardQuery(widgets: ComputedRef<DashboardWidget[]>) {
     queries: computed(() =>
       widgets.value.map((widget) => ({
         queryKey: ['dashboard', locale.value, widget.key],
+        meta: { errorContext: 'errorContext.dashboard.widget' as const },
         queryFn: ({ signal }: { signal: AbortSignal }) => load(widget.key, signal),
       })),
     ),

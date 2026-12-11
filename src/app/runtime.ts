@@ -15,8 +15,6 @@ import { createAppRouter } from '@app/router/router'
 import { createAppI18n } from '@i18n/i18n'
 import { createAuthApi } from '@modules/auth/lib/api/auth.api'
 import { createHttpClient, HTTP_CLIENT_KEY } from '@shared/api/client/httpClient'
-import { ApiError } from '@shared/api/errors/apiError'
-import { ErrorCode } from '@shared/api/errors/errorCode'
 import { createSession, SESSION_KEY } from '@shared/api/session/session'
 import { createNotifier, NOTIFIER_KEY } from '@shared/composables/useNotify'
 
@@ -43,12 +41,18 @@ export function createAppRuntime(overrides: RuntimeOverrides = {}) {
   const i18n = createAppI18n()
   const router = overrides.router ?? createAppRouter({ translate: i18n.translate })
   const notifier = overrides.notifier ?? createNotifier({ toast: useToast(), t: i18n.translate, te: i18n.has })
-  const toLogin = () => void router.push({ name: 'auth.login' })
+  // Đang ở trang đăng nhập thì không điều hướng: giữ nguyên `?redirect=` (VD hoàn tác một lượt đăng nhập lỗi).
+  const onLoginPage = () => router.currentRoute.value.name === 'auth.login'
+  const toLogin = () => {
+    if (!onLoginPage()) void router.push({ name: 'auth.login' })
+  }
   /** Hết phiên giữa chừng: giữ trang hiện tại để quay lại sau khi đăng nhập. */
-  const toLoginWithRedirect = () =>
+  const toLoginWithRedirect = () => {
+    if (onLoginPage()) return
     void router.push({ name: 'auth.login', query: { redirect: router.currentRoute.value.fullPath } })
+  }
   const queryClient = createAppQueryClient({
-    onMutationError: (error) => {
+    onError: (error) => {
       notifier.error(error)
     },
     retry: overrides.retry,
@@ -61,11 +65,8 @@ export function createAppRuntime(overrides: RuntimeOverrides = {}) {
     },
     // Refresh là việc nối của runtime: Session giữ lifecycle (single-flight), endpoint auth giữ path.
     callRefresh: () => authApi.refresh(),
-    onAuthFailure: () => {
-      // Notifier dịch theo ErrorCode; message chỉ phục vụ log.
-      notifier.error(new ApiError(401, ErrorCode.UNAUTHORIZED, 'Refresh token rejected'))
-      toLoginWithRedirect()
-    },
+    // Expired session chỉ điều hướng; mỗi query/mutation bị từ chối tự báo lỗi của mình (§O.4).
+    onAuthFailure: toLoginWithRedirect,
     onLoggedOut: toLogin,
     initial: overrides.session,
   })

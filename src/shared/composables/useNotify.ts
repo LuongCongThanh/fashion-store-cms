@@ -2,13 +2,17 @@ import { inject } from 'vue'
 
 import type { InjectionKey } from 'vue'
 
-import { isSilent, messageKeyOf } from '@shared/api/errors/errorPolicy'
+import { errorContextOf, isSilent, messageKeyOf } from '@shared/api/errors/errorPolicy'
 
 import type { MessageKey } from '@i18n/i18n'
 
 /** Hiển thị toast; key lỗi lấy từ ErrorPolicy.messageKeyOf (§O.4). */
 export interface Notifier {
   success(key: MessageKey): void
+  /**
+   * Toast lỗi: tiêu đề là thao tác gắn với lỗi (`meta.errorContext`), mô tả là lý do theo mã lỗi.
+   * Lỗi chưa gắn thao tác chỉ hiện lý do. Mỗi object lỗi chỉ hiện một lần: một lần gọi API, một thông báo.
+   */
   error(e: unknown): void
   /** Toast không tự tắt, có một nút hành động (VD "Đã có phiên bản mới" + Tải lại). */
   prompt(key: MessageKey, action: { label: MessageKey; onClick: () => void }): void
@@ -17,6 +21,7 @@ export interface Notifier {
 interface ToastInput {
   color: 'error' | 'info' | 'success'
   title: string
+  description?: string
   duration?: number
   actions?: { label: string; onClick: () => void }[]
 }
@@ -31,6 +36,8 @@ export interface NotifierDeps {
 }
 
 export function createNotifier(deps: NotifierDeps): Notifier {
+  // Cùng một lỗi có thể tới notifier hai lần (hook global rồi view, hoặc query lồng nhau): chỉ hiện lần đầu.
+  const shown = new WeakSet()
   return {
     success(key) {
       deps.toast.add({ color: 'success', title: deps.t(key) })
@@ -45,7 +52,15 @@ export function createNotifier(deps: NotifierDeps): Notifier {
     },
     error(e) {
       if (isSilent(e)) return
-      deps.toast.add({ color: 'error', title: deps.t(messageKeyOf(e, deps.te)) })
+      if (typeof e === 'object' && e !== null) {
+        if (shown.has(e)) return
+        shown.add(e)
+      }
+      const reason = deps.t(messageKeyOf(e, deps.te))
+      const context = errorContextOf(e)
+      deps.toast.add(
+        context ? { color: 'error', title: deps.t(context), description: reason } : { color: 'error', title: reason },
+      )
     },
   }
 }

@@ -100,7 +100,7 @@ describe('createAppRuntime', () => {
     expect(notifier.error).toHaveBeenCalledTimes(1)
   })
 
-  it('does not toast query errors (they are shown in place)', async () => {
+  it('toasts a query error once', async () => {
     const mock = new MockAdapter(axios.create())
     const notifier = createFakeNotifier()
     const runtime = createAppRuntime({
@@ -115,10 +115,10 @@ describe('createAppRuntime', () => {
       .query({ queryKey: ['products'], queryFn: () => runtime.http.get('/products') })
       .catch(() => undefined)
 
-    expect(notifier.error).not.toHaveBeenCalled()
+    expect(notifier.error).toHaveBeenCalledTimes(1)
   })
 
-  it('tells the user their session expired when refresh fails', async () => {
+  it('only redirects on expired session: the session itself shows no toast', async () => {
     const mock = new MockAdapter(axios.create())
     const notifier = createFakeNotifier()
     const runtime = createAppRuntime({
@@ -132,6 +132,54 @@ describe('createAppRuntime', () => {
 
     await runtime.http.get('/me').catch(() => undefined)
 
-    expect(notifier.error).toHaveBeenCalledWith(expect.objectContaining({ code: 'UNAUTHORIZED' }))
+    expect(notifier.error).not.toHaveBeenCalled()
+  })
+
+  it('toasts each query rejected by an expired session, titled with its own operation', async () => {
+    const mock = new MockAdapter(axios.create())
+    const notifier = createFakeNotifier()
+    const runtime = createAppRuntime({
+      transport: mock.adapter(),
+      router: memoryRouter(),
+      notifier,
+      retry: false,
+      session: { accessToken: 'expired' },
+    })
+    mock.onGet(/\/products$/).reply(401, {})
+    mock.onGet(/\/categories$/).reply(401, {})
+    mock.onPost(/\/auth\/refresh$/).reply(401, {})
+
+    await Promise.all([
+      runtime.queryClient
+        .query({
+          queryKey: ['products'],
+          queryFn: () => runtime.http.get('/products'),
+          meta: { errorContext: 'errorContext.products.list' },
+        })
+        .catch(() => undefined),
+      runtime.queryClient
+        .query({
+          queryKey: ['categories'],
+          queryFn: () => runtime.http.get('/categories'),
+          meta: { errorContext: 'errorContext.categories.list' },
+        })
+        .catch(() => undefined),
+    ])
+
+    // Mỗi query một lỗi riêng, không gộp; tiêu đề theo thao tác kiểm ở queryClient.spec.
+    expect(notifier.error).toHaveBeenCalledTimes(2)
+    const [first, second] = notifier.error.mock.calls.map(([error]) => error)
+    expect(first).not.toBe(second)
+  })
+
+  it('stays on the login page, keeping ?redirect=, when a session ends there', async () => {
+    const router = memoryRouter()
+    await router.push('/login?redirect=/products')
+    const runtime = createAppRuntime({ router, session: { accessToken: 't' } })
+
+    await runtime.session.logout()
+    await new Promise((r) => setTimeout(r))
+
+    expect(router.currentRoute.value.fullPath).toBe('/login?redirect=/products')
   })
 })

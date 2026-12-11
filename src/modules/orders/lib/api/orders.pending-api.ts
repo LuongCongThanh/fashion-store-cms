@@ -10,6 +10,7 @@ export function useOrderQuery(id: MaybeRefOrGetter<string>) {
   const http = useHttpClient()
   return useQuery({
     queryKey: computed(() => ['orders', 'detail', toValue(id)]),
+    meta: { errorContext: 'errorContext.orders.detail' },
     queryFn: ({ signal }) => http.get(`/orders/${encodeURIComponent(toValue(id))}`, { signal }) as Promise<Order>,
   })
 }
@@ -21,6 +22,7 @@ export function useOrdersQuery(
   const { locale } = useLocale()
   return useQuery({
     queryKey: computed(() => ['orders', locale.value, toValue(params)]),
+    meta: { errorContext: 'errorContext.orders.list' },
     enabled: computed(() => toValue(enabled)),
     queryFn: ({ signal }) => http.get('/orders', { query: toValue(params), signal }) as Promise<Paginated<Order>>,
   })

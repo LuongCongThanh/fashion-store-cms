@@ -75,6 +75,22 @@ describe('useAuth', () => {
     expect(auth().can('CATALOG_CATEGORY_VIEW')).toBe(true)
   })
 
+  // Router guard gọi useAuth() ngoài setup(): không được để lại observer nào trên mutation cache mỗi lần điều hướng.
+  it('loads the account from outside setup() without leaving a mutation observer behind', async () => {
+    const { http, wrapper, runtime } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(200, ME)
+    const observerEvents: string[] = []
+    runtime.queryClient.getMutationCache().subscribe((event) => {
+      if (event.type === 'observerAdded') observerEvents.push(event.type)
+    })
+
+    const auth = wrapper.vm.$.appContext.app.runWithContext(() => useAuth())
+    await auth.ensureUser()
+
+    expect(auth.can('CATALOG_CATEGORY_VIEW')).toBe(true)
+    expect(observerEvents).toEqual([])
+  })
+
   it('keeps the session when GET /me fails for a network reason', async () => {
     const { http, auth } = renderAuth({ accessToken: 'at' })
     http.onGet(/\/me$/).networkError()
@@ -117,6 +133,23 @@ describe('useAuth', () => {
     expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
   })
 
+  it.each([
+    ['an expired session (401, refresh refused)', 401],
+    ['a refused account (403)', 403],
+  ])('tells the user once why the session ended on %s while loading the account', async (_label, status) => {
+    const { http, auth, notifier } = renderAuth({ accessToken: 'at' })
+    http.onGet(/\/me$/).reply(status, {})
+    http.onPost(/\/auth\/refresh$/).reply(401, {})
+    http.onPost(/\/auth\/logout$/).reply(204)
+
+    await auth().ensureUser()
+    await flushPromises()
+
+    expect(auth().isAuthenticated.value).toBe(false)
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status })
+  })
+
   it('updates the profile name and keeps the returned account in the store', async () => {
     const { http, wrapper, auth } = renderAuth({ accessToken: 'at' })
     http.onGet(/\/me$/).reply(200, ME)
@@ -153,15 +186,5 @@ describe('useAuth', () => {
     expect(http.history.post.map((r) => r.url)).toEqual(['/auth/logout-all'])
     expect(auth().isAuthenticated.value).toBe(false)
     expect(runtime.router.currentRoute.value.name).toBe('auth.login')
-  })
-
-  it('sets a password from an email link with only the token and the password', async () => {
-    const { http, auth } = renderAuth()
-    http.onPost(/\/auth\/set-password$/).reply(200, { accessToken: 'at', user: { id: USER.id } })
-
-    await auth().setPassword({ token: 't', password: 'Abcdefgh1234!xy' })
-
-    expect(JSON.parse(http.history.post[0]?.data as string)).toEqual({ token: 't', password: 'Abcdefgh1234!xy' })
-    expect(http.history.post[0]?.headers?.Authorization).toBeUndefined()
   })
 })

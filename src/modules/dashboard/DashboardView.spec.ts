@@ -42,7 +42,7 @@ describe('DashboardView', () => {
 
   it('keeps other widgets visible when one fails and can retry it', async () => {
     const { wrapper, http } = await renderDashboard(['order:read'], true)
-    expect(wrapper.find('[data-widget="revenue"]').text()).toContain('Máy chủ gặp lỗi')
+    expect(wrapper.find('[data-widget="revenue"]').text()).toContain('Không tải được số liệu tổng quan')
     expect(wrapper.find('[data-widget="orders"]').text()).toContain('42')
     http.onGet(/\/dashboard\/revenue$/).reply(200, { value: 120000 })
     await wrapper.find('[data-widget="revenue"] button[data-action="retry"]').trigger('click')

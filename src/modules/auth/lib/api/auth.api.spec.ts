@@ -105,6 +105,21 @@ describe('createAuthApi', () => {
     ])
   })
 
+  // Chống dò email là luật của endpoint, không phải của màn hình (ADR 0006).
+  it.each([400, 404, 422])('treats a %i on forgot password as sent, so no email is revealed', async (status) => {
+    const { mock, api } = setup()
+    mock.onPost(`${BASE}/auth/forgot-password`).reply(status, {})
+
+    await expect(api.forgotPassword({ email: 'ghost@shop.vn' })).resolves.toBeUndefined()
+  })
+
+  it.each([429, 500])('still fails forgot password on a %i, since no email was sent', async (status) => {
+    const { mock, api } = setup()
+    mock.onPost(`${BASE}/auth/forgot-password`).reply(status, {})
+
+    await expect(api.forgotPassword({ email: 'lan@shop.vn' })).rejects.toMatchObject({ status })
+  })
+
   it('logoutAll keeps the token and does not refresh on 401', async () => {
     const { mock, api } = setup()
     mock.onPost(`${BASE}/auth/logout-all`).reply(401, { statusCode: 401, message: 'expired', requestId: 'r1' })

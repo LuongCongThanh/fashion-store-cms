@@ -10,6 +10,8 @@ export const ErrorCode = {
   RATE_LIMITED: 'RATE_LIMITED', // 429
   SERVER_ERROR: 'SERVER_ERROR', // 5xx
   UNKNOWN: 'UNKNOWN',
+  /** Đăng nhập đúng nhưng Backend từ chối nạp Tài khoản (`GET /me` 401/403): `useAuth.login` đặt mã này. */
+  ACCOUNT_UNAVAILABLE: 'ACCOUNT_UNAVAILABLE',
 } as const
 export type ErrorCodeValue = (typeof ErrorCode)[keyof typeof ErrorCode]
 

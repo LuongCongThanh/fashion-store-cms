@@ -4,6 +4,7 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "retry": "Retry",
+    "loadFailed": "Couldn't load the data",
     "userMenu": "Account menu",
     "theme": {
       "light": "Light",
@@ -75,7 +76,8 @@
       "submit": "Sign in",
       "invalidCredentials": "Incorrect email or password",
       "capsLock": "Caps Lock is on",
-      "submitting": "Signing in…"
+      "submitting": "Signing in…",
+      "accountUnavailable": "Could not start a session for this account. Try again or contact an administrator."
     },
     "forgotPassword": {
       "title": "Forgot password",
@@ -155,6 +157,85 @@
     "RATE_LIMITED": "Too many requests. Please try again later.",
     "SERVER_ERROR": "The server encountered an error. Please try again later.",
     "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "errorContext": {
+    "auth": {
+      "login": "Could not sign in",
+      "loadAccount": "Could not load your account",
+      "forgotPassword": "Could not send the password reset email",
+      "setPassword": "Could not set the password",
+      "updateProfile": "Could not save your profile",
+      "changePassword": "Could not change the password"
+    },
+    "dashboard": {
+      "widget": "Could not load the overview figures"
+    },
+    "products": {
+      "list": "Could not load products",
+      "count": "Could not load the product count",
+      "detail": "Could not load the product",
+      "create": "Could not create the product",
+      "update": "Could not save the product",
+      "status": "Could not change the product status",
+      "unarchive": "Could not put the product back on sale",
+      "uploadImage": "Could not upload the image",
+      "setPrimaryImage": "Could not set the primary image",
+      "removeImage": "Could not delete the image",
+      "createVariant": "Could not add the variant",
+      "updateVariant": "Could not save the variant"
+    },
+    "salePrices": {
+      "list": "Could not load sale prices",
+      "create": "Could not create the sale price",
+      "update": "Could not save the sale price",
+      "end": "Could not end the sale price",
+      "delete": "Could not delete the sale price"
+    },
+    "categories": {
+      "list": "Could not load categories",
+      "detail": "Could not load the category",
+      "move": "Could not move the category",
+      "save": "Could not save the category",
+      "delete": "Could not delete the category"
+    },
+    "sizes": {
+      "list": "Could not load sizes",
+      "save": "Could not save the size"
+    },
+    "colors": {
+      "list": "Could not load colors",
+      "save": "Could not save the color"
+    },
+    "vouchers": {
+      "list": "Could not load vouchers",
+      "detail": "Could not load the voucher",
+      "save": "Could not save the voucher",
+      "delete": "Could not delete the voucher"
+    },
+    "orders": {
+      "list": "Could not load orders",
+      "detail": "Could not load the order"
+    },
+    "customers": {
+      "list": "Could not load customers",
+      "detail": "Could not load the customer"
+    },
+    "inventory": {
+      "list": "Could not load inventory",
+      "movements": "Could not load stock movements",
+      "adjust": "Could not adjust the stock"
+    },
+    "internalAccounts": {
+      "list": "Could not load internal accounts",
+      "detail": "Could not load the internal account",
+      "create": "Could not create the internal account",
+      "rename": "Could not rename the account",
+      "status": "Could not change the account status"
+    },
+    "settings": {
+      "store": "Could not load store settings",
+      "saveStore": "Could not save store settings"
+    }
   },
   "dashboard": {
     "revenue": "Revenue",

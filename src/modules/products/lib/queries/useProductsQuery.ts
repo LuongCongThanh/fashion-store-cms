@@ -12,6 +12,7 @@ export function useProductsQuery(params: MaybeRefOrGetter<ProductListParams>) {
   const api = useProductsApi()
   return useQuery({
     queryKey: computed(() => productKeys.list(toValue(params))),
+    meta: { errorContext: 'errorContext.products.list' },
     queryFn: ({ signal }) => api.list(toValue(params), signal),
   })
 }

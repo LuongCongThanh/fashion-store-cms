@@ -12,7 +12,7 @@ export function useSaveSizeMutation(id: MaybeRefOrGetter<string>) {
   const api = useSizesApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local' },
+    meta: { errorHandling: 'local', errorContext: 'errorContext.sizes.save' },
     mutationFn: (input: SizeInput) => {
       const sizeId = toValue(id)
       if (sizeId) {
