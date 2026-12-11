@@ -64,6 +64,22 @@ describe('ProfileView', () => {
     expect(wrapper.find('input[name="currentPassword"]').element).toHaveProperty('value', '')
   })
 
+  it('toasts a Backend field error once, like any undeclared API error', async () => {
+    const { wrapper, http, notifier } = render()
+    http.onPut(/\/me\/password$/).reply(422, {
+      statusCode: 422,
+      code: 'BUSINESS_RULE',
+      message: 'New password was used before',
+      details: { fields: { newPassword: ['reused'] } },
+      requestId: 'r1',
+    })
+
+    await submitPassword(wrapper, 'old-password', STRONG)
+
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).not.toContain('reused')
+  })
+
   it('shows a wrong current password under that field instead of a toast', async () => {
     const { wrapper, http, notifier } = render()
     http.onPut(/\/me\/password$/).reply(400, {

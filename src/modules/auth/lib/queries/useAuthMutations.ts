@@ -1,54 +1,70 @@
 import { useMutation } from '@tanstack/vue-query'
 
-import { ACCOUNT_UNAVAILABLE, useAuth } from '@modules/auth/lib/composables/useAuth'
+import { useAuthApi } from '@modules/auth/lib/api/auth.api'
+import { ErrorCode } from '@shared/api/errors/errorCode'
+
+import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modules/auth/lib/api/auth.api'
 
 /**
- * Mutation cho các màn hình auth. Mỗi mutation khai báo thao tác (`errorContext`) và lỗi nào hiện riêng
- * (`errors`, ADR 0006); lỗi không khai báo đi theo mặc định (toast). View chỉ gọi `mutate` và hiển thị.
+ * Mutation của module auth. Mỗi mutation khai báo thao tác (`errorContext`) và lỗi nào hiện riêng (`errors`,
+ * ADR 0006); lỗi không khai báo thì toast. Tầng này chỉ gọi xuống `lib/api`: việc cần phiên (đăng nhập, cập nhật
+ * Tài khoản trong store) do `useAuth` truyền vào, nên `lib/queries` không phụ thuộc ngược lên `lib/composables`.
  */
 
-/** 401 ở `POST /auth/login` gồm cả sai mật khẩu và Tài khoản Khách hàng sai bề mặt (BR-AUTH-08): một thông báo chung. */
-export function useLoginMutation() {
-  const auth = useAuth()
+/** Nạp Tài khoản của phiên đang có (guard, F5); `useAuth` gọi. Lỗi (Expired session, 403, mạng) toast một lần. */
+export function useLoadSessionAccountMutation() {
+  const api = useAuthApi()
+  return useMutation({
+    meta: { errorContext: 'errorContext.auth.loadAccount' },
+    mutationFn: () => api.me(),
+  })
+}
+
+/**
+ * 401 ở `POST /auth/login` gồm cả sai mật khẩu và Tài khoản Khách hàng sai bề mặt (BR-AUTH-08): một thông báo chung.
+ * `signIn` là `useAuth().login` (mở phiên, nạp Tài khoản, hoàn tác khi lỗi).
+ */
+export function useLoginMutation(signIn: (payload: LoginPayload) => Promise<void>) {
   return useMutation({
     meta: {
       errorContext: 'errorContext.auth.login',
       errors: {
-        [ACCOUNT_UNAVAILABLE]: { form: 'auth.login.accountUnavailable' },
+        [ErrorCode.ACCOUNT_UNAVAILABLE]: { form: 'auth.login.accountUnavailable' },
         401: { form: 'auth.login.invalidCredentials' },
       },
     },
-    mutationFn: auth.login,
+    mutationFn: signIn,
   })
 }
 
+/** Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không (endpoint lo). */
 export function useForgotPasswordMutation() {
-  const auth = useAuth()
+  const api = useAuthApi()
   return useMutation({
     meta: { errorContext: 'errorContext.auth.forgotPassword' },
-    mutationFn: auth.requestPasswordReset,
+    mutationFn: (email: string) => api.forgotPassword({ email }),
   })
 }
 
 /** Backend trả 400 cho token sai, hết hạn hoặc đã dùng: màn hình báo link không còn dùng được. */
 export function useSetPasswordMutation() {
-  const auth = useAuth()
+  const api = useAuthApi()
   return useMutation({
     meta: { errorContext: 'errorContext.auth.setPassword', errors: { 400: { state: 'linkRejected' } } },
-    mutationFn: auth.setPassword,
+    mutationFn: api.setPassword,
   })
 }
 
-export function useUpdateProfileMutation() {
-  const auth = useAuth()
+/** `save` là `useAuth().updateProfile` (gọi endpoint rồi cập nhật Tài khoản trong store). */
+export function useUpdateProfileMutation(save: (payload: UpdateMePayload) => Promise<void>) {
   return useMutation({
     meta: { errorContext: 'errorContext.auth.updateProfile' },
-    mutationFn: auth.updateProfile,
+    mutationFn: save,
   })
 }
 
-export function useChangePasswordMutation() {
-  const auth = useAuth()
+/** `change` là `useAuth().changePassword` (gọi endpoint rồi nhận token mới cho phiên này). */
+export function useChangePasswordMutation(change: (payload: ChangePasswordPayload) => Promise<void>) {
   return useMutation({
     meta: {
       errorContext: 'errorContext.auth.changePassword',
@@ -56,6 +72,6 @@ export function useChangePasswordMutation() {
         current_password_incorrect: { field: 'currentPassword', message: 'auth.profile.currentPasswordIncorrect' },
       },
     },
-    mutationFn: auth.changePassword,
+    mutationFn: change,
   })
 }

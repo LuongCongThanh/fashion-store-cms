@@ -26,14 +26,6 @@ export function isSilent(e: unknown): boolean {
 }
 
 /**
- * Expired session: 401 đã tới được query/mutation nghĩa là HttpClient đã thử refresh và Backend từ chối
- * (request `skipAuth`/`noRefresh` chỉ dùng cho auth, tự xử lý lỗi tại view).
- */
-export function isExpiredSession(e: unknown): boolean {
-  return isApiError(e) && e.status === 401
-}
-
-/**
  * Cách hiển thị một lỗi mà query/mutation khai báo riêng (`meta.errors`, ADR 0006). `M` là kiểu key i18n;
  * lõi không biết i18n nên để generic, `vueQuery.d.ts` gõ nó là `MessageKey`.
  */
@@ -43,29 +35,22 @@ export type ErrorRule<M extends string = string> =
 /** Khoá: mã lỗi BE hoặc HTTP status, rồi `aborted` (huỷ), `network` (không có response), `default`. */
 export type ErrorRules<M extends string = string> = Partial<Record<number | string, ErrorRule<M>>>
 
-/** Lỗi hiển thị ở đâu. `message` là key i18n; `fields` là thông điệp Backend trả theo field. */
+/** Lỗi hiển thị ở đâu. `message` là key i18n. */
 export type ErrorDisplay =
   | { kind: 'field'; field: string; message: string }
-  | { kind: 'fields'; fields: Record<string, string> }
   | { kind: 'form'; message: string }
-  | { kind: 'inline' }
   | { kind: 'silent' }
   | { kind: 'state'; state: string }
   | { kind: 'toast' }
 
-export type ErrorSource = 'mutation' | 'query'
-
 /**
- * Nơi DUY NHẤT quyết định lỗi hiển thị ở đâu: khai báo riêng của API trước, không có thì mặc định §O.4 —
- * mutation 400/422 có `fields` → field, mutation khác → toast; query → tại chỗ (ErrorState), trừ Expired session.
+ * Nơi DUY NHẤT quyết định lỗi hiển thị ở đâu: khai báo riêng của query/mutation trước; không khai báo thì mọi lỗi
+ * API (query lẫn mutation, kể cả 400/422 có `fields`) đều toast (§O.4). Request bị huỷ không hiện gì.
  */
-export function resolveErrorDisplay(e: unknown, rules: ErrorRules | undefined, source: ErrorSource): ErrorDisplay {
+export function resolveErrorDisplay(e: unknown, rules: ErrorRules | undefined): ErrorDisplay {
   const rule = ruleFor(e, rules)
   if (rule) return fromRule(rule)
-  if (isSilent(e)) return { kind: 'silent' }
-  if (source === 'query') return isExpiredSession(e) ? { kind: 'toast' } : { kind: 'inline' }
-  const fields = fieldMessages(e)
-  return fields ? { kind: 'fields', fields } : { kind: 'toast' }
+  return isSilent(e) ? { kind: 'silent' } : { kind: 'toast' }
 }
 
 /** Thứ tự tra: mã BE → status → `aborted`/`network` → `default`. */
@@ -81,13 +66,6 @@ function fromRule(rule: ErrorRule): ErrorDisplay {
   if ('field' in rule) return { kind: 'field', field: rule.field, message: rule.message }
   if ('form' in rule) return { kind: 'form', message: rule.form }
   return { kind: 'state', state: rule.state }
-}
-
-/** 400/422 có `details.fields` → thông điệp đầu tiên của mỗi field. */
-function fieldMessages(e: unknown): Record<string, string> | undefined {
-  if (!isApiError(e) || (e.status !== 400 && e.status !== 422) || !e.fields) return undefined
-  const entries = Object.entries(e.fields).map(([field, messages]) => [field, messages[0] ?? ''] as const)
-  return entries.length > 0 ? Object.fromEntries(entries) : undefined
 }
 
 /** Kết quả `resolveErrorDisplay`, gắn theo object lỗi để view đọc lại (`useApiErrors`) mà không tự quyết định. */

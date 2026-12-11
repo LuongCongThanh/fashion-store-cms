@@ -52,10 +52,7 @@ export function createAppRuntime(overrides: RuntimeOverrides = {}) {
     void router.push({ name: 'auth.login', query: { redirect: router.currentRoute.value.fullPath } })
   }
   const queryClient = createAppQueryClient({
-    onMutationError: (error) => {
-      notifier.error(error)
-    },
-    onQueryError: (error) => {
+    onError: (error) => {
       notifier.error(error)
     },
     retry: overrides.retry,

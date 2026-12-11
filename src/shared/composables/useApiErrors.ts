@@ -15,12 +15,10 @@ export function useApiErrors(source: { error: Readonly<Ref<unknown>> }) {
   const { t } = useT()
   const display = computed(() => errorDisplayOf(source.error.value))
 
-  /** Lỗi API theo field (thông điệp đã dịch, hoặc thông điệp Backend trả theo field). */
+  /** Lỗi API gắn vào field do query/mutation khai báo (thông điệp đã dịch). */
   const fieldErrors = computed<Record<string, string>>(() => {
     const d = display.value
-    if (d?.kind === 'field') return { [d.field]: t(d.message as MessageKey) }
-    if (d?.kind === 'fields') return d.fields
-    return {}
+    return d?.kind === 'field' ? { [d.field]: t(d.message as MessageKey) } : {}
   })
   /** Thông báo chung của form (đã dịch). */
   const formError = computed(() =>

@@ -16,9 +16,9 @@ Khoảng 20 chỗ trong view và composable của view tự `try/catch`, tự ki
 
 ## Quyết định đã chốt
 
-- **Một chỗ quyết định:** `errorPolicy` đổi mọi lỗi thành một giá trị hiển thị `field` / `fields` / `form` / `state` / `toast` / `inline` / `silent`.
+- **Một chỗ quyết định:** `errorPolicy` đổi mọi lỗi thành một giá trị hiển thị `field` / `form` / `state` / `toast` / `silent`.
 - **Khai báo ở tầng query/mutation**, không ở view: `meta.errors`, cùng chỗ với `meta.errorContext`. Khoá tra theo thứ tự `code` BE → HTTP status → `aborted` / `network` → `default`.
-- **Mặc định khi không khai báo** (bảng §O.4): mutation 400/422 có `fields` gắn vào field; mutation lỗi khác toast; query hiện tại chỗ (`ErrorState`), riêng Expired session toast. Lỗi đã khai báo `field`/`form`/`state` thì không toast.
+- **Mặc định khi không khai báo** (bảng §O.4): mọi lỗi API của query lẫn mutation đều toast, kể cả 400/422 có `fields` (người dùng chốt 11/12/2026 khi review PR #186). Query lỗi vẫn để `ErrorState` (tiêu đề thao tác + Retry) giữ chỗ, không lặp lại lý do. Lỗi đã khai báo `field`/`form`/`state` thì không toast.
 - **View chỉ hiển thị:** gọi `mutate(...)`, đọc `useApiErrors(mutation)` → `{ fieldErrors, formError, state }`. Không `try/catch`, không kiểm `status`, không `notify.error`, không `applyApiErrorToForm`.
 - **Luật nghiệp vụ ở tầng API/service:** `auth.api.forgotPassword` nuốt 4xx; `useAuth.login` đổi `/me` 401/403 thành mã `ACCOUNT_UNAVAILABLE`.
 - `errorHandling: 'local'` còn dùng được trong lúc chuyển đổi, bỏ ở issue cuối.

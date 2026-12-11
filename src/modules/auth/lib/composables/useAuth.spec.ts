@@ -171,14 +171,4 @@ describe('useAuth', () => {
     expect(auth().isAuthenticated.value).toBe(false)
     expect(runtime.router.currentRoute.value.name).toBe('auth.login')
   })
-
-  it('sets a password from an email link with only the token and the password', async () => {
-    const { http, auth } = renderAuth()
-    http.onPost(/\/auth\/set-password$/).reply(200, { accessToken: 'at', user: { id: USER.id } })
-
-    await auth().setPassword({ token: 't', password: 'Abcdefgh1234!xy' })
-
-    expect(JSON.parse(http.history.post[0]?.data as string)).toEqual({ token: 't', password: 'Abcdefgh1234!xy' })
-    expect(http.history.post[0]?.headers?.Authorization).toBeUndefined()
-  })
 })

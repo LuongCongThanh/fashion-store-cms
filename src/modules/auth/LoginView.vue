@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useT } from '@i18n/i18n'
 import LoginForm from '@modules/auth/lib/components/LoginForm.vue'
+import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { useLoginMutation } from '@modules/auth/lib/queries/useAuthMutations'
 import { safeRedirect } from '@modules/auth/lib/safeRedirect'
 import PageHeader from '@shared/components/page/PageHeader.vue'
@@ -14,7 +15,7 @@ import type { LoginInput } from '@modules/auth/lib/schemas/login.schema'
 const { t } = useT()
 const route = useRoute()
 const router = useRouter()
-const login = useLoginMutation()
+const login = useLoginMutation(useAuth().login)
 /** Thông báo tại form do mutation khai báo (ADR 0006); lỗi khác đã toast chung. */
 const { formError } = useApiErrors(login)
 

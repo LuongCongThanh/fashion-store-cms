@@ -1,24 +1,14 @@
-import { useMutation } from '@tanstack/vue-query'
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
+import { useLoadSessionAccountMutation } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
 import { ApiError, isApiError } from '@shared/api/errors/apiError'
+import { ErrorCode } from '@shared/api/errors/errorCode'
 import { useSession } from '@shared/api/session/session'
 
-import type {
-  ChangePasswordPayload,
-  LoginPayload,
-  SetPasswordPayload,
-  UpdateMePayload,
-} from '@modules/auth/lib/api/auth.api'
+import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modules/auth/lib/api/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
-
-/**
- * Mã lỗi khi đăng nhập đúng nhưng Backend từ chối nạp Tài khoản (`GET /me` 401/403). Không phải Expired session
- * (chưa có phiên) và không phải sai mật khẩu; mutation đăng nhập khai báo cách hiển thị (ADR 0006).
- */
-export const ACCOUNT_UNAVAILABLE = 'ACCOUNT_UNAVAILABLE'
 
 const isRejected = (error: unknown): error is ApiError =>
   isApiError(error) && (error.status === 401 || error.status === 403)
@@ -31,13 +21,9 @@ export function useAuth() {
   const session = useSession()
   const store = useAuthStore()
   const api = useAuthApi()
-  // Nạp Tài khoản của phiên đang có (guard, F5): mutation global để lỗi (Expired session, 403, mạng) toast một lần
-  // dưới thao tác "tải thông tin tài khoản". Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
+  // Nạp Tài khoản của phiên đang có (guard, F5). Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
   // (`X-Client-Surface: backoffice`, BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
-  const loadSessionAccount = useMutation({
-    meta: { errorContext: 'errorContext.auth.loadAccount' },
-    mutationFn: () => api.me(),
-  })
+  const loadSessionAccount = useLoadSessionAccountMutation()
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -56,7 +42,7 @@ export function useAuth() {
     } catch (error) {
       // BE đã cấp refresh cookie → thu hồi ngay để F5 không tự đăng nhập lại.
       await endSession({ revoke: true })
-      throw isRejected(error) ? new ApiError(error.status, ACCOUNT_UNAVAILABLE, error.message) : error
+      throw isRejected(error) ? new ApiError(error.status, ErrorCode.ACCOUNT_UNAVAILABLE, error.message) : error
     }
   }
 
@@ -96,16 +82,6 @@ export function useAuth() {
     if (!store.user) await loadUserOrEndSession()
   }
 
-  /** Gửi email đặt lại mật khẩu. Không cho biết email có tồn tại hay không (endpoint lo). */
-  function requestPasswordReset(email: string) {
-    return api.forgotPassword({ email })
-  }
-
-  /** Đặt mật khẩu từ link email (Lời mời hoặc đặt lại mật khẩu). */
-  function setPassword(payload: SetPasswordPayload) {
-    return api.setPassword(payload)
-  }
-
   /** Sửa hồ sơ của chính mình; Backend trả Tài khoản đã cập nhật. */
   async function updateProfile(payload: UpdateMePayload) {
     store.setUser(await api.updateMe(payload))
@@ -137,9 +113,7 @@ export function useAuth() {
     login,
     logout,
     logoutAll,
-    requestPasswordReset,
     restoreSession,
-    setPassword,
     updateProfile,
   }
 }

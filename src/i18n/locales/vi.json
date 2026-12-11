@@ -4,6 +4,7 @@
     "cancel": "Huỷ",
     "confirm": "Xác nhận",
     "retry": "Thử lại",
+    "loadFailed": "Không tải được dữ liệu",
     "userMenu": "Menu tài khoản",
     "theme": {
       "light": "Sáng",

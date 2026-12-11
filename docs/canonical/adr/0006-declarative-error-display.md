@@ -14,7 +14,7 @@ Người dùng duyệt ngày 11/12/2026, sau khi sửa lỗi toast lặp ở tra
 
 ## Quyết định
 
-- **Một chỗ quyết định:** `resolveErrorDisplay(error, rules, source)` trong `shared/api/errors/errorPolicy.ts` đổi mọi lỗi thành `field` / `fields` / `form` / `state` / `toast` / `inline` / `silent`.
+- **Một chỗ quyết định:** `resolveErrorDisplay(error, rules)` trong `shared/api/errors/errorPolicy.ts` đổi mọi lỗi thành `field` / `form` / `state` / `toast` / `silent`.
 - **Khai báo ở tầng query/mutation**, cùng chỗ với `meta.errorContext`:
 
   ```ts
@@ -25,10 +25,10 @@ Người dùng duyệt ngày 11/12/2026, sau khi sửa lỗi toast lặp ở tra
   ```
 
   Khoá tra theo thứ tự: mã lỗi BE → HTTP status → `aborted` (huỷ) / `network` (không có response) → `default`. Giá trị: `{ field, message }`, `{ form }`, `{ state }`, `'toast'`, `'silent'`.
-- **Mặc định khi không khai báo** (bảng §O.4): mutation 400/422 có `fields` → `fields`; mutation khác → `toast`; query → `inline` (`ErrorState`), riêng Expired session → `toast`; request bị huỷ → `silent`.
+- **Mặc định khi không khai báo** (bảng §O.4): mọi lỗi API của query lẫn mutation → `toast` (tiêu đề thao tác, mô tả lý do), kể cả 400/422 có `fields`; request bị huỷ → `silent`. Người dùng chốt ngày 11/12/2026 khi review PR #186: lỗi API nào cũng toast, chỉ lỗi FE muốn hiện khác mới khai báo riêng. Query lỗi vẫn để `ErrorState` (tiêu đề thao tác + nút Retry) giữ chỗ trong trang, không lặp lại lý do.
 - **Cache là adapter:** `QueryCache`/`MutationCache.onError` chạy trước khi Vue Query cập nhật `error`; nó gắn thao tác và cách hiển thị vào object lỗi, chỉ `toast` mới gọi notifier.
 - **View chỉ hiển thị:** gọi `mutate(...)`, đọc `useApiErrors(mutation)` (`shared/composables/`) → `{ fieldErrors, formError, state }`, dẫn xuất từ `mutation.error` nên tự xoá khi gửi lại. View và composable của view không `try/catch`, không kiểm `status`/`code`, không `notify.error`; vẫn được toast **thành công**.
-- **Luật nghiệp vụ về lỗi ở tầng API/service:** ví dụ `auth.api.forgotPassword` coi 4xx là đã gửi (chống dò email); `useAuth.login` đổi `/me` 401/403 thành `ApiError` mã `ACCOUNT_UNAVAILABLE`. Service được `catch` để hoàn tác hoặc best-effort (logout), không để hiển thị.
+- **Luật nghiệp vụ về lỗi ở tầng API/service:** ví dụ `auth.api.forgotPassword` coi 4xx là đã gửi (chống dò email); `useAuth.login` đổi `/me` 401/403 thành `ApiError` mã `ErrorCode.ACCOUNT_UNAVAILABLE`. Service được `catch` để hoàn tác hoặc best-effort (logout), không để hiển thị.
 - Mỗi object lỗi hiện tối đa một toast; lỗi của các API khác nhau không gộp.
 
 ## Các phương án đã cân nhắc
@@ -41,7 +41,7 @@ Người dùng duyệt ngày 11/12/2026, sau khi sửa lỗi toast lặp ở tra
 
 - Thêm một lỗi hiển thị riêng chỉ cần một dòng trong `meta.errors`; không sửa view hay policy.
 - View đọc `useApiErrors` thay cho state lỗi tự giữ; `mutateAsync` không còn dùng ở view (lỗi không bắt sẽ thành `unhandledrejection`).
-- Lỗi field từ API (`fieldErrors`) và lỗi validate phía client (Zod) cùng hiện ở field; lỗi API giữ tới lần gửi sau.
+- Lỗi field Backend trả (`details.fields`) mà không khai báo thì toast, không gắn vào ô; lỗi khai báo `field` và lỗi validate phía client (Zod) cùng hiện ở field; lỗi API giữ tới lần gửi sau.
 - Policy là nơi duy nhất cần test cho thứ tự tra và mặc định (`errorPolicy.spec.ts`).
 
 ## Trạng thái triển khai

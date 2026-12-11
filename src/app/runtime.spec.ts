@@ -100,7 +100,7 @@ describe('createAppRuntime', () => {
     expect(notifier.error).toHaveBeenCalledTimes(1)
   })
 
-  it('does not toast query errors (they are shown in place)', async () => {
+  it('toasts a query error once', async () => {
     const mock = new MockAdapter(axios.create())
     const notifier = createFakeNotifier()
     const runtime = createAppRuntime({
@@ -115,7 +115,7 @@ describe('createAppRuntime', () => {
       .query({ queryKey: ['products'], queryFn: () => runtime.http.get('/products') })
       .catch(() => undefined)
 
-    expect(notifier.error).not.toHaveBeenCalled()
+    expect(notifier.error).toHaveBeenCalledTimes(1)
   })
 
   it('only redirects on expired session: the session itself shows no toast', async () => {

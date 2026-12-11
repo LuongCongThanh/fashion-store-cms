@@ -36,7 +36,7 @@ watch(
 )
 const profileSchemaT = computed(() => profileSchema(t))
 const profileDirty = computed(() => profile.fullName.trim() !== (user.value?.name ?? ''))
-const updateProfile = useUpdateProfileMutation()
+const updateProfile = useUpdateProfileMutation(auth.updateProfile)
 
 function saveProfile(event: FormSubmitEvent<ProfileInput>) {
   updateProfile.mutate(
@@ -53,7 +53,7 @@ function saveProfile(event: FormSubmitEvent<ProfileInput>) {
 const passwordForm = useTemplateRef<Form<ReturnType<typeof changePasswordSchema>>>('passwordForm')
 const password = reactive({ currentPassword: '', newPassword: '', confirmPassword: '' })
 const passwordSchemaT = computed(() => changePasswordSchema(t))
-const changePasswordMutation = useChangePasswordMutation()
+const changePasswordMutation = useChangePasswordMutation(auth.changePassword)
 /** Sai mật khẩu hiện tại: lỗi field do mutation khai báo (ADR 0006). */
 const { fieldErrors: passwordErrors } = useApiErrors(changePasswordMutation)
 

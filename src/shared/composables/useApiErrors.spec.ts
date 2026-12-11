@@ -44,14 +44,6 @@ describe('useApiErrors', () => {
     expect(errors().fieldErrors.value).toEqual({ email: 'Email không hợp lệ' })
   })
 
-  it('passes Backend field messages through', () => {
-    const { errors, fail } = renderErrors()
-
-    fail({ kind: 'fields', fields: { name: 'Tên đã tồn tại' } })
-
-    expect(errors().fieldErrors.value).toEqual({ name: 'Tên đã tồn tại' })
-  })
-
   it('translates a form message and exposes a declared state', () => {
     const { errors, fail } = renderErrors()
 

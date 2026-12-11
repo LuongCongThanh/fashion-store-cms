@@ -5,7 +5,6 @@ import { ApiError } from './apiError'
 import {
   errorContextOf,
   errorDisplayOf,
-  isExpiredSession,
   isRetryable,
   isSilent,
   messageKeyOf,
@@ -61,43 +60,21 @@ describe('ErrorPolicy.isSilent', () => {
   })
 })
 
-// Mỗi dòng "Mutation …" của bảng §O.4 là một ca: mặc định khi API không khai báo riêng.
-describe('ErrorPolicy.resolveErrorDisplay — mutation defaults', () => {
+// Mặc định khi query/mutation không khai báo riêng (bảng §O.4): mọi lỗi API đều toast, chỉ request bị huỷ thì im.
+describe('ErrorPolicy.resolveErrorDisplay — defaults', () => {
   it.each([
-    [
-      '400 with fields → fields',
-      err(400, 'VALIDATION_FAILED', { name: ['required'] }),
-      { kind: 'fields', fields: { name: 'required' } },
-    ],
-    [
-      '422 with fields → fields',
-      err(422, 'BUSINESS_RULE', { sku: ['taken', 'x'] }),
-      { kind: 'fields', fields: { sku: 'taken' } },
-    ],
-    ['409 without fields → toast', err(409, 'CONFLICT'), { kind: 'toast' }],
-    ['400 with empty fields → toast', err(400, 'VALIDATION_FAILED', {}), { kind: 'toast' }],
+    ['400 with fields → toast', err(400, 'VALIDATION_FAILED', { name: ['required'] }), { kind: 'toast' }],
+    ['422 with fields → toast', err(422, 'BUSINESS_RULE', { sku: ['taken'] }), { kind: 'toast' }],
+    ['409 → toast', err(409, 'CONFLICT'), { kind: 'toast' }],
     ['401 (expired session) → toast', err(401, 'UNAUTHORIZED'), { kind: 'toast' }],
     ['403 → toast', err(403, 'FORBIDDEN'), { kind: 'toast' }],
+    ['404 → toast', err(404, 'NOT_FOUND'), { kind: 'toast' }],
     ['500 → toast', err(500, 'SERVER_ERROR'), { kind: 'toast' }],
     ['network → toast', err(0, 'NETWORK_ERROR'), { kind: 'toast' }],
     ['unknown JS error → toast', new Error('boom'), { kind: 'toast' }],
     ['aborted → silent', new CanceledError(), { kind: 'silent' }],
   ] as const)('%s', (_label, error, expected) => {
-    expect(resolveErrorDisplay(error, undefined, 'mutation')).toEqual(expected)
-  })
-})
-
-// Query lỗi hiện tại chỗ (ErrorState); chỉ Expired session thì toast vì trang rời sang /login.
-describe('ErrorPolicy.resolveErrorDisplay — query defaults', () => {
-  it.each([
-    ['401 → toast', err(401, 'UNAUTHORIZED'), { kind: 'toast' }],
-    ['403 → inline', err(403, 'FORBIDDEN'), { kind: 'inline' }],
-    ['404 → inline', err(404, 'NOT_FOUND'), { kind: 'inline' }],
-    ['422 with fields → inline', err(422, 'BUSINESS_RULE', { a: ['b'] }), { kind: 'inline' }],
-    ['500 → inline', err(500, 'SERVER_ERROR'), { kind: 'inline' }],
-    ['aborted → silent', new CanceledError(), { kind: 'silent' }],
-  ] as const)('%s', (_label, error, expected) => {
-    expect(resolveErrorDisplay(error, undefined, 'query')).toEqual(expected)
+    expect(resolveErrorDisplay(error, undefined)).toEqual(expected)
   })
 })
 
@@ -105,7 +82,7 @@ describe('ErrorPolicy.resolveErrorDisplay — query defaults', () => {
 describe('ErrorPolicy.resolveErrorDisplay — declared rules', () => {
   it('maps a status to a field message', () => {
     const rules = { 409: { field: 'code', message: 'colors.codeTaken' } }
-    expect(resolveErrorDisplay(err(409, 'CONFLICT'), rules, 'mutation')).toEqual({
+    expect(resolveErrorDisplay(err(409, 'CONFLICT'), rules)).toEqual({
       kind: 'field',
       field: 'code',
       message: 'colors.codeTaken',
@@ -114,7 +91,7 @@ describe('ErrorPolicy.resolveErrorDisplay — declared rules', () => {
 
   it('prefers the BE code over the status', () => {
     const rules = { current_password_incorrect: { form: 'a.code' }, 400: { form: 'a.status' } }
-    expect(resolveErrorDisplay(err(400, 'current_password_incorrect'), rules, 'mutation')).toEqual({
+    expect(resolveErrorDisplay(err(400, 'current_password_incorrect'), rules)).toEqual({
       kind: 'form',
       message: 'a.code',
     })
@@ -122,35 +99,27 @@ describe('ErrorPolicy.resolveErrorDisplay — declared rules', () => {
 
   it('uses network for errors without a response, then default for the rest', () => {
     const rules = { network: { state: 'retry' }, default: { state: 'failed' } } as const
-    expect(resolveErrorDisplay(err(0, 'TIMEOUT'), rules, 'mutation')).toEqual({ kind: 'state', state: 'retry' })
-    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), rules, 'mutation')).toEqual({ kind: 'state', state: 'failed' })
-    expect(resolveErrorDisplay(new Error('boom'), rules, 'mutation')).toEqual({ kind: 'state', state: 'failed' })
+    expect(resolveErrorDisplay(err(0, 'TIMEOUT'), rules)).toEqual({ kind: 'state', state: 'retry' })
+    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), rules)).toEqual({ kind: 'state', state: 'failed' })
+    expect(resolveErrorDisplay(new Error('boom'), rules)).toEqual({ kind: 'state', state: 'failed' })
   })
 
   it('maps an aborted request only through the aborted key', () => {
-    expect(resolveErrorDisplay(new CanceledError(), { aborted: { state: 'cancelled' } }, 'mutation')).toEqual({
+    expect(resolveErrorDisplay(new CanceledError(), { aborted: { state: 'cancelled' } })).toEqual({
       kind: 'state',
       state: 'cancelled',
     })
-    expect(resolveErrorDisplay(new CanceledError(), { default: 'toast' }, 'mutation')).toEqual({ kind: 'silent' })
+    expect(resolveErrorDisplay(new CanceledError(), { default: 'toast' })).toEqual({ kind: 'silent' })
   })
 
   it('falls back to the defaults for an error the API did not declare', () => {
     const rules = { 409: { form: 'x.conflict' } }
-    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), rules, 'mutation')).toEqual({ kind: 'toast' })
+    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), rules)).toEqual({ kind: 'toast' })
   })
 
   it('can silence or force a toast', () => {
-    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), { default: 'silent' }, 'mutation')).toEqual({ kind: 'silent' })
-    expect(resolveErrorDisplay(err(404, 'NOT_FOUND'), { 404: 'toast' }, 'query')).toEqual({ kind: 'toast' })
-  })
-})
-
-describe('ErrorPolicy.isExpiredSession', () => {
-  it('is true only for a 401 ApiError', () => {
-    expect(isExpiredSession(err(401, 'UNAUTHORIZED'))).toBe(true)
-    expect(isExpiredSession(err(403, 'FORBIDDEN'))).toBe(false)
-    expect(isExpiredSession(new Error('boom'))).toBe(false)
+    expect(resolveErrorDisplay(err(500, 'SERVER_ERROR'), { default: 'silent' })).toEqual({ kind: 'silent' })
+    expect(resolveErrorDisplay(err(404, 'NOT_FOUND'), { 404: 'toast' })).toEqual({ kind: 'toast' })
   })
 })
 
