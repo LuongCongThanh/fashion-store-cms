@@ -16,7 +16,7 @@ Quy ước hiện hành được chia theo chủ đề bên dưới; không cầ
 | Git | [Commit và pull request](../../../CONTRIBUTING.md) | Branch, commit, kiểm tra và PR |
 | Toolchain | [Toolchain và dependency](tooling.md) | Runtime, package manager, scripts và dependency |
 | Ngôn ngữ giao diện | [Localization](localization.md) | Locale, translation key và nội dung UI |
-| Kiểm thử | [Runtime](../testing/runtime.md), [chiến lược](../testing/strategy.md), [traceability](../testing/traceability.md) | Cách chạy, phạm vi và liên kết yêu cầu với test |
+| Kiểm thử | [Chiến lược](../testing/strategy.md), [traceability](../testing/traceability.md), [runtime](../testing/runtime.md) | Phạm vi, bằng chứng còn thiếu và cách dựng test |
 | Giao diện | [UI, token và theme](ui-components.md) | Component dùng chung, token và theme |
 | HTTP và Session | [HTTP client và Session](../architecture/http-session.md) | Request, authentication và vòng đời Session |
 | Lỗi và phản hồi | [Lỗi API, dialog và toast](api-errors.md) | Chuẩn hóa lỗi và thông báo cho người dùng |
@@ -38,7 +38,7 @@ Mỗi chủ đề có một nơi giữ nội dung chuẩn. Khi sửa policy, c�
 | §F.2, §Q.1–§Q.2 | [Khung module](module-structure.md)                          |
 | §G, §K          | [Toolchain](tooling.md)                                       |
 | §H              | [i18n](localization.md)                                       |
-| §I              | [Testing](../testing/runtime.md)                                         |
+| §I              | [Testing](../testing/strategy.md)                                        |
 | §J, §L          | [UI/token/theme](ui-components.md); visual rules thuộc DESIGN |
 | §M              | [HTTP/Session](../architecture/http-session.md)                               |
 | §O, §P          | [Lỗi và feedback](api-errors.md)                              |
