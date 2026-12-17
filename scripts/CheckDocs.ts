@@ -23,6 +23,8 @@ function markdownFiles(): string[] {
     .split('\n')
     .filter((file) => file && !file.startsWith('node_modules/') && existsSync(resolve(ROOT, file)))
     .filter((file) => !vendored.some((dir) => file.startsWith(dir)))
+    // Tài liệu làm việc của delivering-tickets (ADR 0007): bản ghi theo phiên, `dt check-report` kiểm riêng.
+    .filter((file) => !file.startsWith('.delivery/'))
 }
 
 /** Tài liệu lịch sử có thể giữ đường dẫn sibling; tài liệu hiện hành phải dùng URL ổn định. */

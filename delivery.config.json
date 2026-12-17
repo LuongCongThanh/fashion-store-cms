@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "language": "vi",
+  "agents": ["claude", "copilot", "codex"],
+  "git": {
+    "baseBranch": "dev",
+    "protectedBranches": ["main", "dev", "master"],
+    "branchPattern": "^(feature|fix|chore|docs|hotfix)/[a-z0-9]+(-[a-z0-9]+)*$",
+    "keyPattern": "\\d+",
+    "commitFormat": "<type>: <description>",
+    "commitLanguage": "en",
+    "flow": "pr",
+    "pushRejected": "rebase"
+  },
+  "commands": {
+    "install": "npm ci",
+    "lint": "npm run lint",
+    "lintFiles": "npx eslint {files}",
+    "format": "npm run format:check",
+    "typecheck": "npm run typecheck",
+    "test": "npm test",
+    "testFiles": "npx vitest run {files} {exclude}",
+    "testExclude": "-t \"^(?!.*(?:{pattern}))\"",
+    "e2e": "npm run test:e2e",
+    "e2eSpecs": "npx playwright test {specs} {exclude}",
+    "e2eExclude": "--grep-invert \"{pattern}\"",
+    "dev": "npm run dev"
+  },
+  "devUrl": "http://localhost:3001",
+  "testFilePattern": "\\.(test|spec)\\.[cm]?[jt]sx?$",
+  "e2ePaths": ["e2e/"],
+  "sharedPaths": [
+    "src/shared/",
+    "src/app/",
+    "src/i18n/",
+    "src/shared/api/generated/",
+    "e2e/MockApi.ts",
+    "docs/canonical/testing/traceability.md"
+  ],
+  "localePaths": ["src/i18n/locales/vi.json", "src/i18n/locales/en.json"],
+  "capabilities": {
+    "i18n": { "enabled": true, "check": "{dt} check-i18n-keys" },
+    "api-contract": {
+      "enabled": true,
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "headers": {}
+    },
+    "e2e": {
+      "enabled": true,
+      "tool": "playwright",
+      "evidenceCommand": "npx playwright test --reporter=list,json {specs}",
+      "jsonOutputEnv": "PLAYWRIGHT_JSON_OUTPUT_NAME"
+    },
+    "a11y": {
+      "enabled": true,
+      "tool": "manual",
+      "helper": "getByRole/getByLabel assertions in component and E2E tests; keyboard walk in the browser check",
+      "reason": "No axe package yet; adding one is its own ticket."
+    },
+    "related-tests": { "enabled": true, "tool": "npx vitest related --run {files}" },
+    "real-api": {
+      "enabled": true,
+      "apiBaseUrl": "http://localhost:8080/api/v1",
+      "reason": "Local be-demo only (docs/supporting/guides/local-ui-check.md). Never a shared or production environment."
+    },
+    "scoped-typecheck": { "enabled": false, "reason": "npm run typecheck is clean on dev; the whole typecheck is stricter." },
+    "boundaries": { "enabled": false, "reason": "Module boundaries are enforced by eslint (npm run lint)." },
+    "design-assets": { "enabled": false, "reason": "Tickets carry no mockups; DESIGN.md is the UI contract." },
+    "visual": { "enabled": false, "reason": "No screenshot baselines in the project." },
+    "evidence-media": { "enabled": false, "reason": "Screenshots stay in .playwright-mcp/ and are never committed." }
+  },
+  "projectScripts": [
+    { "name": "docs:check", "command": "npm run docs:check", "phase": "verify", "required": true },
+    { "name": "agents:check", "command": "npm run agents:check", "phase": "verify", "required": true },
+    { "name": "git-policy:test", "command": "npm run git-policy:test", "phase": "verify", "required": true },
+    { "name": "build", "command": "npm run build", "phase": "verify", "required": true, "note": "CI runs it; run it when the change group is code." },
+    { "name": "contract-diff", "command": "npm run gen:api && git diff --exit-code src/shared/api/generated", "phase": "verify", "required": false, "note": "When the ticket touches the API Contract or api.generated.ts." },
+    { "name": "knip", "command": "npm run knip", "phase": "verify", "required": false, "note": "Informational in CI." },
+    { "name": "change-group", "command": "git diff --name-only origin/dev... | node scripts/git-policy.mjs group -", "phase": "reference", "note": "docs < ci < test < tooling < code; picks the verify set (docs/agents/git-flow.md section 9)." },
+    { "name": "pr-body", "command": "BODY=\"$(cat body.md)\" TITLE=\"<title>\" bash scripts/check-pr-body.sh", "phase": "reference", "note": "ship-pr checks the PR body with it." },
+    { "name": "gen-api", "command": "npm run gen:api", "phase": "reference", "destructive": false }
+  ],
+  "paths": {
+    "state": ".delivery",
+    "tickets": ".delivery/tickets",
+    "evidence": ".delivery/evidence",
+    "gotchas": ".delivery/gotchas",
+    "retro": "docs/supporting/reports/retro",
+    "retroQueue": ".delivery/retro-queue.md",
+    "adr": "docs/canonical/adr",
+    "hooks": ".delivery/hooks",
+    "onboarding": ".delivery/onboarding.md",
+    "overlay": ".agents/skills/delivery-ticket-cms/SKILL.md"
+  },
+  "glossaryPath": "GLOSSARY.md",
+  "docs": {
+    "instructions": ["CLAUDE.md", "CONTRIBUTING.md"],
+    "standards": ["docs/canonical/conventions/README.md", "docs/canonical/architecture/README.md", "DESIGN.md"],
+    "testing": ["docs/canonical/testing/strategy.md", "docs/canonical/testing/runtime.md", "docs/canonical/testing/traceability.md"],
+    "e2e": "docs/canonical/testing/runtime.md",
+    "domain": "GLOSSARY.md",
+    "prTemplate": ".github/pull_request_template.md",
+    "ticketFlow": "docs/agents/issue-tracker.md",
+    "gitFlow": "docs/agents/git-flow.md",
+    "uiCheck": "docs/supporting/guides/local-ui-check.md"
+  },
+  "evidence": { "media": false, "maxFileMB": 5 },
+  "retro": { "every": 7 },
+  "gate": { "timeoutMs": 900000, "typecheckOnSlice": false },
+  "guards": {
+    "secretPaths": [".env", ".env.*", "**/.auth/**", "**/*.pem", "**/*.key"],
+    "generatedPaths": ["dist/", "coverage/", "test-results/", "playwright-report/", ".playwright-mcp/"],
+    "attributionPatterns": [],
+    "gitHooks": []
+  },
+  "companions": {
+    "roots": {
+      "claude": [".claude/skills"],
+      "codex": [".agents/skills"],
+      "copilot": [".github/skills"]
+    }
+  }
+}

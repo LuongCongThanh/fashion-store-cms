@@ -1,0 +1,39 @@
+# Tickets: key, ACs, lifecycle
+
+The repo's tracker rules are [docs/agents/issue-tracker.md](../../../docs/agents/issue-tracker.md); this file maps them onto the shared skill's phases.
+
+## Resolve the key
+
+| User names | Ticket file | `<KEY>` (used for `dt` and every `.delivery/` folder) | Source entries (`state.sources`, type `markdown`) |
+| --- | --- | --- | --- |
+| `NN` | `docs/supporting/plan/tasks/todo/NN-<slug>.md` | `NN-<slug>` | that file |
+| `NN-II` | `docs/supporting/plan/tasks/todo/NN-<slug>/issues/II-<issue-slug>.md` | `NN-II-<issue-slug>` | the issue file and the folder's `spec.md` |
+
+A slug key already given (`18-delivery-ticket-overlay`) is used as is. `git.keyPattern` (`\d+`) matches its leading number, so commits are still found by that number.
+
+No match under `todo/` → the ticket is closed or misnumbered: ask the user. Status `needs-triage`, `needs-info` or `ready-for-human`, or an open `blocked-by` / `Blocked by:` / `Cross-repo blocked by:` → *needs user* before phase spec goes on.
+
+## ACs, gates and mode
+
+- **ACs** (spec section 2): each checklist item of `**Phạm vi.**` (one-file ticket) or `**What to build:**` / `## Công việc` (issue), one AC per item, its wording kept. Items already ticked are done work: list them, prove nothing new for them.
+- **`Tiêu chí hoàn tất`** is not an AC. Its commands and its browser check form the verify gate ([VERIFY.md](VERIFY.md)).
+- **Ngoài phạm vi** goes to spec section 1 as out of scope.
+- **Mode:** lite when all hold: ≤ 3 ACs, no new route, view or module, no API Contract change. Otherwise full.
+- **Traceability:** for each AC, find its criteria in [traceability.md](../../../docs/canonical/testing/traceability.md) (`CMS-<AREA>-NN.x`) and write them in the AC row. An AC with no criterion → propose a new row (next free number in that area, status `Not assessed`) at G1; add it only when the user approves. Never invent an ID outside G1.
+
+## Branch
+
+`<prefix>/<KEY>` (`feature/17-03-auth-error-policy`), matching `git.branchPattern`. Prefix by the ticket's kind: UI or logic → `feature/`, bug → `fix/`, refactor or tooling → `chore/`, docs only → `docs/`.
+
+## Edits to the ticket file
+
+All of them ship in the ticket's own PR ([SHIP.md](SHIP.md)).
+
+| When | One-file ticket | Issue of a folder ticket |
+| --- | --- | --- |
+| spec | frontmatter `status: in-progress` | `Status: in-progress`; the folder `spec.md` too while it says `todo` |
+| ship | a dated entry under `## Comments` (create it at the end when missing): commands actually run and their result, browser check, traceability rows changed | the same, in the issue file |
+| done | `pr: <number>`, `status: done`, `## Kết quả` (what changed, PR, what was not verified) | `Status: done`; folder `spec.md` frontmatter `pr:` |
+| done, last open issue | - | `git mv` the folder from `todo/` to `done/`, fix links to it, move its row in `docs/supporting/plan/README.md` |
+
+A one-file ticket closed as done also moves from `todo/` to `done/` with `git mv`, with its row in the plan README. Status words are only those of issue-tracker.md (`done`, never `completed`).

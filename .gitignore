@@ -25,3 +25,6 @@ playwright-report/
 
 # Playwright MCP screenshots and logs (docs/supporting/guides/local-ui-check.md)
 .playwright-mcp/
+
+# Playwright storage state of real-API roles (docs/canonical/adr/0007-ticket-delivery-overlay.md)
+e2e/.auth/

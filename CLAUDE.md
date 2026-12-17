@@ -17,6 +17,8 @@
 
 Issue và spec là file Markdown trong `docs/supporting/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`; map Wayfinder ở `docs/supporting/plan/initiatives/`. Xem `docs/agents/issue-tracker.md`.
 
+Giao một ticket từ spec tới PR: skill dùng chung `delivering-tickets` cộng overlay `.agents/skills/delivery-ticket-cms/` (gọi `/delivery-ticket-cms <NN|NN-II>`), theo [ADR 0007](docs/canonical/adr/0007-ticket-delivery-overlay.md).
+
 ### Domain docs
 
 Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`. Xem `docs/agents/domain.md`.
@@ -37,5 +39,5 @@ Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`
 
 - Hướng dẫn chung cho cả repo nằm ở file này; `AGENTS.md` trỏ về đây. File đầu vào của từng nền tảng link tới các file này, không chép lại luật.
 - `.agents/skills/` là nguồn chuẩn của skill dự án. Skill bật cho Claude Code và GitHub Copilot có bản mirror ở `.claude/skills/` và `.github/skills/`.
-- Sửa skill ở `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng một mirror. Trước khi xong, so từng mirror với skill nguồn, gồm cả file được tham chiếu.
+- Sửa skill ở `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng một mirror. Trước khi xong, chạy `npm run agents:check`: nó so từng mirror với skill nguồn, gồm cả file được tham chiếu, và báo skill của repo bị symlink.
 - Settings/hooks của Claude, settings/hooks của Codex và file riêng của Copilot giữ định dạng gốc. Giữ nguyên permission, hook và workflow đang có; không chép settings local hay đường dẫn tuyệt đối của máy giữa các nền tảng.

@@ -161,6 +161,8 @@ test('a chore/docs-style PR may keep only sections 1, 2 and 5; a feat/fix PR may
 
 test('sorts changed files into change groups and takes the heaviest', () => {
   assert.equal(changeGroupOf('docs/plan/README.md'), 'docs');
+  assert.equal(changeGroupOf('.delivery/17-03/state.json'), 'docs');
+  assert.equal(changeGroupOf('.delivery/evidence/17-03/verify.log'), 'docs');
   assert.equal(changeGroupOf('.github/workflows/ci.yml'), 'ci');
   assert.equal(changeGroupOf('scripts/check-docs.ts'), 'tooling');
   assert.equal(changeGroupOf('.claude/hooks/agent-guard.test.ts'), 'tooling');

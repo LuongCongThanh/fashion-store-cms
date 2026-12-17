@@ -48,6 +48,7 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
 | [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
 | [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo#101 |
+| [18](tasks/todo/18-delivery-ticket-overlay.md) | Giao ticket bằng `delivering-tickets` cộng overlay `delivery-ticket-cms` | in-progress | - |
 
 ## Đã hoàn tất (`tasks/done/`)
 
