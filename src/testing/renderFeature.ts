@@ -3,6 +3,7 @@ import { defineComponent, h, onMounted } from 'vue'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
 import type { Component } from 'vue'
+import type { RouteRecordRaw } from 'vue-router'
 
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
 import { buildUser } from '@testing/factories/user.factory'
@@ -14,6 +15,8 @@ export async function renderFeature(
     path: string
     routePath?: string
     permissions?: string[]
+    /** Route thêm cho link tới route đặt tên (vd. `orders.list`); mặc định không có. */
+    routes?: RouteRecordRaw[]
     mock: (http: ReturnType<typeof renderWithPlugins>['http']) => void
   },
 ) {
@@ -28,6 +31,7 @@ export async function renderFeature(
     history: createMemoryHistory(),
     routes: [
       { path: options.routePath ?? '/:rest(.*)*', component: Host },
+      ...(options.routes ?? []),
       ...(options.routePath ? [{ path: '/:unmatched(.*)*', component: { render: () => null } }] : []),
     ],
   })

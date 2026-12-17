@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "TC-ODR-004",
+  "title": "TC-ODR-004 SKU is monospace, name and SKU headers are left, money is right aligned with tabular numbers and quantity stays apart from price with the SKU under the name at 375px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.7,
+  "files": [],
+  "collectedAt": "2026-12-17T12:26:58.683Z"
+}

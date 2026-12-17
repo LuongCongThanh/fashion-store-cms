@@ -389,7 +389,13 @@
     "paymentStatusLabel": "Thanh toán",
     "customerIdLabel": "Khách hàng",
     "minAmountLabel": "Tổng tối thiểu",
-    "maxAmountLabel": "Tổng tối đa"
+    "maxAmountLabel": "Tổng tối đa",
+    "backToList": "Quay lại danh sách đơn",
+    "progress": "Tiến trình đơn hàng",
+    "terminal": {
+      "CANCELLED": "Đơn hàng đã bị huỷ",
+      "RETURNED_TO_SENDER": "Đơn hàng đã được hoàn về người gửi"
+    }
   },
   "customers": {
     "profile": "Hồ sơ",

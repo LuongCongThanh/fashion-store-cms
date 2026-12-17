@@ -9,10 +9,10 @@ const format = useFormat()
 </script>
 
 <template>
-  <dl>
+  <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
     <template v-for="key in ['subtotal', 'discount', 'shippingCost', 'total'] as const" :key="key">
-      <dt>{{ t(`orders.${key}`) }}</dt>
-      <dd class="tabular-nums">{{ format.money(order[key]) }}</dd>
+      <dt class="text-muted">{{ t(`orders.${key}`) }}</dt>
+      <dd class="text-right tabular-nums">{{ format.money(order[key]) }}</dd>
     </template>
   </dl>
 </template>

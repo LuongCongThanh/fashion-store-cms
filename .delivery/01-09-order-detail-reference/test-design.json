@@ -1,0 +1,117 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "header shows a back link to the order list, the order number and status and payment badges",
+        "no action button renders when the order has no allowedActions",
+        "clicking the back link navigates to /orders"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "backend-dependent"
+      ],
+      "layers": [
+        "real-api"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "blocked until the API Contract offers admin order transition, cancel and allowedActions"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "PENDING_PAYMENT",
+            "PLACED",
+            "PACKING",
+            "COMPLETED"
+          ],
+          "invalid": [
+            "CANCELLED",
+            "RETURNED_TO_SENDER"
+          ]
+        }
+      },
+      "cases": [
+        "the step of the current status carries aria-current=step and earlier steps show as done",
+        "PENDING_PAYMENT marks the first step and COMPLETED the last",
+        "CANCELLED or RETURNED_TO_SENDER hides the step list and shows an alert naming the final status"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "layout-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "customer, shipping, payment and history sit in the sidebar; items and totals in the main column",
+        "at 1280 px the sidebar is right of the main column and stays in the viewport after scrolling",
+        "at 375 px the page is one column with no horizontal scroll"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the SKU cell is monospace",
+        "quantity, price and totals are right aligned with tabular numbers"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the OrderDetailView spec asserts the current step and the terminal alert"
+      ]
+    }
+  ]
+}

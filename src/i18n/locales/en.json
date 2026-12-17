@@ -389,7 +389,13 @@
     "paymentStatusLabel": "Payment",
     "customerIdLabel": "Customer",
     "minAmountLabel": "Minimum total",
-    "maxAmountLabel": "Maximum total"
+    "maxAmountLabel": "Maximum total",
+    "backToList": "Back to orders",
+    "progress": "Order progress",
+    "terminal": {
+      "CANCELLED": "This order was cancelled",
+      "RETURNED_TO_SENDER": "This order was returned to sender"
+    }
   },
   "customers": {
     "profile": "Profile",

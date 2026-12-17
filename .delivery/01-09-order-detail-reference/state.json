@@ -1,0 +1,199 @@
+{
+  "key": "01-09-order-detail-reference",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md",
+  "title": "09 — Phase 4.3: Order detail làm reference cho archetype Detail",
+  "type": "story",
+  "phase": "ship",
+  "gates": {
+    "g1": "2026-12-17",
+    "g2": "2026-12-17"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "status": "done",
+      "dependsOn": [],
+      "files": [
+        "src/modules/orders/OrderDetailView.vue",
+        "src/modules/orders/lib/components/OrderProgress.vue",
+        "src/modules/orders/lib/components/OrderItems.vue",
+        "src/modules/orders/lib/components/OrderSummary.vue",
+        "src/modules/orders/OrderDetailView.spec.ts",
+        "src/modules/orders/lib/components/OrderProgress.spec.ts",
+        "src/modules/orders/lib/components/OrderItems.spec.ts",
+        "e2e/OrderDetail.spec.ts",
+        "src/i18n/locales/vi.json",
+        "src/i18n/locales/en.json",
+        "docs/canonical/testing/traceability.md",
+        "src/testing/renderFeature.ts",
+        "docs/canonical/testing/strategy.md"
+      ],
+      "e2e": [
+        "TC-ODR-001",
+        "TC-ODR-002",
+        "TC-ODR-003",
+        "TC-ODR-004"
+      ],
+      "startedAt": "2026-12-17T10:10:28Z",
+      "handoff": "OrderProgress.vue: steps = ORDER_STATUSES minus terminal; equal grid (auto-cols-fr), bar bg-primary/bg-accented, aria-current=step; terminal UAlert role=status. OrderItems: compact business table (px-3 py-1.5, thead bg-elevated, th scope=col), SKU under name below sm. Back link :to={name:orders.list}; renderFeature gained optional routes. e2e mocks /me with order:read (spec Q6). AC02 slot empty."
+    }
+  ],
+  "sources": {
+    "apiContract": null,
+    "ticket": {
+      "kind": "markdown",
+      "version": "b053ba4e5d401bf003b1e56c7eaa7cf653b1d2f3f058d8443c6087067bb8c20d",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/ticket.md",
+      "sha256": "b053ba4e5d401bf003b1e56c7eaa7cf653b1d2f3f058d8443c6087067bb8c20d",
+      "fetchedAt": "2026-12-17T10:02:27.870Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "version": "1e3a0e7bf1103e63bd9539390971613cad0dca05798091cbb0927171a16d3e22",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/spec.md",
+      "sha256": "1e3a0e7bf1103e63bd9539390971613cad0dca05798091cbb0927171a16d3e22",
+      "fetchedAt": "2026-12-17T10:02:27.910Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md"
+    },
+    "design": {
+      "kind": "markdown",
+      "version": "588bf92279736e5a2c6df380db1f10c15db3ca37bd680e1807e61fab0ae0a1a6",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/design.md",
+      "sha256": "588bf92279736e5a2c6df380db1f10c15db3ca37bd680e1807e61fab0ae0a1a6",
+      "fetchedAt": "2026-12-17T10:02:27.945Z",
+      "ref": "DESIGN.md"
+    },
+    "guide": {
+      "kind": "markdown",
+      "version": "383e42b62ed5511fad2e9e0c07dd5ec3d77ecd64c037ba17b7cdb051f25cb013",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/guide.md",
+      "sha256": "383e42b62ed5511fad2e9e0c07dd5ec3d77ecd64c037ba17b7cdb051f25cb013",
+      "fetchedAt": "2026-12-17T10:02:27.984Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/guide.md"
+    },
+    "mockupDecision": {
+      "kind": "markdown",
+      "version": "e345b7418dc94c25eae5afa666e15659734e5348bf52b4436d6ab9d4ddc57c19",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/mockupDecision.md",
+      "sha256": "e345b7418dc94c25eae5afa666e15659734e5348bf52b4436d6ab9d4ddc57c19",
+      "fetchedAt": "2026-12-17T10:02:28.021Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/mockup-decision.md"
+    },
+    "auditHallmark": {
+      "kind": "markdown",
+      "version": "afb796b1d1fb29b1a53413a48e70c64c901fb45da5eea64d5af89f3130fbe31b",
+      "snapshot": ".delivery/01-09-order-detail-reference/sources/auditHallmark.md",
+      "sha256": "afb796b1d1fb29b1a53413a48e70c64c901fb45da5eea64d5af89f3130fbe31b",
+      "fetchedAt": "2026-12-17T10:02:28.063Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/audit-hallmark.md"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [
+    {
+      "date": "2026-12-17",
+      "request": "G2: keep SKU under the name below sm",
+      "files": [
+        "src/modules/orders/lib/components/OrderItems.vue"
+      ]
+    }
+  ],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "apiContract": "openapi v0.14.1 (src/shared/api/generated/api.generated.ts) has no admin Order endpoint: no GET order detail, no status transition, no cancel, no allowedActions. OrderDetailView calls only GET /orders/{id} via orders.pending-api.ts (spec header: blocked-no-contract).",
+    "nextOrderStatuses": "Issue/spec name nextOrderStatuses, but #76 (83ca5cd) removed client-side transitions; no such symbol in src. Archived decision C8: actions come only from allowedActions[] in the admin Order DTO; testing/strategy.md: Backend owns status transitions.",
+    "statusEdit": "Issue Status -> in-progress at spec; snapshot re-saved. Folder spec.md says ready-for-agent (not todo): unchanged.",
+    "U1": "Contract v0.14.1 has no admin Order endpoints (no transition, cancel, allowedActions); nextOrderStatuses removed in #76 (83ca5cd); C8 + testing/strategy.md: Backend decides transitions. User 2026-12-17: build layout + reserved slot hidden without allowedActions, blocker + gap for be-demo Tier 1.",
+    "U4": "User 2026-12-17: progress shows main flow PENDING_PAYMENT..COMPLETED (7 steps); CANCELLED/RETURNED_TO_SENDER hide the bar and show an alert.",
+    "e2eOrderPermission": "Resolved by spec Q6: spec-local /me route with order:read in e2e/OrderDetail.spec.ts; MockApi.ts unchanged. Browser check runs through this E2E (real Backend never grants order:read).",
+    "S1": "Unit S1 green: OrderDetailView 6, OrderProgress 6, OrderItems 2; gate S1 GREEN (lint, tests, i18n, scope). Back link uses named route orders.list (review r1). Terminal alert UAlert role=status.",
+    "AC02recheck": "2026-12-17 test-real: recheck grep /admin/orders in api.generated.ts exit 1 (still no endpoint); no real-API test run, no shared-environment call",
+    "browserCheck": "2026-12-17 route-mock 16 combos (PACKING/CANCELLED x vi/en x light/dark x 375/1280) pass for AC points; defects for review fix loop: D1 OrderItems cells no padding, at 375px quantity runs into price and name/SKU wrap 3-4 lines; D2 th Name/SKU centered while cells left. Screens in .playwright-mcp/bc-01-09 (gitignored).",
+    "verify": "final+verify gates GREEN; npm test 537/537; playwright full 19/19; format ok; INDEX 7 rows 0 FAIL; CMS-UI-04 PASS; report check OK",
+    "reviewR1": "2026-12-17 review round 1: fixed D1, D2, S#1, S#2, S#4, S#6, S#12, Spec#4, Spec AC05 test, Spec#1 (Q4 note). Gate review-r1 GREEN (tests 160/160, e2e 4/4); unit 16/16; INDEX 7 rows 0 FAIL; check-ac-trace, check-scope, check-report OK. Shared files added to plan: src/testing/renderFeature.ts, docs/canonical/testing/strategy.md. Browser check PACKING 375/1280: .playwright-mcp/bc-01-09/r1-packing-*.png."
+  },
+  "commits": [],
+  "sessions": [
+    {
+      "id": "40a88761-730a-44e9-9231-69c6df061e6a",
+      "agent": "claude",
+      "since": "2026-12-17T10:06:42.818Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-17T10:06:42.818Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-17T10:08:12.052Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-17T10:10:28.024Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-17T10:28:15.862Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-17T10:28:21.382Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-17T10:38:06.879Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-17T12:30:24.727Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-17T14:19:09.957Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-17T14:19:09.957Z",
+    "reason": "G2 approved"
+  },
+  "next": "phase 6: source check, then commit",
+  "branch": "feature/01-09-order-detail-reference",
+  "mode": "full",
+  "blocked": [
+    {
+      "ac": "AC02",
+      "summary": "Contract v0.14.1 has no admin Order endpoints (transition, cancel, allowedActions)",
+      "since": "2026-12-17",
+      "request": ".delivery/tickets/01-09-order-detail-reference/01-09-order-detail-reference-gap.md G1-G3",
+      "recheck": "grep -q /admin/orders src/shared/api/generated/api.generated.ts",
+      "decision": "continue",
+      "resumePhase": "code"
+    }
+  ],
+  "currentSlice": "S1",
+  "pushMode": "one-commit"
+}

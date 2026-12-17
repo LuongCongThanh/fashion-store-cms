@@ -1,0 +1,11 @@
+{
+  "ac": "AC03, AC06",
+  "test": "TC-ODR-002",
+  "title": "TC-ODR-002 progress marks the current step, a cancelled order shows an alert instead",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.3,
+  "files": [],
+  "collectedAt": "2026-12-17T12:26:58.683Z"
+}
