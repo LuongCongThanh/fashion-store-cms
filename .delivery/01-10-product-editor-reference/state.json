@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md",
   "title": "10 — Phase 4.2: Product editor làm reference cho archetype Form",
   "type": "story",
-  "phase": "ship",
+  "phase": "done",
   "gates": {
     "g1": "2026-12-17",
     "g2": "2026-12-17"
@@ -51,9 +51,9 @@
   "sources": {
     "ticket": {
       "kind": "markdown",
-      "version": "3865fe10b2414276ab41e56481d502238038ec1ec9ae10b96f0c21aa0d019eb5",
+      "version": "04cba9cfb7a0f37aaff26adb87007209726946e22e1d51513d5461fc3a386fdb",
       "snapshot": ".delivery/01-10-product-editor-reference/sources/ticket.md",
-      "sha256": "3865fe10b2414276ab41e56481d502238038ec1ec9ae10b96f0c21aa0d019eb5",
+      "sha256": "04cba9cfb7a0f37aaff26adb87007209726946e22e1d51513d5461fc3a386fdb",
       "fetchedAt": "2026-12-17T08:51:23.350Z",
       "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md"
     },
@@ -98,7 +98,17 @@
     "G2": "2026-12-17 user: ship now; S6-S10 (product list/category standards findings) follow-up via issues 07/11; keep d771153 in the PR (check-ship FAIL commits accepted).",
     "shipEdit": "Ticket ship entry added at ship (overlay); snapshot re-saved."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "76f53c0",
+      "date": "2026-12-17T16:47:11+07:00"
+    },
+    {
+      "sha": "5f191e5",
+      "date": "2026-12-17T16:48:34+07:00",
+      "note": "closing docs commit (overlay SHIP done step)"
+    }
+  ],
   "sessions": [
     {
       "id": "40a88761-730a-44e9-9231-69c6df061e6a",
@@ -146,13 +156,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-17T09:46:13.400Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-17T09:48:06.229Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-17T09:46:13.400Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-17T09:48:06.229Z",
+    "reason": "PR #190 opened by ship-pr"
   },
   "branch": "feature/01-10-product-editor-reference",
   "mode": "full",
@@ -195,7 +210,7 @@
       ]
     }
   ],
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [],
   "pushMode": "one-commit"
 }
