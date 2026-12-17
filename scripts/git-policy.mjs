@@ -133,7 +133,8 @@ const TEST_FILE = /(^|\/)(e2e|test)\/|\.(test|spec)\.[cm]?[jt]sx?$/;
 
 export function changeGroupOf(file) {
   const path = file.replace(/\\/g, '/');
-  if (/\.mdx?$/i.test(path)) return 'docs';
+  // State, working docs and evidence of delivering-tickets (ADR 0007) record work; they build or test nothing.
+  if (/\.mdx?$/i.test(path) || path.startsWith('.delivery/')) return 'docs';
   if (path.startsWith('.github/')) return 'ci';
   if (TOOLING_PATH.test(path)) return 'tooling';
   if (TEST_FILE.test(path)) return 'test';
