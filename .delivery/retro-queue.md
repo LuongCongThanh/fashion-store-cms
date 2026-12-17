@@ -4,3 +4,10 @@
 - S1 and S2 ran in parallel: `vitest related` pulled S1's red TDD spec into the S2 gate. Run parallel slices only when their related tests do not overlap.
 - evidence-map needed full test paths and test-design needed dt's layer names (mocked-e2e, a11y); two retries each.
 - A dev server on :3001 held the Vite lock and blocked Playwright's webServer; the S3 sub-agent also died on a rate limit and was resumed.
+
+## 01-11-tree-matrix (2026-12-18, lite, 1 slice)
+- The real-API script crashed before its restore step and lost the original values: save them to a file before the first write, and catch every pending wait so the restore always runs.
+- E2E went red on 5 s timeouts while another repo ran its tests on the same machine: check the load before a full run, and confirm with one worker before blaming the code.
+- agents:check was red from uncommitted skill edits outside the ticket, which also marked unit evidence FAIL: gate a clean worktree that holds only the ticket's files.
+- Half of the ticket (permission matrix) had no code left after #185: check that each named screen still exists before planning.
+- The PR hook reads the body file before the command runs: write the file first and pass a literal path.

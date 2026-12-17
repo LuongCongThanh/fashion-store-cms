@@ -4,7 +4,7 @@
   "title": "11 — Phase 4.4: Category tree + permission matrix",
   "type": "story",
   "branch": "feature/01-11-tree-matrix",
-  "phase": "ship",
+  "phase": "done",
   "mode": "lite",
   "gates": {
     "g1": "2026-12-17",
@@ -25,7 +25,7 @@
     }
   ],
   "currentSlice": "S1",
-  "next": "phase 6: commit and open the PR",
+  "next": "delivered",
   "approvedMutations": [
     "local be-demo: PATCH parentId/sortOrder of a few categories, then restore the original values"
   ],
@@ -83,7 +83,12 @@
     "gate": "verify gate green in a clean worktree with only the ticket changes; agents:check is red in the working tree from pre-existing skill edits",
     "g2": "PR #190 merged; branch moved onto 56c8ad3; gate green on the clean copy; be-demo check green; waiting for the ship answer"
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "f9f6ddfb90afc266ad6b13aaa466f0480eed4551",
+      "date": "2026-12-18T00:28:47+07:00"
+    }
+  ],
   "pushMode": "one-commit",
   "sessions": [
     {
@@ -132,12 +137,17 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-17T17:28:32.951Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-17T17:29:58.372Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-17T17:28:32.951Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-17T17:29:58.372Z",
+    "reason": "PR opened by ship-pr"
   }
 }
