@@ -67,16 +67,25 @@
   "sinceRef": "56c8ad3965ee43076c28ddbbf8463c0ab3280c4e",
   "respecFrom": null,
   "delta": null,
-  "userRequested": [],
-  "acceptedPreexisting": [
-    ".agents/skills/code-review/SKILL.md",
-    ".agents/skills/grilling/SKILL.md",
-    ".agents/skills/tdd/SKILL.md",
-    ".claude/skills/code-review/SKILL.md",
-    ".claude/skills/grilling/SKILL.md",
-    ".claude/skills/tdd/SKILL.md",
-    "skills-lock.json"
+  "userRequested": [
+    {
+      "date": "2026-12-18",
+      "request": "ship the updated code-review, grilling and tdd skills in the same PR",
+      "files": [
+        ".agents/skills/code-review/SKILL.md",
+        ".agents/skills/grilling/SKILL.md",
+        ".agents/skills/tdd/SKILL.md",
+        ".claude/skills/code-review/SKILL.md",
+        ".claude/skills/grilling/SKILL.md",
+        ".claude/skills/tdd/SKILL.md",
+        ".github/skills/code-review/SKILL.md",
+        ".github/skills/grilling/SKILL.md",
+        ".github/skills/tdd/SKILL.md",
+        "skills-lock.json"
+      ]
+    }
   ],
+  "acceptedPreexisting": [],
   "acceptedRedTests": [],
   "notes": {
     "Q5": "PR #185 deleted src/modules/roles with PermissionMatrix.vue; contract v0.14.1 has no role endpoint",

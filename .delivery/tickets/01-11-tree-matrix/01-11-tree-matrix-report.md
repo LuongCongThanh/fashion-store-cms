@@ -60,11 +60,13 @@ Không có.
 
 ### 4.4 Scope
 
-`check-scope` OK. File dùng chung: `vi.json`, `en.json` (thêm key), `traceability.md` (thêm CMS-CAT-02.a, PASS). Gate chạy trên bản sao chỉ có thay đổi của ticket; trong working tree, `agents:check` đỏ do các file skill đang sửa dở, không thuộc ticket.
+`check-scope` OK. File dùng chung: `vi.json`, `en.json` (thêm key), `traceability.md` (thêm CMS-CAT-02.a, PASS). Gate chạy trên bản sao chỉ có thay đổi của ticket; sau đó các file skill được gộp theo yêu cầu (mục 4.5) và `agents:check` đạt trong working tree.
 
 ### 4.5 Requested changes
 
-Không có.
+| Date | Request | Files | Tests |
+| --- | --- | --- | --- |
+| 2026-12-18 | Gộp bản cập nhật skill `code-review`, `grilling`, `tdd` vào PR | `SKILL.md` của 3 skill ở `.agents/skills`, `.claude/skills`, `.github/skills`; `skills-lock.json` | `agents:check` đạt |
 
 ## 5. Risks and open items
 
