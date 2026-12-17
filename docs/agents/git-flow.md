@@ -143,7 +143,7 @@ Kiểm tra nào cần chạy được quyết định theo **file thay đổi**,
 
 | Nhóm | File | Kiểm tra cần chạy |
 |---|---|---|
-| `docs` | `*.md`, `*.mdx` | Format, kiểm tra tài liệu, PR title/body |
+| `docs` | `*.md`, `*.mdx`, `.delivery/**` (state, tài liệu làm việc, evidence của [ADR 0007](../canonical/adr/0007-ticket-delivery-overlay.md)) | Format, kiểm tra tài liệu, PR title/body |
 | `ci` | `.github/**` | Chính workflow đó, PR title/body |
 | `test` | `*.test.*`, `*.spec.*`, `e2e/`, `test/` | Lint, typecheck, test; không build |
 | `tooling` | `scripts/`, `.claude/`, `.husky/`, `.agents/`, `.codex/` | Lint, typecheck và test của tooling; không build hay test `src` |
