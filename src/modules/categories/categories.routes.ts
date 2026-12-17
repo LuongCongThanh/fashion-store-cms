@@ -10,17 +10,19 @@ export const categoryRoutes: RouteRecordRaw[] = [
       sidebarGroup: 'catalog',
       command: { icon: 'i-lucide-folder-tree', group: 'navigate' },
     },
-  },
-  {
-    path: 'categories/new',
-    name: 'categories.create',
-    component: () => import('@modules/categories/CategoryCreateView.vue'),
-    meta: { titleKey: 'common.create', permission: 'CATALOG_CATEGORY_MANAGE' },
-  },
-  {
-    path: 'categories/:id/edit',
-    name: 'categories.edit',
-    component: () => import('@modules/categories/CategoryEditView.vue'),
-    meta: { titleKey: 'common.edit', permission: 'CATALOG_CATEGORY_MANAGE' },
+    children: [
+      {
+        path: 'new',
+        name: 'categories.create',
+        component: () => import('@modules/categories/CategoryCreateView.vue'),
+        meta: { titleKey: 'common.create', permission: 'CATALOG_CATEGORY_MANAGE' },
+      },
+      {
+        path: ':id/edit',
+        name: 'categories.edit',
+        component: () => import('@modules/categories/CategoryEditView.vue'),
+        meta: { titleKey: 'common.edit', permission: 'CATALOG_CATEGORY_MANAGE' },
+      },
+    ],
   },
 ]

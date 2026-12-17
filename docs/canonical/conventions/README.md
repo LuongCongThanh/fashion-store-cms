@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi code.
 
-Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một module. Toàn bộ `src/` đã theo [ADR 0001–0005](../adr/0001-domain-workflows-and-vue-naming.md): nghiệp vụ trong `src/modules/` với một `lib/` mỗi module ([ADR 0004](../adr/0004-module-lib-layout.md)), code gọi Backend ở `lib/api/` của module sở hữu và lõi ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)). Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
+Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một module. Theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), nghiệp vụ trong `src/modules/` với một `lib/` mỗi module ([ADR 0004](../adr/0004-module-lib-layout.md)), code gọi Backend ở `lib/api/` của module sở hữu và lõi ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)). Cách khai báo nơi hiển thị lỗi API theo [ADR 0006](../adr/0006-declarative-error-display.md). Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
 
 ## Theo chủ đề
 
@@ -16,7 +16,7 @@ Quy ước hiện hành được chia theo chủ đề bên dưới; không cầ
 | Git | [Commit và pull request](../../../CONTRIBUTING.md) | Branch, commit, kiểm tra và PR |
 | Toolchain | [Toolchain và dependency](tooling.md) | Runtime, package manager, scripts và dependency |
 | Ngôn ngữ giao diện | [Localization](localization.md) | Locale, translation key và nội dung UI |
-| Kiểm thử | [Runtime](../testing/runtime.md), [chiến lược](../testing/strategy.md), [traceability](../testing/traceability.md) | Cách chạy, phạm vi và liên kết yêu cầu với test |
+| Kiểm thử | [Chiến lược](../testing/strategy.md), [traceability](../testing/traceability.md), [runtime](../testing/runtime.md) | Phạm vi, bằng chứng còn thiếu và cách dựng test |
 | Giao diện | [UI, token và theme](ui-components.md) | Component dùng chung, token và theme |
 | HTTP và Session | [HTTP client và Session](../architecture/http-session.md) | Request, authentication và vòng đời Session |
 | Lỗi và phản hồi | [Lỗi API, dialog và toast](api-errors.md) | Chuẩn hóa lỗi và thông báo cho người dùng |
@@ -38,7 +38,7 @@ Mỗi chủ đề có một nơi giữ nội dung chuẩn. Khi sửa policy, c�
 | §F.2, §Q.1–§Q.2 | [Khung module](module-structure.md)                          |
 | §G, §K          | [Toolchain](tooling.md)                                       |
 | §H              | [i18n](localization.md)                                       |
-| §I              | [Testing](../testing/runtime.md)                                         |
+| §I              | [Testing](../testing/strategy.md)                                        |
 | §J, §L          | [UI/token/theme](ui-components.md); visual rules thuộc DESIGN |
 | §M              | [HTTP/Session](../architecture/http-session.md)                               |
 | §O, §P          | [Lỗi và feedback](api-errors.md)                              |

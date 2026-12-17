@@ -20,7 +20,7 @@ Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại
 | Sửa form hoặc upload ảnh | [Form và ảnh](canonical/architecture/README.md#form-và-ảnh-sản-phẩm), [luồng dữ liệu](canonical/architecture/data-flow.md) |
 | Sửa route hoặc quyền truy cập | [Navigation flow](canonical/architecture/navigation.md), [auth và state](canonical/architecture/README.md#auth-permission-và-state) |
 | Sửa giao diện | [DESIGN.md](../DESIGN.md), [UI/token/theme](canonical/conventions/ui-components.md) |
-| Viết test hoặc kiểm tra thay đổi | [Testing](canonical/testing/runtime.md), [kiểm giao diện ở máy local](supporting/guides/local-ui-check.md), [scripts và CI](canonical/architecture/README.md#môi-trường-scripts-và-xác-minh) |
+| Viết test hoặc kiểm tra thay đổi | [Chiến lược kiểm thử](canonical/testing/strategy.md), [traceability](canonical/testing/traceability.md), [runtime kiểm thử](canonical/testing/runtime.md), [kiểm giao diện ở máy local](supporting/guides/local-ui-check.md) |
 | Chuẩn bị commit hoặc PR | [Git workflow](../CONTRIBUTING.md), [CLAUDE.md](../CLAUDE.md) |
 | Sửa hoặc thêm tài liệu | [Quy chuẩn tài liệu](canonical/conventions/documentation.md) |
 
@@ -35,8 +35,7 @@ Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại
 | Ranh giới Backend và kiểu API | [ADR 0003](canonical/adr/0003-backend-api-boundary.md) |
 | Cây thư mục trong module (`lib/`) | [ADR 0004](canonical/adr/0004-module-lib-layout.md) |
 | Code gọi Backend nằm ở module sở hữu | [ADR 0005](canonical/adr/0005-backend-code-in-owning-module.md) |
-
-Toàn bộ `src/` đã theo ADR 0001–0005.
+| Khai báo nơi hiển thị lỗi API | [ADR 0006](canonical/adr/0006-declarative-error-display.md) |
 
 - Phiên bản dependency/scripts: [package.json](../package.json), lockfile và [CI](../.github/workflows/ci.yml).
 - Thuật ngữ kỹ thuật: [GLOSSARY.md](../GLOSSARY.md); nghĩa nghiệp vụ lấy từ Backend.

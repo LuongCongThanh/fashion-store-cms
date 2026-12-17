@@ -9,7 +9,6 @@ import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
 import FormActions from '@shared/components/form/FormActions.vue'
-import FormSection from '@shared/components/form/FormSection.vue'
 
 import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
@@ -37,7 +36,7 @@ function update<K extends keyof CategoryInput>(key: K, value: CategoryInput[K]) 
 
 <template>
   <form class="space-y-6" @submit.prevent="emit('submit')">
-    <FormSection :title="t('products.category')">
+    <div class="space-y-4">
       <UFormField :label="t('categories.name')" name="name" :error="errors.name" :hint="slug ? `/${slug}` : undefined">
         <UInput
           name="name"
@@ -84,7 +83,7 @@ function update<K extends keyof CategoryInput>(key: K, value: CategoryInput[K]) 
         :modelValue="modelValue.isVisible"
         @update:modelValue="update('isVisible', $event === true)"
       />
-    </FormSection>
+    </div>
     <FormActions :pending="pending" @cancel="emit('cancel')" />
   </form>
 </template>

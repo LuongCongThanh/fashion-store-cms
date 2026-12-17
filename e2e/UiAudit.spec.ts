@@ -62,6 +62,7 @@ for (const width of [375, 1280]) {
       })
       for (const path of ['/products/audit-product/edit']) {
         await page.goto(path)
+        await page.getByRole('tab', { name: 'Ảnh theo màu' }).click()
         await expect(page.locator('img[alt="Linen 0"]')).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
         expect(
@@ -76,6 +77,7 @@ for (const width of [375, 1280]) {
         await expect(images).toHaveCount(6)
         const box = await images.first().boundingBox()
         expect(box ? box.width / box.height : 0).toBeCloseTo(0.75, 1)
+        await page.getByRole('tab', { name: 'Biến thể' }).click()
         await expect(page.getByRole('columnheader', { name: 'SKU', exact: true })).toBeVisible()
         await page.screenshot({
           path: test.info().outputPath('editor.png'),
@@ -116,3 +118,21 @@ for (const width of [375, 1280]) {
     })
   }
 }
+
+test('category panels preserve the filtered tree on close', async ({ page }) => {
+  const category = {id:'linen',name:'Linen',slug:'linen',parentId:null,description:null,sortOrder:0,isVisible:true}
+  await mockApi(page,{role:'ADMIN',handle:path=>path.endsWith('/categories')?{...emptyPage,data:[category],meta:{...emptyPage.meta,total:1,totalPages:1}}:path.endsWith('/categories/linen')?category:undefined})
+  await page.goto('/categories')
+  const search=page.getByRole('searchbox')
+  await search.fill('lin')
+  await page.getByRole('link',{name:'Chỉnh sửa Linen'}).click()
+  const panel=page.getByRole('dialog')
+  await expect(panel.locator('input[name=name]')).toHaveValue('Linen')
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await expect(search).toHaveValue('lin')
+  await page.getByRole('link',{name:'Thêm danh mục'}).click()
+  await expect(panel.locator('input[name=name]')).toHaveValue('')
+  await panel.getByRole('button',{name:'Huỷ'}).click()
+  await expect(search).toHaveValue('lin')
+})

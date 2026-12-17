@@ -1,0 +1,11 @@
+feat(products): make the product editor the form archetype reference (01-10)
+
+- Sync product edit tabs with ?tab= (info, variants, images, sale with permission) [AC01]
+- Show a validation summary on submit and focus the first invalid field, also for 422 errors [AC02]
+- Keep the form action bar sticky and inside the viewport at 375px and 1280px [AC03]
+- Show labels, help and errors through UFormField on product forms [AC04]
+- Add the Form archetype to DESIGN.md Layout [AC05]
+- Add shared FormErrorSummary and focusFirstError; clear stale vee-validate errors on submit
+- Ship the product list, category tree panel and docs work requested with this ticket
+- Tests: ProductCreateView, ProductEditView, focusFirstError specs; e2e ProductEditor TC-PEF-001..004
+- Docs: traceability CMS-FORM-02, delivery spec, plan, report, state and evidence

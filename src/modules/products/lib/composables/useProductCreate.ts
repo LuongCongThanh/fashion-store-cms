@@ -39,6 +39,8 @@ export function useProductCreate() {
   useUnsavedGuard(() => meta.value.dirty)
   async function submit() {
     if (!can('CATALOG_PRODUCT_MANAGE') || mutation.isPending.value) return
+    // setErrors({}) của vee-validate không xoá lỗi cũ: đặt từng field về undefined để summary và lỗi field ẩn khi đã sửa.
+    setErrors(Object.fromEntries(Object.keys(errors.value).map((field) => [field, undefined])))
     const parsed = productInfoSchema.safeParse(values)
     if (!parsed.success) {
       setErrors(
@@ -46,7 +48,6 @@ export function useProductCreate() {
       )
       return
     }
-    setErrors({})
     try {
       const product = await mutation.mutateAsync(parsed.data)
       resetForm({ values: parsed.data })

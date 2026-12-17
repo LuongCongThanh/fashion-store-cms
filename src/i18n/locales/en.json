@@ -51,7 +51,8 @@
     "active": "Active",
     "inactive": "Inactive",
     "saved": "Saved",
-    "back": "Back"
+    "back": "Back",
+    "errorSummary": "Errors to fix: {count}"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -266,6 +267,21 @@
     "deleteDescription": "Delete image {name}?",
     "rejected": "Image rejected: only JPEG, PNG or WebP up to 5 MB"
   },
+  "catalog": {
+    "addProduct": "Add product",
+    "addCategory": "Add category",
+    "editCategory": "Edit category",
+    "general": "General",
+    "details": "Images, SKUs and prices",
+    "structure": "Category tree",
+    "search": "Search by name or slug",
+    "visible": "Visible",
+    "collapse": "Collapse all",
+    "expand": "Expand all",
+    "group": "Classification",
+    "noResults": "No matching categories",
+    "slug": "Slug"
+  },
   "products": {
     "status": {
       "DRAFT": "Draft",
@@ -285,7 +301,7 @@
     "createHint": "A new product is a draft. After creating it, add variants and images on the edit page, then publish.",
     "description": "Description",
     "weightGrams": "Weight (grams)",
-    "weightHint": "Used to compute shipping",
+    "weightHelp": "In grams (g), e.g. 200. Used to compute shipping.",
     "chooseCategory": "Choose a category",
     "updatedAt": "Updated",
     "archive": "Archive",

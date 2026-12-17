@@ -1,0 +1,148 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "user-flow",
+        "layout-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "keyboard",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "info",
+            "variants",
+            "images",
+            "sale with canView"
+          ],
+          "invalid": [
+            "unknown tab",
+            "sale without canView",
+            "missing tab"
+          ]
+        }
+      },
+      "cases": [
+        "?tab=variants opens the variants panel",
+        "selecting the images tab writes ?tab=images to the URL",
+        "unknown tab or sale without permission falls back to info",
+        "tabs switch from the keyboard and the URL follows"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "validation",
+        "form-or-modal"
+      ],
+      "layers": [
+        "component",
+        "unit",
+        "mocked-e2e",
+        "keyboard",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "no errors: summary hidden"
+          ],
+          "invalid": [
+            "one schema error",
+            "several errors",
+            "422 field error after submit",
+            "422 error naming no field on the form"
+          ]
+        }
+      },
+      "cases": [
+        "submitting an empty form shows a summary listing each error",
+        "focus moves to the first invalid field in field order",
+        "choosing an item in the summary focuses its field",
+        "summary hides once every error is fixed",
+        "an error naming no field on the form moves focus to the summary"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "form-or-modal"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "keyboard"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the Save button sits in the form's action bar",
+        "at 375px and 1280px the Save button stays inside the viewport from the top of the form"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "form-or-modal"
+      ],
+      "layers": [
+        "component",
+        "keyboard",
+        "a11y"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "every input is reachable by its label",
+        "a field error is linked to its input",
+        "the weight field shows its help text",
+        "a variant price error and a sale price edit error are linked to their input through UFormField"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "DESIGN.md Layout lists the Form archetype; docs:check passes"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "ui-change",
+        "form-or-modal"
+      ],
+      "layers": [
+        "component",
+        "keyboard"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "ProductCreateView spec proves the summary and focus on the first error"
+      ]
+    }
+  ]
+}

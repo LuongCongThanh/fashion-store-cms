@@ -1,0 +1,11 @@
+{
+  "ac": "AC02, AC04, AC06",
+  "test": "TC-PEF-003",
+  "title": "TC-PEF-003: saving an empty Name shows the validation summary and focuses the Name field",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.8,
+  "files": [],
+  "collectedAt": "2026-12-17T09:44:37.104Z"
+}

@@ -75,3 +75,90 @@ it('warns before switching records and then hydrates the newly chosen product', 
   await flushPromises()
   expect(wrapper.find('input[name="name"]').element).toHaveProperty('value', 'Áo thứ hai')
 })
+
+/** Nhãn tab theo `vi.json`: test đọc theo role `tab` và tên hiển thị, không theo class. */
+const tabLabels = { info: 'Thông tin chung', variants: 'Biến thể', images: 'Ảnh theo màu', sale: 'Giá khuyến mãi' }
+
+function tabs() {
+  return [...document.querySelectorAll<HTMLElement>('[role="tab"]')]
+}
+
+function selectedTab() {
+  return tabs()
+    .find((tab) => tab.getAttribute('aria-selected') === 'true')
+    ?.textContent.trim()
+}
+
+/** Panel đang hiện: lấy theo nội dung người dùng thấy (mô tả của phần), kiểm `display` của mọi tổ tiên. */
+function isShown(text: string) {
+  const element = [...document.querySelectorAll<HTMLElement>('body *')].find(
+    (node) => node.children.length === 0 && node.textContent.trim() === text,
+  )
+  if (!element) return false
+  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+    if (node.style.display === 'none') return false
+  }
+  return true
+}
+
+const variantsHint = 'Mỗi Biến thể là một tổ hợp màu × size với SKU và giá riêng. SKU không đổi được sau khi tạo.'
+const imagesHint = 'Mọi size cùng màu dùng chung bộ ảnh. Ảnh đầu tiên của mỗi màu là ảnh chính.'
+
+async function openEditor(path: string, permissions = ['CATALOG_PRODUCT_MANAGE']) {
+  return renderFeature(ProductEditView, {
+    path,
+    routePath: '/products/:id/edit',
+    permissions,
+    mock(http) {
+      http.onGet(/\/products\/p1$/).reply(200, product)
+      http.onGet(/\/products\/p1\/sale-prices$/).reply(200, [])
+      mockOptions(http)
+    },
+  })
+}
+
+it('opens the variants panel when the URL asks for ?tab=variants', async () => {
+  await openEditor('/products/p1/edit?tab=variants')
+  expect(selectedTab()).toBe(tabLabels.variants)
+  expect(isShown(variantsHint)).toBe(true)
+  expect(isShown(imagesHint)).toBe(false)
+})
+
+it('writes ?tab=images to the URL when the images tab is selected', async () => {
+  const { router } = await openEditor('/products/p1/edit')
+  expect(selectedTab()).toBe(tabLabels.info)
+  tabs()
+    .find((tab) => tab.textContent.trim() === tabLabels.images)
+    ?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }))
+  await flushPromises()
+  expect(router.currentRoute.value.query.tab).toBe('images')
+  expect(selectedTab()).toBe(tabLabels.images)
+  expect(isShown(imagesHint)).toBe(true)
+})
+
+it('follows an in-app navigation that changes ?tab=', async () => {
+  const { router } = await openEditor('/products/p1/edit?tab=images')
+  await router.push('/products/p1/edit?tab=variants')
+  await flushPromises()
+  expect(selectedTab()).toBe(tabLabels.variants)
+  expect(isShown(variantsHint)).toBe(true)
+})
+
+it('opens the sale price tab from ?tab=sale when sale prices can be viewed', async () => {
+  await openEditor('/products/p1/edit?tab=sale', ['CATALOG_PRODUCT_MANAGE', 'PRICING_SALE_PRICE_VIEW'])
+  expect(selectedTab()).toBe(tabLabels.sale)
+})
+
+it('falls back to the info tab for ?tab=sale without sale price view permission', async () => {
+  await openEditor('/products/p1/edit?tab=sale')
+  expect(tabs().map((tab) => tab.textContent.trim())).not.toContain(tabLabels.sale)
+  expect(selectedTab()).toBe(tabLabels.info)
+  expect(isShown(variantsHint)).toBe(false)
+})
+
+it('falls back to the info tab for an unknown ?tab= value', async () => {
+  await openEditor('/products/p1/edit?tab=unknown')
+  expect(selectedTab()).toBe(tabLabels.info)
+  expect(isShown(variantsHint)).toBe(false)
+  expect(isShown(imagesHint)).toBe(false)
+})

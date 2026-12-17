@@ -1,0 +1,216 @@
+{
+  "key": "01-10-product-editor-reference",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md",
+  "title": "10 — Phase 4.2: Product editor làm reference cho archetype Form",
+  "type": "story",
+  "phase": "done",
+  "gates": {
+    "g1": "2026-12-17",
+    "g2": "2026-12-17"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC06"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-17T08:56:08Z",
+      "handoff": "FormErrorSummary.vue props { errors: { name: string; label?: string; message: string }[] }: role=alert + UAlert error subtle, tieu de form.errorSummary.title {count}, moi muc la UButton link focus field trong form chua no; an khi mang rong. focusFirstError(root, fields, errors): boolean + focusField(root, name) + findFieldControl: uu tien [data-field] roi [name], bo input hidden/aria-hidden/tabindex=-1. ProductInfoForm: summary chi hien sau submit, focus loi dau theo FIELDS (name, description, categoryId, weightGrams, gender) ca khi 422 ve sau; bo slot #error data-error (chan help), weight dung help products.weightHelp (xoa key weightHint); USelect danh muc them data-field=categoryId. useProductCreate/useProductEditor: setErrors({}) cua vee-validate khong xoa loi cu -> dat tung field ve undefined truoc validate (plan AC02 da cap nhat). E2E TC-PEF-003/004 (S3): summary la [role=alert], o weight la input[data-field=weightGrams]."
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC01"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-17T08:56:08Z",
+      "handoff": "ProductEditView: tab = computed get/set from route.query.tab (info|variants|images|sale; sale only when sales.canView; else info); set -> router.replace, info drops ?tab, other query kept. UTabs :content=false, panels v-show. Spec helpers in ProductEditView.spec.ts: tabs()/selectedTab() by role=tab, isShown(text). TC-PEF-001/002 for S3: tab triggers are role=tab, activation via click/arrow keys (reka). docs/canonical/architecture/navigation.md line 68 updated to the new ?tab= behaviour."
+    },
+    {
+      "id": "S3",
+      "acs": [
+        "AC05"
+      ],
+      "dependsOn": [
+        "S1",
+        "S2"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-17T09:01:48Z",
+      "handoff": "e2e/ProductEditor.spec.ts: TC-PEF-001 (?tab=images), TC-PEF-002 (arrow/Home on role=tab, URL ?tab= follows, info drops ?tab), TC-PEF-003 (summary form [role=alert], focus Ten, aria-describedby, Enter on summary item), TC-PEF-004 x2 (375x667, 1280x720: Luu in viewport, Tab tu o Ten toi Luu). MockApi.ts khong doi. Requested-scope tests xanh: ProductListView + CategoryListView spec 6/6, UiAudit 5/5. Gate S3 GREEN (lint, tests, e2e 10/10, i18n, scope)."
+    }
+  ],
+  "currentSlice": "S3",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "version": "04cba9cfb7a0f37aaff26adb87007209726946e22e1d51513d5461fc3a386fdb",
+      "snapshot": ".delivery/01-10-product-editor-reference/sources/ticket.md",
+      "sha256": "04cba9cfb7a0f37aaff26adb87007209726946e22e1d51513d5461fc3a386fdb",
+      "fetchedAt": "2026-12-17T08:51:23.350Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "version": "1e3a0e7bf1103e63bd9539390971613cad0dca05798091cbb0927171a16d3e22",
+      "snapshot": ".delivery/01-10-product-editor-reference/sources/spec.md",
+      "sha256": "1e3a0e7bf1103e63bd9539390971613cad0dca05798091cbb0927171a16d3e22",
+      "fetchedAt": "2026-12-17T08:51:23.377Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md"
+    },
+    "design": {
+      "kind": "markdown",
+      "version": "588bf92279736e5a2c6df380db1f10c15db3ca37bd680e1807e61fab0ae0a1a6",
+      "snapshot": ".delivery/01-10-product-editor-reference/sources/design.md",
+      "sha256": "588bf92279736e5a2c6df380db1f10c15db3ca37bd680e1807e61fab0ae0a1a6",
+      "fetchedAt": "2026-12-17T08:51:23.404Z",
+      "ref": "DESIGN.md@HEAD(b52f55e)"
+    },
+    "guide": {
+      "kind": "markdown",
+      "version": "383e42b62ed5511fad2e9e0c07dd5ec3d77ecd64c037ba17b7cdb051f25cb013",
+      "snapshot": ".delivery/01-10-product-editor-reference/sources/guide.md",
+      "sha256": "383e42b62ed5511fad2e9e0c07dd5ec3d77ecd64c037ba17b7cdb051f25cb013",
+      "fetchedAt": "2026-12-17T08:51:23.433Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/guide.md"
+    },
+    "apiContract": null
+  },
+  "sinceRef": "b52f55e",
+  "respecFrom": null,
+  "delta": null,
+  "notes": {
+    "designWorkingTree": "DESIGN.md working tree (sha256 bcca154b…) adds 2 lines under Layout > Archetype after List: Product/Category list sizing, and 'Trang sửa chia tab thông tin, biến thể, ảnh và giá khuyến mãi'. Snapshot is HEAD; the diff is uncommitted ticket work, not a source.",
+    "sourcesSkipped": "mockup-decision.md has no Form/editor row (Dashboard, Product list, Order detail only): not snapshotted. apiContract null: UI layout issue, no endpoint change (spec.md Out of Scope: no API contract change).",
+    "statusEdit": "Issue Status ready-for-agent -> in-progress at spec (overlay); snapshot re-saved after the edit. Folder spec.md says ready-for-agent, not todo: left unchanged.",
+    "baseBranch": "User chose (2026-12-17) to branch from docs/testing-strategy HEAD b52f55e: 5 uncommitted docs files build on d771153 docs(testing), not on origin/dev. PR into dev also carries d771153. sinceRef=b52f55e so check-scope counts only this ticket's work.",
+    "S2-scope": "S2 slice-gate: lint, tests (8/8 ProductEditView.spec.ts), cap:i18n GREEN; vue-tsc clean. RED only on scope: 22 user-requested files (docs/*, categories/*, products list files) flagged unplanned because userRequested.files lists folders, which check-scope does not match. Needs main session: list exact files in userRequested (user-owned) or plan rows, then rerun S2 gate.",
+    "testReal": "No real API needed: every AC is local UI; no display/external AC, no Backend change (plan section 3).",
+    "browserCheck": "2026-12-17 local be-demo, Admin session: AC01-AC04 OK at 375/1280, vi/en, light/dark; categories+product list OK. Finding: tablist overflow-y auto shows vertical scrollbar (scrollHeight 41 > 40) in ProductEditView UTabs list class. Breadcrumb Products > Products pre-existing.",
+    "reviewR1": "Round 1 applied 7 fixes: tablist overflow-y-hidden + indicator bottom-0 (ProductEditView, ProductFilters; TC-PEF-001 asserts no vertical overflow); FormErrorSummary tabindex=-1 + expose focus, non-field error (slug) focuses summary after submit and on click; ProductVariants/ProductSalePrices errors via UFormField :error with data-error slot (new specs next to source); CategoryForm space-y-4, ProductInfoForm gap-4; form.errorSummary.title -> common.errorSummary; traceability CMS-FORM-02.a/.b split; DESIGN Form line allows USlideover for short forms. Gate review-r1 GREEN, e2e 10/10, evidence 0 FAIL.",
+    "G2": "2026-12-17 user: ship now; S6-S10 (product list/category standards findings) follow-up via issues 07/11; keep d771153 in the PR (check-ship FAIL commits accepted).",
+    "shipEdit": "Ticket ship entry added at ship (overlay); snapshot re-saved."
+  },
+  "commits": [
+    {
+      "sha": "76f53c0",
+      "date": "2026-12-17T16:47:11+07:00"
+    },
+    {
+      "sha": "5f191e5",
+      "date": "2026-12-17T16:48:34+07:00",
+      "note": "closing docs commit (overlay SHIP done step)"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "40a88761-730a-44e9-9231-69c6df061e6a",
+      "agent": "claude",
+      "since": "2026-12-17T08:52:49.816Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-17T08:52:49.816Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-17T08:54:40.759Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-17T08:56:00.191Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-17T09:13:50.944Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-17T09:13:56.859Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-17T09:33:38.149Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-17T09:45:31.920Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-17T09:46:13.400Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-17T09:48:06.229Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-17T09:48:06.229Z",
+    "reason": "PR #190 opened by ship-pr"
+  },
+  "branch": "feature/01-10-product-editor-reference",
+  "mode": "full",
+  "userRequested": [
+    {
+      "date": "2026-12-17",
+      "request": "Ship all uncommitted work found on docs/testing-strategy with this ticket: product list (issue 07 area), category tree/panel (issue 11 area), docs/canonical edits, DESIGN.md/i18n/e2e UiAudit",
+      "files": [
+        "DESIGN.md",
+        "docs/README.md",
+        "docs/canonical/architecture/README.md",
+        "docs/canonical/architecture/data-flow.md",
+        "docs/canonical/architecture/http-session.md",
+        "docs/canonical/architecture/navigation.md",
+        "docs/canonical/conventions/README.md",
+        "docs/canonical/conventions/api-errors.md",
+        "docs/canonical/conventions/module-structure.md",
+        "docs/canonical/testing/runtime.md",
+        "docs/canonical/testing/strategy.md",
+        "docs/canonical/testing/traceability.md",
+        "e2e/UiAudit.spec.ts",
+        "src/i18n/locales/en.json",
+        "src/i18n/locales/vi.json",
+        "src/modules/categories/CategoryCreateView.vue",
+        "src/modules/categories/CategoryEditView.vue",
+        "src/modules/categories/CategoryListView.spec.ts",
+        "src/modules/categories/CategoryListView.vue",
+        "src/modules/categories/categories.routes.ts",
+        "src/modules/categories/lib/components/CategoryTree.vue",
+        "src/modules/categories/lib/components/CategoryTreeToolbar.vue",
+        "src/modules/categories/lib/components/common/CategoryForm.vue",
+        "src/modules/products/ProductCreateView.vue",
+        "src/modules/products/ProductEditView.vue",
+        "src/modules/products/ProductListView.spec.ts",
+        "src/modules/products/ProductListView.vue",
+        "src/modules/products/lib/components/ProductFilters.vue",
+        "src/modules/products/lib/components/ProductTable.vue",
+        "src/modules/products/lib/components/common/ProductInfoForm.vue",
+        "src/modules/products/lib/components/ProductPreview.vue"
+      ]
+    }
+  ],
+  "next": "delivered",
+  "blocked": [],
+  "pushMode": "one-commit"
+}

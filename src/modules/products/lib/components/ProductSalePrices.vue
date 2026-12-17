@@ -186,14 +186,19 @@ const isEditing = (sale: SalePrice) => props.editing?.id === sale.id
                   :modelValue="editing?.startsAt"
                   @update:modelValue="emit('editField', 'startsAt', String($event ?? ''))"
                 />
-                <UInput
-                  type="datetime-local"
-                  data-field="edit-endsAt"
-                  size="sm"
-                  :modelValue="editing?.endsAt"
-                  @update:modelValue="emit('editField', 'endsAt', String($event ?? ''))"
-                />
-                <span v-if="editError" class="text-xs text-error" data-error="sale-edit">{{ editError }}</span>
+                <!-- Lỗi sửa đi qua UFormField của ô kết thúc (ô luôn có khi sửa), không tự viết class màu lỗi. -->
+                <UFormField name="edit-endsAt" :error="editError">
+                  <UInput
+                    type="datetime-local"
+                    data-field="edit-endsAt"
+                    size="sm"
+                    :modelValue="editing?.endsAt"
+                    @update:modelValue="emit('editField', 'endsAt', String($event ?? ''))"
+                  />
+                  <template #error="{ error }">
+                    <span data-error="sale-edit">{{ error }}</span>
+                  </template>
+                </UFormField>
               </div>
               <span v-else class="tabular-nums">{{
                 t('salePrices.range', {

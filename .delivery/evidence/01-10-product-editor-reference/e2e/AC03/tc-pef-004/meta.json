@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-PEF-004",
+  "title": "TC-PEF-004: Save stays in the viewport and reachable with Tab at 1280px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 4,
+  "files": [],
+  "collectedAt": "2026-12-17T09:44:37.104Z"
+}
