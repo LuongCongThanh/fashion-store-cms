@@ -1,6 +1,7 @@
 # 09 — Phase 4.3: Order detail làm reference cho archetype Detail
 
 Status: in-progress
+PR: #191 (một phần: AC02 còn mở)
 Blocked by: 02, 06
 
 Áp archetype Detail lên `OrderDetailView`:
@@ -24,3 +25,11 @@ Test: OrderDetailView spec cho đúng nút tiếp theo theo `nextOrderStatuses`,
 - Ở bước verify (trước vòng fix): `npm test` 537/537, `npx playwright test` 19/19, `format:check` pass.
 - Browser check qua app route-mock (Backend thật không cấp `order:read`): đơn PACKING và CANCELLED × vi/en × sáng/tối × 375/1280 px; sau vòng fix kiểm lại đơn PACKING ở 375/1280.
 - Traceability: thêm CMS-UI-04, PASS. CMS-ORD-01/02 giữ `Not assessed`: AC02 (nút tiếp theo, huỷ có xác nhận) bị chặn vì API Contract v0.14.1 chưa có endpoint Order cho admin; gap gửi Backend trong `.delivery/tickets/01-09-order-detail-reference/01-09-order-detail-reference-gap.md`.
+
+## Kết quả
+
+Giao một phần qua PR #191. Đã làm: header có link quay lại, mã, badge (AC01); thanh tiến trình trạng thái với `aria-current=step`, đơn huỷ hoặc hoàn hàng hiện alert (AC03); lưới `lg:grid-cols-[1fr_22rem]` với sidebar dính (AC04); bảng sản phẩm compact, SKU mono, số căn phải `tabular-nums` (AC05); spec OrderDetailView, OrderProgress, OrderItems và E2E TC-ODR-001..004 (AC06).
+
+Còn mở: AC02 (một nút hành động tiếp theo, Huỷ trong menu có xác nhận) và phần test tương ứng, chờ Backend có endpoint Order cho admin và `allowedActions` (gap G1–G3 trong `.delivery/tickets/01-09-order-detail-reference/`). Issue giữ `in-progress` tới khi AC02 xong.
+
+Chưa kiểm: vai Quản lý shop; màn trên Backend thật (Backend chưa cấp `order:read`); rollout sang Product và Customer detail chưa làm.

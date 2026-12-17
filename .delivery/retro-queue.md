@@ -5,6 +5,12 @@
 - evidence-map needed full test paths and test-design needed dt's layer names (mocked-e2e, a11y); two retries each.
 - A dev server on :3001 held the Vite lock and blocked Playwright's webServer; the S3 sub-agent also died on a rate limit and was resumed.
 
+## 01-09-order-detail-reference (2026-12-17, full, 1 slices)
+- E2E could not open /orders/:id: route needs order:read, a PendingPermission the Backend never grants; found only in phase code, cost a Needs-user round.
+- Check route meta.permission against MockApi.ts permissions in phase spec when the ticket's screen is pending-api.
+- Fix-round sub-agent hit the 5-hour usage limit mid-round; resumed after reset, review r1 took about two hours wall time.
+- dt gate summaries embed absolute temp paths with the Windows user name; redacted by hand before commit.
+
 ## 01-11-tree-matrix (2026-12-18, lite, 1 slice)
 - The real-API script crashed before its restore step and lost the original values: save them to a file before the first write, and catch every pending wait so the restore always runs.
 - E2E went red on 5 s timeouts while another repo ran its tests on the same machine: check the load before a full run, and confirm with one worker before blaming the code.

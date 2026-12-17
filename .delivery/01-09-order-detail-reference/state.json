@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md",
   "title": "09 — Phase 4.3: Order detail làm reference cho archetype Detail",
   "type": "story",
-  "phase": "ship",
+  "phase": "done",
   "gates": {
     "g1": "2026-12-17",
     "g2": "2026-12-17"
@@ -124,7 +124,12 @@
     "verify": "final+verify gates GREEN; npm test 537/537; playwright full 19/19; format ok; INDEX 7 rows 0 FAIL; CMS-UI-04 PASS; report check OK",
     "reviewR1": "2026-12-17 review round 1: fixed D1, D2, S#1, S#2, S#4, S#6, S#12, Spec#4, Spec AC05 test, Spec#1 (Q4 note). Gate review-r1 GREEN (tests 160/160, e2e 4/4); unit 16/16; INDEX 7 rows 0 FAIL; check-ac-trace, check-scope, check-report OK. Shared files added to plan: src/testing/renderFeature.ts, docs/canonical/testing/strategy.md. Browser check PACKING 375/1280: .playwright-mcp/bc-01-09/r1-packing-*.png."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "5311c41",
+      "date": "2026-12-17T21:19:46+07:00"
+    }
+  ],
   "sessions": [
     {
       "id": "40a88761-730a-44e9-9231-69c6df061e6a",
@@ -172,15 +177,20 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-17T14:19:09.957Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-17T14:20:24.418Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-17T14:19:09.957Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-17T14:20:24.418Z",
+    "reason": "PR opened by ship-pr"
   },
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "branch": "feature/01-09-order-detail-reference",
   "mode": "full",
   "blocked": [
