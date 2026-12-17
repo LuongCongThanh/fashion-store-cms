@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 188
 blocked-by: []
 ---
 
@@ -27,6 +27,12 @@ Quyết định: [ADR 0007](../../../../canonical/adr/0007-ticket-delivery-overl
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check`, `git-policy:test`, `agents:check` đạt.
 - [x] `dt start-run` đọc được `delivery.config.json` và in dòng `READ` của overlay.
+
+## Kết quả
+
+PR #188 vào `dev`. Overlay `delivery-ticket-cms` (`.agents/skills/` cùng mirror) và `delivery.config.json` đưa ticket qua vòng của `delivering-tickets` theo luật repo: base `dev`, ship qua `ship-pr` sau G2, `.delivery/` commit theo bố cục be-demo, guard của repo. Thêm `npm run agents:check`; mirror `ship-pr` thành bản copy thật. Kiểm: lint, format:check, typecheck, `npm test` (525 test), build, docs:check, agents:check, git-policy:test đạt; `dt start-run` nạp overlay.
+
+Chưa kiểm: giao một ticket thật qua đủ G1, G2.
 
 ## Comments
 
