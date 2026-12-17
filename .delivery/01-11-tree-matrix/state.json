@@ -1,0 +1,143 @@
+{
+  "key": "01-11-tree-matrix",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md",
+  "title": "11 — Phase 4.4: Category tree + permission matrix",
+  "type": "story",
+  "branch": "feature/01-11-tree-matrix",
+  "phase": "ship",
+  "mode": "lite",
+  "gates": {
+    "g1": "2026-12-17",
+    "g2": "2026-12-17"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-17T16:44:53Z",
+      "handoff": "planCategoryMove(categories, id, up|down|in|out) returns the PATCH list (changed values only). useMoveCategoryMutation takes that list, also for drag. CategoryTree: RowActions per row, focus kept across reorder, role=status announcement."
+    }
+  ],
+  "currentSlice": "S1",
+  "next": "phase 6: commit and open the PR",
+  "approvedMutations": [
+    "local be-demo: PATCH parentId/sortOrder of a few categories, then restore the original values"
+  ],
+  "devRecords": [
+    {
+      "id": "local be-demo categories Shoes, Pants, Shirts",
+      "date": "2026-12-18",
+      "state": "sortOrder restored to 0",
+      "note": "first run aborted before restore; original 0 inferred from the old seed"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md",
+      "version": "c90d704aacf5",
+      "snapshot": ".delivery/01-11-tree-matrix/sources/ticket.md",
+      "sha256": "c90d704aacf57de5701e95a3ed6f317e65f84e7495e6dccd383d1739fe304489",
+      "fetchedAt": "2026-12-17T16:38:28.895Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md",
+      "version": "1e3a0e7bf110",
+      "snapshot": ".delivery/01-11-tree-matrix/sources/spec.md",
+      "sha256": "1e3a0e7bf1103e63bd9539390971613cad0dca05798091cbb0927171a16d3e22",
+      "fetchedAt": "2026-12-17T16:38:28.902Z"
+    },
+    "design": {
+      "kind": "markdown",
+      "url": "DESIGN.md",
+      "version": "d285e12d7ceb",
+      "snapshot": ".delivery/01-11-tree-matrix/sources/design.md",
+      "sha256": "d285e12d7cebe46ac68b48da299db09e3d02c8310bd4950bbe0e2396388a4924",
+      "fetchedAt": "2026-12-17T16:38:28.908Z"
+    }
+  },
+  "sinceRef": "56c8ad3965ee43076c28ddbbf8463c0ab3280c4e",
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [
+    ".agents/skills/code-review/SKILL.md",
+    ".agents/skills/grilling/SKILL.md",
+    ".agents/skills/tdd/SKILL.md",
+    ".claude/skills/code-review/SKILL.md",
+    ".claude/skills/grilling/SKILL.md",
+    ".claude/skills/tdd/SKILL.md",
+    "skills-lock.json"
+  ],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q5": "PR #185 deleted src/modules/roles with PermissionMatrix.vue; contract v0.14.1 has no role endpoint",
+    "gate": "verify gate green in a clean worktree with only the ticket changes; agents:check is red in the working tree from pre-existing skill edits",
+    "g2": "PR #190 merged; branch moved onto 56c8ad3; gate green on the clean copy; be-demo check green; waiting for the ship answer"
+  },
+  "commits": [],
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "67b4bcb1-9960-4860-b0b4-0746e047e6c3",
+      "agent": "claude",
+      "since": "2026-12-17T16:39:26.416Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-17T16:39:26.416Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-17T16:39:26.422Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-17T16:44:13.895Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-17T16:49:57.591Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-17T16:49:57.597Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-17T16:56:27.715Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-17T16:56:42.730Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-17T17:28:32.951Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-17T17:28:32.951Z",
+    "reason": "G2 approved"
+  }
+}

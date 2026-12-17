@@ -1,0 +1,113 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "business-rule",
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard"
+      ],
+      "techniques": [
+        "equivalence-partition",
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "distinct sortOrder values",
+            "equal sortOrder values",
+            "gaps between sortOrder values"
+          ],
+          "invalid": [
+            "unknown category id",
+            "move into itself or its own subtree"
+          ]
+        },
+        "decision-table": {
+          "conditions": [
+            "canWrite",
+            "searching",
+            "position"
+          ],
+          "rules": [
+            {
+              "when": {
+                "canWrite": true,
+                "searching": false,
+                "position": "first root"
+              },
+              "outcome": "only move down is offered"
+            },
+            {
+              "when": {
+                "canWrite": true,
+                "searching": false,
+                "position": "last root"
+              },
+              "outcome": "move up and move in are offered"
+            },
+            {
+              "when": {
+                "canWrite": true,
+                "searching": false,
+                "position": "only child"
+              },
+              "outcome": "only move out is offered"
+            },
+            {
+              "when": {
+                "canWrite": true,
+                "searching": true,
+                "position": "any"
+              },
+              "outcome": "no move menu"
+            },
+            {
+              "when": {
+                "canWrite": false,
+                "searching": false,
+                "position": "any"
+              },
+              "outcome": "no move menu"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "moving up swaps the category with the sibling above and sends only the changed sortOrder values",
+        "siblings sharing sortOrder 0 still end in the requested order",
+        "moving in makes the category the last child of the sibling above and opens that branch",
+        "moving out places the category right after its former parent",
+        "a failed PATCH restores the previous order and shows one toast",
+        "a user without CATALOG_CATEGORY_MANAGE sees no move menu"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the menu opens and a move is chosen with the keyboard only",
+        "focus stays on the menu button of the moved category",
+        "the new position is announced in a live region"
+      ]
+    }
+  ]
+}

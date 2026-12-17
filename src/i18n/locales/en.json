@@ -339,6 +339,12 @@
   },
   "categories": {
     "root": "Drop here to move to root",
+    "rowActions": "Actions · {name}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moveIn": "Move into {name}",
+    "moveOut": "Move out of {name}",
+    "moved": "{name}: position {position} of {total}, level {level}",
     "name": "Name",
     "description": "Description",
     "parent": "Parent category",

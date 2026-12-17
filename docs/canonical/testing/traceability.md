@@ -66,6 +66,7 @@ Backend sở hữu business rules, authorization và persistence. Bảng này ch
 | Criterion | Scenario và kết quả quan sát được | Tầng | Trạng thái | Bằng chứng |
 | --- | --- | --- | --- | --- |
 | CMS-CAT-01.a | Category parent không tạo cycle; hide áp dụng subtree; translation cần review được đánh dấu | C | Not assessed | — |
+| CMS-CAT-02.a | Di chuyển Category bằng menu/bàn phím đổi đúng thứ tự và cấp; PATCH lỗi thì hoàn tác | U, C, E | PASS | `src/modules/categories/lib/schemas/categoryTree.spec.ts#planCategoryMove` · `src/modules/categories/CategoryListView.spec.ts#moving a category from the keyboard` · `e2e/CategoryTree.spec.ts#TC-TREE-001`, `#TC-TREE-002` |
 | CMS-UI-01.a | Mỗi list view có loading, empty, retryable error và success | C | Not assessed | — |
 | CMS-UI-02.a | Filter/pagination đồng bộ URL; stale response không ghi đè request mới | I | Not assessed | — |
 | CMS-UI-03.a | Conflict response hiện lỗi và cho reload | C | Not assessed | — |
