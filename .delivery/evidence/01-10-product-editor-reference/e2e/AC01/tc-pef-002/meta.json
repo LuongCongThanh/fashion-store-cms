@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-PEF-002",
+  "title": "TC-PEF-002: arrow keys on the tab list change the panel and the URL ?tab= follows",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.4,
+  "files": [],
+  "collectedAt": "2026-12-17T09:44:37.104Z"
+}

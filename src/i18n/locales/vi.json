@@ -51,7 +51,8 @@
     "active": "Hoạt động",
     "inactive": "Ngừng hoạt động",
     "saved": "Đã lưu",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "errorSummary": "Có {count} lỗi cần sửa"
   },
   "nav": {
     "dashboard": "Tổng quan",
@@ -266,6 +267,21 @@
     "deleteDescription": "Xóa ảnh {name}?",
     "rejected": "Ảnh bị từ chối: chỉ nhận JPEG, PNG, WebP tối đa 5 MB"
   },
+  "catalog": {
+    "addProduct": "Thêm sản phẩm",
+    "addCategory": "Thêm danh mục",
+    "editCategory": "Sửa danh mục",
+    "general": "Thông tin chung",
+    "details": "Ảnh, SKU và giá",
+    "structure": "Cấu trúc danh mục",
+    "search": "Tìm theo tên hoặc slug",
+    "visible": "Hiển thị",
+    "collapse": "Thu gọn tất cả",
+    "expand": "Mở rộng tất cả",
+    "group": "Phân loại",
+    "noResults": "Không tìm thấy danh mục",
+    "slug": "Slug"
+  },
   "products": {
     "status": {
       "DRAFT": "Bản nháp",
@@ -285,7 +301,7 @@
     "createHint": "Sản phẩm mới là bản nháp. Sau khi tạo, thêm Biến thể và ảnh ở trang sửa rồi mở bán.",
     "description": "Mô tả",
     "weightGrams": "Cân nặng (gram)",
-    "weightHint": "Dùng để tính phí ship",
+    "weightHelp": "Tính bằng gam (g), ví dụ 200. Dùng để tính phí ship.",
     "chooseCategory": "Chọn danh mục",
     "updatedAt": "Cập nhật",
     "archive": "Ngừng bán",

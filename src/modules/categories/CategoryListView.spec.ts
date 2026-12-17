@@ -39,3 +39,25 @@ it('shows the category tree and rolls back a failed drag move', async () => {
   expect(JSON.parse(http.history.patch[0]?.data as string)).toEqual({ parentId: 'a' })
   expect(wrapper.find('[data-category="b"]').attributes('data-parent')).toBe('')
 })
+
+it('keeps ancestors in search results and restores collapsed branches', async () => {
+  const { wrapper } = await renderFeature(CategoryListView, {
+    path: '/categories',
+    mock(http) {
+      http.onGet(/categories$/).reply(
+        200,
+        categoryPage([
+          { id: 'a', name: 'Áo', parentId: null },
+          { id: 'b', name: 'Linen', parentId: 'a' },
+          { id: 'c', name: 'Quần', parentId: null },
+        ]),
+      )
+    },
+  })
+  await wrapper.get('button[aria-label="Áo"]').trigger('click')
+  expect(wrapper.find('[data-category="b"]').exists()).toBe(false)
+  await wrapper.get('input[type="search"]').setValue('LINEN')
+  expect(wrapper.findAll('[data-category]').map((row) => row.attributes('data-category'))).toEqual(['a', 'b'])
+  await wrapper.get('input[type="search"]').setValue('')
+  expect(wrapper.find('[data-category="b"]').exists()).toBe(false)
+})

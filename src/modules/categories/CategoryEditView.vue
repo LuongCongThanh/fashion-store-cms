@@ -7,26 +7,23 @@ import CategoryForm from '@modules/categories/lib/components/common/CategoryForm
 import { useCategoryEditor } from '@modules/categories/lib/composables/useCategoryEditor'
 import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
-import PageHeader from '@shared/components/page/PageHeader.vue'
 const editor = useCategoryEditor()
 const { t } = useT()
 </script>
 
 <template>
   <div class="space-y-4">
-    <PageHeader :title="editor.query.data.value?.name ?? t('products.category')">
-      <template v-if="editor.canDelete.value" #actions>
-        <UButton
-          color="error"
-          variant="outline"
-          icon="i-lucide-trash-2"
-          :loading="editor.removal.isPending.value"
-          @click="editor.remove"
-        >
-          {{ t('common.delete') }}
-        </UButton>
-      </template>
-    </PageHeader>
+    <div v-if="editor.canDelete.value" class="flex justify-end">
+      <UButton
+        color="error"
+        variant="ghost"
+        icon="i-lucide-trash-2"
+        :loading="editor.removal.isPending.value"
+        @click="editor.remove"
+      >
+        {{ t('common.delete') }}
+      </UButton>
+    </div>
     <UAlert
       v-if="editor.deleteBlocked.value"
       color="warning"
@@ -39,6 +36,11 @@ const { t } = useT()
       v-else-if="editor.query.isError.value"
       :error="editor.query.error.value"
       @retry="editor.query.refetch()"
+    />
+    <ErrorState
+      v-else-if="editor.categories.isError.value"
+      :error="editor.categories.error.value"
+      @retry="editor.categories.refetch()"
     />
     <CategoryForm
       v-else

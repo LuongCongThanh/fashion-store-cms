@@ -65,6 +65,8 @@ export function useProductEditor() {
 
   async function save() {
     if (!canWrite.value || update.isPending.value) return
+    // setErrors({}) của vee-validate không xoá lỗi cũ: đặt từng field về undefined để summary và lỗi field ẩn khi đã sửa.
+    setErrors(Object.fromEntries(Object.keys(errors.value).map((field) => [field, undefined])))
     const parsed = productInfoSchema.safeParse(values)
     if (!parsed.success) {
       setErrors(
@@ -72,7 +74,6 @@ export function useProductEditor() {
       )
       return
     }
-    setErrors({})
     try {
       await update.mutateAsync(parsed.data)
       resetForm({ values: parsed.data })

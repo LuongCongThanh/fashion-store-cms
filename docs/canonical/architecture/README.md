@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi code.
 
-Tổng quan source đối chiếu ngày 04/12/2026. [Guide](../conventions/README.md) giữ policy chi tiết; toàn bộ `src/` đã theo ADR 0001–0005. [Navigation](navigation.md) giữ route và permission.
+[Quy ước](../conventions/README.md) hướng dẫn triển khai. [Điều hướng](navigation.md) liệt kê route và permission. Phần module và Session được đối chiếu với source ngày 17/12/2026.
 
 ## Tổng quan kiến trúc CMS
 
@@ -22,13 +22,13 @@ Các phương án scaffold và lý do của chúng được giữ ở [scaffold 
 
 ### Recommended Project Structure
 
-Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); endpoint và mapper nằm ở `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [cấu trúc và alias](../conventions/project-structure.md), [naming](../conventions/naming.md), [ranh giới module](../conventions/module-boundaries.md) và [khung module](../conventions/module-structure.md), thực thi bởi [ESLint](../../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend), [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`) và [ADR 0005](../adr/0005-backend-code-in-owning-module.md) (code gọi Backend ở module sở hữu); lịch sử migration ở [spec 06](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md).
+Source: `app/runtime.ts` dựng runtime; `app/router` ghép route; `layouts` dựng shell; `modules` sở hữu nghiệp vụ; `shared/api` là lõi gọi Backend (HTTP client, session, lỗi API, Generated API); endpoint và mapper nằm ở `lib/api/` của module sở hữu ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)); `shared` chứa kỹ thuật/UI dùng chung; `i18n`, `testing`, `styles`, `pwa` là hạ tầng. Naming, alias và boundary được định nghĩa ở [cấu trúc và alias](../conventions/project-structure.md), [naming](../conventions/naming.md), [ranh giới module](../conventions/module-boundaries.md) và [khung module](../conventions/module-structure.md), thực thi bởi [ESLint](../../../eslint.config.ts). Quyết định ở [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md) (tên, vai trò), [ADR 0002](../adr/0002-state-runtime-and-session.md) (runtime), [ADR 0003](../adr/0003-backend-api-boundary.md) (ranh giới Backend), [ADR 0004](../adr/0004-module-lib-layout.md) (mỗi module một `lib/`), [ADR 0005](../adr/0005-backend-code-in-owning-module.md) (code gọi Backend ở module sở hữu) và [ADR 0006](../adr/0006-declarative-error-display.md) (hiển thị lỗi API). Lịch sử migration ở [spec 06](../../supporting/plan/tasks/done/06-cms-architecture-design/spec.md).
 
-13 module trong `src/modules/`:
+Có 12 module trong [`src/modules/`](../../../src/modules).
 
-- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts`, `roles` (`accounts.api.ts`, `roles.api.ts`), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
+- Đã nối API Contract (endpoint typed qua ContractClient): `products` (`products.api.ts`, `salePrices.api.ts`), `categories`, `colors`, `sizes` (`categories.api.ts`, `colors.api.ts`, `sizes.api.ts`), `accounts` ([`accounts.api.ts`](../../../src/modules/accounts/lib/api/accounts.api.ts)), `vouchers` (`vouchers.api.ts`), `auth` (`auth.api.ts`, session).
 - Chưa có Contract, gọi qua `lib/api/<module>.pending-api.ts` và giữ `PendingPermission`: `orders`, `inventory`, `customers`, `settings`, `dashboard` (widget `products` của dashboard dùng endpoint typed).
-- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`; `lib/api/auth.api` chỉ cho `import type`, riêng `app/runtime.ts` được gọi `createAuthApi`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `roles` (`lib/queries/useRolesQuery`; `lib/api/roles.api` chỉ cho `import type`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/api/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
+- Public entry (`MODULE_PUBLIC`): `auth` (`lib/composables/useAuth`, `lib/types/permission.types`; `lib/api/auth.api` chỉ cho `import type`, riêng `app/runtime.ts` được gọi `createAuthApi`), `categories`, `colors`, `sizes` (`lib/queries/use…Query`; endpoint `lib/api/<m>.api` chỉ cho `import type`), `products` (`lib/queries/useProductCountQuery`, cho `dashboard`), `orders` (`lib/api/orders.pending-api`, `lib/types/order.types`, cho `customers`). Module khác không có public entry; chỉ router import `<module>.routes.ts`.
 
 ### API Layer
 
@@ -64,11 +64,11 @@ CMS dùng Vue/Vite và tích hợp với Backend qua API Contract. Nghĩa nghi�
 
 [`useAuth`](../../../src/modules/auth/lib/composables/useAuth.ts) điều phối đăng nhập, tài khoản/quyền, restore và logout. [`Session`](../../../src/shared/api/session/session.ts) giữ access token trong memory, refresh qua cookie do Backend sở hữu; không lưu token vào Web Storage. Runtime nối HTTP, Session (refresh qua endpoint auth), router và QueryClient. CMS không tự chặn theo loại tài khoản: HttpClient gửi `X-Client-Surface: backoffice` và Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login` bằng lỗi đăng nhập chung (BR-AUTH-08).
 
-Refresh single-flight; 401 khi refresh là Hết phiên, lỗi mạng/5xx là Mất kết nối và giữ phiên. Chi tiết: [HTTP/Session](http-session.md), [lỗi API](../conventions/api-errors.md); [quyết định auth](../../supporting/archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
+Các request 401 đồng thời dùng chung một lần refresh. Khi xử lý các request này, refresh trả 401 dẫn tới Expired session. Lỗi mạng/5xx dẫn tới Connection loss và giữ phiên. Chi tiết: [HTTP/Session](http-session.md), [lỗi API](../conventions/api-errors.md); [quyết định auth](../../supporting/archive/auth-integration/decisions.md) giữ bối cảnh lịch sử. Cấu hình cookie/CSRF thực tế thuộc Backend, không được suy ra từ ví dụ CMS.
 
 ### RBAC
 
-`useAuth().can()` đọc quyền Backend trả; CMS không hard-code quyền theo tên role. Quyền gồm mã Generated API (`Permission` trong [`auth.api.ts`](../../../src/modules/auth/lib/api/auth.api.ts)) và quyền tạm cho feature chưa nối contract ([`permission.types.ts`](../../../src/modules/auth/lib/types/permission.types.ts)). Quyền tạm không tự được cấp.
+Internal account có Vai trò cố định (`ADMIN` hoặc `STAFF`). `useAuth().can()` kiểm tra `permissions` do `GET /me` trả về. Quyền gồm mã Generated API (`Permission` trong [`auth.api.ts`](../../../src/modules/auth/lib/api/auth.api.ts)) và quyền tạm cho feature chưa nối contract ([`permission.types.ts`](../../../src/modules/auth/lib/types/permission.types.ts)). Quyền tạm không tự được cấp.
 
 Hệ thống chỉ có một Store; không có StoreScope, switchStore hoặc header `X-Store-Id`. Kiểm quyền phía CMS phục vụ UI; Backend sở hữu authorization. Không coi UI ẩn nút là bằng chứng Backend đã kiểm quyền.
 
@@ -96,7 +96,7 @@ HTML rich text cần được xử lý an toàn ở boundary render; việc pack
 
 ### Testing
 
-Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
+Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, `docs:check`, kiểm tra commit message, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
 
 ### Environment
 
@@ -104,11 +104,9 @@ Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử]
 
 ### Development Commands
 
-Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
+Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `docs:check`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
 
 ## Trạng thái tài liệu và tích hợp
-
-### Trạng thái tài liệu và tích hợp — 2026-12-04
 
 Route/permission hiện tại ở [navigation-flow](navigation.md). Cấu trúc source theo ADR 0001–0005 và [quy ước](../conventions/README.md). Bối cảnh (tài liệu bổ trợ): phân loại feature theo API ở [restructure plan](../../supporting/archive/initiatives/api-restructure/map.md), thiết kế migration đã làm xong ở [task 06](../../supporting/plan/tasks/done/06-cms-architecture-design/guide.md).
 

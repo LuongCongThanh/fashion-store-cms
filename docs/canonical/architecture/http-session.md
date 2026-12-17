@@ -27,9 +27,11 @@
 
 > Nguồn: [`src/shared/api/session/session.ts`](../../../src/shared/api/session/session.ts) — tài liệu không chép lại code, đọc file.
 
+- `restore()` thử khôi phục phiên bằng Refresh cookie một lần. Nếu chỉ có `restore()` và Backend trả 401, người dùng là khách và Session không phát `authFailure`.
+- `refresh()` dùng chung request đang chạy với `restore()` hoặc `refresh()` khác. Khi có `refresh()` tham gia và Backend trả 401, Session xoá Access token và phát `authFailure`. App runtime chuyển về Login kèm `redirect` nếu đang ở trang khác. Lỗi mạng/5xx được ném tiếp và giữ nguyên token.
 - State nằm trong `useSessionStore` (Pinia, `session.store.ts`, nội bộ `session/`; lint chặn import từ ngoài), chỉ gồm token. Thông tin user nằm ở `modules/auth` (store nội bộ), type `CurrentUser` ở endpoint `modules/auth/lib/api/auth.api.ts`.
 - `modules/auth` **bọc** Session: `useAuth().login()` gọi API rồi `session.signIn()`; `useAuth().logout()` thu hồi refresh cookie theo best-effort, xóa user rồi gọi `session.logout()`. Không còn `createAuthAdapter`.
-- Xoá cache khi logout chỉ xảy ra **trong Session** — một chỗ duy nhất: `logout()` gọi `clearCache`, runtime nối nó với `queryClient.clear()`.
+- `session.logout()` gọi `clearCache`, được [App runtime](../../../src/app/runtime.ts) nối với `queryClient.clear()`. Nhánh `onAuthFailure` chỉ điều hướng. Việc xoá cache khi gặp Expired session là yêu cầu đang chờ kiểm chứng ở [CMS-AUTH-02.b và CMS-E2E-05](../testing/traceability.md).
 - Composable lấy Session qua `useSession()` (inject); Vue component không gọi `useSessionStore` trực tiếp.
 
 **Composition root — `createAppRuntime()` ([ADR 0002](../adr/0002-state-runtime-and-session.md)):**

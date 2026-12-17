@@ -81,3 +81,23 @@ it('opens a product from its name through the router, keeping the full name as a
   await flushPromises()
   expect(router.currentRoute.value.path).toBe('/products/p9/edit')
 })
+
+it('requests variant data only on expansion and applies status tabs through the URL', async () => {
+  const row = productRow({ id: 'p1', name: 'Linen' })
+  const { wrapper, http, router } = await renderFeature(ProductListView, {
+    path: '/products',
+    mock(api) {
+      api.onGet(/categories$/).reply(200, categoryPage([]))
+      api.onGet(/products$/).reply(200, { data: [row], meta: { page: 1, limit: 20, total: 1, totalPages: 1 } })
+      api.onGet(/p1$/).reply(200, { ...row, variants: [], images: [] })
+    },
+  })
+  expect(http.history.get.some((r) => r.url?.endsWith('/products/p1'))).toBe(false)
+  await wrapper.get('button[aria-expanded="false"][title]').trigger('click')
+  await flushPromises()
+  expect(http.history.get.some((r) => r.url?.endsWith('/products/p1'))).toBe(true)
+  const draft = wrapper.findAll('[role="tab"]').find((el) => el.text() === 'Bản nháp')
+  await draft?.trigger('mousedown', { button: 0 })
+  await flushPromises()
+  expect(router.currentRoute.value.query.status).toBe('DRAFT')
+})

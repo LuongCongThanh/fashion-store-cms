@@ -83,19 +83,25 @@ const dirty = (variant: ProductVariant) =>
             <td class="px-3 py-2">{{ variant.size.code }}</td>
             <td class="px-3 py-2 font-mono">{{ variant.sku }}</td>
             <td class="px-3 py-2 text-right tabular-nums">
-              <div v-if="canWrite && variant.status === 'ACTIVE'" class="flex items-center justify-end gap-2">
-                <UInputNumber
-                  :name="`price:${variant.sku}`"
-                  :data-field="`price:${variant.sku}`"
-                  :modelValue="prices[variant.id] ?? variant.price"
-                  :min="1"
-                  :increment="false"
-                  :decrement="false"
-                  :aria-label="`${t('products.price')} ${variant.sku}`"
-                  class="w-36"
-                  :ui="{ base: 'tabular-nums text-right' }"
-                  @update:modelValue="emit('price', variant.id, Number($event ?? 0))"
-                />
+              <div v-if="canWrite && variant.status === 'ACTIVE'" class="flex items-start justify-end gap-2">
+                <!-- Lỗi giá đi qua UFormField: gắn aria-describedby vào ô giá, màu lỗi theo theme. -->
+                <UFormField :name="`price:${variant.sku}`" :error="priceErrors[variant.id]">
+                  <UInputNumber
+                    :name="`price:${variant.sku}`"
+                    :data-field="`price:${variant.sku}`"
+                    :modelValue="prices[variant.id] ?? variant.price"
+                    :min="1"
+                    :increment="false"
+                    :decrement="false"
+                    :aria-label="`${t('products.price')} ${variant.sku}`"
+                    class="w-36"
+                    :ui="{ base: 'tabular-nums text-right' }"
+                    @update:modelValue="emit('price', variant.id, Number($event ?? 0))"
+                  />
+                  <template #error="{ error }">
+                    <span :data-error="`price:${variant.sku}`">{{ error }}</span>
+                  </template>
+                </UFormField>
                 <UButton
                   v-if="dirty(variant)"
                   size="xs"
@@ -106,9 +112,6 @@ const dirty = (variant: ProductVariant) =>
                 >
               </div>
               <span v-else>{{ format.money(variant.price) }}</span>
-              <p v-if="priceErrors[variant.id]" class="mt-1 text-xs text-error" :data-error="`price:${variant.sku}`">
-                {{ priceErrors[variant.id] }}
-              </p>
             </td>
             <td class="px-3 py-2">
               <StatusBadge

@@ -37,7 +37,7 @@ Quy ước của CMS:
 
 | Giai đoạn | Chạy                                                                                  |
 | --------- | ------------------------------------------------------------------------------------- |
-| Required gate | `lint`, `format:check`, `typecheck`, test suite, contract diff, `build`, `test:e2e` (route-mock Backend) |
+| Required gate | `lint`, `format:check`, `docs:check`, kiểm tra commit message, `typecheck`, `test:coverage`, contract diff, `build`, `test:e2e` (route-mock Backend) |
 | Informational | Coverage report chưa có threshold; `knip` hiện `continue-on-error`                                         |
 
 Không coi coverage hiện tại là acceptance criterion. Sau khi audit P0/P1, loại test-support/Generated API/declaration khỏi baseline rồi mới quyết định ratchet; không chọn một tỷ lệ tùy ý.
@@ -54,8 +54,8 @@ Chi tiết Order, Refund, Return và Inventory thuộc component/integration tes
 
 ## Phạm vi theo mức ưu tiên
 
-1. P0: Session, permission ở navigation/route/action và Customer data (CMS-AUTH, CMS-PERM, CMS-CUS).
-2. P1: huỷ đơn, ghi nhận Hoàn tiền, Đổi trả, lịch sử thao tác, Tồn kho, Kiểm kê, Giá khuyến mãi, Voucher, Sản phẩm, size và màu.
+1. P0: Session, permission ở navigation/route/action và truy cập Customer data, gồm cả lịch sử thao tác (CMS-AUTH, CMS-PERM, CMS-AUD, CMS-CUS).
+2. P1: quản lý Internal account, xử lý và huỷ đơn, ghi nhận Hoàn tiền, Đổi trả, Tồn kho, Kiểm kê, Giá khuyến mãi, Voucher, Sản phẩm, size và màu.
 3. P2: danh mục, dashboard, bộ lọc, giao diện.
 
 ## Thứ tự triển khai

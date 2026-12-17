@@ -9,7 +9,7 @@ Backend sở hữu business rules, authorization và persistence. Bảng này ch
 - Mỗi criterion có trạng thái riêng: `Not assessed`, `PARTIAL`, `PASS`, `BLOCKED` hoặc `N/A`.
 - Chỉ ghi `PASS` sau khi đọc assertion, chạy test và đặt link `path#test-name` vào cột Bằng chứng. Tên file hoặc coverage không đủ để suy ra `PASS`.
 - `PARTIAL` ghi rõ phần chưa chứng minh; `BLOCKED` ghi dependency; `N/A` ghi lý do. Không gộp nhiều criterion vào một trạng thái.
-- CI xác nhận bằng chứng tĩnh vẫn chạy. Khi behavior, Contract Version, Backend rule/permission, test path/name hoặc test layer đổi, đánh dấu lại criterion liên quan là `Not assessed` hoặc `PARTIAL`.
+- [CI](../../../.github/workflows/ci.yml) chạy các bộ test. `docs:check` kiểm liên kết và anchor Markdown. Khi audit, đối chiếu thủ công tên test và assertion với từng criterion. Khi behavior, Contract Version, Backend rule/permission, test path/name hoặc test layer đổi, đánh dấu lại criterion liên quan là `Not assessed` hoặc `PARTIAL`.
 - Metadata đầu file giữ Contract Version và ngày audit gần nhất; không ghi từng CI run/commit vào bảng.
 
 ## P0
@@ -70,6 +70,8 @@ Backend sở hữu business rules, authorization và persistence. Bảng này ch
 | CMS-UI-02.a | Filter/pagination đồng bộ URL; stale response không ghi đè request mới | I | Not assessed | — |
 | CMS-UI-03.a | Conflict response hiện lỗi và cho reload | C | Not assessed | — |
 | CMS-FORM-01.a | Refetch không ghi đè draft đã dirty | C, I | Not assessed | — |
+| CMS-FORM-02.a | Submit lỗi hiện validation summary và focus field lỗi đầu tiên | C, E | Not assessed | — |
+| CMS-FORM-02.b | Action bar của form dính, luôn trong viewport kể cả 375px | E | Not assessed | — |
 | CMS-MAP-01.a | Mỗi DTO → model mapper có spec cho rename, optional/default và normalization | U, K | Not assessed | — |
 | CMS-CACHE-01.a | Mutation invalidates/updates đúng query; không làm mới cache không liên quan | I | Not assessed | — |
 | CMS-CONTRACT-01.a | `gen:api` không tạo diff ngoài Contract Version đã pin; typecheck pass riêng | K | Not assessed | — |

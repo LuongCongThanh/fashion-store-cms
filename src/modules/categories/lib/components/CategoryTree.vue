@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import UBadge from '@nuxt/ui/components/Badge.vue'
-import { computed } from 'vue'
+import UButton from '@nuxt/ui/components/Button.vue'
+import UIcon from '@nuxt/ui/components/Icon.vue'
+import UInput from '@nuxt/ui/components/Input.vue'
+import { computed, ref } from 'vue'
 
 import { useT } from '@i18n/i18n'
 
@@ -8,26 +11,60 @@ import type { Category } from '@modules/categories/lib/api/categories.api'
 const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean }>()
 const emit = defineEmits<{ move: [id: string, parentId: string | null] }>()
 const { t } = useT()
+const search = ref('')
+const closed = ref(new Set<string>())
+const dragging = ref(false)
+const target = ref<string | null>()
+const term = computed(() => search.value.trim().toLowerCase())
+const groups = computed(() => {
+  const byParent = new Map<string | null, Category[]>()
+  for (const item of props.items) {
+    const children = byParent.get(item.parentId) ?? []
+    children.push(item)
+    byParent.set(item.parentId, children)
+  }
+  for (const children of byParent.values())
+    children.sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'vi'))
+  return byParent
+})
+const branches = computed(() => props.items.filter((item) => groups.value.has(item.id)).map((item) => item.id))
+const collapsed = computed(() => branches.value.every((id) => closed.value.has(id)))
+function toggle(id: string) {
+  if (closed.value.has(id)) closed.value.delete(id)
+  else closed.value.add(id)
+}
 const rows = computed(() => {
   const ordered: { item: Category; depth: number }[] = []
   const seen = new Set<string>()
-  function append(parentId: string | null, depth: number) {
-    const children = props.items
-      .filter((item) => item.parentId === parentId)
-      .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'vi'))
-    for (const item of children) {
-      if (seen.has(item.id)) continue
-      seen.add(item.id)
-      ordered.push({ item, depth })
-      append(item.id, depth + 1)
-    }
+  function visit(item: Category, depth: number, hidden: boolean) {
+    if (seen.has(item.id)) return
+    seen.add(item.id)
+    const index = ordered.length
+    if (!hidden) ordered.push({ item, depth })
+    for (const child of groups.value.get(item.id) ?? [])
+      visit(child, depth + 1, hidden || (!term.value && closed.value.has(item.id)))
+    if (
+      term.value &&
+      ordered.length === index + 1 &&
+      ![item.name, item.slug].some((value) => value.toLowerCase().includes(term.value))
+    )
+      ordered.pop()
   }
-  append(null, 0)
-  for (const item of props.items) if (!seen.has(item.id)) ordered.push({ item, depth: 0 })
+  for (const item of groups.value.get(null) ?? []) visit(item, 0, false)
+  for (const item of props.items) if (!seen.has(item.id)) visit(item, 0, false)
   return ordered
 })
+function startDrag(event: DragEvent, id: string) {
+  dragging.value = true
+  event.dataTransfer?.setData('text/plain', id)
+}
+function finishDrag() {
+  dragging.value = false
+  target.value = undefined
+}
 function drop(event: DragEvent, parentId: string | null) {
-  if (!props.canWrite || props.pending) return
+  finishDrag()
+  if (!props.canWrite || props.pending || term.value) return
   const id = event.dataTransfer?.getData('text/plain')
   if (!id || id === parentId) return
   let parent = parentId
@@ -37,39 +74,108 @@ function drop(event: DragEvent, parentId: string | null) {
     seen.add(parent)
     parent = props.items.find((item) => item.id === parent)?.parentId ?? null
   }
+  if (parentId) closed.value.delete(parentId)
   emit('move', id, parentId)
 }
 </script>
 
 <template>
-  <div role="tree" :aria-label="t('products.category')">
-    <div v-if="canWrite" class="rounded border border-dashed p-3" @dragover.prevent @drop.prevent="drop($event, null)">
-      {{ t('categories.root') }}
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <UInput
+      v-model="search"
+      icon="i-lucide-search"
+      type="search"
+      :placeholder="t('catalog.search')"
+      :aria-label="t('catalog.search')"
+      size="lg"
+      class="w-full sm:w-90"
+      :ui="{ base: 'h-10' }"
+    />
+    <UButton
+      v-if="branches.length && !term"
+      color="neutral"
+      variant="outline"
+      size="lg"
+      class="h-10"
+      :icon="collapsed ? 'i-lucide-chevrons-up-down' : 'i-lucide-chevrons-down-up'"
+      @click="closed = collapsed ? new Set() : new Set(branches)"
+      >{{ collapsed ? t('catalog.expand') : t('catalog.collapse') }}</UButton
+    >
+  </div>
+  <div class="overflow-hidden rounded-lg border border-default bg-default">
+    <div
+      class="grid min-h-11 grid-cols-[1fr_7.5rem] items-center gap-2 bg-elevated px-3 py-2 text-[13px] font-semibold text-muted sm:grid-cols-[2fr_1fr_9rem] sm:px-4"
+    >
+      <span>{{ t('catalog.structure') }}</span><span class="hidden sm:block">{{ t('catalog.slug') }}</span
+      ><span>{{ t('common.status') }}</span>
     </div>
     <div
-      v-for="row in rows"
-      :key="row.item.id"
-      role="treeitem"
-      :aria-level="row.depth + 1"
-      :data-category="row.item.id"
-      :data-parent="row.item.parentId ?? ''"
-      :draggable="canWrite && !pending"
-      :style="{ paddingLeft: `${row.depth * 24 + 12}px` }"
-      class="border-b border-default p-3"
-      @dragstart="$event.dataTransfer?.setData('text/plain', row.item.id)"
-      @dragover.prevent
-      @drop.prevent.stop="drop($event, row.item.id)"
+      v-if="canWrite && dragging"
+      class="border border-dashed border-primary bg-primary/10 p-3 text-sm"
+      @dragover.prevent="target = null"
+      @drop.prevent="drop($event, null)"
     >
-      <span>{{ row.item.name }}</span>
-      <UBadge v-if="!row.item.isVisible" color="neutral" variant="subtle" class="ml-2">
-        {{ t('categories.hidden') }}
-      </UBadge>
-      <RouterLink
-        v-if="canWrite"
-        :to="`/categories/${encodeURIComponent(row.item.id)}/edit`"
-        class="ml-4 text-primary"
-        >{{ t('common.edit') }}</RouterLink
+      {{ t('categories.root') }}
+    </div>
+    <p v-if="!rows.length" class="p-6 text-center text-sm text-muted">{{ t('catalog.noResults') }}</p>
+    <div role="tree" :aria-label="t('products.category')" @dragend="finishDrag" @drop="finishDrag">
+      <div
+        v-for="{ item, depth } in rows"
+        :key="item.id"
+        role="treeitem"
+        :aria-level="depth + 1"
+        :aria-expanded="groups.has(item.id) ? !!term || !closed.has(item.id) : undefined"
+        :data-category="item.id"
+        :data-parent="item.parentId ?? ''"
+        :draggable="canWrite && !pending && !term"
+        class="grid min-h-13 grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-2 border-t border-default px-3 py-1.5 text-sm hover:bg-elevated/50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_9rem] sm:px-4 sm:text-[15px]"
+        :class="{ 'bg-primary/10': target === item.id }"
+        @dragstart="startDrag($event, item.id)"
+        @dragover.prevent="dragging && (target = item.id)"
+        @drop.prevent="drop($event, item.id)"
       >
+        <div class="flex min-w-0 items-center gap-1" :style="{ paddingLeft: 'min(' + depth * 22 + 'px, 25%)' }">
+          <span v-if="depth" class="-mt-6 h-6 w-3 shrink-0 border-b border-l border-default" aria-hidden="true" />
+          <UIcon
+            v-if="canWrite && !term"
+            name="i-lucide-grip-vertical"
+            class="hidden size-4 shrink-0 cursor-grab text-muted sm:block"
+          />
+          <UButton
+            v-if="groups.has(item.id) && !term"
+            :icon="closed.has(item.id) ? 'i-lucide-chevron-right' : 'i-lucide-chevron-down'"
+            :aria-label="item.name"
+            :aria-expanded="!closed.has(item.id)"
+            color="neutral"
+            variant="ghost"
+            size="xs"
+            @click="toggle(item.id)"
+          />
+          <UIcon v-else name="i-lucide-folder" class="mx-1 size-4 shrink-0 text-muted" />
+          <span class="truncate font-semibold text-highlighted" :title="item.name">{{ item.name }}</span>
+        </div>
+        <span class="hidden truncate font-mono text-[13px] text-muted sm:block" :title="item.slug">{{
+          item.slug
+        }}</span>
+        <div class="flex items-center justify-between">
+          <UBadge
+            :color="item.isVisible ? 'success' : 'neutral'"
+            size="lg"
+            class="whitespace-nowrap max-sm:text-xs"
+            variant="subtle"
+            >{{ item.isVisible ? t('catalog.visible') : t('categories.hidden') }}</UBadge
+          >
+          <UButton
+            v-if="canWrite"
+            :to="'/categories/' + encodeURIComponent(item.id) + '/edit'"
+            :aria-label="t('common.edit') + ' ' + item.name"
+            icon="i-lucide-pencil"
+            variant="ghost"
+            color="neutral"
+            size="sm"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>

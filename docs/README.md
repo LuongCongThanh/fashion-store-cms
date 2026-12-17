@@ -35,8 +35,7 @@ Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại
 | Ranh giới Backend và kiểu API | [ADR 0003](canonical/adr/0003-backend-api-boundary.md) |
 | Cây thư mục trong module (`lib/`) | [ADR 0004](canonical/adr/0004-module-lib-layout.md) |
 | Code gọi Backend nằm ở module sở hữu | [ADR 0005](canonical/adr/0005-backend-code-in-owning-module.md) |
-
-Toàn bộ `src/` đã theo ADR 0001–0005.
+| Khai báo nơi hiển thị lỗi API | [ADR 0006](canonical/adr/0006-declarative-error-display.md) |
 
 - Phiên bản dependency/scripts: [package.json](../package.json), lockfile và [CI](../.github/workflows/ci.yml).
 - Thuật ngữ kỹ thuật: [GLOSSARY.md](../GLOSSARY.md); nghĩa nghiệp vụ lấy từ Backend.

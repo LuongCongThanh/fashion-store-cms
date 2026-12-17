@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-PEF-001",
+  "title": "TC-PEF-001: opening the edit route with ?tab=images shows the images panel",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.1,
+  "files": [],
+  "collectedAt": "2026-12-17T09:44:37.104Z"
+}

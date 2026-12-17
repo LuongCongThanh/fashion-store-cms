@@ -1,0 +1,10 @@
+{
+  "TC-PEF-001": "AC01",
+  "TC-PEF-002": "AC01",
+  "TC-PEF-003": "AC02, AC04, AC06",
+  "TC-PEF-004": "AC03",
+  "src/modules/products/ProductCreateView.spec.ts": "AC02-AC04, AC06",
+  "src/modules/products/ProductEditView.spec.ts": "AC01",
+  "src/shared/form/focusFirstError.spec.ts": "AC02",
+  "step:script:docs:check": "AC05"
+}

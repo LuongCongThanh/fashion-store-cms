@@ -30,7 +30,7 @@ Toàn bộ là **chi tiết nội bộ** trong `httpClient.ts`; interface vẫn 
 | Thứ tự | Hàm nội bộ (trong `httpClient.ts`) | Loại                 | Việc làm                                                                                                                                                                  |
 | ------ | ---------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1      | `attachHeaders(config)`            | request interceptor  | Gắn `Authorization` (bỏ nếu `skipAuth`), `Accept-Language`                                                                                                                |
-| 2      | `retryAfterRefresh(error)`         | response interceptor | 401 → chờ **một** `session.refresh()` đang chạy, gắn token mới, gửi lại request; refresh trả null → ném lỗi (Session đã phát `authFailure`); bỏ qua request có `skipAuth` |
+| 2      | `retryAfterRefresh(error)`         | response interceptor | 401 → chờ **một** `session.refresh()` đang chạy, gắn token mới, gửi lại request; refresh trả null → ném lỗi (Session đã phát `authFailure`); bỏ qua request có `skipAuth`, `noRefresh` hoặc đã thử lại |
 | 3      | `toApiError(error)`                | response interceptor | Mọi lỗi còn lại → `throw ApiError` (bảng dưới); đăng ký **cuối cùng** để chạy sau bước 2                                                                                  |
 
 Mọi ca dưới đây được test trong `httpClient.spec.ts` qua interface (`createHttpClient({ transport: mock.adapter() })`), không test hàm private — refactor bên trong không làm vỡ test.
@@ -69,7 +69,7 @@ Nguyên tắc: **mọi lỗi API (query lẫn mutation) mặc định toast glob
 
 | Tình huống                                             | Ai xử lý                                                            | Hiển thị                                                                                                 |
 | ------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 401                                                    | Global — `retryAfterRefresh` trong HttpClient + `Session.refresh()` | Refresh im lặng; thất bại (Expired session) → về `/login?redirect=…`, Session **không** toast. Mỗi query/mutation bị từ chối báo toast riêng: tiêu đề thao tác, mô tả `errors.UNAUTHORIZED` |
+| 401                                                    | Global — `retryAfterRefresh` trong HttpClient + `Session.refresh()` | Refresh im lặng. Nếu refresh trả 401 (Expired session), chuyển về `/login?redirect=…`, Session **không** toast. Mỗi query/mutation bị từ chối báo toast riêng: tiêu đề thao tác, mô tả `errors.UNAUTHORIZED` |
 | Nạp Tài khoản của phiên (`GET /me` ở guard, F5)        | Global — mutation `loadSessionAccount` (`errorContext.auth.loadAccount`) | Một toast cho 401/403/mạng; 401/403 thì `useAuth` kết thúc phiên và về `/login`. Lúc đăng nhập thì `useAuth.login` đổi 401/403 thành mã `ErrorCode.ACCOUNT_UNAVAILABLE`, mutation đăng nhập khai báo hiện trong form |
 | Query lỗi (list, detail), kể cả 403/404                | **Global** — `QueryCache.onError`                                   | Toast lỗi theo [§O.2](#mã-lỗi-errorcodets); trang hiện `ErrorState` (tiêu đề thao tác + nút Retry), không lặp lại lý do. Route bị guard chặn từ trước thì vào `ForbiddenView` |
 | Mutation lỗi, kể cả 400 / 422 có `fields`, 409, 403, 429, 5xx, mạng | **Global** — `MutationCache.onError`                   | Toast lỗi theo [§O.2](#mã-lỗi-errorcodets)                                                               |
@@ -95,7 +95,7 @@ View và composable của view **không** `try/catch`, không kiểm `status`/`c
 | -------------------------------------------------------- | ------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------- |
 | Toast (thành công / lỗi)                                 | Global                   | Nuxt UI `UApp` (đã có sẵn)                      | `useNotify()` → `{ success(key), error(e) }`                                    |
 | Dialog xác nhận (xoá, huỷ đơn, bỏ thay đổi chưa lưu)     | **Global**, generic      | `shared/components/confirm/ConfirmDialog.vue`   | `await useConfirm()({ title, description, confirmLabel?, color? })` → `boolean` |
-| Modal nghiệp vụ (sửa nhanh sản phẩm, chọn ảnh, gán role) | **Internal** của module  | `modules/<x>/lib/components/<Entity>Modal.vue`  | `useOverlay().create(Comp)` của Nuxt UI hoặc `<UModal v-model:open>` trong view |
+| Modal nghiệp vụ (sửa nhanh Product, chọn ảnh) | **Internal** của module  | `modules/<x>/lib/components/<Entity>Modal.vue`  | `useOverlay().create(Comp)` của Nuxt UI hoặc `<UModal v-model:open>` trong view |
 | Slideover chi tiết (xem nhanh đơn hàng)                  | Internal                 | `modules/<x>/lib/components/<Entity>Slideover.vue` | Như trên                                                                        |
 
 Quy tắc:

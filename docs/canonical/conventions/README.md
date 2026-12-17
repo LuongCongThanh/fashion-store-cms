@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi code.
 
-Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một module. Toàn bộ `src/` đã theo [ADR 0001–0005](../adr/0001-domain-workflows-and-vue-naming.md): nghiệp vụ trong `src/modules/` với một `lib/` mỗi module ([ADR 0004](../adr/0004-module-lib-layout.md)), code gọi Backend ở `lib/api/` của module sở hữu và lõi ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)). Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
+Quy ước hiện hành được chia theo chủ đề bên dưới; không cần đọc toàn bộ để sửa một module. Theo [ADR 0001](../adr/0001-domain-workflows-and-vue-naming.md), nghiệp vụ trong `src/modules/` với một `lib/` mỗi module ([ADR 0004](../adr/0004-module-lib-layout.md)), code gọi Backend ở `lib/api/` của module sở hữu và lõi ở `shared/api/` ([ADR 0005](../adr/0005-backend-code-in-owning-module.md)). Cách khai báo nơi hiển thị lỗi API theo [ADR 0006](../adr/0006-declarative-error-display.md). Các ký hiệu §A–§U trong tài liệu cũ được đối chiếu sang file chủ đề ở bảng cuối trang.
 
 ## Theo chủ đề
 

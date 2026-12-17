@@ -10,8 +10,8 @@ flowchart TD
     Permission -->|Không| Forbidden[403]
     Permission -->|Có hoặc route không yêu cầu quyền| Layout[DashboardLayout]
     Layout --> Home[Dashboard: widget theo quyền]
-    Layout --> List[List: URL filter/sort/page]
-    List --> Detail[Detail / tabs theo URL]
+    Layout --> List[Danh sách hoặc cây Category]
+    List --> Detail[Chi tiết]
     List --> Form[Create / Edit: quyền theo route]
     Detail --> Form
     Form --> Dirty{Chưa lưu?}
@@ -22,7 +22,7 @@ flowchart TD
 
 ## Routes
 
-Đối chiếu ngày 04/12/2026. Route dưới DashboardLayout kế thừa `requiresAuth`; bảng ghi permission khai báo tại route (không đồng nghĩa mọi feature đã nối API). Nguồn là các route module được ghép ở `routes.ts`.
+Đối chiếu route Product và Category ngày 17/12/2026. Route dưới DashboardLayout kế thừa `requiresAuth`; bảng ghi permission khai báo tại route (không đồng nghĩa mọi feature đã nối API). Nguồn là các route module được ghép ở `routes.ts`.
 
 AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/set-password` (không guestOnly, để người đang đăng nhập vẫn dùng link email; Backend dùng chung link này cho Lời mời và đặt lại mật khẩu). Auth routes không cần permission. `/403` thuộc DashboardLayout; 404 đứng ngoài layout. Không có route `/settings/localization` hoặc `/design-system` trong danh sách được ghép hiện tại.
 
@@ -60,11 +60,13 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/set-password`
 
 Editor products, internal accounts và vouchers mở bằng quyền VIEW; thao tác thay đổi cần quyền MANAGE. Vì vậy không suy quyền write chỉ từ hậu tố `/edit`. `/settings` redirect sang `/settings/store`; guard kiểm quyền của route đích.
 
-Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [permission.types.ts](../../../src/modules/auth/lib/types/permission.types.ts) và [API readiness](../../supporting/archive/initiatives/api-restructure/map.md).
+Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore Session trước khi quyết định về trang chủ. Sidebar/title/command suy từ navigation và `can()`. Backend phải kiểm authorization độc lập. Một số route chưa nối contract vẫn giữ quyền tạm như `order:read`, `inventory:read`, `customer:read`, `settings:write`; xem [permission.types.ts](../../../src/modules/auth/lib/types/permission.types.ts) và [trạng thái tích hợp theo module](../conventions/module-structure.md).
 
 ## URL và Session
 
-- List filter/sort/page: `useListState`, Zod parse từng field, debounce search, reset page khi đổi filter. Back/forward khôi phục list.
+- Danh sách dùng `useListState` cho filter/sort/page có trong schema. Zod kiểm tra từng trường. Khi đổi bộ lọc, danh sách về trang đầu. Back/Forward khôi phục trạng thái từ URL.
+- [Product](../../../src/modules/products/ProductEditView.vue) giữ tab đang mở trên URL: `?tab=info|variants|images|sale`. Đổi tab thì `router.replace` ghi `?tab=` (tab `info` bỏ tham số), nên Back không đi qua từng tab. Điều hướng trong app đổi `?tab=` thì tab đổi theo. Tab `sale` chỉ hiện khi có `PRICING_SALE_PRICE_VIEW`; thiếu quyền, hoặc giá trị lạ, mở tab `info`.
+- [CategoryListView](../../../src/modules/categories/CategoryListView.vue) giữ cây khi mở route con `new` hoặc `:id/edit` trong panel bên phải. Đóng panel quay về `/categories`. Từ khoá tìm kiếm và các nhánh đã thu gọn nằm trong [CategoryTree](../../../src/modules/categories/lib/components/CategoryTree.vue), nên tải lại trang sẽ mất trạng thái này.
 - Customer tabs: `?tab=profile|addresses|orders|activity`; tab Orders cần `order:read`, phân trang cũng ở URL và query bị giới hạn theo customer ID.
 - Đổi locale/theme không đổi URL. Locale CMS chỉ điều khiển ngôn ngữ giao diện.
 - Đăng nhập về safe redirect hoặc `/`; logout phát sự kiện Session và App runtime điều hướng `/login`.
@@ -72,4 +74,4 @@ Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore 
 
 ## Trạng thái tích hợp
 
-Backend và Generated API đã có; mức độ tích hợp từng feature theo [restructure plan](../../supporting/archive/initiatives/api-restructure/map.md). [API contracts của prototype](../../supporting/archive/cms-initial-build/api-contracts.md) chỉ là lịch sử, không phải contract hiện hành. Development/production dùng Backend; HTTP adapter giả chỉ là test seam. CI hiện có Playwright E2E theo [workflow](../../../.github/workflows/ci.yml); báo cáo “hoãn E2E” cũ không mô tả CI hiện tại.
+Xem [tổng quan kiến trúc](README.md) để phân biệt module dùng ContractClient và module còn dùng `pending-api`. [API contracts của prototype](../../supporting/archive/cms-initial-build/api-contracts.md) chỉ là lịch sử, không phải contract hiện hành. Development/production dùng Backend; HTTP adapter giả chỉ là test seam. CI hiện có Playwright E2E theo [workflow](../../../.github/workflows/ci.yml); báo cáo “hoãn E2E” cũ không mô tả CI hiện tại.
