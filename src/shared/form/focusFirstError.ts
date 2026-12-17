@@ -6,7 +6,9 @@ export function findFieldControl(root: ParentNode | null | undefined, name: stri
   if (!root) return undefined
   const escaped = CSS.escape(name)
   const candidates = root.querySelectorAll<HTMLElement>(`[data-field="${escaped}"], [name="${escaped}"]`)
-  const sorted = [...candidates].sort((a, b) => Number(b.hasAttribute('data-field')) - Number(a.hasAttribute('data-field')))
+  const sorted = [...candidates].sort(
+    (a, b) => Number(b.hasAttribute('data-field')) - Number(a.hasAttribute('data-field')),
+  )
   return sorted.find(
     (element) =>
       element.getAttribute('type') !== 'hidden' &&

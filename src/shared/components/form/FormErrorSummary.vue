@@ -40,14 +40,9 @@ function focus(name: string) {
       <template #description>
         <ul class="mt-1 space-y-1">
           <li v-for="error in errors" :key="error.name">
-            <UButton
-              type="button"
-              variant="link"
-              color="neutral"
-              class="p-0 text-left"
-              @click="focus(error.name)"
-              >{{ error.label ? `${error.label}: ${error.message}` : error.message }}</UButton
-            >
+            <UButton type="button" variant="link" color="neutral" class="p-0 text-left" @click="focus(error.name)">{{
+              error.label ? `${error.label}: ${error.message}` : error.message
+            }}</UButton>
           </li>
         </ul>
       </template>

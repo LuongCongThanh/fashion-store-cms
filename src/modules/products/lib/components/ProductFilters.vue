@@ -39,7 +39,11 @@ const activeFilters = computed(() => {
       :modelValue="params.status || 'all'"
       variant="link"
       :content="false"
-      :ui="{ list: 'w-full justify-start overflow-x-auto overflow-y-hidden', indicator: 'bottom-0', trigger: 'flex-none px-2 sm:px-4' }"
+      :ui="{
+        list: 'w-full justify-start overflow-x-auto overflow-y-hidden',
+        indicator: 'bottom-0',
+        trigger: 'flex-none px-2 sm:px-4',
+      }"
       @update:modelValue="emit('filter', 'status', $event === 'all' ? undefined : $event)"
     />
     <div class="flex flex-wrap items-end gap-3">

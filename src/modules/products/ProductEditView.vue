@@ -106,7 +106,11 @@ const tab = computed({
         :items="tabs"
         :content="false"
         variant="link"
-        :ui="{ list: 'w-full justify-start overflow-x-auto overflow-y-hidden', indicator: 'bottom-0', trigger: 'flex-none' }"
+        :ui="{
+          list: 'w-full justify-start overflow-x-auto overflow-y-hidden',
+          indicator: 'bottom-0',
+          trigger: 'flex-none',
+        }"
       />
       <ProductInfoForm
         v-show="tab === 'info'"
