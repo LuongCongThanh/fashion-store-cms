@@ -4,7 +4,7 @@
   "title": "12 — Phase 5: Dashboard theo archetype",
   "type": "story",
   "branch": "feature/01-12-dashboard-reference",
-  "phase": "ship",
+  "phase": "done",
   "gates": {
     "g1": "2026-12-18",
     "g2": "2026-12-18"
@@ -84,7 +84,12 @@
     "Q3": "user: dùng chart của thư viện UI đang có; @nuxt/ui 4.13.2 có UChart, cần peer tuỳ chọn @tanstack/charts. Cột cao nhất primary: hai category xếp chồng (peak, rest)",
     "test-real": "2026-12-18: local be-demo down (health/ready unreachable). AC03-AC05 blocked by contract (continue at G1); no runnable real-API test. Draft tile against real Backend not checked."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "bc0336212670d329d41054b9a73fed19cd17548a",
+      "date": "2026-12-18T13:51:44+07:00"
+    }
+  ],
   "pushMode": "one-commit",
   "sessions": [
     {
@@ -133,16 +138,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-18T06:51:13.922Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-18T06:52:52.689Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-18T06:51:13.922Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-18T06:52:52.689Z",
+    "reason": "PR opened by ship-pr"
   },
   "mode": "full",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [
     {
       "ac": "AC03",

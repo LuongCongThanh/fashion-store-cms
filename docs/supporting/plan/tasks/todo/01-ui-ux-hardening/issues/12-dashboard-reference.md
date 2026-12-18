@@ -1,6 +1,7 @@
 # 12 — Phase 5: Dashboard theo archetype
 
 Status: in-progress
+PR: #195 (một phần: AC03–AC05 chờ Backend)
 Blocked by: 02, 06
 
 Áp Dashboard A + câu tóm tắt:
@@ -24,3 +25,27 @@ Test: DashboardView spec cho widget theo quyền, hàng đợi điều hướng 
   - Kiểm trình duyệt (route-mock): vi/en × sáng/tối × 1280/375, Tab qua hàng đợi, chart đọc từng cột bằng bàn phím. Không chạy với API thật (be-demo local tắt).
   - Traceability: thêm CMS-UI-05.a, .f `PASS`; .b–.e `PARTIAL` (pending API).
   - Mở: public entry `.vue` cho `OrderStatusBadge` (luật ranh giới mới); ô "SKU sắp hết hàng" chưa đếm SKU đã hết; KPI hero `text-3xl` dưới `sm` (DESIGN.md ghi `text-4xl`).
+
+## Kết quả
+
+Giao một phần qua PR #195. Đã làm:
+
+- header kèm câu tóm tắt, ẩn khi còn ô đang đếm hoặc lỗi (AC01);
+- hàng đợi "Cần xử lý" 4 ô, link tới list đã lọc (AC02);
+- mỗi widget có loading, empty và error có thử lại (AC06);
+- spec của view, của từng widget và E2E TC-DASH-001..004 (AC07).
+
+Phía CMS cũng đã làm AC03–AC05:
+
+- KPI hero kèm chart cột `UChart`, cột cao nhất tô `primary`, có `figcaption`;
+- delta đi qua badge;
+- đơn gần đây, và sắp hết hàng với tồn `0` hiện "Hết".
+
+Còn mở: AC03–AC05 chờ Backend có báo cáo doanh thu, delta, list Order admin và tồn kho (gap G1–G3 trong `.delivery/tickets/01-12-dashboard-reference/`). Issue giữ `in-progress` tới khi các AC này chạy trên API thật.
+
+Chưa kiểm:
+
+- màn trên Backend thật (be-demo local tắt; số liệu đơn, tồn kho, doanh thu, khách hàng chỉ có route-mock);
+- vai Quản lý shop trên trình duyệt.
+
+Chờ quyết: entry `.vue` của `MODULE_PUBLIC`; ô SKU sắp hết chưa đếm SKU đã hết; KPI hero `text-3xl` dưới `sm`.

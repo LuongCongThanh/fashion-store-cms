@@ -17,3 +17,9 @@
 - agents:check was red from uncommitted skill edits outside the ticket, which also marked unit evidence FAIL: gate a clean worktree that holds only the ticket's files.
 - Half of the ticket (permission matrix) had no code left after #185: check that each named screen still exists before planning.
 - The PR hook reads the body file before the command runs: write the file first and pass a literal path.
+
+## 01-12-dashboard-reference (2026-12-18, full, 2 slices)
+- TaskStop left the Vite dev server running, and Vite 8 locks one dev server per project: the next browser check waited on a leftover process. Stop by PID right after the check, and confirm the port is free.
+- Playwright route glob `**/api/**` also caught Vite source modules under `/src/modules/.../api/`; match `url.pathname.startsWith('/api/')` instead.
+- Plan (8192) and report (10240) caps went red late, after review rounds added text: trim each round's notes as they are written.
+- G2 left three decisions open (MODULE_PUBLIC `.vue` entry, SKU out-of-stock count, hero font size); the user shipped without answering: ask such decisions at G1 when the plan already shows them.
