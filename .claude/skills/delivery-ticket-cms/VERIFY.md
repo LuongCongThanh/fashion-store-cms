@@ -2,15 +2,7 @@
 
 ## Check set by change group
 
-`git diff --name-only origin/dev... | node scripts/git-policy.mjs group -` prints the heaviest group of the branch. Run every check of that group and of the lighter ones it implies; CI runs the rest ([CONTRIBUTING.md](../../../CONTRIBUTING.md)).
-
-| Group | Checks |
-| --- | --- |
-| docs | `npm run docs:check` |
-| ci | docs + `npm run git-policy:test` when `scripts/git-policy*` or `.github/` changed |
-| test | docs + `npm run lint`, `npm test` |
-| tooling | test + `npm run typecheck`, `npm run git-policy:test`, `npm run agents:check` |
-| code | tooling + `npm run format:check`, `npm run build`; `npm run test:e2e` when a route, view or E2E file changed; contract diff (`npm run gen:api` then `git diff --exit-code src/shared/api/generated`) when the API Contract or `api.generated.ts` is touched |
+The checks of each change group ([git flow](../../../docs/agents/git-flow.md) section 9) are the path rules in `delivery.config.json` → `gate.verification`; `npm run git-policy:test` fails when they drift from `scripts/git-policy.mjs`. Preview them with `<dt> verification-plan --key <KEY>` before verify, and pass every E2E spec the plan names with `--specs`. Lint, typecheck, the ticket's tests and `docs:check` run on every verify.
 
 Report each command with its real result. A check not run is listed as not run, never as passed.
 

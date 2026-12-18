@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -173,6 +173,68 @@ test('sorts changed files into change groups and takes the heaviest', () => {
   assert.equal(changeGroup(['README.md', '.github/workflows/ci.yml']), 'ci');
   assert.equal(changeGroup(['README.md', 'src/a.ts']), 'code');
   assert.equal(changeGroup([]), 'docs');
+});
+
+// delivering-tickets requires the project scripts of delivery.config.json → gate.verification by path.
+// Those rules must ask for exactly the scripts of each file's change group (docs/agents/git-flow.md section 9),
+// plus agents:check for every skill file, as CLAUDE.md asks.
+test('gate.verification in delivery.config.json requires the scripts of each change group', () => {
+  const config = JSON.parse(readFileSync(new URL('../delivery.config.json', import.meta.url), 'utf8'));
+  const rules = config.gate.verification.map(({ pattern, check }) => ({ pattern: new RegExp(pattern), check }));
+  const scriptsOfGroup = {
+    docs: [],
+    ci: ['git-policy:test'],
+    test: [],
+    tooling: ['agents:check', 'git-policy:test'],
+    code: ['agents:check', 'build', 'format', 'git-policy:test'],
+  };
+  const expected = (file) => {
+    const scripts = new Set(scriptsOfGroup[changeGroupOf(file)]);
+    if (/^\.(agents|claude|github)\/skills\//.test(file)) scripts.add('agents:check');
+    return [...scripts].sort();
+  };
+  const required = (file) =>
+    [
+      ...new Set(
+        rules
+          .filter(({ pattern, check }) => check.startsWith('script:') && check !== 'script:contract-diff' && pattern.test(file))
+          .map(({ check }) => check.slice('script:'.length)),
+      ),
+    ].sort();
+
+  const tracked = spawnSync('git', ['ls-files'], { encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
+  const samples = [
+    'src/a.ts',
+    'src/ab.spec.ts',
+    'src/modules/x/x.test.tsx',
+    'src/modules/x/Abc.vue',
+    'src/modules/x/x.spect.ts',
+    'src/modules/x/x.tests.ts',
+    'eslint.config.spec.ts',
+    'vite.config.mts',
+    '.husky/pre-push',
+    'scripts/hooks/hook.spec.ts',
+    '.agents/skills/x/SKILL.md',
+    '.github/skills/x/SKILL.md',
+    'e2e/MockApi.ts',
+    'docs/supporting/archive/x.json',
+  ];
+  assert.ok(tracked.length > 100, 'git ls-files listed the repository');
+  const drift = [...tracked, ...samples]
+    .filter((file) => required(file).join() !== expected(file).join())
+    .map((file) => `${file}: rules ${required(file).join(',') || '-'}, group ${changeGroupOf(file)} ${expected(file).join(',') || '-'}`);
+  assert.deepEqual(drift, []);
+});
+
+test('gate.verification asks for E2E on routes, views and E2E files, and the contract diff on generated types', () => {
+  const config = JSON.parse(readFileSync(new URL('../delivery.config.json', import.meta.url), 'utf8'));
+  const checksOf = (file) =>
+    config.gate.verification.filter(({ pattern }) => new RegExp(pattern).test(file)).map(({ check }) => check);
+  for (const file of ['e2e/orders.spec.ts', 'src/app/router/index.ts', 'src/modules/orders/OrderDetailView.vue', 'src/modules/orders/orders.routes.ts']) {
+    assert.ok(checksOf(file).includes('e2e'), file);
+  }
+  for (const file of ['src/modules/orders/useOrders.ts', 'docs/a.md']) assert.ok(!checksOf(file).includes('e2e'), file);
+  assert.ok(checksOf('src/shared/api/generated/api.generated.ts').includes('script:contract-diff'));
 });
 
 test('a docs PR changes only docs and a test PR only tests and docs', () => {
