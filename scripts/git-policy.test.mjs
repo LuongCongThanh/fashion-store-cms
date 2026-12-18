@@ -175,18 +175,22 @@ test('sorts changed files into change groups and takes the heaviest', () => {
   assert.equal(changeGroup([]), 'docs');
 });
 
-// delivering-tickets requires the project scripts of delivery.config.json → gate.verification by path.
-// Those rules must ask for exactly the scripts of each file's change group (docs/agents/git-flow.md section 9),
-// plus agents:check for every skill file, as CLAUDE.md asks.
-test('gate.verification in delivery.config.json requires the scripts of each change group', () => {
-  const config = JSON.parse(readFileSync(new URL('../delivery.config.json', import.meta.url), 'utf8'));
-  const rules = config.gate.verification.map(({ pattern, check }) => ({ pattern: new RegExp(pattern), check }));
+// Luật trong delivery.config.json → gate.verification là nơi delivering-tickets bắt buộc check theo đường dẫn.
+// Chúng phải đòi đúng các script của change group mỗi file (docs/agents/git-flow.md mục 9), cộng agents:check
+// cho mọi file skill như CLAUDE.md yêu cầu. Regex của dt (crate regex của Rust) không có lookahead, nên vài
+// đường dẫn hiếm được đòi chặt hơn: chấp nhận được, miễn không bao giờ thiếu check.
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const DELIVERY_CONFIG = JSON.parse(readFileSync(join(REPO_ROOT, 'delivery.config.json'), 'utf8'));
+const VERIFICATION_RULES = DELIVERY_CONFIG.gate.verification.map(({ pattern, check }) => ({ pattern: new RegExp(pattern), check }));
+const checksRequiredFor = (file) => [...new Set(VERIFICATION_RULES.filter(({ pattern }) => pattern.test(file)).map(({ check }) => check))].sort();
+
+test('gate.verification requires exactly the scripts of each change group, never fewer', () => {
   const scriptsOfGroup = {
     docs: [],
     ci: ['git-policy:test'],
-    test: [],
-    tooling: ['agents:check', 'git-policy:test'],
-    code: ['agents:check', 'build', 'format', 'git-policy:test'],
+    test: ['test'],
+    tooling: ['agents:check', 'git-policy:test', 'test'],
+    code: ['agents:check', 'build', 'format', 'git-policy:test', 'test'],
   };
   const expected = (file) => {
     const scripts = new Set(scriptsOfGroup[changeGroupOf(file)]);
@@ -194,47 +198,57 @@ test('gate.verification in delivery.config.json requires the scripts of each cha
     return [...scripts].sort();
   };
   const required = (file) =>
-    [
-      ...new Set(
-        rules
-          .filter(({ pattern, check }) => check.startsWith('script:') && check !== 'script:contract-diff' && pattern.test(file))
-          .map(({ check }) => check.slice('script:'.length)),
-      ),
-    ].sort();
+    checksRequiredFor(file)
+      .filter((check) => check.startsWith('script:') && check !== 'script:contract-diff')
+      .map((check) => check.slice('script:'.length));
+  const describe = (file) => `${file}: rules ${required(file).join(',') || '-'}, group ${changeGroupOf(file)} ${expected(file).join(',') || '-'}`;
 
-  const tracked = spawnSync('git', ['ls-files'], { encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
-  const samples = [
+  const tracked = spawnSync('git', ['ls-files'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
+  assert.ok(tracked.length > 100, 'git ls-files listed the repository');
+  const exact = [
+    ...tracked,
     'src/a.ts',
     'src/ab.spec.ts',
     'src/modules/x/x.test.tsx',
     'src/modules/x/Abc.vue',
     'src/modules/x/x.spect.ts',
     'src/modules/x/x.tests.ts',
+    'src/assets/a.avif',
+    'public/manifest.webmanifest',
     'eslint.config.spec.ts',
     'vite.config.mts',
+    'LICENSE',
+    'Dockerfile',
+    'netlify.toml',
     '.husky/pre-push',
     'scripts/hooks/hook.spec.ts',
+    'scripts/ab',
+    '.github/a',
+    '.github/CHANGELOG.MD',
     '.agents/skills/x/SKILL.md',
     '.github/skills/x/SKILL.md',
     'e2e/MockApi.ts',
+    'docs/X.MD',
+    'docs/x',
     'docs/supporting/archive/x.json',
   ];
-  assert.ok(tracked.length > 100, 'git ls-files listed the repository');
-  const drift = [...tracked, ...samples]
-    .filter((file) => required(file).join() !== expected(file).join())
-    .map((file) => `${file}: rules ${required(file).join(',') || '-'}, group ${changeGroupOf(file)} ${expected(file).join(',') || '-'}`);
-  assert.deepEqual(drift, []);
+  assert.deepEqual(exact.filter((file) => required(file).join() !== expected(file).join()).map(describe), []);
+
+  // Chặt hơn change group, vì regex không loại được: .mdx, file trong thư mục test/ hoặc e2e/ không phải code.
+  const stricter = ['docs/x.mdx', 'src/test/setup.ts', 'e2e/README.md'];
+  const missing = (file) => expected(file).filter((script) => !required(file).includes(script));
+  assert.deepEqual(stricter.filter((file) => missing(file).length > 0).map(describe), []);
 });
 
-test('gate.verification asks for E2E on routes, views and E2E files, and the contract diff on generated types', () => {
-  const config = JSON.parse(readFileSync(new URL('../delivery.config.json', import.meta.url), 'utf8'));
-  const checksOf = (file) =>
-    config.gate.verification.filter(({ pattern }) => new RegExp(pattern).test(file)).map(({ check }) => check);
+test('gate.verification asks for E2E on routes, views and E2E files, and the contract diff where the contract is pinned', () => {
   for (const file of ['e2e/orders.spec.ts', 'src/app/router/index.ts', 'src/modules/orders/OrderDetailView.vue', 'src/modules/orders/orders.routes.ts']) {
-    assert.ok(checksOf(file).includes('e2e'), file);
+    assert.ok(checksRequiredFor(file).includes('e2e'), file);
   }
-  for (const file of ['src/modules/orders/useOrders.ts', 'docs/a.md']) assert.ok(!checksOf(file).includes('e2e'), file);
-  assert.ok(checksOf('src/shared/api/generated/api.generated.ts').includes('script:contract-diff'));
+  for (const file of ['src/modules/orders/useOrders.ts', 'docs/a.md']) assert.ok(!checksRequiredFor(file).includes('e2e'), file);
+  for (const file of ['src/shared/api/generated/api.generated.ts', 'scripts/GenApi.ts', '.env.development']) {
+    assert.ok(checksRequiredFor(file).includes('script:contract-diff'), file);
+  }
+  assert.ok(!checksRequiredFor('src/modules/orders/useOrders.ts').includes('script:contract-diff'));
 });
 
 test('a docs PR changes only docs and a test PR only tests and docs', () => {
