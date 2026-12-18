@@ -43,7 +43,7 @@ it.each([
   expect(wrapper.findAll('[role="status"]').map((node) => node.text())).toContain(message)
 })
 
-it('gives every step an equal bar, filled up to the current step and empty after it', () => {
+it('gives every step a bar, filled up to the current step and empty after it', () => {
   const wrapper = renderProgress('PACKING')
   const bars = wrapper.findAll('ol > li [data-bar]')
   expect(bars).toHaveLength(7)

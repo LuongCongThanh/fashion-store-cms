@@ -11,7 +11,10 @@ const props = defineProps<{ status: OrderStatus }>()
 /** CANCELLED / RETURNED_TO_SENDER là trạng thái kết thúc: hiện alert thay cho thanh. */
 const TERMINAL = { CANCELLED: 'error', RETURNED_TO_SENDER: 'neutral' } as const
 const isTerminal = (status: OrderStatus): status is keyof typeof TERMINAL => status in TERMINAL
-/** Luồng chính lấy từ ORDER_STATUSES trừ trạng thái kết thúc, để thêm trạng thái chỉ sửa một chỗ. */
+/**
+ * Luồng chính lấy từ ORDER_STATUSES trừ trạng thái kết thúc. Thêm trạng thái trong luồng chỉ sửa ORDER_STATUSES;
+ * thêm trạng thái kết thúc (ví dụ REFUNDED) phải thêm cả vào TERMINAL, nếu không nó hiện thành một bước.
+ */
 const STEPS: OrderStatus[] = ORDER_STATUSES.filter((status) => !isTerminal(status))
 
 const { t } = useT()

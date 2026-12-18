@@ -90,7 +90,7 @@ test('TC-ODR-003 sidebar sits right of the main column and stays in view at 1280
   expect(asideBox && tableBox && asideBox.x > tableBox.x + tableBox.width).toBe(true)
   await page.getByRole('cell', { name: 'BLZ-LINEN-WHITE-XL-29', exact: true }).scrollIntoViewIfNeeded()
   await expect(page.getByRole('cell', { name: 'Áo blazer 0', exact: true })).not.toBeInViewport()
-  await expect(aside).toBeInViewport()
+  await expect(aside).toBeInViewport({ ratio: 1 })
 
   await page.setViewportSize({ width: 375, height: 800 })
   const narrowAside = await aside.boundingBox()

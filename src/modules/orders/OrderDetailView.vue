@@ -27,7 +27,8 @@ const query = useOrderQuery(() => String(route.params.id))
   <LoadingState v-if="query.isPending.value" />
   <ErrorState v-else-if="query.isError.value" :error="query.error.value" @retry="query.refetch()" />
   <div v-else-if="query.data.value" class="space-y-6">
-    <header>
+    <!-- div, không phải header: ngoài <main> thì header thành landmark banner của cả trang. -->
+    <div data-detail-header>
       <UButton
         :to="{ name: 'orders.list' }"
         variant="link"
@@ -45,7 +46,7 @@ const query = useOrderQuery(() => String(route.params.id))
         <OrderStatusBadge :status="query.data.value.status" />
         <PaymentStatusBadge :status="query.data.value.paymentStatus" />
       </div>
-    </header>
+    </div>
     <OrderProgress :status="query.data.value.status" />
     <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
       <div class="min-w-0 space-y-6">

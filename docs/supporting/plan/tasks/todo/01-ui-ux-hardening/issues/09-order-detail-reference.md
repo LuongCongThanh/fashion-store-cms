@@ -26,6 +26,15 @@ Test: OrderDetailView spec cho đúng nút tiếp theo theo `nextOrderStatuses`,
 - Browser check qua app route-mock (Backend thật không cấp `order:read`): đơn PACKING và CANCELLED × vi/en × sáng/tối × 375/1280 px; sau vòng fix kiểm lại đơn PACKING ở 375/1280.
 - Traceability: thêm CMS-UI-04, PASS. CMS-ORD-01/02 giữ `Not assessed`: AC02 (nút tiếp theo, huỷ có xác nhận) bị chặn vì API Contract v0.14.1 chưa có endpoint Order cho admin; gap gửi Backend trong `.delivery/tickets/01-09-order-detail-reference/01-09-order-detail-reference-gap.md`.
 
+### 2026-12-18 — review PR #191 trước khi merge
+
+- Rebase lên `dev` sau #190 và #192. Traceability theo bảng mới: CMS-UI-04 tách thành CMS-UI-04.a–.d, mỗi criterion một trạng thái và bằng chứng `path#test-name`. Bỏ câu "PASS đầu tiên" trong `strategy.md`.
+- Sửa theo review: khối đầu màn dùng `div` thay `header` (ngoài `<main>` thì thành landmark banner); TC-ODR-003 đòi sidebar hiện đủ (`ratio: 1`); đổi tên test thanh tiến trình cho khớp assertion; comment về `TERMINAL` nói rõ trạng thái kết thúc mới phải thêm vào đó.
+- Follow-up chưa làm, cần quyết định trước khi rollout sang Product và Customer detail:
+  - Đơn COD bắt đầu từ `PLACED` vẫn hiện bước "Chờ thanh toán" là đã xong. Ẩn bước này với COD, hay chấp nhận.
+  - Đơn đã huỷ hoặc hoàn hàng chỉ hiện alert, không thấy đơn đã tới bước nào trước khi huỷ.
+  - `thead` của bảng sản phẩm không dính như `DESIGN.md` yêu cầu cho bảng nghiệp vụ: xem issue 17.
+
 ## Kết quả
 
 Giao một phần qua PR #191. Đã làm: header có link quay lại, mã, badge (AC01); thanh tiến trình trạng thái với `aria-current=step`, đơn huỷ hoặc hoàn hàng hiện alert (AC03); lưới `lg:grid-cols-[1fr_22rem]` với sidebar dính (AC04); bảng sản phẩm compact, SKU mono, số căn phải `tabular-nums` (AC05); spec OrderDetailView, OrderProgress, OrderItems và E2E TC-ODR-001..004 (AC06).
