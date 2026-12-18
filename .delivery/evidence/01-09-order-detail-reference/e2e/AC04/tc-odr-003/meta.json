@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-ODR-003",
+  "title": "TC-ODR-003 sidebar sits right of the main column and stays in view at 1280px, one column at 375px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.7,
+  "files": [],
+  "collectedAt": "2026-12-17T12:26:58.683Z"
+}

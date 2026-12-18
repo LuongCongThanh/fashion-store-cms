@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UButton from '@nuxt/ui/components/Button.vue'
 import { useRoute } from 'vue-router'
 
 import { useT } from '@i18n/i18n'
@@ -8,6 +9,7 @@ import PaymentStatusBadge from '@modules/orders/lib/components/common/PaymentSta
 import OrderCustomerInfo from '@modules/orders/lib/components/OrderCustomerInfo.vue'
 import OrderItems from '@modules/orders/lib/components/OrderItems.vue'
 import OrderPaymentInfo from '@modules/orders/lib/components/OrderPaymentInfo.vue'
+import OrderProgress from '@modules/orders/lib/components/OrderProgress.vue'
 import OrderShippingInfo from '@modules/orders/lib/components/OrderShippingInfo.vue'
 import OrderSummary from '@modules/orders/lib/components/OrderSummary.vue'
 import OrderTimeline from '@modules/orders/lib/components/OrderTimeline.vue'
@@ -25,31 +27,50 @@ const query = useOrderQuery(() => String(route.params.id))
   <LoadingState v-if="query.isPending.value" />
   <ErrorState v-else-if="query.isError.value" :error="query.error.value" @retry="query.refetch()" />
   <div v-else-if="query.data.value" class="space-y-6">
-    <PageHeader :title="query.data.value.number" />
-    <div class="flex gap-3">
-      <OrderStatusBadge :status="query.data.value.status" />
-      <PaymentStatusBadge :status="query.data.value.paymentStatus" />
+    <!-- div, không phải header: ngoài <main> thì header thành landmark banner của cả trang. -->
+    <div data-detail-header>
+      <UButton
+        :to="{ name: 'orders.list' }"
+        variant="link"
+        color="neutral"
+        icon="i-lucide-arrow-left"
+        :label="t('orders.backToList')"
+        class="mb-2 px-0"
+      />
+      <PageHeader :title="query.data.value.number">
+        <template #actions>
+          <!-- Nút hành động tiếp theo và menu Huỷ chỉ render từ allowedActions do API trả (C8); contract chưa có (AC02 blocked). -->
+        </template>
+      </PageHeader>
+      <div class="-mt-4 flex flex-wrap gap-3">
+        <OrderStatusBadge :status="query.data.value.status" />
+        <PaymentStatusBadge :status="query.data.value.paymentStatus" />
+      </div>
     </div>
-    <!-- Hành động trên đơn do API trả (allowedActions), nối ở Tier 1 (plan CMS C8). -->
-    <div class="grid gap-4 md:grid-cols-3">
-      <FormSection :title="t('dashboard.customers')">
-        <OrderCustomerInfo :customer="query.data.value.customer" />
-      </FormSection>
-      <FormSection :title="t('orders.shipping')">
-        <OrderShippingInfo :shipping="query.data.value.shipping" />
-      </FormSection>
-      <FormSection :title="t('orders.payment')">
-        <OrderPaymentInfo :payment="query.data.value.payment" />
-      </FormSection>
+    <OrderProgress :status="query.data.value.status" />
+    <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div class="min-w-0 space-y-6">
+        <FormSection :title="t('dashboard.products')">
+          <OrderItems :items="query.data.value.items" />
+        </FormSection>
+        <FormSection :title="t('orders.total')">
+          <OrderSummary :order="query.data.value" />
+        </FormSection>
+      </div>
+      <aside class="min-w-0 space-y-6 lg:sticky lg:top-4 lg:self-start">
+        <FormSection :title="t('dashboard.customers')">
+          <OrderCustomerInfo :customer="query.data.value.customer" />
+        </FormSection>
+        <FormSection :title="t('orders.shipping')">
+          <OrderShippingInfo :shipping="query.data.value.shipping" />
+        </FormSection>
+        <FormSection :title="t('orders.payment')">
+          <OrderPaymentInfo :payment="query.data.value.payment" />
+        </FormSection>
+        <FormSection :title="t('orders.timeline')">
+          <OrderTimeline :events="query.data.value.timeline" />
+        </FormSection>
+      </aside>
     </div>
-    <FormSection :title="t('dashboard.products')">
-      <OrderItems :items="query.data.value.items" />
-    </FormSection>
-    <FormSection :title="t('orders.total')">
-      <OrderSummary :order="query.data.value" />
-    </FormSection>
-    <FormSection :title="t('orders.timeline')">
-      <OrderTimeline :events="query.data.value.timeline" />
-    </FormSection>
   </div>
 </template>

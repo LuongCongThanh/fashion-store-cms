@@ -1,0 +1,16 @@
+feat(orders): make the order detail the detail archetype reference (01-09)
+
+- Header: back link to the order list, order number, status and payment badges;
+  actions slot kept empty until the API offers allowedActions [AC01]
+- Status progress: seven equal steps, current step aria-current=step; cancelled or
+  returned orders show a status alert instead [AC03]
+- Two-column layout lg:grid-cols-[1fr_22rem] with a sticky sidebar for customer,
+  shipping, payment and history; one column below lg [AC04]
+- Compact items table: SKU monospace, numbers right aligned with tabular-nums,
+  SKU under the name below sm; totals right aligned [AC05]
+- AC02 (next action, cancel with confirmation) stays open: API Contract v0.14.1 has
+  no admin order endpoints; gap sent to Backend
+- Tests: OrderDetailView, OrderProgress, OrderItems specs; e2e TC-ODR-001..004 with a
+  spec-local /me granting order:read; renderFeature accepts extra named routes
+- Docs: traceability CMS-UI-04 PASS, testing strategy status, delivery spec, plan,
+  report, state and evidence

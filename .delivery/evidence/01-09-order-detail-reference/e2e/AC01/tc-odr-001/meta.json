@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-ODR-001",
+  "title": "TC-ODR-001 back link in the order header goes to the order list",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.8,
+  "files": [],
+  "collectedAt": "2026-12-17T12:26:58.683Z"
+}

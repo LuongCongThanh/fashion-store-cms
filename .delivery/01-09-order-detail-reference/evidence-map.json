@@ -1,0 +1,9 @@
+{
+  "TC-ODR-001": "AC01",
+  "TC-ODR-002": "AC03, AC06",
+  "TC-ODR-003": "AC04",
+  "TC-ODR-004": "AC05",
+  "src/modules/orders/OrderDetailView.spec.ts": "AC01, AC04, AC06",
+  "src/modules/orders/lib/components/OrderProgress.spec.ts": "AC03",
+  "src/modules/orders/lib/components/OrderItems.spec.ts": "AC05"
+}
