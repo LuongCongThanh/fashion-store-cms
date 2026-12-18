@@ -61,6 +61,13 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/customers/CustomerDetailView.vue', '@modules/orders/lib/schemas/orderList.schema', true],
   ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/types/order.types', false],
   ['src/modules/customers/lib/components/CustomerOrderTable.vue', '@modules/orders/lib/api/orders.pending-api', true],
+  // Dashboard (issue 01-12): query public của inventory; badge trạng thái Đơn hàng mở qua entry `.vue`
+  ['src/modules/dashboard/lib/composables/useDashboardLists.ts', '@modules/inventory/lib/api/inventory.pending-api', false],
+  ['src/modules/dashboard/lib/components/LowStockList.vue', '@modules/inventory/lib/types/inventory.types', false],
+  ['src/modules/dashboard/DashboardView.vue', '@modules/inventory/lib/schemas/inventory.schema', true],
+  ['src/modules/dashboard/DashboardView.vue', '@modules/inventory/lib/components/StockTable.vue', true],
+  ['src/modules/dashboard/DashboardView.vue', '@modules/orders/lib/components/common/OrderStatusBadge.vue', false],
+  ['src/modules/dashboard/DashboardView.vue', '@modules/orders/lib/components/common/PaymentStatusBadge.vue', true],
   // lib/api/<module>.pending-api.ts: gọi endpoint chưa có Contract qua HTTP client; component không gọi nó (ADR 0004, 0005)
   ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/client/httpClient', false],
   ['src/modules/orders/lib/api/orders.pending-api.ts', '@shared/api/session/session', true],
@@ -265,8 +272,9 @@ describe('MODULES, cây lib/ và MODULE_PUBLIC khớp thư mục thật (ADR 000
       if (!MODULES.includes(module)) return [`${module}: chưa khai báo trong MODULES`]
       if (!existsSync(new URL(`${module}/`, modulesDir))) return []
       return files
-        .filter((file) => !existsSync(new URL(`${module}/${file}.ts`, modulesDir)))
-        .map((file) => `${module}/${file}.ts không tồn tại`)
+        .map((file) => (file.endsWith('.vue') ? file : `${file}.ts`))
+        .filter((file) => !existsSync(new URL(`${module}/${file}`, modulesDir)))
+        .map((file) => `${module}/${file} không tồn tại`)
     })
     expect(problems).toEqual([])
   })

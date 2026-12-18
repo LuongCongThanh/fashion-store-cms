@@ -1,0 +1,231 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "layout-change",
+        "screen-or-modal"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "queue total 0",
+            "queue total 1",
+            "queue total many"
+          ],
+          "invalid": [
+            "no widget the user may see"
+          ]
+        }
+      },
+      "cases": [
+        "header shows one summary sentence that counts the visible queue items, singular and plural",
+        "a user with no widget permission sees only the empty state and no widget request is sent",
+        "at 1280px the hero spans two columns and the secondary KPIs stack in the third; at 375px everything is one column"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "hasPermission",
+            "countLoaded"
+          ],
+          "rules": [
+            {
+              "when": {
+                "hasPermission": true,
+                "countLoaded": true
+              },
+              "outcome": "tile shows label, soft badge with the count and links to the filtered list"
+            },
+            {
+              "when": {
+                "hasPermission": true,
+                "countLoaded": false
+              },
+              "outcome": "tile shows a loading badge, then an error with retry on failure"
+            },
+            {
+              "when": {
+                "hasPermission": false,
+                "countLoaded": false
+              },
+              "outcome": "tile hidden and its count never requested"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "each visible tile shows its label, a soft badge with meta.total and links to the filtered list",
+        "a tile without permission is hidden and its endpoint is never called",
+        "clicking the pending orders tile opens /orders?status=PLACED"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "boundary-value"
+      ],
+      "techniqueChecks": {
+        "boundary-value": [
+          {
+            "variable": "points",
+            "points": [
+              "0 points",
+              "1 point",
+              "7 points",
+              "two equal maxima"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        "only the highest point goes to the primary-coloured series, the others to the accented series",
+        "the figcaption names the highest point with its formatted value",
+        "no points shows the empty state",
+        "blocked for real data until the API Contract offers a revenue report"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "positive delta",
+            "negative delta",
+            "zero delta"
+          ],
+          "invalid": [
+            "delta missing"
+          ]
+        }
+      },
+      "cases": [
+        "a positive delta shows a success badge with an up arrow and a negative one an error badge with a down arrow",
+        "no delta shows no badge",
+        "the value never uses a status text colour"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "boundary-value"
+      ],
+      "techniqueChecks": {
+        "boundary-value": [
+          {
+            "variable": "available",
+            "points": [
+              "0",
+              "1"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        "stock 0 shows an Out badge and no number 0; stock 1 shows a Left 1 badge",
+        "a recent order links to its detail page and shows the total as money"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "loading",
+            "empty",
+            "data"
+          ],
+          "invalid": [
+            "request failed"
+          ]
+        }
+      },
+      "cases": [
+        "a loading widget shows a labelled skeleton",
+        "a failing widget shows an error with retry while the others stay visible; retry loads it",
+        "a widget without data shows the empty state",
+        "TC-DASH-004: one failing widget shows an error with retry while the others stay visible"
+      ]
+    },
+    {
+      "id": "AC07",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "a catalog-only user sees the draft tile and the product KPI and no order request is sent",
+        "the queue tile navigates to the filtered list"
+      ]
+    }
+  ]
+}

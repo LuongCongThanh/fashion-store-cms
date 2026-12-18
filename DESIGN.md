@@ -81,7 +81,7 @@ Có ba tầng token. Component chỉ được dùng **tầng 2**.
 | ------------------------------------ | ----------------------------------------------------- |
 | Tiêu đề trang                        | `font-display text-2xl font-semibold text-highlighted` (qua `PageHeader`) |
 | Câu tóm tắt editorial (chỉ dashboard) | `text-base text-muted`, tối đa 1 câu, nằm dưới tiêu đề |
-| KPI hero                             | `font-display text-4xl font-bold tabular-nums`        |
+| KPI hero                             | `font-display text-3xl font-bold tabular-nums sm:text-4xl` (dưới `sm` dùng `text-3xl` để số tiền 10 chữ số không tràn thẻ ở 375px) |
 | KPI phụ                              | `font-display text-2xl font-semibold tabular-nums`    |
 | Tiêu đề section / card               | `text-base font-semibold` (Inter)                     |
 | Nhãn nhóm (eyebrow)                  | `text-xs font-semibold uppercase tracking-wider text-muted` |

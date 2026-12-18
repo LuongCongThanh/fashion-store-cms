@@ -1,0 +1,11 @@
+{
+  "ac": "AC03, AC05",
+  "test": "TC-DASH-003",
+  "title": "TC-DASH-003 the revenue chart names its highest day in words and stock 0 shows Out",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.4,
+  "files": [],
+  "collectedAt": "2026-12-18T05:14:47.881Z"
+}

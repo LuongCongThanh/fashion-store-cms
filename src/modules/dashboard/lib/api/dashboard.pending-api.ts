@@ -10,8 +10,8 @@ import { useHttpClient } from '@shared/api/client/httpClient'
 import type { DashboardPayload, DashboardWidget } from '@modules/dashboard/lib/types/dashboard.types'
 
 /**
- * `products` đọc tổng số qua query public của module products (ADR 0005). Widget khác chưa có hợp đồng API
- * (báo cáo doanh thu, đơn hàng, tồn kho — Tier 1/2) và chỉ hiện khi quyền thật thay `PendingPermission`.
+ * KPI và chart Dashboard. `products` đọc tổng số qua query public của module products (ADR 0005). Doanh thu, đơn,
+ * khách chưa có hợp đồng API (báo cáo, gap G2) và chỉ hiện khi quyền thật thay `PendingPermission`.
  */
 export function useDashboardQuery(widgets: ComputedRef<DashboardWidget[]>) {
   const http = useHttpClient()

@@ -1,0 +1,12 @@
+{
+  "TC-DASH-001": "AC01",
+  "TC-DASH-002": "AC02, AC07",
+  "TC-DASH-003": "AC03, AC05",
+  "TC-DASH-004": "AC06",
+  "src/modules/dashboard/DashboardView.spec.ts": "AC01, AC06, AC07",
+  "src/modules/dashboard/lib/components/DashboardQueue.spec.ts": "AC02",
+  "src/modules/dashboard/lib/components/BarChart.spec.ts": "AC03",
+  "src/modules/dashboard/lib/components/StatCard.spec.ts": "AC04",
+  "src/modules/dashboard/lib/components/LowStockList.spec.ts": "AC05",
+  "src/modules/dashboard/lib/components/RecentOrders.spec.ts": "AC05"
+}
