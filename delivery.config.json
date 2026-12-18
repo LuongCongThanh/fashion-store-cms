@@ -71,9 +71,11 @@
   },
   "projectScripts": [
     { "name": "docs:check", "command": "npm run docs:check", "phase": "verify", "required": true },
-    { "name": "agents:check", "command": "npm run agents:check", "phase": "verify", "required": true },
-    { "name": "git-policy:test", "command": "npm run git-policy:test", "phase": "verify", "required": true },
-    { "name": "build", "command": "npm run build", "phase": "verify", "required": true, "note": "CI runs it; run it when the change group is code." },
+    { "name": "agents:check", "command": "npm run agents:check", "phase": "verify", "required": false, "note": "Required by gate.verification for the tooling and code groups and for skill files." },
+    { "name": "git-policy:test", "command": "npm run git-policy:test", "phase": "verify", "required": false, "note": "Required by gate.verification for the ci, tooling and code groups." },
+    { "name": "test", "command": "npm test", "phase": "verify", "required": false, "note": "The whole unit suite; required by gate.verification for the test, tooling and code groups." },
+    { "name": "format", "command": "npm run format:check", "phase": "verify", "required": false, "note": "Required by gate.verification for the code group." },
+    { "name": "build", "command": "npm run build", "phase": "verify", "required": false, "note": "Required by gate.verification for the code group." },
     { "name": "contract-diff", "command": "npm run gen:api && git diff --exit-code src/shared/api/generated", "phase": "verify", "required": false, "note": "When the ticket touches the API Contract or api.generated.ts." },
     { "name": "knip", "command": "npm run knip", "phase": "verify", "required": false, "note": "Informational in CI." },
     { "name": "change-group", "command": "git diff --name-only origin/dev... | node scripts/git-policy.mjs group -", "phase": "reference", "note": "docs < ci < test < tooling < code; picks the verify set (docs/agents/git-flow.md section 9)." },
@@ -106,7 +108,25 @@
   },
   "evidence": { "media": false, "maxFileMB": 5 },
   "retro": { "every": 7 },
-  "gate": { "timeoutMs": 900000, "typecheckOnSlice": false },
+  "gate": {
+    "timeoutMs": 900000,
+    "typecheckOnSlice": false,
+    "verification": [
+      { "pattern": "^\\.github/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:git-policy:test" },
+      { "pattern": "^(?:e2e|test)/|^src/(?:[^/]+/)*(?:(?:e2e|test)/|[^/]*\\.(?:test|spec)\\.[cm]?[jt]sx?$)|^[^/]+\\.(?:test|spec)\\.[cm]?[jt]sx?$", "check": "script:test" },
+      { "pattern": "^(?:scripts|\\.husky|\\.claude|\\.agents|\\.codex)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:test" },
+      { "pattern": "^(?:scripts|\\.husky|\\.claude|\\.agents|\\.codex)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:git-policy:test" },
+      { "pattern": "^(?:scripts|\\.husky|\\.claude|\\.agents|\\.codex)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:agents:check" },
+      { "pattern": "^\\.(?:agents|claude|github)/skills/", "check": "script:agents:check" },
+      { "pattern": "^(?:(?:src|public)/(?:[^/]+/)*)?(?:[^/]{1,4}|[^/]*(?:[^/.][^/]{4}|[^/][^/st][^/]{3}|\\.s(?:[^/p][^/]{2}|p[^/e][^/]|pe[^/c])|\\.t(?:[^/e][^/]{2}|e[^/s][^/]|es[^/t])))\\.[cm]?[jt]sx?$|^(?:src|public)/(?:[^/]+/)*[^/]+\\.(?:vue|css|scss|json|html|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|txt|ya?ml|webmanifest)$|^(?:\\.[^/]+|[^/.]+|[^/]+\\.(?:json|html|ya?ml|toml|txt|lock|webmanifest))$|^(?:docs|\\.vscode)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:test" },
+      { "pattern": "^(?:(?:src|public)/(?:[^/]+/)*)?(?:[^/]{1,4}|[^/]*(?:[^/.][^/]{4}|[^/][^/st][^/]{3}|\\.s(?:[^/p][^/]{2}|p[^/e][^/]|pe[^/c])|\\.t(?:[^/e][^/]{2}|e[^/s][^/]|es[^/t])))\\.[cm]?[jt]sx?$|^(?:src|public)/(?:[^/]+/)*[^/]+\\.(?:vue|css|scss|json|html|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|txt|ya?ml|webmanifest)$|^(?:\\.[^/]+|[^/.]+|[^/]+\\.(?:json|html|ya?ml|toml|txt|lock|webmanifest))$|^(?:docs|\\.vscode)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:git-policy:test" },
+      { "pattern": "^(?:(?:src|public)/(?:[^/]+/)*)?(?:[^/]{1,4}|[^/]*(?:[^/.][^/]{4}|[^/][^/st][^/]{3}|\\.s(?:[^/p][^/]{2}|p[^/e][^/]|pe[^/c])|\\.t(?:[^/e][^/]{2}|e[^/s][^/]|es[^/t])))\\.[cm]?[jt]sx?$|^(?:src|public)/(?:[^/]+/)*[^/]+\\.(?:vue|css|scss|json|html|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|txt|ya?ml|webmanifest)$|^(?:\\.[^/]+|[^/.]+|[^/]+\\.(?:json|html|ya?ml|toml|txt|lock|webmanifest))$|^(?:docs|\\.vscode)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:agents:check" },
+      { "pattern": "^(?:(?:src|public)/(?:[^/]+/)*)?(?:[^/]{1,4}|[^/]*(?:[^/.][^/]{4}|[^/][^/st][^/]{3}|\\.s(?:[^/p][^/]{2}|p[^/e][^/]|pe[^/c])|\\.t(?:[^/e][^/]{2}|e[^/s][^/]|es[^/t])))\\.[cm]?[jt]sx?$|^(?:src|public)/(?:[^/]+/)*[^/]+\\.(?:vue|css|scss|json|html|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|txt|ya?ml|webmanifest)$|^(?:\\.[^/]+|[^/.]+|[^/]+\\.(?:json|html|ya?ml|toml|txt|lock|webmanifest))$|^(?:docs|\\.vscode)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:format" },
+      { "pattern": "^(?:(?:src|public)/(?:[^/]+/)*)?(?:[^/]{1,4}|[^/]*(?:[^/.][^/]{4}|[^/][^/st][^/]{3}|\\.s(?:[^/p][^/]{2}|p[^/e][^/]|pe[^/c])|\\.t(?:[^/e][^/]{2}|e[^/s][^/]|es[^/t])))\\.[cm]?[jt]sx?$|^(?:src|public)/(?:[^/]+/)*[^/]+\\.(?:vue|css|scss|json|html|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|txt|ya?ml|webmanifest)$|^(?:\\.[^/]+|[^/.]+|[^/]+\\.(?:json|html|ya?ml|toml|txt|lock|webmanifest))$|^(?:docs|\\.vscode)/(?:[^/]+/)*(?:[^/]{1,2}|[^/]*(?:[^/.][^/]{2}|[^/][^/mM][^/]|[^/]{2}[^/dD]))$", "check": "script:build" },
+      { "pattern": "^e2e/|^src/app/(?:router|views)/|^src/modules/(?:[^/]+/)*[^/]*(?:View\\.vue|\\.routes\\.ts)$", "check": "e2e" },
+      { "pattern": "^src/shared/api/generated/|^scripts/GenApi\\.ts$|^\\.env", "check": "script:contract-diff" }
+    ]
+  },
   "guards": {
     "secretPaths": [".env", ".env.*", "**/.auth/**", "**/*.pem", "**/*.key"],
     "generatedPaths": ["dist/", "coverage/", "test-results/", "playwright-report/", ".playwright-mcp/"],

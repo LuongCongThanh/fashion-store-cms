@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -173,6 +173,82 @@ test('sorts changed files into change groups and takes the heaviest', () => {
   assert.equal(changeGroup(['README.md', '.github/workflows/ci.yml']), 'ci');
   assert.equal(changeGroup(['README.md', 'src/a.ts']), 'code');
   assert.equal(changeGroup([]), 'docs');
+});
+
+// Luật trong delivery.config.json → gate.verification là nơi delivering-tickets bắt buộc check theo đường dẫn.
+// Chúng phải đòi đúng các script của change group mỗi file (docs/agents/git-flow.md mục 9), cộng agents:check
+// cho mọi file skill như CLAUDE.md yêu cầu. Regex của dt (crate regex của Rust) không có lookahead, nên vài
+// đường dẫn hiếm được đòi chặt hơn: chấp nhận được, miễn không bao giờ thiếu check.
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const DELIVERY_CONFIG = JSON.parse(readFileSync(join(REPO_ROOT, 'delivery.config.json'), 'utf8'));
+const VERIFICATION_RULES = DELIVERY_CONFIG.gate.verification.map(({ pattern, check }) => ({ pattern: new RegExp(pattern), check }));
+const checksRequiredFor = (file) => [...new Set(VERIFICATION_RULES.filter(({ pattern }) => pattern.test(file)).map(({ check }) => check))].sort();
+
+test('gate.verification requires exactly the scripts of each change group, never fewer', () => {
+  const scriptsOfGroup = {
+    docs: [],
+    ci: ['git-policy:test'],
+    test: ['test'],
+    tooling: ['agents:check', 'git-policy:test', 'test'],
+    code: ['agents:check', 'build', 'format', 'git-policy:test', 'test'],
+  };
+  const expected = (file) => {
+    const scripts = new Set(scriptsOfGroup[changeGroupOf(file)]);
+    if (/^\.(agents|claude|github)\/skills\//.test(file)) scripts.add('agents:check');
+    return [...scripts].sort();
+  };
+  const required = (file) =>
+    checksRequiredFor(file)
+      .filter((check) => check.startsWith('script:') && check !== 'script:contract-diff')
+      .map((check) => check.slice('script:'.length));
+  const describe = (file) => `${file}: rules ${required(file).join(',') || '-'}, group ${changeGroupOf(file)} ${expected(file).join(',') || '-'}`;
+
+  const tracked = spawnSync('git', ['ls-files'], { cwd: REPO_ROOT, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
+  assert.ok(tracked.length > 100, 'git ls-files listed the repository');
+  const exact = [
+    ...tracked,
+    'src/a.ts',
+    'src/ab.spec.ts',
+    'src/modules/x/x.test.tsx',
+    'src/modules/x/Abc.vue',
+    'src/modules/x/x.spect.ts',
+    'src/modules/x/x.tests.ts',
+    'src/assets/a.avif',
+    'public/manifest.webmanifest',
+    'eslint.config.spec.ts',
+    'vite.config.mts',
+    'LICENSE',
+    'Dockerfile',
+    'netlify.toml',
+    '.husky/pre-push',
+    'scripts/hooks/hook.spec.ts',
+    'scripts/ab',
+    '.github/a',
+    '.github/CHANGELOG.MD',
+    '.agents/skills/x/SKILL.md',
+    '.github/skills/x/SKILL.md',
+    'e2e/MockApi.ts',
+    'docs/X.MD',
+    'docs/x',
+    'docs/supporting/archive/x.json',
+  ];
+  assert.deepEqual(exact.filter((file) => required(file).join() !== expected(file).join()).map(describe), []);
+
+  // Chặt hơn change group, vì regex không loại được: .mdx, file trong thư mục test/ hoặc e2e/ không phải code.
+  const stricter = ['docs/x.mdx', 'src/test/setup.ts', 'e2e/README.md'];
+  const missing = (file) => expected(file).filter((script) => !required(file).includes(script));
+  assert.deepEqual(stricter.filter((file) => missing(file).length > 0).map(describe), []);
+});
+
+test('gate.verification asks for E2E on routes, views and E2E files, and the contract diff where the contract is pinned', () => {
+  for (const file of ['e2e/orders.spec.ts', 'src/app/router/index.ts', 'src/modules/orders/OrderDetailView.vue', 'src/modules/orders/orders.routes.ts']) {
+    assert.ok(checksRequiredFor(file).includes('e2e'), file);
+  }
+  for (const file of ['src/modules/orders/useOrders.ts', 'docs/a.md']) assert.ok(!checksRequiredFor(file).includes('e2e'), file);
+  for (const file of ['src/shared/api/generated/api.generated.ts', 'scripts/GenApi.ts', '.env.development']) {
+    assert.ok(checksRequiredFor(file).includes('script:contract-diff'), file);
+  }
+  assert.ok(!checksRequiredFor('src/modules/orders/useOrders.ts').includes('script:contract-diff'));
 });
 
 test('a docs PR changes only docs and a test PR only tests and docs', () => {

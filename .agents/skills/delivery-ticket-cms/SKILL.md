@@ -1,6 +1,6 @@
 ---
 name: delivery-ticket-cms
-description: Fashion Store CMS overlay of delivering-tickets (>= 0.2.3) - delivers one ticket from docs/supporting/plan/tasks/ through spec, gates, verify and ship-pr.
+description: Fashion Store CMS overlay of delivering-tickets (>= 0.4.1) - delivers one ticket from docs/supporting/plan/tasks/ through spec, gates, verify and ship-pr.
 argument-hint: <NN | NN-II | KEY> [spec|plan|code|test-real|verify|review|ship|done] [--lite|--full]
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ The project overlay of the shared skill `delivering-tickets` (installed at user 
 
 ## Invoked by name
 
-`/delivery-ticket-cms <KEY> [phase]` → run the shared skill's `SKILL.md` with the same arguments. Its version (frontmatter `version`) below 0.2.3 → stop and ask the user to run `delivering-tickets --update` first.
+`/delivery-ticket-cms <KEY> [phase]` → run the shared skill's `SKILL.md` with the same arguments. Its version (frontmatter `version`) below 0.4.1 → stop and ask the user to run `delivering-tickets --update` first.
 
 ## Keys and tickets
 
