@@ -1,0 +1,11 @@
+{
+  "ac": "AC06",
+  "test": "TC-DASH-004",
+  "title": "TC-DASH-004 one failing widget shows an error with retry while the others stay visible",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 6.2,
+  "files": [],
+  "collectedAt": "2026-12-18T05:14:47.881Z"
+}

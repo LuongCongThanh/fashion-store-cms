@@ -5,7 +5,7 @@ import { h } from 'vue'
 import { plainSpaces, withLocaleSwitch } from '@testing/intl'
 import { renderWithPlugins } from '@testing/render'
 
-import { formatDateTime, formatMoney, formatNumber, useFormat } from './format'
+import { formatDateTime, formatMoney, formatNumber, formatPercent, useFormat } from './format'
 
 /** Render chuỗi do `useFormat()` tạo ra, kèm nút đổi sang tiếng Anh. */
 function probe(render: (format: ReturnType<typeof useFormat>) => string) {
@@ -41,6 +41,13 @@ describe('useFormat', () => {
     })
   })
 
+  it('formats a percentage with at most one decimal and follows the app locale', async () => {
+    expect(await shownInViThenEn((f) => `${f.percent(12.44)}|${f.percent(0)}`)).toEqual({
+      vi: '12,4%|0%',
+      en: '12.4%|0%',
+    })
+  })
+
   it('formats a value by its declared kind', async () => {
     expect(await shownInViThenEn((f) => `${f.value(1_842, 'number')}|${f.value(1_842, 'money')}`)).toEqual({
       vi: '1.842|1.842 ₫',
@@ -58,6 +65,10 @@ describe('formatters outside a component', () => {
   ])('money and number edge case: %s', (_name, value, money, number) => {
     expect(plainSpaces(formatMoney(value, 'vi'))).toBe(money)
     expect(plainSpaces(formatNumber(value, 'vi'))).toBe(number)
+  })
+
+  it('shows a dash for a missing percentage', () => {
+    expect(formatPercent(undefined, 'vi')).toBe('—')
   })
 
   it('formats in English without a Vue app', () => {

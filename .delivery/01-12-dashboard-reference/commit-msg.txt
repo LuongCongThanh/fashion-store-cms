@@ -1,0 +1,20 @@
+feat(dashboard): make the dashboard the dashboard archetype reference (01-12)
+
+- Header summary sentence, then a "needs attention" queue, the revenue hero with a peak-highlighted
+  bar chart beside three secondary KPIs, then recent orders and low stock (AC01, AC02)
+- Queue tiles link to the filtered list; the summary is hidden while a count fails (AC02)
+- Bar chart on Nuxt UI UChart (@tanstack/charts): only the peak is primary, with a figcaption;
+  echarts and vue-echarts removed (AC03)
+- KPI delta as a subtle badge with an arrow and a screen-reader sentence, via a shared percent
+  formatter (AC04)
+- Recent orders table with OrderStatusBadge passed in by the view; low stock lists out-of-stock
+  first and shows Out instead of 0 (AC05)
+- Every widget has its own loading, empty and error with retry (AC06)
+- Order, inventory, revenue and customer data still come from pending APIs; AC03-AC05 wait for
+  Backend endpoints (gap G1-G3)
+- Boundaries: inventory public entry, OrderStatusBadge as a .vue public entry, products
+  useProductStatusCountQuery; PageHeader gains an optional description slot
+- Tests: component specs for the view and each widget, formatter and boundary cases,
+  e2e/Dashboard.spec.ts TC-DASH-001..004
+- Docs: traceability CMS-UI-05.a-.f, conventions and architecture synced; spec, plan, gap,
+  report, state and evidence under .delivery/

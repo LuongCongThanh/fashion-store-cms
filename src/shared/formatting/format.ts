@@ -32,6 +32,12 @@ export function formatNumber(value: number | null | undefined, locale: AppLocale
   return value == null ? MISSING : new Intl.NumberFormat(INTL_LOCALES[locale]).format(value)
 }
 
+/** Phần trăm theo locale của app, nhận số phần trăm (`12.4` → `12,4%`), tối đa 1 chữ số thập phân. */
+export function formatPercent(value: number | null | undefined, locale: AppLocale): string {
+  if (value == null) return MISSING
+  return new Intl.NumberFormat(INTL_LOCALES[locale], { style: 'percent', maximumFractionDigits: 1 }).format(value / 100)
+}
+
 /** Ngày giờ (giờ local) theo locale của app; nhận `Date` hoặc chuỗi ISO, sai định dạng → `—`. */
 export function formatDateTime(value: Date | string | null | undefined, locale: AppLocale): string {
   if (value == null) return MISSING
@@ -46,6 +52,7 @@ export function useFormat() {
   return {
     money: (value: number | null | undefined) => formatMoney(value, locale.value),
     number: (value: number | null | undefined) => formatNumber(value, locale.value),
+    percent: (value: number | null | undefined) => formatPercent(value, locale.value),
     dateTime: (value: Date | string | null | undefined) => formatDateTime(value, locale.value),
     value: (value: number | null | undefined, kind: ValueFormat) =>
       kind === 'money' ? formatMoney(value, locale.value) : formatNumber(value, locale.value),
