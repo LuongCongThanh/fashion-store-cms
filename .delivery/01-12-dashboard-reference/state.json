@@ -1,0 +1,182 @@
+{
+  "key": "01-12-dashboard-reference",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md",
+  "title": "12 — Phase 5: Dashboard theo archetype",
+  "type": "story",
+  "branch": "feature/01-12-dashboard-reference",
+  "phase": "ship",
+  "gates": {
+    "g1": "2026-12-18",
+    "g2": "2026-12-18"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC07"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "e2e": [
+        "TC-DASH-001",
+        "TC-DASH-002"
+      ],
+      "startedAt": "2026-12-18T05:00:00Z",
+      "handoff": "useDashboardQueue() -> { tiles, settledTotal }: counts from list API meta.total, tiles filtered by can(). DashboardWidget(title, pending, error, empty, @retry) wraps every widget. DashboardView groups cards by key: hero=revenue+revenue-chart, secondary=orders/customers/products, lists=recent-orders/low-stock. PageHeader #description slot. S2 replaces RevenueChart (echarts) and DashboardList; ORDER_STATUS_COLORS must live in order.types.ts (public entries must be .ts)."
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "e2e": [
+        "TC-DASH-003",
+        "TC-DASH-004"
+      ],
+      "startedAt": "2026-12-18T05:40:00Z",
+      "handoff": "BarChart wraps UChart bar (stacked peak/rest series, primary vs bg-accented, figcaption). StatCard delta? -> subtle badge + data-arrow + sr-only sentence. useDashboardLists(): recent orders pageSize 5, low stock = out-of-stock then low-stock. ORDER_STATUS_COLORS in order.types.ts. echarts/vue-echarts removed, @tanstack/charts added."
+    }
+  ],
+  "sources": {
+    "apiContract": null,
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md",
+      "version": "b6931a2ef530",
+      "snapshot": ".delivery/01-12-dashboard-reference/sources/ticket.md",
+      "sha256": "b6931a2ef530287f11823bbcf566f113bf46b4fc3d43b3c2feb66559a3fd21fd",
+      "fetchedAt": "2026-12-18T04:10:40.220Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md",
+      "version": "7834360e06a4",
+      "snapshot": ".delivery/01-12-dashboard-reference/sources/spec.md",
+      "sha256": "7834360e06a4eff538e6da15fd68993acccc4c383c70803c3e516fd1d9fc03f5",
+      "fetchedAt": "2026-12-18T04:10:40.249Z"
+    },
+    "design": {
+      "kind": "markdown",
+      "url": "DESIGN.md",
+      "version": "d285e12d7ceb",
+      "snapshot": ".delivery/01-12-dashboard-reference/sources/design.md",
+      "sha256": "d285e12d7cebe46ac68b48da299db09e3d02c8310bd4950bbe0e2396388a4924",
+      "fetchedAt": "2026-12-18T04:10:40.279Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q3": "user: dùng chart của thư viện UI đang có; @nuxt/ui 4.13.2 có UChart, cần peer tuỳ chọn @tanstack/charts. Cột cao nhất primary: hai category xếp chồng (peak, rest)",
+    "test-real": "2026-12-18: local be-demo down (health/ready unreachable). AC03-AC05 blocked by contract (continue at G1); no runnable real-API test. Draft tile against real Backend not checked."
+  },
+  "commits": [],
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "9cbe84c0-6e5a-4e1a-9595-a17d55b024b1",
+      "agent": "claude",
+      "since": "2026-12-18T04:13:11.778Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-18T04:13:11.778Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-18T04:15:13.673Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-18T04:19:14.068Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-18T04:33:38.518Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-18T04:33:48.224Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-18T05:00:31.553Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-18T05:19:26.173Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-18T06:51:13.922Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-18T06:51:13.922Z",
+    "reason": "G2 approved"
+  },
+  "mode": "full",
+  "next": "phase 6: source check, then commit",
+  "blocked": [
+    {
+      "ac": "AC03",
+      "summary": "Contract v0.14.1 has no revenue report endpoint",
+      "since": "2026-12-18",
+      "request": ".delivery/tickets/01-12-dashboard-reference/01-12-dashboard-reference-gap.md G2",
+      "recheck": "grep -q /admin/reports src/shared/api/generated/api.generated.ts",
+      "decision": "continue",
+      "resumePhase": "code"
+    },
+    {
+      "ac": "AC04",
+      "summary": "Contract v0.14.1 has no KPI or delta endpoint",
+      "since": "2026-12-18",
+      "request": ".delivery/tickets/01-12-dashboard-reference/01-12-dashboard-reference-gap.md G2",
+      "recheck": "grep -q /admin/reports src/shared/api/generated/api.generated.ts",
+      "decision": "continue",
+      "resumePhase": "code"
+    },
+    {
+      "ac": "AC05",
+      "summary": "Contract v0.14.1 has no admin order or inventory list",
+      "since": "2026-12-18",
+      "request": ".delivery/tickets/01-12-dashboard-reference/01-12-dashboard-reference-gap.md G3",
+      "recheck": "grep -q /admin/orders src/shared/api/generated/api.generated.ts",
+      "decision": "continue",
+      "resumePhase": "code"
+    }
+  ],
+  "currentSlice": "S2",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 20,
+    "fixRounds": 2
+  }
+}

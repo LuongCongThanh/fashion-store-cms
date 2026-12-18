@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-DASH-001",
+  "title": "TC-DASH-001 hero spans two columns beside the secondary KPIs at 1280px, one column at 375px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.4,
+  "files": [],
+  "collectedAt": "2026-12-18T05:14:47.881Z"
+}

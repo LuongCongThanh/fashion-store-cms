@@ -7,11 +7,15 @@ import { useHttpClient } from '@shared/api/client/httpClient'
 
 import type { InventoryItem, InventoryMovement } from '@modules/inventory/lib/types/inventory.types'
 import type { Paginated } from '@shared/types/pagination.types'
-export function useInventoryQuery(params: MaybeRefOrGetter<Record<string, unknown>>) {
+export function useInventoryQuery(
+  params: MaybeRefOrGetter<Record<string, unknown>>,
+  enabled: MaybeRefOrGetter<boolean> = true,
+) {
   const http = useHttpClient()
   return useQuery({
     queryKey: computed(() => ['inventory', 'list', toValue(params)]),
     meta: { errorContext: 'errorContext.inventory.list' },
+    enabled: computed(() => toValue(enabled)),
     queryFn: ({ signal }) =>
       http.get('/inventory', { query: toValue(params), signal }) as Promise<Paginated<InventoryItem>>,
   })

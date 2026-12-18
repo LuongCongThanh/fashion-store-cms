@@ -239,14 +239,36 @@
     }
   },
   "dashboard": {
-    "revenue": "Revenue",
     "customers": "Customers",
     "products": "Products",
     "recentOrders": "Recent orders",
-    "topProducts": "Top products",
     "lowStock": "Low stock",
-    "revenueChart": "Revenue chart",
-    "orderChart": "Order chart"
+    "summary": "{n} item needs attention. | {n} items need attention.",
+    "summaryNone": "Nothing needs attention.",
+    "queue": {
+      "title": "Needs attention",
+      "placed": "Orders to confirm",
+      "packing": "Orders being packed",
+      "lowStock": "Low-stock SKUs",
+      "draft": "Draft products",
+      "retry": "Retry: {label}"
+    },
+    "revenue7d": "Revenue, last 7 days",
+    "chartPeak": "Highest {label}: {value}",
+    "chartPeakSeries": "Highest",
+    "delta": {
+      "up": "Up {value} on the previous period",
+      "down": "Down {value} on the previous period"
+    },
+    "outOfStock": "Out",
+    "stockLeft": "{n} left",
+    "viewAll": "View all",
+    "order": {
+      "number": "Order",
+      "customer": "Customer",
+      "status": "Status",
+      "total": "Total"
+    }
   },
   "media": {
     "invalidType": "Invalid image type (JPEG, PNG, WebP)",

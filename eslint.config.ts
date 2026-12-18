@@ -40,13 +40,15 @@ export const MODULE_LIB_DIRS = ['api', 'components', 'composables', 'queries', '
  * (ADR 0003, chốt 30/11/2026). Module khác, app/, layouts/, testing/ chỉ được import các file này.
  * Slice chuyển module phải giữ allowlist khớp file thật (spec kiểm khi thư mục module đã tồn tại).
  * Entry `lib/api/<x>.api` (endpoint) chỉ cho `import type`: module khác lấy model, không gọi endpoint (ADR 0005).
+ * Entry có đuôi `.vue` là badge chứa map trạng thái → màu của module sở hữu (DESIGN.md, ADR 0004); chỉ view import.
  * `lib/api/<m>.pending-api` export Vue Query hook (query), nên module khác được gọi như query public.
  */
 export const MODULE_PUBLIC: Record<string, string[]> = {
   auth: ['lib/api/auth.api', 'lib/composables/useAuth', 'lib/types/permission.types'],
   categories: ['lib/api/categories.api', 'lib/queries/useCategoriesQuery'],
   colors: ['lib/api/colors.api', 'lib/queries/useColorsQuery'],
-  orders: ['lib/api/orders.pending-api', 'lib/types/order.types'],
+  inventory: ['lib/api/inventory.pending-api', 'lib/types/inventory.types'],
+  orders: ['lib/api/orders.pending-api', 'lib/types/order.types', 'lib/components/common/OrderStatusBadge.vue'],
   products: ['lib/queries/useProductCountQuery'],
   roles: ['lib/api/roles.api', 'lib/queries/useRolesQuery'],
   sizes: ['lib/api/sizes.api', 'lib/queries/useSizesQuery'],

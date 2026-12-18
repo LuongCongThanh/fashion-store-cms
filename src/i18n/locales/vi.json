@@ -239,14 +239,36 @@
     }
   },
   "dashboard": {
-    "revenue": "Doanh thu",
     "customers": "Khách hàng",
     "products": "Sản phẩm",
     "recentOrders": "Đơn hàng gần đây",
-    "topProducts": "Sản phẩm bán chạy",
     "lowStock": "Sắp hết hàng",
-    "revenueChart": "Biểu đồ doanh thu",
-    "orderChart": "Biểu đồ đơn hàng"
+    "summary": "Có {n} việc cần xử lý. | Có {n} việc cần xử lý.",
+    "summaryNone": "Không có việc nào cần xử lý.",
+    "queue": {
+      "title": "Cần xử lý",
+      "placed": "Đơn chờ xác nhận",
+      "packing": "Đơn đang đóng gói",
+      "lowStock": "SKU sắp hết hàng",
+      "draft": "Sản phẩm nháp",
+      "retry": "Thử lại: {label}"
+    },
+    "revenue7d": "Doanh thu 7 ngày",
+    "chartPeak": "Cao nhất {label}: {value}",
+    "chartPeakSeries": "Cao nhất",
+    "delta": {
+      "up": "Tăng {value} so với kỳ trước",
+      "down": "Giảm {value} so với kỳ trước"
+    },
+    "outOfStock": "Hết",
+    "stockLeft": "Còn {n}",
+    "viewAll": "Xem tất cả",
+    "order": {
+      "number": "Mã đơn",
+      "customer": "Khách hàng",
+      "status": "Trạng thái",
+      "total": "Tổng"
+    }
   },
   "media": {
     "invalidType": "Ảnh sai định dạng (JPEG, PNG, WebP)",

@@ -1,0 +1,11 @@
+{
+  "ac": "AC02, AC07",
+  "test": "TC-DASH-002",
+  "title": "TC-DASH-002 the pending orders tile opens the order list filtered by that status",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.6,
+  "files": [],
+  "collectedAt": "2026-12-18T05:14:47.881Z"
+}
