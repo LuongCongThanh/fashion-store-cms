@@ -11,7 +11,7 @@ import RowActions from '@shared/components/table/RowActions.vue'
 
 import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { CategoryMove, CategoryPatch } from '@modules/categories/lib/schemas/categoryTree'
-const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean }>()
+const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean; failed?: boolean }>()
 const emit = defineEmits<{ move: [patches: CategoryPatch[]] }>()
 const { t } = useT()
 const search = ref('')
@@ -102,17 +102,29 @@ function moveBy(id: string, move: CategoryMove) {
   requested.value = id
   emit('move', patches)
 }
-/** Đọc vị trí mới khi cây đã đổi; PATCH lỗi thì cây hoàn tác và câu này bị xoá (toast báo lỗi). */
+/** Cây đổi ngoài một lần di chuyển đang chờ (đọc lại, sửa ở form): câu cũ không còn đúng nên xoá. */
 watch(
   () => props.items,
-  (_items, before) => {
+  (items, before) => {
+    if (requested.value) return
+    const place = (list: Category[]) => list.map((c) => `${c.id}:${c.parentId ?? ''}:${c.sortOrder}`).join()
+    if (place(items) !== place(before)) announcement.value = ''
+  },
+)
+/**
+ * Chỉ đọc vị trí mới khi Backend đã lưu xong (hết pending, không lỗi). Cập nhật lạc quan đổi cây trước khi
+ * Backend trả lời; đọc ngay lúc đó thì PATCH lỗi vẫn để screen reader nói "đã chuyển" trước toast lỗi.
+ */
+watch(
+  () => props.pending,
+  (pending, was) => {
     const id = requested.value
-    if (!id) {
-      const place = (items: Category[]) => items.map((c) => `${c.id}:${c.parentId ?? ''}:${c.sortOrder}`).join()
-      if (place(props.items) !== place(before)) announcement.value = ''
+    if (pending || !was || !id) return
+    requested.value = undefined
+    if (props.failed) {
+      announcement.value = ''
       return
     }
-    requested.value = undefined
     const row = rows.value.find(({ item }) => item.id === id)
     if (!row) return
     const siblings = groups.value.get(row.item.parentId) ?? []
@@ -236,6 +248,7 @@ onUpdated(() => {
             v-if="canWrite && !term"
             :label="t('categories.rowActions', { name: item.name })"
             :actions="moveActions(item)"
+            :disabled="pending"
             @action="moveBy(item.id, $event as CategoryMove)"
           />
         </div>

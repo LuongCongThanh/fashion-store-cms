@@ -71,16 +71,28 @@ describe('moving a category from the keyboard', () => {
     { id: 'c', name: 'Váy', parentId: null, sortOrder: 2 },
   ]
 
-  /** Danh sách trả theo trạng thái đã PATCH, như Backend; `failOn` là id mà PATCH trả 500, `hang` để PATCH không trả lời. */
-  async function setup(options: { permissions?: string[]; failOn?: string; hang?: boolean; items?: typeof TREE } = {}) {
+  /**
+   * Danh sách trả theo trạng thái đã PATCH, như Backend; `failOn` là id mà PATCH trả 500, `hang` để PATCH không
+   * trả lời, `gate` giữ PATCH tới khi promise xong.
+   */
+  async function setup(
+    options: {
+      permissions?: string[]
+      failOn?: string
+      hang?: boolean
+      gate?: Promise<void>
+      items?: typeof TREE
+    } = {},
+  ) {
     const stored = (options.items ?? TREE).map((item) => ({ ...item }))
     const result = await renderFeature(CategoryListView, {
       path: '/categories',
       permissions: options.permissions ?? ['CATALOG_CATEGORY_MANAGE'],
       mock(http) {
         http.onGet(/\/categories$/).reply(() => [200, categoryPage(stored.map((item) => ({ ...item })))])
-        http.onPatch(/\/admin\/categories\/\w+$/).reply((config) => {
+        http.onPatch(/\/admin\/categories\/\w+$/).reply(async (config) => {
           if (options.hang) return new Promise(() => {})
+          await options.gate
           const id = config.url?.split('/').pop()
           if (id === options.failOn) return [500, {}]
           const item = stored.find((category) => category.id === id)
@@ -152,14 +164,37 @@ describe('moving a category from the keyboard', () => {
     expect(status()).toBe('Linen: vị trí 2/4, cấp 1')
   })
 
-  it('restores the order and reports the failure once when a PATCH fails', async () => {
-    const { wrapper, order, notifier } = await setup({ failOn: 'c' })
+  it('announces the new position only after the Backend saved the move', async () => {
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => (release = resolve))
+    const { wrapper, order, status } = await setup({ gate })
     await chooseMenuItem(wrapper, 'Thao tác · Váy', 'Di chuyển lên')
     await vi.waitFor(() => {
-      expect(notifier.error).toHaveBeenCalledTimes(1)
+      expect(order()).toEqual(['a', 'a1', 'c', 'b'])
     })
-    expect(order()).toEqual(['a', 'a1', 'b', 'c'])
-    expect(wrapper.get('[role="status"]').text()).toBe('')
+    expect(status()).toBe('')
+    release()
+    await vi.waitFor(() => {
+      expect(status()).toBe('Váy: vị trí 2/3, cấp 1')
+    })
+  })
+
+  it('restores the order and reports the failure once without announcing a move when a PATCH fails', async () => {
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => (release = resolve))
+    const { wrapper, order, notifier, status } = await setup({ failOn: 'c', gate })
+    await chooseMenuItem(wrapper, 'Thao tác · Váy', 'Di chuyển lên')
+    await vi.waitFor(() => {
+      expect(order()).toEqual(['a', 'a1', 'c', 'b'])
+    })
+    expect(status()).toBe('')
+    release()
+    await vi.waitFor(() => {
+      expect(notifier.error).toHaveBeenCalledTimes(1)
+      expect(order()).toEqual(['a', 'a1', 'b', 'c'])
+    })
+    await flushPromises()
+    expect(status()).toBe('')
   })
 
   it('shows what the Backend kept when a later PATCH fails', async () => {
@@ -175,11 +210,24 @@ describe('moving a category from the keyboard', () => {
     })
   })
 
-  it('ignores another move while one is being saved', async () => {
+  it('disables and ignores another move while one is being saved', async () => {
     const { wrapper, order, patches } = await setup({ hang: true })
     await chooseMenuItem(wrapper, 'Thao tác · Váy', 'Di chuyển lên')
     await vi.waitFor(() => {
       expect(order()).toEqual(['a', 'a1', 'c', 'b'])
+    })
+    await wrapper.get('button[aria-label="Thao tác · Váy"]').trigger('keydown', { key: 'Enter' })
+    const item = await vi.waitFor(() => {
+      const found = [...document.body.querySelectorAll('[role="menuitem"]')].find(
+        (el) => el.textContent.trim() === 'Di chuyển lên',
+      )
+      if (!found) throw new Error('Không thấy mục "Di chuyển lên"')
+      return found
+    })
+    expect(item.getAttribute('aria-disabled')).toBe('true')
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="menuitem"]')).toBeNull()
     })
     await chooseMenuItem(wrapper, 'Thao tác · Váy', 'Di chuyển lên')
     expect(order()).toEqual(['a', 'a1', 'c', 'b'])
