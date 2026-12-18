@@ -190,7 +190,7 @@ User CMS (nhân viên vận hành, quản lý Store) đang làm việc trên m�
 
 ## Further Notes
 
-- **Ticket:** `issues/01`–`15`. Ticket 03 mở lại để làm lại shell bằng `UDashboard*` (PR #47 chưa merge, làm trên cùng branch). Làm ticket nào hết bị chặn trước (dòng `Blocked by`). Ticket 02 (formatter) đã xong ở #44; phần nhãn "Hết" chuyển sang ticket 12.
+- **Ticket:** `issues/01`–`17` (16, 17 thêm sau: 17 mở từ review #191). Ticket 03 mở lại để làm lại shell bằng `UDashboard*` (PR #47 chưa merge, làm trên cùng branch). Làm ticket nào hết bị chặn trước (dòng `Blocked by`). Ticket 02 (formatter) đã xong ở #44; phần nhãn "Hết" chuyển sang ticket 12.
 - **Thứ tự phase:**
   - 0: baseline (01).
   - 2–3: nền tảng + pattern (02–06).
