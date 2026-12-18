@@ -10,7 +10,11 @@ Cần Node 24 (`nvm use`).
 npm ci
 cp .env.example .env.local   # sửa VITE_API_BASE_URL nếu cần
 npm run dev                  # http://localhost:3001, cần Backend ở cổng 8080
+npx playwright install chromium   # trình duyệt cho E2E
 ```
+
+- Trên Windows, tắt `npm run dev` trước khi chạy `npm ci`. Dev server giữ file `.node` (lightningcss) nên `npm ci` báo `EPERM` và để `node_modules` dở dang.
+- Sau mỗi lần nâng `@playwright/test`, chạy lại `npx playwright install chromium`. Nếu không, E2E báo `Executable doesn't exist`.
 
 | Lệnh                                                    | Việc                                                  |
 | ------------------------------------------------------- | ----------------------------------------------------- |
