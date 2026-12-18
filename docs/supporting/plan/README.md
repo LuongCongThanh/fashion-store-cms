@@ -32,7 +32,7 @@ docs/supporting/plan/
 
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
+| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08, 09, 12, 13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 10, 11, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 | [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 01, 02 `in-progress` (PR #186); 03–09 `ready-for-agent` |
@@ -80,7 +80,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 
 Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Các Ticket vẫn thuộc tracker CMS; dòng `Cross-repo blocked by:` chỉ ghi nhận phụ thuộc Backend, không chuyển quyền sở hữu hay trạng thái Ticket sang repo khác.
 
-- **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
+- **01 UI/UX hardening:** 07 `ready-for-human`; 08, 09, 12, 13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09, 12, 15 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
 - **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (đổi path, xoá caller route đã gỡ); riêng bump chứa be-demo#94 là nơi làm Ticket 12, vì gỡ path Vai trò kéo theo gỡ màn hình Vai trò. Màn hình mới nằm ở từng Ticket.
 - **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.

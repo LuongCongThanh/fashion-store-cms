@@ -8,25 +8,29 @@ import { categoryKeys } from '@modules/categories/lib/queries/categoryKeys'
 
 import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
+import type { CategoryPatch } from '@modules/categories/lib/schemas/categoryTree'
 
-/** Kéo-thả trong cây: đổi `parentId` bằng PATCH, cập nhật lạc quan rồi đọc lại. */
+/**
+ * Di chuyển trong cây (kéo-thả hoặc menu): PATCH lần lượt từng Category, cập nhật lạc quan rồi đọc lại.
+ * API không có lệnh gộp: PATCH giữa chừng lỗi thì các PATCH trước đã lưu, lần đọc lại đưa cây về đúng Backend.
+ */
 export function useMoveCategoryMutation() {
   const api = useCategoriesApi()
   const client = useQueryClient()
   return useMutation({
     meta: { errorContext: 'errorContext.categories.move' },
-    mutationFn: (input: { id: string; parentId: string | null }) => api.update(input.id, { parentId: input.parentId }),
-    onMutate: async (input) => {
+    mutationFn: async (patches: CategoryPatch[]) => {
+      for (const { id, ...body } of patches) await api.update(id, body)
+    },
+    onMutate: async (patches) => {
       await client.cancelQueries({ queryKey: categoryKeys.list() })
       const previous = client.getQueryData<Category[]>(categoryKeys.list())
       client.setQueryData<Category[]>(categoryKeys.list(), (categories) =>
-        categories?.map((category) =>
-          category.id === input.id ? { ...category, parentId: input.parentId } : category,
-        ),
+        categories?.map((category) => ({ ...category, ...patches.find((patch) => patch.id === category.id) })),
       )
       return { previous }
     },
-    onError: (_error, _input, context) => {
+    onError: (_error, _patches, context) => {
       if (context) client.setQueryData(categoryKeys.list(), context.previous)
     },
     onSettled: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),

@@ -1,0 +1,9 @@
+feat(categories): reorder the category tree from the keyboard (01-11)
+
+- Add a move menu to each category row: up, down, into the sibling above, out of the parent [AC01]
+- Send only the changed parentId and sortOrder values, one PATCH at a time; roll back on failure
+- Keep focus on the moved row and announce its new position [AC02]
+- Drop the permission matrix from the ticket: its screen was removed in #185
+- Tests: categoryTree and CategoryListView specs
+- E2E: CategoryTree TC-TREE-001, TC-TREE-002
+- Docs: traceability CMS-CAT-02.a, delivery spec, report, state and evidence

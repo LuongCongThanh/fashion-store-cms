@@ -13,6 +13,8 @@ import ErrorState from '@shared/components/feedback/ErrorState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import { useFormat } from '@shared/formatting/format'
+
+import type { CategoryPatch } from '@modules/categories/lib/schemas/categoryTree'
 const route = useRoute()
 const router = useRouter()
 const format = useFormat()
@@ -20,8 +22,8 @@ const { t } = useT()
 const { can } = useAuth()
 const query = useCategoriesQuery()
 const mutation = useMoveCategoryMutation()
-function move(id: string, parentId: string | null) {
-  if (can('CATALOG_CATEGORY_MANAGE')) mutation.mutate({ id, parentId })
+function move(patches: CategoryPatch[]) {
+  if (can('CATALOG_CATEGORY_MANAGE')) mutation.mutate(patches)
 }
 </script>
 
@@ -46,6 +48,7 @@ function move(id: string, parentId: string | null) {
       :items="query.data.value"
       :canWrite="can('CATALOG_CATEGORY_MANAGE')"
       :pending="mutation.isPending.value"
+      :failed="mutation.isError.value"
       @move="move"
     />
     <EmptyState v-else :title="t('common.empty')" />

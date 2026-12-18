@@ -3,13 +3,16 @@ import UBadge from '@nuxt/ui/components/Badge.vue'
 import UButton from '@nuxt/ui/components/Button.vue'
 import UIcon from '@nuxt/ui/components/Icon.vue'
 import UInput from '@nuxt/ui/components/Input.vue'
-import { computed, ref } from 'vue'
+import { computed, onBeforeUpdate, onUpdated, ref, useTemplateRef, watch } from 'vue'
 
 import { useT } from '@i18n/i18n'
+import { compareCategories, planCategoryMove } from '@modules/categories/lib/schemas/categoryTree'
+import RowActions from '@shared/components/table/RowActions.vue'
 
 import type { Category } from '@modules/categories/lib/api/categories.api'
-const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean }>()
-const emit = defineEmits<{ move: [id: string, parentId: string | null] }>()
+import type { CategoryMove, CategoryPatch } from '@modules/categories/lib/schemas/categoryTree'
+const props = defineProps<{ items: Category[]; canWrite: boolean; pending?: boolean; failed?: boolean }>()
+const emit = defineEmits<{ move: [patches: CategoryPatch[]] }>()
 const { t } = useT()
 const search = ref('')
 const closed = ref(new Set<string>())
@@ -23,8 +26,7 @@ const groups = computed(() => {
     children.push(item)
     byParent.set(item.parentId, children)
   }
-  for (const children of byParent.values())
-    children.sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'vi'))
+  for (const children of byParent.values()) children.sort(compareCategories)
   return byParent
 })
 const branches = computed(() => props.items.filter((item) => groups.value.has(item.id)).map((item) => item.id))
@@ -75,8 +77,75 @@ function drop(event: DragEvent, parentId: string | null) {
     parent = props.items.find((item) => item.id === parent)?.parentId ?? null
   }
   if (parentId) closed.value.delete(parentId)
-  emit('move', id, parentId)
+  emit('move', [{ id, parentId }])
 }
+function moveActions(item: Category) {
+  const siblings = groups.value.get(item.parentId) ?? []
+  const index = siblings.indexOf(item)
+  const above = siblings[index - 1]
+  const parent = props.items.find((category) => category.id === item.parentId)
+  return [
+    { id: 'up', label: t('categories.moveUp'), allowed: !!above },
+    { id: 'down', label: t('categories.moveDown'), allowed: index < siblings.length - 1 },
+    { id: 'in', label: t('categories.moveIn', { name: above?.name ?? '' }), allowed: !!above },
+    { id: 'out', label: t('categories.moveOut', { name: parent?.name ?? '' }), allowed: !!parent },
+  ]
+}
+const requested = ref<string>()
+const announcement = ref('')
+function moveBy(id: string, move: CategoryMove) {
+  if (!props.canWrite || props.pending) return
+  const patches = planCategoryMove(props.items, id, move)
+  if (!patches.length) return
+  const parentId = patches.find((patch) => patch.id === id)?.parentId
+  if (parentId) closed.value.delete(parentId)
+  requested.value = id
+  emit('move', patches)
+}
+/** Cây đổi ngoài một lần di chuyển đang chờ (đọc lại, sửa ở form): câu cũ không còn đúng nên xoá. */
+watch(
+  () => props.items,
+  (items, before) => {
+    if (requested.value) return
+    const place = (list: Category[]) => list.map((c) => `${c.id}:${c.parentId ?? ''}:${c.sortOrder}`).join()
+    if (place(items) !== place(before)) announcement.value = ''
+  },
+)
+/**
+ * Chỉ đọc vị trí mới khi Backend đã lưu xong (hết pending, không lỗi). Cập nhật lạc quan đổi cây trước khi
+ * Backend trả lời; đọc ngay lúc đó thì PATCH lỗi vẫn để screen reader nói "đã chuyển" trước toast lỗi.
+ */
+watch(
+  () => props.pending,
+  (pending, was) => {
+    const id = requested.value
+    if (pending || !was || !id) return
+    requested.value = undefined
+    if (props.failed) {
+      announcement.value = ''
+      return
+    }
+    const row = rows.value.find(({ item }) => item.id === id)
+    if (!row) return
+    const siblings = groups.value.get(row.item.parentId) ?? []
+    announcement.value = t('categories.moved', {
+      name: row.item.name,
+      position: siblings.indexOf(row.item) + 1,
+      total: siblings.length,
+      level: row.depth + 1,
+    })
+  },
+)
+// Đổi chỗ dòng trong DOM làm mất focus: trả lại đúng control đang focus.
+const tree = useTemplateRef<HTMLElement>('tree')
+let focused: HTMLElement | null = null
+onBeforeUpdate(() => {
+  const active = document.activeElement
+  focused = active instanceof HTMLElement && tree.value?.contains(active) ? active : null
+})
+onUpdated(() => {
+  if (focused?.isConnected && document.activeElement === document.body) focused.focus()
+})
 </script>
 
 <template>
@@ -104,7 +173,7 @@ function drop(event: DragEvent, parentId: string | null) {
   </div>
   <div class="overflow-hidden rounded-lg border border-default bg-default">
     <div
-      class="grid min-h-11 grid-cols-[1fr_7.5rem] items-center gap-2 bg-elevated px-3 py-2 text-[13px] font-semibold text-muted sm:grid-cols-[2fr_1fr_9rem] sm:px-4"
+      class="grid min-h-11 grid-cols-[1fr_9rem] items-center gap-2 bg-elevated px-3 py-2 text-[13px] font-semibold text-muted sm:grid-cols-[2fr_1fr_11rem] sm:px-4"
     >
       <span>{{ t('catalog.structure') }}</span><span class="hidden sm:block">{{ t('catalog.slug') }}</span
       ><span>{{ t('common.status') }}</span>
@@ -118,7 +187,8 @@ function drop(event: DragEvent, parentId: string | null) {
       {{ t('categories.root') }}
     </div>
     <p v-if="!rows.length" class="p-6 text-center text-sm text-muted">{{ t('catalog.noResults') }}</p>
-    <div role="tree" :aria-label="t('products.category')" @dragend="finishDrag" @drop="finishDrag">
+    <p role="status" class="sr-only">{{ announcement }}</p>
+    <div ref="tree" role="tree" :aria-label="t('products.category')" @dragend="finishDrag" @drop="finishDrag">
       <div
         v-for="{ item, depth } in rows"
         :key="item.id"
@@ -128,7 +198,7 @@ function drop(event: DragEvent, parentId: string | null) {
         :data-category="item.id"
         :data-parent="item.parentId ?? ''"
         :draggable="canWrite && !pending && !term"
-        class="grid min-h-13 grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-2 border-t border-default px-3 py-1.5 text-sm hover:bg-elevated/50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_9rem] sm:px-4 sm:text-[15px]"
+        class="grid min-h-13 grid-cols-[minmax(0,1fr)_9rem] items-center gap-2 border-t border-default px-3 py-1.5 text-sm hover:bg-elevated/50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_11rem] sm:px-4 sm:text-[15px]"
         :class="{ 'bg-primary/10': target === item.id }"
         @dragstart="startDrag($event, item.id)"
         @dragover.prevent="dragging && (target = item.id)"
@@ -173,6 +243,13 @@ function drop(event: DragEvent, parentId: string | null) {
             variant="ghost"
             color="neutral"
             size="sm"
+          />
+          <RowActions
+            v-if="canWrite && !term"
+            :label="t('categories.rowActions', { name: item.name })"
+            :actions="moveActions(item)"
+            :disabled="pending"
+            @action="moveBy(item.id, $event as CategoryMove)"
           />
         </div>
       </div>

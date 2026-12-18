@@ -4,7 +4,12 @@ import UDropdownMenu from '@nuxt/ui/components/DropdownMenu.vue'
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
-const props = defineProps<{ actions: { id: string; label: string; allowed: boolean }[]; label?: string }>()
+const props = defineProps<{
+  actions: { id: string; label: string; allowed: boolean }[]
+  label?: string
+  /** Khoá các mục trong menu, ví dụ khi thao tác trước đang lưu. Nút vẫn bật để không mất focus. */
+  disabled?: boolean
+}>()
 const emit = defineEmits<{ action: [id: string] }>()
 const { t } = useT()
 const items = computed(() =>
@@ -12,6 +17,7 @@ const items = computed(() =>
     .filter((action) => action.allowed)
     .map((action) => ({
       label: action.label,
+      disabled: props.disabled,
       onSelect: () => {
         emit('action', action.id)
       },

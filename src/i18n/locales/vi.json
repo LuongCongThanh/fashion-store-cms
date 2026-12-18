@@ -339,6 +339,12 @@
   },
   "categories": {
     "root": "Kéo vào đây để chuyển về gốc",
+    "rowActions": "Thao tác · {name}",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "moveIn": "Chuyển vào {name}",
+    "moveOut": "Chuyển ra khỏi {name}",
+    "moved": "{name}: vị trí {position}/{total}, cấp {level}",
     "name": "Tên",
     "description": "Mô tả",
     "parent": "Danh mục cha",

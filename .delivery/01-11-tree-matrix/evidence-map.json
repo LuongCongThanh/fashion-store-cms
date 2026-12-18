@@ -1,0 +1,6 @@
+{
+  "TC-TREE-001": "AC01, AC02",
+  "TC-TREE-002": "AC01",
+  "src/modules/categories/lib/schemas/categoryTree.spec.ts": "AC01",
+  "src/modules/categories/CategoryListView.spec.ts": "AC01, AC02"
+}
