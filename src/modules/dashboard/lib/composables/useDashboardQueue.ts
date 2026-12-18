@@ -21,6 +21,7 @@ interface CountQuery {
 
 /**
  * Hàng "Cần xử lý": chưa có endpoint hàng đợi (gap G1), nên đếm `meta.total` từ list API với một dòng.
+ * Ô tồn kho đếm cả SKU sắp hết lẫn đã hết, và mở list tồn kho xếp tồn thấp nhất lên đầu, vì list chỉ lọc một trạng thái.
  * Màu ô đơn trùng màu `OrderStatusBadge` của cùng trạng thái. Ô thiếu quyền không hiện và không gửi request.
  * Câu tóm tắt cộng số của các ô đã tải xong; còn ô lỗi thì không có tổng, vì số của ô đó chưa biết.
  */
@@ -30,7 +31,9 @@ export function useDashboardQueue() {
   const canOrders = () => can('order:read')
   const placed = useOrdersQuery({ status: 'PLACED', page: 1, pageSize: 1 }, canOrders)
   const packing = useOrdersQuery({ status: 'PACKING', page: 1, pageSize: 1 }, canOrders)
-  const lowStock = useInventoryQuery({ status: 'low-stock', page: 1, pageSize: 1 }, () => can('inventory:read'))
+  const canInventory = () => can('inventory:read')
+  const lowStock = useInventoryQuery({ status: 'low-stock', page: 1, pageSize: 1 }, canInventory)
+  const outOfStock = useInventoryQuery({ status: 'out-of-stock', page: 1, pageSize: 1 }, canInventory)
   const drafts = useProductStatusCountQuery('DRAFT', () => can('CATALOG_PRODUCT_VIEW'))
 
   const total = (query: ReturnType<typeof useOrdersQuery> | ReturnType<typeof useInventoryQuery>): CountQuery => ({
@@ -39,6 +42,20 @@ export function useDashboardQueue() {
     error: query.error,
     refetch: () => query.refetch(),
   })
+  /** Ô tồn kho cộng SKU sắp hết và SKU đã hết; chưa có số khi một trong hai còn tải hoặc lỗi. */
+  const stock: CountQuery = {
+    data: computed(() => {
+      const low = lowStock.data.value?.meta.total
+      const out = outOfStock.data.value?.meta.total
+      return low === undefined || out === undefined ? undefined : low + out
+    }),
+    isPending: computed(() => lowStock.isPending.value || outOfStock.isPending.value),
+    error: computed(() => lowStock.error.value ?? outOfStock.error.value),
+    refetch: () => {
+      if (lowStock.error.value) void lowStock.refetch()
+      if (outOfStock.error.value) void outOfStock.refetch()
+    },
+  }
   const sources: {
     key: string
     label: MessageKey
@@ -67,9 +84,9 @@ export function useDashboardQueue() {
       key: 'low-stock',
       label: 'dashboard.queue.lowStock',
       permission: 'inventory:read',
-      to: { path: '/inventory', query: { status: 'low-stock' } },
+      to: { path: '/inventory', query: { sort: 'current' } },
       color: 'warning',
-      query: total(lowStock),
+      query: stock,
     },
     {
       key: 'draft',

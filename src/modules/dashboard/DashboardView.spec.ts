@@ -18,16 +18,19 @@ function page(total: number) {
   return { data: [], meta: { page: 1, pageSize: 1, total, totalPages: total } }
 }
 
-/** Đếm hàng đợi: `/orders?status=`, `/inventory?status=low-stock`, `/admin/products?status=DRAFT` (meta.total). */
+/** Đếm hàng đợi: `/orders?status=`, `/inventory?status=low-stock|out-of-stock`, `/admin/products?status=DRAFT` (meta.total). */
 function stubQueue(
   http: MockAdapter,
-  counts: { placed?: number; packing?: number; lowStock?: number; draft?: number },
+  counts: { placed?: number; packing?: number; lowStock?: number; outOfStock?: number; draft?: number },
 ) {
   http.onGet(/(?<!dashboard)\/orders$/).reply((config) => {
     const status = (config.params as { status?: string } | undefined)?.status
     return [200, page(status === 'PACKING' ? (counts.packing ?? 0) : (counts.placed ?? 0))]
   })
-  http.onGet(/\/inventory$/).reply(200, page(counts.lowStock ?? 0))
+  http.onGet(/\/inventory$/).reply((config) => {
+    const status = (config.params as { status?: string } | undefined)?.status
+    return [200, page(status === 'out-of-stock' ? (counts.outOfStock ?? 0) : (counts.lowStock ?? 0))]
+  })
   http.onGet(/\/admin\/products$/).reply((config) => {
     const status = (config.params as { status?: string } | undefined)?.status
     return [
@@ -66,13 +69,22 @@ describe('DashboardView', () => {
 
   it('sums the visible queue counts into one summary sentence under the title', async () => {
     const { wrapper } = await renderDashboard(ALL, (http) => {
-      stubQueue(http, { placed: 3, packing: 2, lowStock: 1, draft: 4 })
+      stubQueue(http, { placed: 3, packing: 2, lowStock: 1, outOfStock: 2, draft: 4 })
     })
     const summary = wrapper.find('[data-summary]')
-    expect(summary.text()).toBe('Có 10 việc cần xử lý.')
+    expect(summary.text()).toBe('Có 12 việc cần xử lý.')
     expect(summary.classes()).toEqual(expect.arrayContaining(['text-base', 'text-muted']))
     const counts = wrapper.findAll('a[data-queue] [data-count]').map((badge) => badge.text())
-    expect(counts).toEqual(['3', '2', '1', '4'])
+    expect(counts).toEqual(['3', '2', '3', '4'])
+  })
+
+  it('counts low and out-of-stock SKUs in one stock tile', async () => {
+    const { wrapper } = await renderDashboard(['inventory:read'], (http) => {
+      stubQueue(http, { lowStock: 5, outOfStock: 2 })
+    })
+    const tile = wrapper.find('a[data-queue="low-stock"]')
+    expect(tile.text()).toContain('SKU sắp hết hoặc đã hết')
+    expect(tile.find('[data-count]').text()).toBe('7')
   })
 
   it('leaves out the summary sentence while a queue count has failed, instead of counting it as zero', async () => {
@@ -89,12 +101,12 @@ describe('DashboardView', () => {
     expect(wrapper.find('[data-summary]').text()).toBe('Không có việc nào cần xử lý.')
   })
 
-  it('links each queue tile to the list filtered by that status', async () => {
+  it('links each order and draft tile to the list filtered by that status, and the stock tile to stock sorted lowest first', async () => {
     const { wrapper } = await renderDashboard(ALL)
     const href = (key: string) => wrapper.find(`a[data-queue="${key}"]`).attributes('href')
     expect(href('placed')).toBe('/orders?status=PLACED')
     expect(href('packing')).toBe('/orders?status=PACKING')
-    expect(href('low-stock')).toBe('/inventory?status=low-stock')
+    expect(href('low-stock')).toBe('/inventory?sort=current')
     expect(href('draft')).toBe('/products?status=DRAFT')
   })
 

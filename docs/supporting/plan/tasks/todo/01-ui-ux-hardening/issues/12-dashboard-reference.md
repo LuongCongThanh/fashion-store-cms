@@ -48,4 +48,4 @@ Chưa kiểm:
 - màn trên Backend thật (be-demo local tắt; số liệu đơn, tồn kho, doanh thu, khách hàng chỉ có route-mock);
 - vai Quản lý shop trên trình duyệt.
 
-Chờ quyết: entry `.vue` của `MODULE_PUBLIC`; ô SKU sắp hết chưa đếm SKU đã hết; KPI hero `text-3xl` dưới `sm`.
+Đã quyết (user, 2026-12-18): giữ entry `.vue` cho badge trạng thái trong `MODULE_PUBLIC`; ô tồn kho đếm cả SKU sắp hết và đã hết, mở list tồn kho xếp tồn thấp nhất lên đầu; KPI hero `text-3xl` dưới `sm`, ghi vào DESIGN.md.

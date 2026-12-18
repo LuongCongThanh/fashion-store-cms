@@ -249,7 +249,7 @@
       "title": "Needs attention",
       "placed": "Orders to confirm",
       "packing": "Orders being packed",
-      "lowStock": "Low-stock SKUs",
+      "lowStock": "Low or out-of-stock SKUs",
       "draft": "Draft products",
       "retry": "Retry: {label}"
     },

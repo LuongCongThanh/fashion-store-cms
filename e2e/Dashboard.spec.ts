@@ -15,7 +15,7 @@ function payload(url: URL): unknown {
   const status = url.searchParams.get('status')
   if (path.endsWith('/admin/products')) return page1(status === 'DRAFT' ? 4 : 128)
   if (path.endsWith('/inventory')) {
-    if (url.searchParams.get('pageSize') === '1') return page1(7)
+    if (url.searchParams.get('pageSize') === '1') return page1(status === 'out-of-stock' ? 3 : 7)
     const item = (available: number) => ({
       id: `v${available}`,
       sku: `BLZ-LINEN-IVORY-S-${available}`,
@@ -85,7 +85,7 @@ async function openDashboard(page: Page, failing?: string) {
       }),
   )
   await page.goto('/')
-  await expect(page.getByText('Có 75 việc cần xử lý.')).toBeVisible()
+  await expect(page.getByText('Có 78 việc cần xử lý.')).toBeVisible()
 }
 
 test('TC-DASH-001 hero spans two columns beside the secondary KPIs at 1280px, one column at 375px', async ({ page }) => {

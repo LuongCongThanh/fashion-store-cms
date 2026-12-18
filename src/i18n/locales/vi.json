@@ -249,7 +249,7 @@
       "title": "Cần xử lý",
       "placed": "Đơn chờ xác nhận",
       "packing": "Đơn đang đóng gói",
-      "lowStock": "SKU sắp hết hàng",
+      "lowStock": "SKU sắp hết hoặc đã hết",
       "draft": "Sản phẩm nháp",
       "retry": "Thử lại: {label}"
     },
