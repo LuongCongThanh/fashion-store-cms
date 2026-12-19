@@ -2,6 +2,7 @@
 import UDashboardGroup from '@nuxt/ui/components/DashboardGroup.vue'
 import UDashboardPanel from '@nuxt/ui/components/DashboardPanel.vue'
 import UDashboardSearch from '@nuxt/ui/components/DashboardSearch.vue'
+import { defineShortcuts } from '@nuxt/ui/composables'
 import { computed, onMounted, onUnmounted, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -22,6 +23,15 @@ function handleMetaK(event: KeyboardEvent) {
     open.value = !open.value
   }
 }
+
+defineShortcuts({
+  meta_k: {
+    usingInput: false,
+    handler: () => {
+      open.value = !open.value
+    },
+  },
+})
 
 onMounted(() => {
   window.addEventListener('keydown', handleMetaK)

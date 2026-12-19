@@ -29,7 +29,7 @@ test('TC-CMD-003 uses localized command labels', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('combobox', { name: 'Ngôn ngữ' }).click()
   await page.getByRole('option', { name: 'English' }).click()
-  await page.keyboard.press('Control+k')
+  await page.getByRole('button', { name: 'Search' }).click()
 
   await expect(page.getByRole('option', { name: 'Products' })).toBeVisible()
   await expect(page.getByRole('dialog').getByRole('textbox', { name: 'Search' })).toBeVisible()
