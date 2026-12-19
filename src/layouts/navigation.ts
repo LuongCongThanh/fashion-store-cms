@@ -113,7 +113,7 @@ export function buildNavigation(routes: readonly RouteRecordRaw[], can: (permiss
 
   const sidebarGroups = ([undefined, 'catalog', 'operations', 'administration'] as const)
     .map((group) => ({
-      titleKey: group ? `nav.groups.${group}` : null,
+      titleKey: group ? (`nav.groups.${group}` as const) : null,
       items: sidebar.filter((item) => allowed.find((route) => route.name === item.name)?.meta.sidebarGroup === group),
     }))
     .filter((group) => group.items.length)
