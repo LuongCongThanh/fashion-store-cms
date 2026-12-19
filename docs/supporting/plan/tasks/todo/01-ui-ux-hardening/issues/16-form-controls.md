@@ -15,4 +15,4 @@ Test: spec hiện có vẫn xanh, chỉ cập nhật selector (`@test/Select`); 
 
 ## Comments
 - 2026-11-10: Xong trên branch `feat/form-controls`. Text/số/ngày dùng `UInput` (giữ `name`, nên spec `input[name]` không đổi); select dùng `USelect`, chọn nhiều danh mục dùng `USelectMenu`; checkbox (`PermissionMatrix`, chọn Role/Store) dùng `UCheckbox`, checkbox nhóm có trạng thái indeterminate; mô tả dùng `UTextarea`. Lỗi hiện qua `UFormField :error`, `data-error` giữ qua slot `#error`. `ImageUploader` giữ input file native (ẩn) trong vùng chọn có style + `UProgress`. Helper test mới: `findCheckbox`, `setChecked`; `findCombobox`/`chooseOption` nhận cả nút của `USelectMenu`. Bảng biến thể và ma trận quyền dùng style bảng compact (thead `bg-elevated`), phần dính/phím mũi tên vẫn để #11.
-- Còn mở: chữ lỗi của `UFormField` dùng `text-error` (bước 500, ≈3.8:1 trên nền trắng) — trái mục tương phản của `DESIGN.md`. Cần quyết định đổi slot `formField.error` trong `Ui.config.ts` (sửa `DESIGN.md` trước).
+- Đã xử lý: `DESIGN.md` quy định chữ lỗi dùng `red-700` / dark `red-400`; `ui.config.ts` cấu hình slot `formField.error` theo quy định này.
