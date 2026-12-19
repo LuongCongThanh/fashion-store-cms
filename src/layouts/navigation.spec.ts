@@ -37,7 +37,7 @@ const ROUTES: RouteRecordRaw[] = [
         name: 'products.create',
         component: View,
         meta: {
-          titleKey: 'products.create',
+          titleKey: 'common.create',
           permission: 'CATALOG_PRODUCT_MANAGE',
           command: { icon: 'i-lucide-plus', group: 'create', shortcut: ['n'] },
         },
@@ -74,7 +74,7 @@ describe('buildNavigation', () => {
       {
         name: 'products.create',
         path: '/products/new',
-        titleKey: 'products.create',
+        titleKey: 'common.create',
         icon: 'i-lucide-plus',
         group: 'create',
       },

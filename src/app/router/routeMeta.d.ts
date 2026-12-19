@@ -1,5 +1,6 @@
 import 'vue-router'
 
+import type { MessageKey } from '@i18n/i18n'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
 declare module 'vue-router' {
@@ -10,7 +11,7 @@ declare module 'vue-router' {
     /** Chỉ cho người chưa đăng nhập (login, quên mật khẩu). */
     guestOnly?: boolean
     /** i18n key cho <title> + breadcrumb. */
-    titleKey?: string
+    titleKey?: MessageKey
     command?: { icon: string; group: 'create' | 'navigate'; shortcut?: string[] }
   }
 }

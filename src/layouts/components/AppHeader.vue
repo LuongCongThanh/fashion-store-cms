@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import UDashboardNavbar from '@nuxt/ui/components/DashboardNavbar.vue'
 import UDashboardSearchButton from '@nuxt/ui/components/DashboardSearchButton.vue'
-import { useI18n } from 'vue-i18n'
+
+import { useT } from '@i18n/i18n'
 
 import AppBreadcrumb from './AppBreadcrumb.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
 
-const { t } = useI18n()
+const { t } = useT()
 </script>
 
 <template>

@@ -3,10 +3,10 @@ import UDashboardGroup from '@nuxt/ui/components/DashboardGroup.vue'
 import UDashboardPanel from '@nuxt/ui/components/DashboardPanel.vue'
 import UDashboardSearch from '@nuxt/ui/components/DashboardSearch.vue'
 import { defineShortcuts } from '@nuxt/ui/composables'
-import { computed, onMounted, onUnmounted, shallowRef } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { computed, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useT } from '@i18n/i18n'
 import { useNavigation } from '@layouts/navigation'
 
 import AppHeader from './AppHeader.vue'
@@ -14,15 +14,8 @@ import AppSidebar from './AppSidebar.vue'
 
 const router = useRouter()
 const navigation = useNavigation()
-const { t } = useI18n()
+const { t } = useT()
 const open = shallowRef(false)
-
-function handleMetaK(event: KeyboardEvent) {
-  if (event.metaKey && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    open.value = !open.value
-  }
-}
 
 defineShortcuts({
   meta_k: {
@@ -31,13 +24,6 @@ defineShortcuts({
       open.value = !open.value
     },
   },
-})
-
-onMounted(() => {
-  window.addEventListener('keydown', handleMetaK)
-})
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleMetaK)
 })
 
 const groups = computed(() =>

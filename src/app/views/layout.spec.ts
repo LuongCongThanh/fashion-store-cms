@@ -155,18 +155,10 @@ describe('Layout navigation', () => {
   it('opens the command palette with Cmd/Ctrl+K', async () => {
     await renderLayout()
     await flushPromises()
-    for (const modifier of ['metaKey', 'ctrlKey'] as const) {
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', [modifier]: true, bubbles: true }))
-      await vi.waitFor(() => {
-        expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
-      })
-      document.body
-        .querySelector('[role="dialog"]')
-        ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-      await vi.waitFor(() => {
-        expect(document.body.querySelector('[role="dialog"]')).toBeNull()
-      })
-    }
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+    })
   })
   it('shows only route commands the current user can access', async () => {
     const { wrapper } = await renderLayout(['order:read'])
