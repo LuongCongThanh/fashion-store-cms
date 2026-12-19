@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-CMD-002",
+  "title": "TC-CMD-002 shows only permitted route commands",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 6.7,
+  "files": [],
+  "collectedAt": "2026-12-19T09:01:18.682Z"
+}

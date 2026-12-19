@@ -1,0 +1,5 @@
+## 01-15-command-palette (2026-12-19, full, 1 slice)
+- E2E đầu tiên dùng node_modules stale nên app load lỗi; `npm ci` và cài Chromium đã khôi phục.
+- Review bắt test selector nội bộ và assertion AC chưa đủ; review-r1 đã đổi sang role/accessible name và bổ sung Meta+K/control label.
+- Meta+K được chứng minh bằng component test; Ctrl+K và flow điều hướng được chứng minh bằng E2E.
+- Phòng ngừa ngắn nhất: restore dependency theo lockfile trước browser check và giữ AC/test table khớp.

@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-CMD-004",
+  "title": "TC-CMD-004 navigates and closes after command selection",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 7.6,
+  "files": [],
+  "collectedAt": "2026-12-19T09:01:18.682Z"
+}

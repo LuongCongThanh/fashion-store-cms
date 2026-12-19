@@ -6,12 +6,13 @@ import type { RouteMeta, RouteRecordRaw } from 'vue-router'
 
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
 
+import type { MessageKey } from '@i18n/i18n'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
 export interface NavItem {
   name: string
   path: string
-  titleKey: string
+  titleKey: MessageKey
   icon: string
 }
 
@@ -22,7 +23,7 @@ export interface NavCommand extends NavItem {
 export interface NavShortcut {
   keys: string[]
   path: string
-  titleKey: string
+  titleKey: MessageKey
 }
 
 interface FlatRoute {
@@ -71,7 +72,7 @@ export function buildNavigation(routes: readonly RouteRecordRaw[], can: (permiss
   )
 
   /** Key i18n cho <title>: titleKey của route con sâu nhất có khai báo. */
-  function titleOf(route: { matched: readonly { meta: RouteMeta }[] }): string | null {
+  function titleOf(route: { matched: readonly { meta: RouteMeta }[] }): MessageKey | null {
     return [...route.matched].reverse().find((record) => record.meta.titleKey)?.meta.titleKey ?? null
   }
 
@@ -112,7 +113,7 @@ export function buildNavigation(routes: readonly RouteRecordRaw[], can: (permiss
 
   const sidebarGroups = ([undefined, 'catalog', 'operations', 'administration'] as const)
     .map((group) => ({
-      titleKey: group ? `nav.groups.${group}` : null,
+      titleKey: group ? (`nav.groups.${group}` as const) : null,
       items: sidebar.filter((item) => allowed.find((route) => route.name === item.name)?.meta.sidebarGroup === group),
     }))
     .filter((group) => group.items.length)

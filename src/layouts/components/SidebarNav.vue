@@ -5,8 +5,6 @@ import { computed } from 'vue'
 import { useT } from '@i18n/i18n'
 import { useNavigation } from '@layouts/navigation'
 
-import type { MessageKey } from '@i18n/i18n'
-
 defineProps<{ collapsed?: boolean }>()
 
 const { t } = useT()
@@ -15,9 +13,9 @@ const navigation = useNavigation()
 // Chỉ render kết quả của Navigation, không tự đọc route meta (§V.3).
 const groups = computed(() =>
   navigation.value.sidebarGroups.map((group) => ({
-    title: group.titleKey ? t(group.titleKey as MessageKey) : null,
+    title: group.titleKey ? t(group.titleKey) : null,
     items: group.items.map((item) => ({
-      label: t(item.titleKey as MessageKey),
+      label: t(item.titleKey),
       icon: item.icon,
       to: item.path,
       // "/" là tiền tố của mọi route → chỉ active khi khớp chính xác, tránh "Tổng quan" sáng cùng mục khác.

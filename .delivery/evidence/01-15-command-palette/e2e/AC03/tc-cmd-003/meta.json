@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-CMD-003",
+  "title": "TC-CMD-003 uses localized command labels",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 7.1,
+  "files": [],
+  "collectedAt": "2026-12-19T09:01:18.682Z"
+}

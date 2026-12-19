@@ -1,0 +1,127 @@
+{
+  "key": "01-15-command-palette",
+  "title": "15 — Command palette (⌘K)",
+  "type": "story",
+  "branch": "feature/01-15-command-palette",
+  "phase": "done",
+  "gates": {
+    "g1": "2026-12-19",
+    "g2": "2026-12-19"
+  },
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "version": "3747f865806cce965de0e30a51d11758f47bd7276d7b4687b891da1276404ce3",
+      "snapshot": ".delivery/01-15-command-palette/sources/ticket.md",
+      "sha256": "3747f865806cce965de0e30a51d11758f47bd7276d7b4687b891da1276404ce3",
+      "fetchedAt": "2026-12-19T08:18:40.410Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "version": "7834360e06a4eff538e6da15fd68993acccc4c383c70803c3e516fd1d9fc03f5",
+      "snapshot": ".delivery/01-15-command-palette/sources/spec.md",
+      "sha256": "7834360e06a4eff538e6da15fd68993acccc4c383c70803c3e516fd1d9fc03f5",
+      "fetchedAt": "2026-12-19T08:18:40.414Z"
+    }
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-19T08:25:59Z",
+      "handoff": {
+        "exports": [
+          "AppShell command palette groups",
+          "AppHeader search button"
+        ],
+        "decisions": [
+          "Navigation.ts remains the route permission source",
+          "existing i18n keys are reused"
+        ],
+        "forNext": []
+      }
+    }
+  ],
+  "commits": [
+    {
+      "sha": "da51bc77b92a837955d748c551b4a5b49b5d8ce1",
+      "date": "2026-12-19T16:05:36+07:00"
+    }
+  ],
+  "sessions": [],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-19T08:21:44.151Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-19T08:23:53.168Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-19T08:25:12.023Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-19T08:44:57.664Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-19T08:45:07.855Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-19T08:50:02.256Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-19T09:04:37.838Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-19T09:04:37.861Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-19T09:05:55.437Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-19T09:05:55.437Z",
+    "reason": "PR opened by ship-pr"
+  },
+  "mode": "full",
+  "next": "delivered",
+  "blocked": [],
+  "currentSlice": "S1",
+  "pushMode": "one-commit",
+  "approvedMutations": [],
+  "acceptedRedTests": [],
+  "deliveryMetrics": {
+    "workers": 2,
+    "reviewFindings": 3,
+    "fixRounds": 1,
+    "firstPass": false
+  },
+  "delta": null,
+  "respecFrom": null
+}
