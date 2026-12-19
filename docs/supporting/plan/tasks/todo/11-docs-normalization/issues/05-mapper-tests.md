@@ -6,13 +6,12 @@ Status: needs-triage
 
 **Blocked by:** —
 
-Bảy mapper chưa có spec (đối chiếu `src/` ngày 07/12/2026):
+Sáu mapper chưa có spec (đối chiếu `src/` ngày 19/12/2026):
 
 - [ ] `src/modules/accounts/lib/api/internalAccount.mapper.ts`
 - [ ] `src/modules/categories/lib/api/category.mapper.ts`
 - [ ] `src/modules/colors/lib/api/color.mapper.ts`
 - [ ] `src/modules/products/lib/api/product.mapper.ts`
-- [ ] `src/modules/roles/lib/api/role.mapper.ts`
 - [ ] `src/modules/sizes/lib/api/size.mapper.ts`
 - [ ] `src/modules/vouchers/lib/api/voucher.mapper.ts`
 

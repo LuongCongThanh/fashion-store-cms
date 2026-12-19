@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Đối chiếu ngày 18/12/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Trạng thái ở dòng `Status:` của từng issue (effort kiểu thư mục) hoặc ở frontmatter `status` (Ticket một file) là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../../agents/issue-tracker.md).
+Đối chiếu ngày 19/12/2026. Thư mục này giữ plan tổng theo chủ đề, tracker công việc và map Wayfinder. Trạng thái ở dòng `Status:` của từng issue (effort kiểu thư mục) hoặc ở frontmatter `status` (Ticket một file) là nguồn chuẩn; README này chỉ điều hướng. Cách tạo, đọc và đóng ticket: [issue tracker](../../agents/issue-tracker.md).
 
 ## Cấu trúc
 
@@ -32,7 +32,7 @@ docs/supporting/plan/
 
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 09 `in-progress` (giao một phần ở #191, AC02 chờ Backend); 08, 12, 13, 15 `ready-for-agent`; 14, 17 `needs-triage`. Đã xong 01–06, 10, 11, 16 |
+| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`; 15 `done`. Đã xong 01–06, 10, 11, 15, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 | [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 03–09 `ready-for-agent`. Đã xong 01, 02 (#186) |
@@ -43,7 +43,7 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 
 | Ticket | Nội dung | Trạng thái | Phụ thuộc |
 | --- | --- | --- | --- |
-| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | be-demo#94 |
+| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | — |
 | [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo#96, #97 |
 | [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
 | [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
@@ -80,11 +80,10 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 
 Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Các Ticket vẫn thuộc tracker CMS; dòng `Cross-repo blocked by:` chỉ ghi nhận phụ thuộc Backend, không chuyển quyền sở hữu hay trạng thái Ticket sang repo khác.
 
-- **01 UI/UX hardening:** 07 `ready-for-human`; 08, 09, 12, 13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09, 12, 15 đã hoàn tất.
+- **01 UI/UX hardening:** 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`; 15 `done`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13; 17 chờ 09. Blocker của 09 và 12 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
-- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (đổi path, xoá caller route đã gỡ); riêng bump chứa be-demo#94 là nơi làm Ticket 12, vì gỡ path Vai trò kéo theo gỡ màn hình Vai trò. Màn hình mới nằm ở từng Ticket.
-- **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
-- **11 Docs normalization:** 01–04 `in-progress`; 04 còn mục chờ người quyết issue 01 của Ticket 10. 05 `needs-triage` (spec cho bảy mapper).
+- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò; Ticket 15 đã chuyển sang `X-Client-Surface`, `/me` và hồ sơ. Cả hai còn kiểm tra trình duyệt; Ticket 13 và 14 còn các mục chưa hoàn tất, trong đó Ticket 14 phụ thuộc Ticket 12 và 13. Ticket 16 còn phụ thuộc API Khách hàng của Backend.
+- **11 Docs normalization:** 01–04, 06 `done`; 05 `needs-triage` (spec cho sáu mapper).
 
 ## Lịch sử Phase 0–5
 
