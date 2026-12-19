@@ -3,7 +3,7 @@
   "title": "15 — Command palette (⌘K)",
   "type": "story",
   "branch": "feature/01-15-command-palette",
-  "phase": "ship",
+  "phase": "done",
   "gates": {
     "g1": "2026-12-19",
     "g2": "2026-12-19"
@@ -49,7 +49,12 @@
       }
     }
   ],
-  "commits": [],
+  "commits": [
+    {
+      "sha": "da51bc77b92a837955d748c551b4a5b49b5d8ce1",
+      "date": "2026-12-19T16:05:36+07:00"
+    }
+  ],
   "sessions": [],
   "transitions": [
     {
@@ -91,16 +96,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-19T09:04:37.861Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-19T09:05:55.437Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-19T09:04:37.861Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-19T09:05:55.437Z",
+    "reason": "PR opened by ship-pr"
   },
   "mode": "full",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [],
   "currentSlice": "S1",
   "pushMode": "one-commit",
@@ -111,5 +121,7 @@
     "reviewFindings": 3,
     "fixRounds": 1,
     "firstPass": false
-  }
+  },
+  "delta": null,
+  "respecFrom": null
 }

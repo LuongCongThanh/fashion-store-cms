@@ -3,7 +3,7 @@
 |  |  |
 | --- | --- |
 | Ticket | [01-15-command-palette](../../../docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md) — Command palette (⌘K) |
-| Code | `feature/01-15-command-palette` — commits: pending G2 |
+| Code | `feature/01-15-command-palette` — commit `da51bc7`; PR #197 |
 | Date | 2026-12-19 |
 | Mode | full (S1) |
 | Results | unit 13/13 · e2e 4/4 · real API 0/0 |
