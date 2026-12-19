@@ -1,0 +1,156 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "screen-or-modal",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "search button",
+            "Cmd/Ctrl+K shortcut"
+          ],
+          "invalid": [
+            "no trigger"
+          ]
+        }
+      },
+      "cases": [
+        "clicking the search button opens the palette",
+        "Cmd/Ctrl+K opens the palette",
+        "the palette has an accessible name and keyboard focus"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "hasPermission",
+            "hasCommandMeta"
+          ],
+          "rules": [
+            {
+              "when": {
+                "hasPermission": true,
+                "hasCommandMeta": true
+              },
+              "outcome": "route command is visible"
+            },
+            {
+              "when": {
+                "hasPermission": false,
+                "hasCommandMeta": true
+              },
+              "outcome": "route command is hidden"
+            },
+            {
+              "when": {
+                "hasPermission": true,
+                "hasCommandMeta": false
+              },
+              "outcome": "route without command metadata is absent"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "a permitted route command is visible",
+        "a route without permission is absent",
+        "a route without command metadata is absent",
+        "the palette component does not read route meta directly"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "Vietnamese",
+            "English"
+          ],
+          "invalid": [
+            "hard-coded route label"
+          ]
+        }
+      },
+      "cases": [
+        "the search control and route command labels use Vietnamese",
+        "the search control and route command labels use English"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "palette open",
+              "event": "select command",
+              "to": "route changed and palette closed",
+              "outcome": "router navigates to the command path"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "palette open",
+              "event": "no selection",
+              "outcome": "palette remains open"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "selecting a command navigates to its route",
+        "the palette closes after navigation",
+        "closing without selection keeps the palette open until dismissed"
+      ]
+    }
+  ]
+}

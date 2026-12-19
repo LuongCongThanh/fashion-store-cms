@@ -1,0 +1,7 @@
+{
+  "TC-CMD-001": "AC01",
+  "TC-CMD-002": "AC02",
+  "TC-CMD-003": "AC03",
+  "TC-CMD-004": "AC04",
+  "src/app/views/layout.spec.ts": "AC01"
+}

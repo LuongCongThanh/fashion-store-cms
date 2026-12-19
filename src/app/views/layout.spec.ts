@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, onMounted } from 'vue'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
-import type { VueWrapper } from '@vue/test-utils'
+import type { DOMWrapper, VueWrapper } from '@vue/test-utils'
 
 import AppShell from '@layouts/components/AppShell.vue'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
@@ -78,6 +78,20 @@ async function renderLayout(permissions: string[] = []) {
   return { ...result, router }
 }
 
+function findSearchButton(wrapper: VueWrapper, label: string): DOMWrapper<HTMLElement> {
+  const button = wrapper.findAll('button').find((item) => item.attributes('aria-label') === label)
+  if (!button) throw new Error(`Không thấy nút tìm kiếm "${label}"`)
+  return button
+}
+
+function findCommand(dialog: HTMLElement, label: string): HTMLElement {
+  const command = [...dialog.querySelectorAll<HTMLElement>('[role="option"]')].find((item) =>
+    item.textContent.includes(label),
+  )
+  if (!command) throw new Error(`Không thấy command "${label}"`)
+  return command
+}
+
 describe('Layout navigation', () => {
   it('shows translated ancestor breadcrumbs and switches language without changing the URL', async () => {
     const { wrapper, router } = await renderLayout()
@@ -129,5 +143,90 @@ describe('Layout navigation', () => {
   it('hides sidebar links when the current user lacks permission', async () => {
     const { wrapper } = await renderLayout()
     expect(wrapper.find('nav[aria-label="Menu điều hướng"] a[href="/orders"]').exists()).toBe(false)
+  })
+  it('opens the command palette from the search button', async () => {
+    const { wrapper } = await renderLayout()
+    await flushPromises()
+    await findSearchButton(wrapper, 'Tìm kiếm').trigger('click')
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+    })
+  })
+  it('opens the command palette with Cmd/Ctrl+K', async () => {
+    await renderLayout()
+    await flushPromises()
+    for (const modifier of ['metaKey', 'ctrlKey'] as const) {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', [modifier]: true, bubbles: true }))
+      await vi.waitFor(() => {
+        expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      })
+      document.body
+        .querySelector('[role="dialog"]')
+        ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await vi.waitFor(() => {
+        expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      })
+    }
+  })
+  it('shows only route commands the current user can access', async () => {
+    const { wrapper } = await renderLayout(['order:read'])
+    await flushPromises()
+    await findSearchButton(wrapper, 'Tìm kiếm').trigger('click')
+    const dialog = await vi.waitFor(() => {
+      const element = document.body.querySelector<HTMLElement>('[role="dialog"]')
+      if (!element) throw new Error('palette chưa mở')
+      return element
+    })
+    await vi.waitFor(() => {
+      expect(findCommand(dialog, 'Đơn hàng')).toBeDefined()
+    })
+  })
+  it('hides route commands the current user cannot access', async () => {
+    const { wrapper } = await renderLayout()
+    await flushPromises()
+    await findSearchButton(wrapper, 'Tìm kiếm').trigger('click')
+    const dialog = await vi.waitFor(() => {
+      const element = document.body.querySelector<HTMLElement>('[role="dialog"]')
+      if (!element) throw new Error('palette chưa mở')
+      return element
+    })
+    await vi.waitFor(() => {
+      expect(dialog.querySelector('[role="listbox"]')).not.toBeNull()
+    })
+    expect(
+      [...dialog.querySelectorAll<HTMLElement>('[role="option"]')].some((item) =>
+        item.textContent.includes('Đơn hàng'),
+      ),
+    ).toBe(false)
+  })
+  it('uses localized command labels', async () => {
+    const { wrapper } = await renderLayout(['order:read'])
+    await chooseOption(wrapper, 'Ngôn ngữ', 'English')
+    await flushPromises()
+    await findSearchButton(wrapper, 'Search').trigger('click')
+    const dialog = await vi.waitFor(() => {
+      const element = document.body.querySelector<HTMLElement>('[role="dialog"]')
+      if (!element) throw new Error('palette chưa mở')
+      return element
+    })
+    await vi.waitFor(() => {
+      expect(findCommand(dialog, 'Orders')).toBeDefined()
+    })
+  })
+  it('navigates and closes the palette after command selection', async () => {
+    const { wrapper, router } = await renderLayout(['order:read'])
+    await flushPromises()
+    await findSearchButton(wrapper, 'Tìm kiếm').trigger('click')
+    const dialog = await vi.waitFor(() => {
+      const element = document.body.querySelector<HTMLElement>('[role="dialog"]')
+      if (!element) throw new Error('palette chưa mở')
+      return element
+    })
+    const command = await vi.waitFor(() => findCommand(dialog, 'Đơn hàng'))
+    command.click()
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe('/orders')
+      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+    })
   })
 })

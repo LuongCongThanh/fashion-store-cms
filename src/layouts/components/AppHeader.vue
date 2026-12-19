@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import UDashboardNavbar from '@nuxt/ui/components/DashboardNavbar.vue'
+import UDashboardSearchButton from '@nuxt/ui/components/DashboardSearchButton.vue'
+import { useI18n } from 'vue-i18n'
 
 import AppBreadcrumb from './AppBreadcrumb.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import ThemeSwitcher from './ThemeSwitcher.vue'
 import UserMenu from './UserMenu.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -22,6 +26,7 @@ import UserMenu from './UserMenu.vue'
       <AppBreadcrumb />
     </template>
     <template #right>
+      <UDashboardSearchButton :label="t('common.search')" :kbds="['meta', 'k']" collapsed tooltip />
       <!-- Dưới lg: locale + theme nằm trong UserMenu để header không vỡ hàng ở 375px -->
       <LanguageSwitcher class="hidden lg:block" />
       <ThemeSwitcher class="hidden lg:block" />
