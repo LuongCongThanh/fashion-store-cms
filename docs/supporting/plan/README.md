@@ -35,7 +35,7 @@ docs/supporting/plan/
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`; 15 `done`. Đã xong 01–06, 10, 11, 15, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
-| [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 03–09 `ready-for-agent`. Đã xong 01, 02 (#186) |
+| [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 03, 05–09 `ready-for-agent`. Đã xong 01, 02 (#186), 04 (#200) |
 
 ### Ticket một file (`tasks/todo/NN-<slug>.md`)
 

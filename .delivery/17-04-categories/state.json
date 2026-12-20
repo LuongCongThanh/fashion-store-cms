@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/04-categories.md",
   "title": "17-04 categories error display migration",
   "type": "story",
-  "phase": "ship",
+  "phase": "done",
   "gates": {
     "g1": "2026-12-20",
     "g2": "2026-12-20"
@@ -80,7 +80,12 @@
     "Q3": "Use component seams and route-mock E2E; MockApi grants ADMIN CATALOG_CATEGORY_VIEW and CATALOG_CATEGORY_MANAGE, so category routes are reachable.",
     "Q5": "User approved the focused role=alert fix for the pre-existing blocked-alert accessibility gap."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "b83e5e4e9ba8792cda9a310e1adc42974c83d8a4",
+      "date": "2026-12-20T20:46:42+07:00"
+    }
+  ],
   "sessions": [],
   "transitions": [
     {
@@ -122,16 +127,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-20T13:44:33.917Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T13:49:07.912Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-20T13:44:33.917Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T13:49:07.912Z",
+    "reason": "PR opened by ship-pr"
   },
   "blocked": [],
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "branch": "feature/17-04-categories-work",
   "mode": "lite",
   "currentSlice": "S1",
