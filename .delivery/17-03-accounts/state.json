@@ -1,0 +1,189 @@
+{
+  "key": "17-03-accounts",
+  "title": "Declarative error handling for accounts",
+  "type": "story",
+  "branch": "feature/17-03-accounts",
+  "phase": "done",
+  "mode": "lite",
+  "gates": {
+    "g1": "2026-12-20",
+    "g2": "2026-12-20"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-20T03:37:57Z",
+      "handoff": {
+        "exports": [
+          "AC01 declares the 409 email-field rule and reads it through useApiErrors",
+          "AC02 rename/status failures use mutation-cache default toasts"
+        ],
+        "decisions": [],
+        "forNext": [
+          "Run final trace-enabled slice gate"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "next": "delivered",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/03-accounts.md",
+      "version": "532f87dd95ccf862dcf6b5a4f6c896df3c8e09ebdba33808711f9014f44926c4",
+      "snapshot": ".delivery/17-03-accounts/sources/ticket-457bfbbea1e82b1aef3ac6cb49c61de6d9f9ab54e6f8bacc30d56db4dc8c78e0.md",
+      "sha256": "532f87dd95ccf862dcf6b5a4f6c896df3c8e09ebdba33808711f9014f44926c4",
+      "fetchedAt": "2026-12-20T03:04:39.051Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "snapshot": ".delivery/17-03-accounts/sources/spec-e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb.md",
+      "sha256": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "fetchedAt": "2026-12-20T03:04:31.109Z"
+    },
+    "apiContract": null,
+    "adr-0006": {
+      "kind": "markdown",
+      "version": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "snapshot": ".delivery/17-03-accounts/sources/adr-0006.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-20T03:05:38.408Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [
+    ".codex/hooks.json"
+  ],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "0cafc95c83306d81905cfaeebbc0b350d8a5f362",
+      "date": "2026-12-20T11:34:20+07:00"
+    }
+  ],
+  "pushMode": "one-commit",
+  "blocked": [
+    {
+      "ac": "AC01",
+      "summary": "Real-API proof is unavailable because local Backend authentication and test-account setup are not configured; no live calls or writes were authorized.",
+      "since": "2026-12-20",
+      "request": ".delivery/tickets/17-03-accounts/17-03-accounts-report.md#3-external-requests",
+      "recheck": "dt api get /admin/staff?page=1&limit=1 --role admin --fields data.0.id,data.0.email,data.0.status --max 1",
+      "decision": "continue",
+      "resumePhase": "test-real"
+    },
+    {
+      "ac": "AC02",
+      "summary": "Real-API proof is unavailable because local Backend authentication and test-account setup are not configured; rename/status writes were not authorized.",
+      "since": "2026-12-20",
+      "request": ".delivery/tickets/17-03-accounts/17-03-accounts-report.md#3-external-requests",
+      "recheck": "dt api get /admin/staff?page=1&limit=1 --role admin --fields data.0.id,data.0.email,data.0.status --max 1",
+      "decision": "continue",
+      "resumePhase": "test-real"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T04:34:52.685Z",
+    "reason": "ticket commit created and recorded; one-commit flow still needs retro and push"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-20T03:32:17.741Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-20T03:32:26.972Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-20T03:34:41.334Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-20T03:43:50.944Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-20T03:45:50.373Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-20T03:49:59.980Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-20T04:00:24.810Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-20T04:02:54.002Z"
+    },
+    {
+      "from": "ship",
+      "to": "code",
+      "at": "2026-12-20T04:04:33.718Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-20T04:07:55.511Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-20T04:08:17.669Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-20T04:09:54.561Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-20T04:10:12.082Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-20T04:33:16.141Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T04:34:52.685Z"
+    }
+  ],
+  "deliveryMetrics": {
+    "workers": 0,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 1,
+    "fixRounds": 1,
+    "firstPass": true
+  }
+}

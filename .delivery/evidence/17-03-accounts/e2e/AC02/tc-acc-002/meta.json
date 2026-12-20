@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-ACC-002",
+  "title": "TC-ACC-002: rename failure shows the default operation toast",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.8,
+  "files": [],
+  "collectedAt": "2026-12-20T04:09:48.271Z"
+}

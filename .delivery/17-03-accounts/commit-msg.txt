@@ -1,0 +1,8 @@
+fix: 17-03-accounts declare account mutation error handling
+
+- [AC01] Map duplicate-email conflicts to the email field through mutation metadata.
+- [AC02] Use default mutation toasts for rename and status failures.
+- ACs still open: AC01/AC02 live-API checks await local Backend/auth setup;
+  no live API call was made.
+- Tests: component coverage and Playwright route-mock tests TC-ACC-001 through TC-ACC-003.
+- Docs: traceability, ticket report, state, and evidence.

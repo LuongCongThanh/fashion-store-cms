@@ -30,6 +30,8 @@ Backend sở hữu business rules, authorization và persistence. Bảng này ch
 | CMS-PERM-03.a | Backend trả 403 khi quyền đổi giữa Session: hiện lỗi và không commit optimistic UI | C | Not assessed | — |
 | CMS-PERM-04 | Retired; không tái sử dụng mã, lịch sử chưa xác định | N/A | N/A | Tombstone |
 | CMS-PERM-05.a | Staff không sửa Role của mình hay account khác; API rejection được hiển thị | C | Not assessed | — |
+| CMS-ACC-01.b | Email trùng khi mời Internal account hiện lỗi dưới field email, không hiện toast | C, E | PARTIAL | `src/modules/accounts/InternalAccountCreateView.spec.ts#shows a taken email under the email field` · `e2e/InternalAccounts.spec.ts#TC-ACC-001: duplicate email appears under the email field without a toast`. Route-mock chứng minh CMS; live API chưa được kiểm chứng. |
+| CMS-ACC-01.c | Lỗi đổi tên hoặc đổi trạng thái Internal account hiện toast mặc định của thao tác | C, E | PARTIAL | `src/modules/accounts/InternalAccountEditView.spec.ts#shows the default operation toast when renaming fails` · `src/modules/accounts/InternalAccountEditView.spec.ts#shows the default operation toast when changing status fails` · `e2e/InternalAccounts.spec.ts#TC-ACC-002: rename failure shows the default operation toast` · `e2e/InternalAccounts.spec.ts#TC-ACC-003: status-change failure shows the default operation toast`. Route-mock chứng minh CMS; live API chưa được kiểm chứng. |
 | CMS-AUD-01.a | Audit history hiện actor, timestamp, before/after và lượt xem Customer data | C | Not assessed | — |
 | CMS-CUS-01.a | Customer view chỉ hiện field cần thiết | C | Not assessed | — |
 | CMS-CUS-01.b | Export Customer data không lộ field nhạy cảm | C | Not assessed | — |
