@@ -1,0 +1,707 @@
+{
+  "paths": {
+    "/api/v1/admin/categories": {
+      "get": {
+        "operationId": "AdminCategoryController_findAll_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List every category flat, including hidden ones (paginated, STAFF/ADMIN)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      },
+      "post": {
+        "operationId": "AdminCategoryController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Parent category not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category name already exists"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a category, optionally under a parent (ADMIN only)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{id}": {
+      "delete": {
+        "operationId": "AdminCategoryController_remove_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category still has subcategories or products"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an empty leaf category (409 while it has subcategories or products, ADMIN only)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      },
+      "get": {
+        "operationId": "AdminCategoryController_findOne_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get any category by id, including hidden ones (STAFF/ADMIN)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminCategoryController_update_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid body or the move would create a cycle"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category or parent not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category content changed concurrently; reload and retry"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a category: rename (stable slug), move to another parent or root, reorder, hide (ADMIN only)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      }
+    }
+  },
+  "schemas": {
+    "CategoryResponseDto": {
+      "properties": {
+        "bannerStorageKey": {
+          "nullable": true,
+          "type": "string"
+        },
+        "bannerUrl": {
+          "nullable": true,
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "description": {
+          "nullable": true,
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "isVisible": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameEn": {
+          "nullable": true,
+          "type": "string"
+        },
+        "nameVi": {
+          "type": "string"
+        },
+        "parentId": {
+          "nullable": true,
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "thumbnailStorageKey": {
+          "nullable": true,
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "nullable": true,
+          "type": "string"
+        },
+        "translationStatus": {
+          "enum": [
+            "PENDING",
+            "TRANSLATED",
+            "MANUAL",
+            "REVIEW",
+            "FAILED"
+          ],
+          "type": "string"
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nameEn",
+        "nameVi",
+        "translationStatus",
+        "thumbnailStorageKey",
+        "bannerStorageKey",
+        "thumbnailUrl",
+        "bannerUrl",
+        "id",
+        "name",
+        "slug",
+        "description",
+        "parentId",
+        "sortOrder",
+        "isVisible",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "CreateCategoryDto": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "isVisible": {
+          "default": true,
+          "description": "Hidden categories (and their subtree) leave the storefront",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 150,
+          "type": "string"
+        },
+        "nameEn": {
+          "description": "Compatibility input for the English category translation; a name sets MANUAL, null requests automatic translation",
+          "maxLength": 150,
+          "nullable": true,
+          "type": "object"
+        },
+        "parentId": {
+          "description": "Parent category; omit or null for a root category",
+          "nullable": true,
+          "type": "string"
+        },
+        "sortOrder": {
+          "default": 0,
+          "description": "Ascending order among siblings",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ErrorResponseDto": {
+      "properties": {
+        "code": {
+          "description": "Mã ổn định để client rẽ nhánh giao diện; chỉ có ở vài lỗi (ADR 0025). Rẽ nhánh theo trường này, không theo `message`",
+          "enum": [
+            "invalid_link",
+            "consent_required",
+            "password_not_set",
+            "current_password_incorrect"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "description": "Thông báo lỗi; là mảng khi validate DTO thất bại (mỗi phần tử 1 lỗi field)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "requestId": {
+          "description": "Trùng header X-Request-Id, dùng để tra log",
+          "type": "string"
+        },
+        "statusCode": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "statusCode",
+        "message",
+        "requestId"
+      ],
+      "type": "object"
+    },
+    "PaginatedCategoryResponseDto": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/CategoryResponseDto"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/PaginationMetaDto"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "PaginationMetaDto": {
+      "properties": {
+        "limit": {
+          "type": "number"
+        },
+        "page": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "page",
+        "limit",
+        "total",
+        "totalPages"
+      ],
+      "type": "object"
+    },
+    "UpdateCategoryDto": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "isVisible": {
+          "default": true,
+          "description": "Hidden categories (and their subtree) leave the storefront",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 150,
+          "type": "string"
+        },
+        "nameEn": {
+          "description": "Compatibility input for the English category translation; a name sets MANUAL, null requests automatic translation",
+          "maxLength": 150,
+          "nullable": true,
+          "type": "object"
+        },
+        "parentId": {
+          "description": "Parent category; omit or null for a root category",
+          "nullable": true,
+          "type": "string"
+        },
+        "sortOrder": {
+          "default": 0,
+          "description": "Ascending order among siblings",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

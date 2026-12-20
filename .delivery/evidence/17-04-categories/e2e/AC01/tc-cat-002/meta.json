@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-CAT-002",
+  "title": "TC-CAT-002: PATCH conflict stays on the default toast and leaves the name field valid",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.3,
+  "files": [],
+  "collectedAt": "2026-12-20T06:44:56.500Z"
+}

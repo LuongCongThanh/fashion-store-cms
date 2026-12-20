@@ -1,0 +1,86 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "user-flow",
+        "form-or-modal"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "operation",
+            "responseStatus"
+          ],
+          "rules": [
+            {
+              "when": {
+                "operation": "POST /api/v1/admin/categories",
+                "responseStatus": "409"
+              },
+              "outcome": "Show categories.nameTaken on the name field"
+            },
+            {
+              "when": {
+                "operation": "PATCH /api/v1/admin/categories/{id}",
+                "responseStatus": "409"
+              },
+              "outcome": "Show the default toast and keep the name field valid"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "POST 409 displays categories.nameTaken on the name field and associates the message with the input",
+        "PATCH 409 displays the default toast once and does not mark the name field invalid",
+        "The category form supports keyboard entry, Enter submit, Escape close, and focus return to its opener"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "DELETE 409 with remaining child categories or products shows deleteBlocked using categories.notEmpty",
+        "The delete action and blocked-state announcement remain available from the keyboard"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "A generic 500 while saving is reported once through the default toast",
+        "The save error remains available to assistive technology without a duplicate local message"
+      ]
+    }
+  ]
+}

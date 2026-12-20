@@ -1,0 +1,7 @@
+fix: map category mutation errors declaratively
+
+- [AC01] Map create 409 to the name field; keep edit conflicts on the default toast.
+- [AC02] Show the blocked-delete state for category DELETE 409 responses.
+- [AC03] Use mutation metadata and the shared API error display for category saves.
+- Tests: component 6/6; CategoryTree E2E 9/9; full verification green.
+- Docs: update CMS-CAT-03.a/b/c traceability, ticket report and evidence.

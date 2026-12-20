@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-CAT-005",
+  "title": "TC-CAT-005: create form supports keyboard submit and returns focus after Escape",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.3,
+  "files": [],
+  "collectedAt": "2026-12-20T06:44:56.500Z"
+}

@@ -1,5 +1,5 @@
 import { useForm } from 'vee-validate'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useT } from '@i18n/i18n'
@@ -12,19 +12,16 @@ import {
 } from '@modules/categories/lib/queries/useCategoryMutations'
 import { categorySchema } from '@modules/categories/lib/schemas/category.schema'
 import { categoryParentOptions } from '@modules/categories/lib/schemas/categoryTree'
-import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
-import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { CategoryInput } from '@modules/categories/lib/schemas/category.schema'
 
 const INITIAL: CategoryInput = { name: '', description: '', parentId: null, sortOrder: 0, isVisible: true }
 
 export function useCategoryEditor() {
-  const notify = useNotify()
   const confirm = useConfirm()
   const route = useRoute()
   const router = useRouter()
@@ -37,9 +34,11 @@ export function useCategoryEditor() {
   const mutation = useSaveCategoryMutation(id)
   const removal = useDeleteCategoryMutation()
   const canDelete = computed(() => !!id.value && can('CATALOG_CATEGORY_MANAGE'))
-  /** API trả 409 khi còn danh mục con hoặc Sản phẩm: nói rõ lý do thay vì toast lỗi chung. */
-  const deleteBlocked = ref(false)
-  const { values, errors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
+  const { values, errors: formErrors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
+  const saveErrors = useApiErrors(mutation)
+  const removalErrors = useApiErrors(removal)
+  const errors = computed(() => ({ ...formErrors.value, ...saveErrors.fieldErrors.value }))
+  const deleteBlocked = computed(() => removalErrors.state.value === 'deleteBlocked')
   const model = computed({
     get: () => values,
     set: (value: CategoryInput) => {
@@ -62,7 +61,7 @@ export function useCategoryEditor() {
     },
   )
   useUnsavedGuard(() => meta.value.dirty)
-  async function submit() {
+  function submit() {
     if (!can('CATALOG_CATEGORY_MANAGE') || mutation.isPending.value) return
     if (values.parentId && !parentOptions.value.some((category) => category.id === values.parentId)) {
       setErrors({ parentId: t('categories.invalidParent') })
@@ -76,14 +75,12 @@ export function useCategoryEditor() {
       return
     }
     setErrors({})
-    try {
-      await mutation.mutateAsync(parsed.data)
-      resetForm({ values: parsed.data })
-      await router.push('/categories')
-    } catch (error) {
-      if (isApiError(error) && error.status === 409) setErrors({ name: t('categories.nameTaken') })
-      else if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
-    }
+    mutation.mutate(parsed.data, {
+      onSuccess: () => {
+        resetForm({ values: parsed.data })
+        void router.push('/categories')
+      },
+    })
   }
   async function remove() {
     if (!canDelete.value || removal.isPending.value) return
@@ -94,15 +91,12 @@ export function useCategoryEditor() {
       color: 'error',
     })
     if (!accepted) return
-    deleteBlocked.value = false
-    try {
-      await removal.mutateAsync(id.value)
-      resetForm({ values })
-      await router.push('/categories')
-    } catch (error) {
-      if (isApiError(error) && error.status === 409) deleteBlocked.value = true
-      else notify.error(error)
-    }
+    removal.mutate(id.value, {
+      onSuccess: () => {
+        resetForm({ values })
+        void router.push('/categories')
+      },
+    })
   }
   return {
     deleteBlocked,

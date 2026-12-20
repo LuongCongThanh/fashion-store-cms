@@ -1,0 +1,139 @@
+diff --git a/src/modules/categories/CategoryEditView.vue b/src/modules/categories/CategoryEditView.vue
+index 27518e0..f7478ae 100644
+--- a/src/modules/categories/CategoryEditView.vue
++++ b/src/modules/categories/CategoryEditView.vue
+@@ -28,2 +28,3 @@ const { t } = useT()
+       v-if="editor.deleteBlocked.value"
++      role="alert"
+       color="warning"
+diff --git a/src/modules/categories/lib/api/category.mapper.ts b/src/modules/categories/lib/api/category.mapper.ts
+index 7e799aa..0254e06 100644
+--- a/src/modules/categories/lib/api/category.mapper.ts
++++ b/src/modules/categories/lib/api/category.mapper.ts
+@@ -3,3 +3,3 @@ import type { components } from '@shared/api/generated/api.generated'
+ 
+-type CategoryResponseDto = components['schemas']['CategoryResponseDto']
++export type CategoryResponseDto = components['schemas']['CategoryResponseDto']
+ 
+diff --git a/src/modules/categories/lib/composables/useCategoryEditor.ts b/src/modules/categories/lib/composables/useCategoryEditor.ts
+index 2d442a4..c479149 100644
+--- a/src/modules/categories/lib/composables/useCategoryEditor.ts
++++ b/src/modules/categories/lib/composables/useCategoryEditor.ts
+@@ -1,3 +1,3 @@
+ import { useForm } from 'vee-validate'
+-import { computed, ref } from 'vue'
++import { computed } from 'vue'
+ import { useRoute, useRouter } from 'vue-router'
+@@ -14,8 +14,6 @@ import { categorySchema } from '@modules/categories/lib/schemas/category.schema'
+ import { categoryParentOptions } from '@modules/categories/lib/schemas/categoryTree'
+-import { isApiError } from '@shared/api/errors/apiError'
+ import { useConfirm } from '@shared/components/confirm/useConfirm'
++import { useApiErrors } from '@shared/composables/useApiErrors'
+ import { useHydrateForm } from '@shared/composables/useHydrateForm'
+-import { useNotify } from '@shared/composables/useNotify'
+ import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
+-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
+ 
+@@ -26,3 +24,2 @@ const INITIAL: CategoryInput = { name: '', description: '', parentId: null, sort
+ export function useCategoryEditor() {
+-  const notify = useNotify()
+   const confirm = useConfirm()
+@@ -39,5 +36,7 @@ export function useCategoryEditor() {
+   const canDelete = computed(() => !!id.value && can('CATALOG_CATEGORY_MANAGE'))
+-  /** API trả 409 khi còn danh mục con hoặc Sản phẩm: nói rõ lý do thay vì toast lỗi chung. */
+-  const deleteBlocked = ref(false)
+-  const { values, errors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
++  const { values, errors: formErrors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
++  const saveErrors = useApiErrors(mutation)
++  const removalErrors = useApiErrors(removal)
++  const errors = computed(() => ({ ...formErrors.value, ...saveErrors.fieldErrors.value }))
++  const deleteBlocked = computed(() => removalErrors.state.value === 'deleteBlocked')
+   const model = computed({
+@@ -64,3 +63,3 @@ export function useCategoryEditor() {
+   useUnsavedGuard(() => meta.value.dirty)
+-  async function submit() {
++  function submit() {
+     if (!can('CATALOG_CATEGORY_MANAGE') || mutation.isPending.value) return
+@@ -78,10 +77,8 @@ export function useCategoryEditor() {
+     setErrors({})
+-    try {
+-      await mutation.mutateAsync(parsed.data)
+-      resetForm({ values: parsed.data })
+-      await router.push('/categories')
+-    } catch (error) {
+-      if (isApiError(error) && error.status === 409) setErrors({ name: t('categories.nameTaken') })
+-      else if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
+-    }
++    mutation.mutate(parsed.data, {
++      onSuccess: () => {
++        resetForm({ values: parsed.data })
++        void router.push('/categories')
++      },
++    })
+   }
+@@ -96,11 +93,8 @@ export function useCategoryEditor() {
+     if (!accepted) return
+-    deleteBlocked.value = false
+-    try {
+-      await removal.mutateAsync(id.value)
+-      resetForm({ values })
+-      await router.push('/categories')
+-    } catch (error) {
+-      if (isApiError(error) && error.status === 409) deleteBlocked.value = true
+-      else notify.error(error)
+-    }
++    removal.mutate(id.value, {
++      onSuccess: () => {
++        resetForm({ values })
++        void router.push('/categories')
++      },
++    })
+   }
+diff --git a/src/modules/categories/lib/queries/useCategoryMutations.ts b/src/modules/categories/lib/queries/useCategoryMutations.ts
+index 134e3c2..0657c6d 100644
+--- a/src/modules/categories/lib/queries/useCategoryMutations.ts
++++ b/src/modules/categories/lib/queries/useCategoryMutations.ts
+@@ -42,16 +42,21 @@ export function useSaveCategoryMutation(id: MaybeRefOrGetter<string>) {
+   const client = useQueryClient()
+-  return useMutation({
+-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.save' },
+-    mutationFn: (input: CategoryInput) => {
+-      const body = {
+-        name: input.name,
+-        description: input.description.trim(),
+-        parentId: input.parentId,
+-        sortOrder: input.sortOrder,
+-        isVisible: input.isVisible,
+-      }
+-      const categoryId = toValue(id)
+-      return categoryId ? api.update(categoryId, body) : api.create(body)
+-    },
+-    onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
++  return useMutation(() => {
++    const categoryId = toValue(id)
++    return {
++      meta: {
++        errorContext: 'errorContext.categories.save',
++        errors: categoryId ? undefined : { 409: { field: 'name', message: 'categories.nameTaken' } },
++      },
++      mutationFn: (input: CategoryInput) => {
++        const body = {
++          name: input.name,
++          description: input.description.trim(),
++          parentId: input.parentId,
++          sortOrder: input.sortOrder,
++          isVisible: input.isVisible,
++        }
++        return categoryId ? api.update(categoryId, body) : api.create(body)
++      },
++      onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
++    }
+   })
+@@ -64,3 +69,6 @@ export function useDeleteCategoryMutation() {
+   return useMutation({
+-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.delete' },
++    meta: {
++      errorContext: 'errorContext.categories.delete',
++      errors: { 409: { state: 'deleteBlocked' } },
++    },
+     mutationFn: (id: string) => api.remove(id),

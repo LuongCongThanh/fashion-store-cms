@@ -40,20 +40,25 @@ export function useMoveCategoryMutation() {
 export function useSaveCategoryMutation(id: MaybeRefOrGetter<string>) {
   const api = useCategoriesApi()
   const client = useQueryClient()
-  return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.save' },
-    mutationFn: (input: CategoryInput) => {
-      const body = {
-        name: input.name,
-        description: input.description.trim(),
-        parentId: input.parentId,
-        sortOrder: input.sortOrder,
-        isVisible: input.isVisible,
-      }
-      const categoryId = toValue(id)
-      return categoryId ? api.update(categoryId, body) : api.create(body)
-    },
-    onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
+  return useMutation(() => {
+    const categoryId = toValue(id)
+    return {
+      meta: {
+        errorContext: 'errorContext.categories.save',
+        errors: categoryId ? undefined : { 409: { field: 'name', message: 'categories.nameTaken' } },
+      },
+      mutationFn: (input: CategoryInput) => {
+        const body = {
+          name: input.name,
+          description: input.description.trim(),
+          parentId: input.parentId,
+          sortOrder: input.sortOrder,
+          isVisible: input.isVisible,
+        }
+        return categoryId ? api.update(categoryId, body) : api.create(body)
+      },
+      onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
+    }
   })
 }
 
@@ -62,7 +67,10 @@ export function useDeleteCategoryMutation() {
   const api = useCategoriesApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.delete' },
+    meta: {
+      errorContext: 'errorContext.categories.delete',
+      errors: { 409: { state: 'deleteBlocked' } },
+    },
     mutationFn: (id: string) => api.remove(id),
     onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
   })

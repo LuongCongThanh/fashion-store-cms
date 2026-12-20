@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-CAT-001",
+  "title": "TC-CAT-001: duplicate category name appears on the create field",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.2,
+  "files": [],
+  "collectedAt": "2026-12-20T06:44:56.500Z"
+}

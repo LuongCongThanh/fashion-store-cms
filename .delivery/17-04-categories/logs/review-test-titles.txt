@@ -1,0 +1,14 @@
+## e2e/CategoryTree.spec.ts
+test('TC-CAT-001: duplicate category name appears on the create field', async ({ page }) => {
+test('TC-CAT-002: PATCH conflict stays on the default toast and leaves the name field valid', async ({ page }) => {
+test('TC-CAT-003: DELETE conflict announces the blocked state after keyboard confirmation', async ({ page }) => {
+test('TC-CAT-004: generic save failure shows one default toast', async ({ page }) => {
+test('TC-CAT-005: create form supports keyboard submit and returns focus after Escape', async ({ page }) => {
+
+## src/modules/categories/CategoryCreateView.spec.ts
+it('POST 409 displays categories.nameTaken on the name field and associates the message with the input', async () => {
+
+## src/modules/categories/CategoryEditView.spec.ts
+it('PATCH 409 displays the default toast once and does not mark the name field invalid', async () => {
+it('DELETE 409 with remaining child categories or products shows deleteBlocked using categories.notEmpty', async () => {
+it('A generic 500 while saving is reported once through the default toast', async () => {
