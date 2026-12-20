@@ -1,0 +1,101 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "status"],
+          "rules": [
+            {
+              "when": { "operation": "POST", "status": "409" },
+              "outcome": "Show colors.codeTaken on the code field"
+            },
+            {
+              "when": { "operation": "POST", "status": "500" },
+              "outcome": "Show one default toast, without a field error"
+            },
+            {
+              "when": { "operation": "PATCH", "status": "409" },
+              "outcome": "Show one default toast, without a field error"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "POST 409 maps colors.codeTaken to the Color code field",
+        "POST 500 uses the default toast once",
+        "PATCH 409 uses the default toast without the create-only field mapping",
+        "TC-COL-001: duplicate Color code appears on the code field"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "status"],
+          "rules": [
+            {
+              "when": { "operation": "POST", "status": "409" },
+              "outcome": "Show sizes.codeTaken on the code field"
+            },
+            {
+              "when": { "operation": "POST", "status": "500" },
+              "outcome": "Show one default toast, without a field error"
+            },
+            {
+              "when": { "operation": "PATCH", "status": "409" },
+              "outcome": "Show one default toast, without a field error"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "POST 409 maps sizes.codeTaken to the Size code field",
+        "POST 500 uses the default toast once",
+        "PATCH 409 uses the default toast without the create-only field mapping",
+        "TC-SIZ-001: duplicate Size code appears on the code field"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["editor", "error"],
+          "rules": [
+            {
+              "when": { "editor": "Color", "error": "mapped 409" },
+              "outcome": "Show the field error through the mutation error policy"
+            },
+            {
+              "when": { "editor": "Color", "error": "unconfigured 500" },
+              "outcome": "Show exactly one default toast"
+            },
+            {
+              "when": { "editor": "Size", "error": "mapped 409" },
+              "outcome": "Show the field error through the mutation error policy"
+            },
+            {
+              "when": { "editor": "Size", "error": "unconfigured 500" },
+              "outcome": "Show exactly one default toast"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "Color editor displays mapped 409 and one default toast for an unconfigured 500",
+        "Size editor displays mapped 409 and one default toast for an unconfigured 500",
+        "TC-COL-001: duplicate Color code appears on the code field",
+        "TC-SIZ-001: duplicate Size code appears on the code field"
+      ]
+    }
+  ]
+}

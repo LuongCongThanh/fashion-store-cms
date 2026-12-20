@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-SIZ-001",
+  "title": "TC-SIZ-001: duplicate Size code appears on the code field",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.6,
+  "files": [],
+  "collectedAt": "2026-12-20T17:59:54.923Z"
+}

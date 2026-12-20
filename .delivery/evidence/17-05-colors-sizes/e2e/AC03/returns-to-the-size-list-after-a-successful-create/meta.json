@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "returns to the Size list after a successful create",
+  "title": "returns to the Size list after a successful create",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-20T17:59:54.923Z"
+}

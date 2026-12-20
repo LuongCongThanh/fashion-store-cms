@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "shows a duplicate Size code on the code field without a toast",
+  "title": "shows a duplicate Size code on the code field without a toast",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-20T17:59:54.923Z"
+}
