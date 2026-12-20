@@ -1,12 +1,19 @@
 # 05: colors, sizes
 
-Status: in-progress
+Status: done
 
 **Blocked by:** 01
 
-- [ ] Màu: `409 → field code (colors.codeTaken)`.
-- [ ] Size: `409 → field code (sizes.codeTaken)`.
-- [ ] Bỏ `try/catch` trong `useColorEditor`, `useSizeEditor`.
+- [x] Màu: `409 → field code (colors.codeTaken)`.
+- [x] Size: `409 → field code (sizes.codeTaken)`.
+- [x] Bỏ `try/catch` trong `useColorEditor`, `useSizeEditor`.
+
+## Kết quả
+
+- Mutation lưu Color và Size khai báo POST 409 → ô `code` (`colors.codeTaken`, `sizes.codeTaken`); PATCH giữ toast mặc định vì Contract không có 409.
+- `useColorEditor`, `useSizeEditor` bỏ `try/catch`, đọc lỗi qua `useApiErrors`; lưu thành công và validation giữ nguyên.
+- PR: [#201](https://github.com/LuongCongThanh/fashion-store-cms/pull/201).
+- Chưa kiểm: real API (Backend local tắt; mọi mục là hành vi UI local). Trạng thái triển khai trong ADR 0006 để issue cuối Ticket 17 cập nhật.
 
 ## Comments
 

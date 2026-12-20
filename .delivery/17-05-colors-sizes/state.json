@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/05-colors-sizes.md",
   "title": "17-05 colors and sizes error display migration",
   "type": "story",
-  "phase": "ship",
+  "phase": "done",
   "branch": "feature/17-05-colors-sizes",
   "sources": {
     "ticket": {
@@ -53,7 +53,12 @@
     "Q2": "Use the configured v0.14.1 source, previously accepted for this epic and confirmed by the user for this ticket.",
     "Q3": "User confirmed component seams; check-ac-trace requires E2E for all three ACs, then user approved route-mocked create cases."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "c3731e9e18508d7a0c0f4e2628516a3cab52e986",
+      "date": "2026-12-21T01:01:44+07:00"
+    }
+  ],
   "pushMode": "one-commit",
   "sessions": [
     {
@@ -102,16 +107,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-20T18:01:12.791Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T18:02:42.554Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-20T18:01:12.791Z",
-    "reason": "G2 approved"
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T18:02:42.554Z",
+    "reason": "PR opened by ship-pr"
   },
   "mode": "lite",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [],
   "currentSlice": "S1",
   "slices": [

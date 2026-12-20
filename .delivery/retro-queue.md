@@ -12,3 +12,9 @@
 - Review gate ban đầu vướng Vite lock đang được tiến trình khác giữ và toast không có region role như locator dự đoán.
 - Dùng server Playwright tạm với `--bypass-lock` và kiểm tra accessibility tree trước khi chốt locator sẽ tránh các lần chạy E2E đỏ.
 - Fixture DTO phải đi qua export của mapper vì lint cấm import Generated API trực tiếp vào test.
+
+## 17-05-colors-sizes (2026-12-21, lite, 1 slice)
+- Spec E2E mock cứng `/api/v1/admin/...`; gate verify đầu xanh chỉ vì Playwright dùng lại vite sót trên cổng 4174 với base khác, còn `playwright.config.ts` (như CI) đặt `VITE_API_BASE_URL=/api`.
+- Phòng ngừa: route mock theo đuôi path (`/admin/<resource>`) và kiểm cổng 4174 trống trước E2E; nên thành gotcha trong `.delivery/gotchas/e2e-and-dev-server.md`.
+- Dev server 3001 có sẵn giữ khóa Vite, phải tự chạy vite `--bypass-lock` với env của config cho E2E; `collect-evidence` không khớp khóa `file#title`, chỉ khớp tên test.
+- Review Spec bắt thiếu test cho nhánh lưu thành công và validation sau khi đổi `mutateAsync` → `mutate`; một vòng sửa.
