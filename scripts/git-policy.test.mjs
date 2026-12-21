@@ -176,9 +176,9 @@ test('sorts changed files into change groups and takes the heaviest', () => {
 });
 
 // Luật trong delivery.config.json → gate.verification là nơi delivering-tickets bắt buộc check theo đường dẫn.
-// Chúng phải đòi đúng các script của change group mỗi file (docs/agents/git-flow.md mục 9), cộng agents:check
-// cho mọi file skill như CLAUDE.md yêu cầu. Regex của dt (crate regex của Rust) không có lookahead, nên vài
-// đường dẫn hiếm được đòi chặt hơn: chấp nhận được, miễn không bao giờ thiếu check.
+// Chúng phải đòi đúng các script của change group mỗi file (docs/agents/git-flow.md mục 9).
+// Regex của dt (crate regex của Rust) không có lookahead, nên vài đường dẫn hiếm được đòi chặt hơn:
+// chấp nhận được, miễn không bao giờ thiếu check.
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DELIVERY_CONFIG = JSON.parse(readFileSync(join(REPO_ROOT, 'delivery.config.json'), 'utf8'));
 const VERIFICATION_RULES = DELIVERY_CONFIG.gate.verification.map(({ pattern, check }) => ({ pattern: new RegExp(pattern), check }));
@@ -189,12 +189,11 @@ test('gate.verification requires exactly the scripts of each change group, never
     docs: [],
     ci: ['git-policy:test'],
     test: ['test'],
-    tooling: ['agents:check', 'git-policy:test', 'test'],
-    code: ['agents:check', 'build', 'format', 'git-policy:test', 'test'],
+    tooling: ['git-policy:test', 'test'],
+    code: ['build', 'format', 'git-policy:test', 'test'],
   };
   const expected = (file) => {
     const scripts = new Set(scriptsOfGroup[changeGroupOf(file)]);
-    if (/^\.(agents|claude|github)\/skills\//.test(file)) scripts.add('agents:check');
     return [...scripts].sort();
   };
   const required = (file) =>

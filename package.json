@@ -25,8 +25,7 @@
     "knip": "knip",
     "analyze": "vite build --mode analyze",
     "gen:api": "tsx scripts/GenApi.ts",
-    "git-policy:test": "node --test scripts/git-policy.test.mjs",
-    "agents:check": "tsx scripts/CheckAgents.ts"
+    "git-policy:test": "node --test scripts/git-policy.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
