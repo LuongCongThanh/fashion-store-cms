@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [12-remove-role-screens](../../../docs/supporting/plan/tasks/todo/12-remove-role-screens.md) |
+| Ticket | [12-remove-role-screens](../../../docs/supporting/plan/tasks/done/12-remove-role-screens.md) |
 | Linked docs | ADR 0022 của Backend (chỉ tham khảo, không snapshot: mọi AC đã giao) |
 | API contract | openapi-v0.14.1 (không đổi trong lần giao này) |
 | External status | ready (be-demo#94 đã có trong Contract đang pin) |

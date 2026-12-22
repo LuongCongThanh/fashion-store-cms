@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/12-remove-role-screens.md",
   "title": "Remove custom role screens and use the two fixed roles",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -34,6 +34,10 @@
     {
       "sha": "e3659234da26326d7c0fb3b6a3bac29079147da9",
       "date": "2026-12-22T20:27:47+07:00"
+    },
+    {
+      "sha": "4c5888d0e26cb678da03a98bf9c7a3f10d5b7922",
+      "date": "2026-12-22T20:29:49+07:00"
     }
   ],
   "deliveryTarget": "pr",
@@ -85,17 +89,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T13:26:51.534Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T13:30:00.482Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T13:26:51.534Z",
-    "reason": "G2: user explicitly answered yes to ship 12 (commit, push, PR into dev) and chose tombstone for CMS-PERM-05.a"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T13:30:00.482Z",
+    "reason": "G2 ship approval recorded by user; ticket commits created"
   },
   "branch": "feature/12-remove-role-screens",
   "mode": "lite",
-  "next": "write ship entry, tombstone CMS-PERM-05.a, stage and run ship-pr",
+  "next": "delivered",
   "blocked": [],
   "devRecords": [
     {

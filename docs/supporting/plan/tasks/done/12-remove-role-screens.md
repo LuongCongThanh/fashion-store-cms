@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 207
 blocked-by: []
 ---
 
@@ -28,6 +28,12 @@ Thực hiện cùng thay đổi CMS pin Contract Version có chứa be-demo#94: 
 - [x] Client sinh từ Contract Version chứa be-demo#94 không còn path Vai trò.
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [x] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.
+
+## Kết quả
+
+Mã giao ở `570bc86` (#185): gỡ module `roles`, route `roles*`, `InternalAccountRoles.vue` và API gán Vai trò; Tài khoản nội bộ hiện Vai trò là nhãn cố định; menu theo `permissions` Backend trả về. PR #207 làm verify gate còn thiếu: browser check vi + en × sáng + tối trên Backend local, Admin 41/41 và Quản lý shop thử 33/33. Traceability: `CMS-PERM-05.a` thành tombstone.
+
+Không chạy E2E (không đổi spec hay view). Khi nhiều luồng dùng chung Backend local, `POST /auth/refresh` bị 429 lúc khởi động làm trang trắng; ghi thành ticket riêng.
 
 ## Comments
 

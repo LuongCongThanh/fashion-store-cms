@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [12-remove-role-screens](../../../docs/supporting/plan/tasks/todo/12-remove-role-screens.md) — Remove custom role screens and use the two fixed roles |
+| Ticket | [12-remove-role-screens](../../../docs/supporting/plan/tasks/done/12-remove-role-screens.md) — Remove custom role screens and use the two fixed roles |
 | Code | `feature/12-remove-role-screens` — mã đã có trên `dev` qua `570bc86` (#185); lần giao này không có commit mã |
 | Date | 2026-12-22 |
 | Mode | lite (không có slice code) |

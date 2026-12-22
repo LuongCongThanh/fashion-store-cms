@@ -43,7 +43,6 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 
 | Ticket | Nội dung | Trạng thái | Phụ thuộc |
 | --- | --- | --- | --- |
-| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | — |
 | [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
 | [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
 | [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo#101 |
@@ -63,6 +62,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | 07/12/2026 | [10-cms-docs-review](tasks/done/10-cms-docs-review/spec.md) | Rà soát và đồng bộ tài liệu CMS; issue tổng 01 đóng `superseded` (cms#11/06) | #174 |
 | 17/12/2026 | [18-delivery-ticket-overlay](tasks/done/18-delivery-ticket-overlay.md) | Giao ticket bằng `delivering-tickets` cộng overlay `delivery-ticket-cms` (ADR 0007), `agents:check` | #188 |
 | 22/12/2026 | [13-set-password-page](tasks/done/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại; mở phiên sau khi đặt | #203 |
+| 22/12/2026 | [12-remove-role-screens](tasks/done/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | #185, #207 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 
@@ -82,7 +82,7 @@ Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ t�
 
 - **01 UI/UX hardening:** 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`; 15 `done`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13; 17 chờ 09. Blocker của 09 và 12 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
-- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò; Ticket 15 đã chuyển sang `X-Client-Surface`, `/me` và hồ sơ. Cả hai còn kiểm tra trình duyệt. Ticket 13 đã xong ở #203. Ticket 14 còn các mục chưa hoàn tất và còn chờ Ticket 12. Ticket 16 còn phụ thuộc API Khách hàng của Backend.
+- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò và đóng ở #207. Ticket 15 đã chuyển sang `X-Client-Surface`, `/me` và hồ sơ, còn kiểm tra trình duyệt. Ticket 13 đã xong ở #203. Ticket 14 còn các mục chưa hoàn tất và còn chờ Ticket 12. Ticket 16 còn phụ thuộc API Khách hàng của Backend.
 - **11 Docs normalization:** 01–04, 06 `done`; 05 `needs-triage` (spec cho sáu mapper).
 
 ## Lịch sử Phase 0–5

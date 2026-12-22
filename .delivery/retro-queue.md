@@ -37,3 +37,8 @@
 - Dev server còn sót trên cổng 3001 chặn webServer của Playwright; kiểm cổng trước phase code.
 - Test real API cần ghi dữ liệu nhưng G1 không liệt kê lượt ghi nên phải bỏ qua; liệt kê ghi seed trên local BE ngay ở G1.
 - Sửa ticket file sau verify làm verification thành stale; ghi entry ship trước lần verify cuối.
+
+## 12-remove-role-screens (2026-12-22, lite, verify only)
+- Năm luồng dùng chung Backend local làm `POST /auth/refresh` bị 429 lúc khởi động; giãn nhịp browser check giữa các luồng.
+- Script Playwright tạm để trong `.playwright-mcp/` bị lint quét và làm gate đỏ; để script ngoài worktree.
+- Sửa traceability ở G2 cần thêm file vào plan lite, không thì `check-scope` đỏ.
