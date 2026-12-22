@@ -82,7 +82,7 @@ Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ t�
 
 - **01 UI/UX hardening:** 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`; 15 `done`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13; 17 chờ 09. Blocker của 09 và 12 đã hoàn tất.
 - **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
-- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò; Ticket 15 đã chuyển sang `X-Client-Surface`, `/me` và hồ sơ. Cả hai còn kiểm tra trình duyệt; Ticket 13 và 14 còn các mục chưa hoàn tất, trong đó Ticket 14 phụ thuộc Ticket 12 và 13. Ticket 16 còn phụ thuộc API Khách hàng của Backend.
+- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò; Ticket 15 đã chuyển sang `X-Client-Surface`, `/me` và hồ sơ. Cả hai còn kiểm tra trình duyệt. Ticket 13 đã xong ở #203. Ticket 14 còn các mục chưa hoàn tất và còn chờ Ticket 12. Ticket 16 còn phụ thuộc API Khách hàng của Backend.
 - **11 Docs normalization:** 01–04, 06 `done`; 05 `needs-triage` (spec cho sáu mapper).
 
 ## Lịch sử Phase 0–5
