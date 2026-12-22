@@ -1,0 +1,17 @@
+feat(customers): view customers and lock their accounts on the real API (16)
+
+- Contract openapi-v0.14.1 -> openapi-v0.22.0; regenerated api.generated.ts; products only widens
+  colorId and weightGrams to nullable
+- Typed callers for GET /admin/customers, GET /admin/customers/{id}, POST .../disable and
+  .../enable replace customers.pending-api.ts [AC01]
+- List searches by email or phone (q), filters by account status and pages through the URL [AC02]
+- Detail shows profile, sign-in methods, last lock reason and time, and the Customer's orders via
+  GET /admin/orders?customerId; addresses, activity and the edit form are gone [AC03]
+- Lock asks for a required reason and explains the effect; unlock confirms; buttons follow the
+  account status; 400 and 409 are declared on the mutations [AC04]
+- Views follow ADMINISTRATION_CUSTOMER_ACCOUNT_VIEW/MANAGE permissions for Admin and
+  Shop manager [AC05]
+- Tests: component, API and mapper specs, e2e TC-CUS-001..003, real API on local Backend, lock then
+  storefront sign-in refused [AC06]
+- Docs: traceability CMS-CUS-01.a, CMS-CUS-02.a-c and Contract header, DESIGN.md account colors,
+  architecture and conventions drift, ticket entry, spec, plan, report, state, evidence

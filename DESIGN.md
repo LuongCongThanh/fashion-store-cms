@@ -68,6 +68,7 @@ Có ba tầng token. Component chỉ được dùng **tầng 2**.
 | Payment   | `unpaid` warning · `paid` success · `refunded` neutral                                                                      |
 | Product   | `draft` neutral · `published` success · `archived` warning                                                                  |
 | Tồn kho   | còn hàng success · sắp hết (< 5) warning · hết hàng error                                                                   |
+| Tài khoản | Tài khoản nội bộ và Khách hàng: `PENDING` warning · `ACTIVE` success · `DISABLED` neutral; trạng thái chưa biết neutral       |
 
 ## Tokens — Typography
 

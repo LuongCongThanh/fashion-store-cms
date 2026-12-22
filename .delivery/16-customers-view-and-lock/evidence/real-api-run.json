@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-22T16:00:09.240Z",
+  "backend": "http://localhost:8080/api/v1 (be-demo 233287fe, health/ready 200)",
+  "contractVersion": "openapi-v0.22.0",
+  "customer": "t16-<base36>@example.test (Customer thử, tạo ở W1 lần chạy trước), cuối cùng ACTIVE",
+  "result": "PASS: API 11/11, browser 25/25",
+  "writes": [
+    "W2 POST /admin/customers/{id}/disable (API, rồi qua UI)",
+    "W3 POST /admin/customers/{id}/enable (API, rồi qua UI)"
+  ],
+  "apiSteps": [
+    {
+      "name": "GET /admin/customers?q=<email> finds the t16 customer",
+      "ok": true,
+      "status": 200,
+      "fields": [
+        "createdAt",
+        "email",
+        "fullName",
+        "id",
+        "phone",
+        "status"
+      ],
+      "meta": {
+        "page": 1,
+        "limit": 20,
+        "total": 1,
+        "totalPages": 1
+      }
+    },
+    {
+      "name": "GET /admin/customers/{id} returns detail with sign-in methods",
+      "ok": true,
+      "status": 200,
+      "fields": [
+        "createdAt",
+        "email",
+        "fullName",
+        "googleLinked",
+        "hasPassword",
+        "id",
+        "lastDisablement",
+        "phone",
+        "status"
+      ],
+      "customerStatus": "ACTIVE"
+    },
+    {
+      "name": "GET /admin/orders?customerId=&page=1&limit=10",
+      "ok": true,
+      "status": 200,
+      "meta": {
+        "page": 1,
+        "limit": 10,
+        "total": 0,
+        "totalPages": 0
+      }
+    },
+    {
+      "name": "disable with a blank reason is rejected (400)",
+      "ok": true,
+      "status": 400
+    },
+    {
+      "name": "disable with a 501-char reason is rejected (400)",
+      "ok": true,
+      "status": 400
+    },
+    {
+      "name": "W2 disable returns DISABLED with lastDisablement",
+      "ok": true,
+      "status": 200,
+      "reason": "Kiểm thử T16: bom hàng",
+      "disabledByEmail": "present"
+    },
+    {
+      "name": "disable twice returns 409",
+      "ok": true,
+      "status": 409
+    },
+    {
+      "name": "status=DISABLED filter lists it",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "status=ACTIVE filter leaves it out while locked",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "W3 enable returns ACTIVE (has a password) and keeps lastDisablement",
+      "ok": true,
+      "status": 200,
+      "lastDisablementKept": true
+    },
+    {
+      "name": "enable twice returns 409",
+      "ok": true,
+      "status": 409
+    }
+  ],
+  "browser": {
+    "url": "http://localhost:3103 (Vite proxy /api/v1 → :8080), Admin",
+    "matrix": "vi-light và en-dark × 1280 và 375; bàn phím: Enter mở dialog, focus trong dialog, Escape trả focus",
+    "screenshots": ".playwright-mcp/t16/real/*.png (gitignored; ô Người khoá bị che)",
+    "checks": [
+      "PASS Admin login on the real Backend",
+      "PASS list vi-light-1280: search finds the t16 customer",
+      "PASS list vi-light-1280: no page overflow",
+      "PASS detail vi-light-1280: no page overflow",
+      "PASS detail vi-light-1280: email shown",
+      "PASS list vi-light-375: search finds the t16 customer",
+      "PASS list vi-light-375: no page overflow",
+      "PASS detail vi-light-375: no page overflow",
+      "PASS detail vi-light-375: email shown",
+      "PASS list en-dark-1280: search finds the t16 customer",
+      "PASS list en-dark-1280: no page overflow",
+      "PASS detail en-dark-1280: no page overflow",
+      "PASS detail en-dark-1280: email shown",
+      "PASS list en-dark-375: search finds the t16 customer",
+      "PASS list en-dark-375: no page overflow",
+      "PASS detail en-dark-375: no page overflow",
+      "PASS detail en-dark-375: email shown",
+      "PASS Enter opens the lock dialog, focus inside",
+      "PASS empty reason blocks on submit with an inline error",
+      "PASS Escape closes and returns focus to the lock button",
+      "PASS after lock: badge Vô hiệu hoá",
+      "PASS after lock: latest lock shows the reason",
+      "PASS after unlock: badge Hoạt động",
+      "PASS no console, page or failed-request errors",
+      "PASS only expected 401 is /auth/refresh before login (count 2)"
+    ]
+  },
+  "notRun": [
+    "STAFF trên Backend thật: không có Tài khoản Staff thử được duyệt; STAFF phủ bằng route-mock TC-CUS-002",
+    "Storefront login bị từ chối khi khoá và phiên bị thu hồi: mật khẩu của Customer thử không được giữ; hành vi thuộc Backend"
+  ]
+}

@@ -36,7 +36,8 @@ export interface ProductVariant {
 /** Ảnh gắn theo màu (BR-CAT-05); `url` null khi API chưa cấu hình kho ảnh. */
 export interface ProductImage {
   id: string
-  colorId: string
+  /** `null`: ảnh dùng chung của Sản phẩm, không gắn màu (Contract v0.22.0). */
+  colorId: string | null
   url: string | null
   altText: string | null
   isPrimary: boolean
@@ -49,7 +50,8 @@ export interface ProductDetail {
   slug: string
   description: string
   categoryId: string
-  weightGrams: number
+  /** `null` khi Sản phẩm nháp chưa có khối lượng (Contract v0.22.0). */
+  weightGrams: number | null
   gender: ProductGender
   status: ProductStatus
   publishedAt: string | null

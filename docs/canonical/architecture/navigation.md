@@ -37,8 +37,8 @@ AuthLayout chứa `/login`, `/forgot-password` (`guestOnly`) và `/set-password`
 | `/colors`                     | `CATALOG_PRODUCT_OPTION_VIEW`            | [ColorListView](../../../src/modules/colors/colors.routes.ts)                         |
 | `/colors/new`                 | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../../src/modules/colors/colors.routes.ts)                         |
 | `/colors/:id/edit`            | `CATALOG_PRODUCT_OPTION_MANAGE`          | [ColorEditView](../../../src/modules/colors/colors.routes.ts)                         |
-| `/customers`                  | `customer:read`                          | [CustomerListView](../../../src/modules/customers/customers.routes.ts)                |
-| `/customers/:id`              | `customer:read`                          | [CustomerDetailView](../../../src/modules/customers/customers.routes.ts)              |
+| `/customers`                  | `ADMINISTRATION_CUSTOMER_ACCOUNT_VIEW`   | [CustomerListView](../../../src/modules/customers/customers.routes.ts)                |
+| `/customers/:id`              | `ADMINISTRATION_CUSTOMER_ACCOUNT_VIEW`   | [CustomerDetailView](../../../src/modules/customers/customers.routes.ts)              |
 | `/`                           | `—`                                      | [DashboardView](../../../src/modules/dashboard/dashboard.routes.ts)                   |
 | `/inventory`                  | `inventory:read`                         | [InventoryListView](../../../src/modules/inventory/inventory.routes.ts)               |
 | `/inventory/movements`        | `inventory:read`                         | [InventoryMovementListView](../../../src/modules/inventory/inventory.routes.ts)       |
@@ -67,7 +67,7 @@ Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore 
 - Danh sách dùng `useListState` cho filter/sort/page có trong schema. Zod kiểm tra từng trường. Khi đổi bộ lọc, danh sách về trang đầu. Back/Forward khôi phục trạng thái từ URL.
 - [Product](../../../src/modules/products/ProductEditView.vue) giữ tab đang mở trên URL: `?tab=info|variants|images|sale`. Đổi tab thì `router.replace` ghi `?tab=` (tab `info` bỏ tham số), nên Back không đi qua từng tab. Điều hướng trong app đổi `?tab=` thì tab đổi theo. Tab `sale` chỉ hiện khi có `PRICING_SALE_PRICE_VIEW`; thiếu quyền, hoặc giá trị lạ, mở tab `info`.
 - [CategoryListView](../../../src/modules/categories/CategoryListView.vue) giữ cây khi mở route con `new` hoặc `:id/edit` trong panel bên phải. Đóng panel quay về `/categories`. Từ khoá tìm kiếm và các nhánh đã thu gọn nằm trong [CategoryTree](../../../src/modules/categories/lib/components/CategoryTree.vue), nên tải lại trang sẽ mất trạng thái này.
-- Customer tabs: `?tab=profile|addresses|orders|activity`; tab Orders cần `order:read`, phân trang cũng ở URL và query bị giới hạn theo customer ID.
+- Chi tiết Khách hàng không có tab: thông tin và lần khoá gần nhất ở cột phụ; bảng đơn chỉ hiện khi có `OPERATIONS_ORDER_VIEW`, phân trang đơn ở URL (`page`, `pageSize`) và query giới hạn theo `customerId`. Nút Khoá/Mở khoá cần `ADMINISTRATION_CUSTOMER_ACCOUNT_MANAGE`.
 - Đổi locale/theme không đổi URL. Locale CMS chỉ điều khiển ngôn ngữ giao diện.
 - Đăng nhập về safe redirect hoặc `/`; logout phát sự kiện Session và App runtime điều hướng `/login`.
 - Session xoá cache khi logout; không có StoreScope hoặc đổi Store. Query key không chứa Store ID.

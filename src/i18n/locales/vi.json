@@ -217,11 +217,14 @@
     },
     "orders": {
       "list": "Không tải được danh sách đơn hàng",
-      "detail": "Không tải được đơn hàng"
+      "detail": "Không tải được đơn hàng",
+      "byCustomer": "Không tải được đơn hàng của khách hàng"
     },
     "customers": {
       "list": "Không tải được danh sách khách hàng",
-      "detail": "Không tải được khách hàng"
+      "detail": "Không tải được khách hàng",
+      "lock": "Không khoá được tài khoản",
+      "unlock": "Không mở khoá được tài khoản"
     },
     "inventory": {
       "list": "Không tải được tồn kho",
@@ -423,12 +426,41 @@
     }
   },
   "customers": {
-    "profile": "Hồ sơ",
-    "addresses": "Địa chỉ",
-    "activity": "Hoạt động",
-    "default": "Mặc định",
     "phone": "Điện thoại",
-    "totalSpent": "Tổng chi tiêu"
+    "searchPlaceholder": "Tìm theo email hoặc số điện thoại",
+    "status": {
+      "PENDING": "Chờ kích hoạt",
+      "ACTIVE": "Hoạt động",
+      "DISABLED": "Vô hiệu hoá"
+    },
+    "info": "Thông tin",
+    "signInMethods": "Cách đăng nhập",
+    "signIn": {
+      "password": "Mật khẩu",
+      "google": "Google",
+      "none": "Chưa có"
+    },
+    "lastDisablement": "Lần khoá gần nhất",
+    "disabledAt": "Thời điểm khoá",
+    "disabledBy": "Người khoá",
+    "reason": "Lý do",
+    "noReason": "Không ghi lý do",
+    "orders": "Đơn hàng",
+    "orderNumber": "Mã đơn",
+    "orderTotal": "Tổng tiền đơn",
+    "lock": "Khoá tài khoản",
+    "unlock": "Mở khoá",
+    "lockTitle": "Khoá tài khoản của {name}?",
+    "lockDescription": "Khách hàng bị đăng xuất ngay trên mọi thiết bị và không đăng nhập được bằng tài khoản này. Họ vẫn mua được như Khách vãng lai. Hệ thống không gửi thư báo cho Khách hàng.",
+    "reasonLabel": "Lý do khoá",
+    "reasonHelp": "Bắt buộc, {count}/{max} ký tự. Lý do được ghi vào lịch sử.",
+    "reasonRequired": "Nhập lý do khoá",
+    "reasonTooLong": "Lý do tối đa {max} ký tự",
+    "reasonInvalid": "Lý do không hợp lệ",
+    "unlockTitle": "Mở khoá tài khoản của {name}?",
+    "unlockDescription": "Tài khoản về Hoạt động nếu Khách hàng đã có mật khẩu hoặc đã liên kết Google; nếu chưa có thì về Chờ kích hoạt.",
+    "locked": "Đã khoá tài khoản",
+    "unlocked": "Đã mở khoá tài khoản"
   },
   "inventory": {
     "status": {

@@ -54,7 +54,7 @@ export function useProductEditor() {
           name: product.name,
           description: product.description,
           categoryId: product.categoryId,
-          weightGrams: product.weightGrams,
+          weightGrams: product.weightGrams ?? undefined,
           gender: product.gender,
         },
       })
