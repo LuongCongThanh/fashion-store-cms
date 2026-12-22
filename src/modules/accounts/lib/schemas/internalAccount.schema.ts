@@ -6,8 +6,12 @@ export const createInternalAccountSchema = z.object({
 })
 export type CreateInternalAccountInput = z.infer<typeof createInternalAccountSchema>
 
-export const renameInternalAccountSchema = z.object({ fullName: z.string().trim().min(1) })
-export type RenameInternalAccountInput = z.infer<typeof renameInternalAccountSchema>
+/** Sửa Tài khoản: chỉ field đã đổi được gửi, nên cả hai đều tuỳ chọn. */
+export const updateInternalAccountSchema = z.object({
+  fullName: z.string().trim().min(1).optional(),
+  email: z.email().optional(),
+})
+export type UpdateInternalAccountInput = z.infer<typeof updateInternalAccountSchema>
 
 /** API phân trang bằng `page` + `limit`, chưa hỗ trợ tìm kiếm hay lọc. */
 export const internalAccountListSchema = z.object({

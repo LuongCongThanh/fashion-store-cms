@@ -10,6 +10,7 @@ export function toInternalAccount(dto: StaffResponseDto): InternalAccount {
     name: dto.fullName,
     email: dto.email,
     status: dto.status,
+    invitationStatus: dto.invitationStatus,
     createdAt: dto.createdAt,
   }
 }

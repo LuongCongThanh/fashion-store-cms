@@ -232,8 +232,9 @@
       "list": "Không tải được danh sách tài khoản nội bộ",
       "detail": "Không tải được tài khoản nội bộ",
       "create": "Không tạo được tài khoản nội bộ",
-      "rename": "Không đổi được tên tài khoản",
-      "status": "Không đổi được trạng thái tài khoản"
+      "update": "Không lưu được thông tin tài khoản",
+      "status": "Không đổi được trạng thái tài khoản",
+      "resendInvitation": "Không gửi lại được Lời mời"
     },
     "settings": {
       "store": "Không tải được cài đặt cửa hàng",
@@ -499,7 +500,7 @@
   },
   "internalAccounts": {
     "title": "Tài khoản nội bộ",
-    "emailTaken": "Email đã được dùng",
+    "emailTaken": "Email đã được sử dụng",
     "createHint": "Người được mời nhận email để tự đặt họ tên và mật khẩu. Tài khoản có Vai trò Quản lý shop.",
     "disable": "Vô hiệu hoá",
     "enable": "Kích hoạt lại",
@@ -508,7 +509,27 @@
     "role": "Vai trò",
     "roleStaff": "Quản lý shop",
     "statusPending": "Chờ kích hoạt",
-    "invitationSent": "Đã gửi Lời mời"
+    "invitationSent": "Đã gửi Lời mời",
+    "statusDisabled": "Vô hiệu hoá",
+    "invitation": "Lời mời",
+    "invitationStatus": {
+      "PENDING": "Đang chờ",
+      "ACCEPTED": "Đã chấp nhận",
+      "EXPIRED": "Hết hạn"
+    },
+    "resendInvitation": "Gửi lại Lời mời",
+    "invitationResent": "Đã gửi lại Lời mời",
+    "changeEmail": {
+      "title": "Đổi email thành \"{email}\"?",
+      "description": "Người này bị đăng xuất khỏi mọi thiết bị, mật khẩu cũ bị xoá và Tài khoản về Chờ kích hoạt. Lời mời mới được gửi tới email mới.",
+      "descriptionDisabled": "Người này bị đăng xuất khỏi mọi thiết bị và mật khẩu cũ bị xoá. Tài khoản đang Vô hiệu hoá nên không có Lời mời: kích hoạt lại rồi gửi lại Lời mời.",
+      "confirm": "Đổi email"
+    },
+    "emailChanged": "Đã đổi email và gửi Lời mời mới",
+    "enableTitle": "Kích hoạt lại tài khoản \"{name}\"?",
+    "enableDescription": "Tài khoản đã có mật khẩu đăng nhập lại được ngay. Tài khoản chưa có mật khẩu về Chờ kích hoạt và cần gửi lại Lời mời.",
+    "enabled": "Đã kích hoạt lại tài khoản",
+    "enabledNeedsInvitation": "Đã kích hoạt lại. Tài khoản chưa có mật khẩu: gửi lại Lời mời để người này đặt mật khẩu."
   },
   "settings": {
     "title": "Cài đặt",

@@ -50,7 +50,8 @@ it('shows a taken email under the email field', async () => {
   await wrapper.find('form').trigger('submit')
   await flushPromises()
 
-  expect(wrapper.text()).toContain('Email đã được dùng')
+  expect(wrapper.find('input[name="email"]').attributes('aria-invalid')).toBe('true')
+  expect(wrapper.text()).toContain('Email đã được sử dụng')
   expect(notifier.error).not.toHaveBeenCalled()
 })
 
@@ -73,5 +74,5 @@ it('shows the default operation toast for a non-409 create failure', async () =>
 
   expect(notifier.error).toHaveBeenCalledTimes(1)
   expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status: 500 })
-  expect(wrapper.text()).not.toContain('Email đã được dùng')
+  expect(wrapper.text()).not.toContain('Email đã được sử dụng')
 })

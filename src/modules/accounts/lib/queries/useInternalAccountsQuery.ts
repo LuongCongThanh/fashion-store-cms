@@ -11,7 +11,7 @@ import type { InternalAccount } from '@modules/accounts/lib/api/accounts.api'
 import type {
   CreateInternalAccountInput,
   InternalAccountListParams,
-  RenameInternalAccountInput,
+  UpdateInternalAccountInput,
 } from '@modules/accounts/lib/schemas/internalAccount.schema'
 
 const KEY = 'internal-accounts'
@@ -61,11 +61,18 @@ export function useCreateInternalAccountMutation() {
   )
 }
 
-export function useRenameInternalAccountMutation(id: MaybeRefOrGetter<string>) {
+export function useUpdateInternalAccountMutation(id: MaybeRefOrGetter<string>) {
   const api = useAccountsApi()
-  return useAccountMutation('errorContext.internalAccounts.rename', (input: RenameInternalAccountInput) =>
-    api.rename(toValue(id), input),
+  return useAccountMutation(
+    'errorContext.internalAccounts.update',
+    (input: UpdateInternalAccountInput) => api.update(toValue(id), input),
+    { 409: { field: 'email', message: 'internalAccounts.emailTaken' } },
   )
+}
+
+export function useResendInvitationMutation(id: MaybeRefOrGetter<string>) {
+  const api = useAccountsApi()
+  return useAccountMutation('errorContext.internalAccounts.resendInvitation', () => api.resendInvitation(toValue(id)))
 }
 
 export function useSetInternalAccountStatusMutation(id: MaybeRefOrGetter<string>) {

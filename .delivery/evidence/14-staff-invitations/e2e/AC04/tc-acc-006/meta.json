@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-ACC-006",
+  "title": "TC-ACC-006: a new email is saved only after the confirmation names its consequences",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 4.7,
+  "files": [],
+  "collectedAt": "2026-12-22T16:34:31.984Z"
+}

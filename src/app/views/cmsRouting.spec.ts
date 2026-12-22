@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
 import { authGuard } from '@app/router/guards'
 import { routes } from '@app/router/routes'
+import { buildNavigation } from '@layouts/navigation'
 import { buildUser } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 
@@ -27,6 +28,28 @@ it.each([
   await flushPromises()
   expect(router.currentRoute.value.name).toBe('forbidden')
   expect(wrapper.find('form').exists()).toBe(false)
+})
+
+// Ticket 14: Backend chỉ cấp quyền ADMINISTRATION_INTERNAL_ACCOUNT_* cho Admin.
+const SHOP_MANAGER = ['CATALOG_PRODUCT_VIEW', 'CATALOG_CATEGORY_VIEW', 'CATALOG_PRODUCT_OPTION_VIEW']
+const ADMIN = [...SHOP_MANAGER, 'ADMINISTRATION_INTERNAL_ACCOUNT_VIEW', 'ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE']
+
+it.each(['/internal-accounts', '/internal-accounts/new', '/internal-accounts/u1/edit'])(
+  'blocks %s for shop manager permissions',
+  async (path) => {
+    const { router } = await renderCms(SHOP_MANAGER)
+    await router.push(path)
+    await flushPromises()
+    expect(router.currentRoute.value.name).toBe('forbidden')
+  },
+)
+
+it('lists internal accounts in the sidebar for Admin permissions only', () => {
+  const sidebarPaths = (granted: string[]) =>
+    buildNavigation(routes, (permission) => granted.includes(permission)).sidebar.map((item) => item.path)
+
+  expect(sidebarPaths(SHOP_MANAGER)).not.toContain('/internal-accounts')
+  expect(sidebarPaths(ADMIN)).toContain('/internal-accounts')
 })
 
 // Ticket 12: Backend chỉ còn hai Vai trò cố định, không còn màn hình quản lý Vai trò.

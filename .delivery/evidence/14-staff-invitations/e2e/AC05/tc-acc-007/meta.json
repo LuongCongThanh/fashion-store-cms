@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "TC-ACC-007",
+  "title": "TC-ACC-007: re-enabling an account without a password says the invitation must be resent",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 4.7,
+  "files": [],
+  "collectedAt": "2026-12-22T16:34:31.984Z"
+}
