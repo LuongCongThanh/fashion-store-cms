@@ -13,7 +13,10 @@ export function useCreateVariantMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.products.createVariant' },
+    meta: {
+      errorContext: 'errorContext.products.createVariant',
+      errors: { 409: { field: 'sku', message: 'products.skuTaken' } },
+    },
     mutationFn: (input: VariantInput) => api.createVariant(toValue(id), input),
     onSuccess: invalidate,
   })
@@ -24,7 +27,11 @@ export function useUpdateVariantMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.products.updateVariant' },
+    // Chỉ đổi giá trả 409 (giá ≤ Giá khuyến mãi, BR-PRC-05); archive / unarchive không có 409 trong Contract.
+    meta: {
+      errorContext: 'errorContext.products.updateVariant',
+      errors: { 409: { field: 'price', message: 'salePrices.priceBelowSale' } },
+    },
     mutationFn: (input: { variantId: string; price?: number; archived?: boolean }) => {
       const productId = toValue(id)
       if (input.archived === undefined) return api.updateVariant(productId, input.variantId, { price: input.price })

@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-PEF-007",
+  "title": "TC-PEF-007: an overlapping sale price shows the form alert",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 5,
+  "files": [],
+  "collectedAt": "2026-12-22T08:34:23.297Z"
+}

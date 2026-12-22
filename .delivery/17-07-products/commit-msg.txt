@@ -1,0 +1,7 @@
+fix: 17-07-products declare product error handling
+
+Products mutations declare their displayed errors in meta.errors (ADR 0006):
+variant 409 on sku and price, sale price 409/400 on the form, and image
+upload states cancelled, rejected and failed. Composables drop try/catch,
+onError and status checks; the storage service rejects ApiError and
+CanceledError. Upload errors are read per color through useMutationState.

@@ -7,8 +7,7 @@ import { useColorsQuery } from '@modules/colors/lib/queries/useColorsQuery'
 import { useCreateVariantMutation, useUpdateVariantMutation } from '@modules/products/lib/queries/useVariantMutations'
 import { suggestSku, variantSchema } from '@modules/products/lib/schemas/product.schema'
 import { useSizesQuery } from '@modules/sizes/lib/queries/useSizesQuery'
-import { isApiError } from '@shared/api/errors/apiError'
-import { useNotify } from '@shared/composables/useNotify'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 
 import type { ProductDetail, ProductVariant } from '@modules/products/lib/api/products.api'
 import type { VariantInput } from '@modules/products/lib/schemas/product.schema'
@@ -18,20 +17,30 @@ import type { VariantInput } from '@modules/products/lib/schemas/product.schema'
  * slug), đổi giá, ngừng bán / bán lại. Mỗi thao tác là một lệnh API.
  */
 export function useProductVariants(id: MaybeRefOrGetter<string>, product: MaybeRefOrGetter<ProductDetail | undefined>) {
-  const notify = useNotify()
   const { t } = useT()
   const sizes = useSizesQuery()
   const colors = useColorsQuery()
   const create = useCreateVariantMutation(id)
   const update = useUpdateVariantMutation(id)
+  const createErrors = useApiErrors(create)
+  const updateErrors = useApiErrors(update)
   const draft = reactive<VariantInput>({ sizeId: '', colorId: '', sku: '', price: 0 })
-  const errors = ref<Partial<Record<keyof VariantInput, string>>>({})
+  /** Lỗi validate phía client; lỗi API (SKU trùng) do mutation khai báo. */
+  const formErrors = ref<Partial<Record<keyof VariantInput, string>>>({})
+  const errors = computed<Partial<Record<keyof VariantInput, string>>>(() => ({
+    ...formErrors.value,
+    ...createErrors.fieldErrors.value,
+  }))
   /** Người dùng tự gõ SKU thì không ghi đè bằng gợi ý nữa. */
   const skuTouched = ref(false)
   /** Giá đang sửa theo id Biến thể; bằng giá hiện tại nghĩa là không có gì để lưu. */
   const prices = reactive<Record<string, number>>({})
-  /** Lỗi khi lưu giá theo id Biến thể, ví dụ hạ dưới Giá khuyến mãi (BR-PRC-05). */
-  const priceErrors = reactive<Record<string, string>>({})
+  /** Lỗi khi lưu giá, gắn vào Biến thể của lần lưu gần nhất (ví dụ hạ dưới Giá khuyến mãi, BR-PRC-05). */
+  const priceErrors = computed<Record<string, string>>(() => {
+    const message = updateErrors.fieldErrors.value.price
+    const variantId = update.variables.value?.variantId
+    return message && variantId ? { [variantId]: message } : {}
+  })
 
   const selectableSizes = computed(() => (sizes.data.value ?? []).filter((size) => !size.isHidden))
   const selectableColors = computed(() => (colors.data.value ?? []).filter((color) => !color.isHidden))
@@ -54,47 +63,34 @@ export function useProductVariants(id: MaybeRefOrGetter<string>, product: MaybeR
     draft.sku = value.toUpperCase()
   }
 
-  async function add() {
+  function add() {
     if (create.isPending.value) return
+    // Lỗi API của lần thêm trước không còn đúng cho dữ liệu đang nhập.
+    create.reset()
     const parsed = variantSchema.safeParse(draft)
     const next: Partial<Record<keyof VariantInput, string>> = {}
     if (!parsed.success)
       for (const issue of parsed.error.issues) next[issue.path[0] as keyof VariantInput] = t('products.variantInvalid')
     if (taken.value.has(`${draft.sizeId}:${draft.colorId}`)) next.colorId = t('products.variantExists')
-    errors.value = next
+    formErrors.value = next
     if (!parsed.success || Object.keys(next).length) return
-    try {
-      await create.mutateAsync(parsed.data)
-      Object.assign(draft, { sizeId: '', sku: '' })
-      skuTouched.value = false
-    } catch (error) {
-      if (isApiError(error) && error.status === 409) errors.value = { sku: t('products.skuTaken') }
-      else notify.error(error)
-    }
+    create.mutate(parsed.data, {
+      onSuccess: () => {
+        Object.assign(draft, { sizeId: '', sku: '' })
+        skuTouched.value = false
+      },
+    })
   }
 
-  async function savePrice(variant: ProductVariant) {
+  function savePrice(variant: ProductVariant) {
     const price = prices[variant.id]
     if (price === undefined || price === variant.price) return
     if (!Number.isInteger(price) || price < 1) return
-    try {
-      await update.mutateAsync({ variantId: variant.id, price })
-      Reflect.deleteProperty(priceErrors, variant.id)
-    } catch (error) {
-      if (isApiError(error) && error.status === 409) priceErrors[variant.id] = t('salePrices.priceBelowSale')
-      else notify.error(error)
-    }
+    update.mutate({ variantId: variant.id, price })
   }
 
   function setArchived(variant: ProductVariant, archived: boolean) {
-    update.mutate(
-      { variantId: variant.id, archived },
-      {
-        onError: (error) => {
-          notify.error(error)
-        },
-      },
-    )
+    update.mutate({ variantId: variant.id, archived })
   }
 
   return {

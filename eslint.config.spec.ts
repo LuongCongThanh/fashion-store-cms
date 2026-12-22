@@ -118,7 +118,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/queries/useProductsQuery.ts', '@shared/api/generated/api.generated', true],
   ['src/modules/vouchers/lib/api/vouchers.api.ts', '@shared/api/generated/api.generated', false],
   ['src/modules/auth/lib/types/permission.types.ts', '@shared/api/generated/api.generated', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/generated/api.generated', true],
+  ['src/shared/form/focusFirstError.ts', '@shared/api/generated/api.generated', true],
   // shared/api không phụ thuộc ngược; lõi không biết endpoint (ADR 0005)
   ['src/shared/api/client/httpClient.ts', '@shared/api/generated/api.generated', false],
   ['src/shared/api/session/session.ts', '@modules/auth/lib/api/auth.api', true],
@@ -144,7 +144,7 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/shared/composables/useNotify.ts', '@modules/auth/lib/composables/useAuth', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/api/client/httpClient', true],
   ['src/shared/components/feedback/ErrorState.vue', '@shared/api/session/session', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/errors/apiError', false],
+  ['src/shared/form/focusFirstError.ts', '@shared/api/errors/apiError', false],
 ]
 
 describe('ranh giới import (BOUNDARIES)', () => {
@@ -194,8 +194,8 @@ const API_CORE_CASES: [string, string, boolean][] = [
   ['src/shared/composables/useNotify.ts', '@shared/api/client/httpClient', true],
   // shared/form, shared/formatting là tầng đáy
   ['src/shared/formatting/format.ts', '@shared/composables/useNotify', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@shared/components/feedback/ErrorState.vue', true],
-  ['src/shared/form/applyApiErrorToForm.ts', '@shared/api/errors/apiError', false],
+  ['src/shared/form/focusFirstError.ts', '@shared/components/feedback/ErrorState.vue', true],
+  ['src/shared/form/focusFirstError.ts', '@shared/api/errors/apiError', false],
   ['src/shared/formatting/format.ts', '@modules/auth/lib/composables/useAuth', true],
   // module không đọc error policy; riêng auth dùng session
   ['src/modules/products/lib/composables/useProductEditor.ts', '@shared/api/errors/errorPolicy', true],

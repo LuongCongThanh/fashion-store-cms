@@ -31,3 +31,9 @@
 - Review bắt mock `useConfirm` (bỏ qua dialog thật) và thiếu test xoá thành công, reset sau khi lưu; bấm nút trong `[role="dialog"]` như `ProductEditView.spec.ts` từ lần viết đầu.
 - Test Voucher xanh trên HEAD vì cách cũ cho cùng kết quả; chứng minh bằng revert từng phần (rule 409 tĩnh, toast lặp) thay vì đỏ trước khi sửa.
 - Ghi `## Comments` vào ticket trước G2 vẫn làm verify stale một lần; chạy lại verify gate ngay sau khi ghi.
+
+## 17-07-products (2026-12-22, full, 1 slice)
+- Lint chặn module import `errorPolicy` sau khi đã viết xong composable; đọc luật boundary trong `eslint.config.ts` ở phase plan khi AC cần đọc lỗi ngoài `useApiErrors`.
+- Dev server còn sót trên cổng 3001 chặn webServer của Playwright; kiểm cổng trước phase code.
+- Test real API cần ghi dữ liệu nhưng G1 không liệt kê lượt ghi nên phải bỏ qua; liệt kê ghi seed trên local BE ngay ở G1.
+- Sửa ticket file sau verify làm verification thành stale; ghi entry ship trước lần verify cuối.

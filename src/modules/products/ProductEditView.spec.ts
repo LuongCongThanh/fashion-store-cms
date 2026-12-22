@@ -162,3 +162,26 @@ it('falls back to the info tab for an unknown ?tab= value', async () => {
   expect(isShown(variantsHint)).toBe(false)
   expect(isShown(imagesHint)).toBe(false)
 })
+
+// AC01: sửa Sản phẩm không khai báo lỗi riêng; 409 là một toast mặc định, form giữ dữ liệu (ADR 0006).
+it('Update 409 shows one default toast', async () => {
+  const { wrapper, notifier, http } = await renderFeature(ProductEditView, {
+    path: '/products/p1/edit',
+    routePath: '/products/:id/edit',
+    permissions: ['CATALOG_PRODUCT_MANAGE'],
+    mock(http) {
+      http.onGet(/\/products\/p1$/).reply(200, { ...product, gender: 'UNISEX' })
+      http.onPatch(/\/admin\/products\/p1$/).reply(409, { statusCode: 409, message: 'Name taken', requestId: 'r' })
+      mockOptions(http)
+    },
+  })
+  await wrapper.find('input[name="name"]').setValue('Tên trùng')
+
+  await wrapper.find('form').trigger('submit')
+  await flushPromises()
+
+  expect(http.history.patch).toHaveLength(1)
+  expect(notifier.error).toHaveBeenCalledTimes(1)
+  expect(notifier.success).not.toHaveBeenCalled()
+  expect(wrapper.find('input[name="name"]').element).toHaveProperty('value', 'Tên trùng')
+})

@@ -8,6 +8,15 @@ import { errorDisplayOf } from '@shared/api/errors/errorPolicy'
 import type { MessageKey } from '@i18n/i18n'
 
 /**
+ * Trạng thái màn hình (`{ state }`) policy đã gắn cho một lỗi, khi lỗi không đến từ một `mutation.error` duy nhất:
+ * VD mỗi lần upload là một mutation riêng đọc qua `useMutationState`. Lỗi không khai báo `state` → `undefined`.
+ */
+export function apiErrorState(error: unknown): string | undefined {
+  const display = errorDisplayOf(error)
+  return display?.kind === 'state' ? display.state : undefined
+}
+
+/**
  * Lỗi của một mutation để view HIỂN THỊ (ADR 0006): đọc cách hiển thị policy đã quyết định, không tự quyết.
  * Dẫn xuất từ `mutation.error`, nên tự xoá khi gửi lại. Lỗi toast/silent không có gì ở đây.
  * Chỉ dành cho mutation: query không khai `errors` (`vueQuery.d.ts`), lỗi query hiện qua toast + `ErrorState`.

@@ -7,7 +7,7 @@ import { renderWithPlugins } from '@testing/render'
 
 import type { ErrorDisplay } from '@shared/api/errors/errorPolicy'
 
-import { useApiErrors } from './useApiErrors'
+import { apiErrorState, useApiErrors } from './useApiErrors'
 
 function renderErrors() {
   const error = ref<unknown>(null)
@@ -71,5 +71,18 @@ describe('useApiErrors', () => {
 
     expect(errors().fieldErrors.value).toEqual({})
     expect(errors().formError.value).toBeUndefined()
+  })
+})
+
+describe('apiErrorState', () => {
+  it('returns the declared state of an error and nothing for other displays', () => {
+    const rejected = new ApiError(422, 'UNPROCESSABLE', 'Bad image')
+    const toasted = new ApiError(500, 'INTERNAL', 'Boom')
+    tagErrorDisplay(rejected, { kind: 'state', state: 'rejected' })
+    tagErrorDisplay(toasted, { kind: 'toast' })
+
+    expect(apiErrorState(rejected)).toBe('rejected')
+    expect(apiErrorState(toasted)).toBeUndefined()
+    expect(apiErrorState(null)).toBeUndefined()
   })
 })

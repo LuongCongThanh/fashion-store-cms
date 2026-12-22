@@ -1,0 +1,159 @@
+{
+  "key": "17-07-products",
+  "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/07-products.md",
+  "title": "17-07 products error display migration",
+  "type": "story",
+  "phase": "publish",
+  "branch": "feature/17-07-products",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/07-products.md",
+      "version": "30df8674ee38",
+      "snapshot": ".delivery/17-07-products/sources/ticket.md",
+      "sha256": "30df8674ee38a97d1d7ae152d8eb9b9bc10acc318aecc50dc99c9d7001621e72",
+      "fetchedAt": "2026-12-22T07:52:23.066Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "f23636f3bac1",
+      "snapshot": ".delivery/17-07-products/sources/spec.md",
+      "sha256": "f23636f3bac14f3b69d8ae3a5889b7ebc5540fa554c4af372f09f5c995c7dc5b",
+      "fetchedAt": "2026-12-22T07:52:23.111Z"
+    },
+    "adr": {
+      "kind": "markdown",
+      "url": "docs/canonical/adr/0006-declarative-error-display.md",
+      "version": "70e6b0179998",
+      "snapshot": ".delivery/17-07-products/sources/adr.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-22T07:52:23.154Z"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "^/api/v1/admin/(products|sale-prices)(/.*)?$",
+      "scopedSha256": "0bf05ccb506b",
+      "version": "0bf05ccb506b",
+      "snapshot": ".delivery/17-07-products/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T07:52:25.114Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "codemap": "Mutations with errorHandling local: useProductMutations (create, update), useVariantMutations (create, update), useSalePriceMutations (create, update, end, delete), useProductImageMutations (upload). try/catch in useProductCreate, useProductEditor, useProductVariants (add, savePrice; setArchived onError), useProductSalePrices (submit, saveEdit, apiMessage; endNow/removeUpcoming onError), useProductImages (select, status 422, StorageUploadError). Views: ProductEditView, ProductVariants, ProductSalePrices, ProductImages, ImageUploader.",
+    "contract": "OpenAPI v0.14.1: variant archive/unarchive have no 409, so one update mutation can keep 409 to field price; sale price PATCH 409 is ended/locked/overlap; image POST 422 is rejected, 503 is storage down.",
+    "G1-upload": "Open G1 question: one upload mutation is shared by every color; useApiErrors only sees the last call, so a concurrent upload of another color hides the earlier error. Recommend useMutationState by mutationKey with errorDisplayOf per color; other option: block concurrent uploads (UI change).",
+    "service": "storageUpload.service: abort must reject with axios CanceledError (isSilent uses isCancel), storage failure with ApiError(0, NETWORK_ERROR).",
+    "tests": "ProductCreateView.spec 422-to-summary tests become outdated (default toast, sibling 17-06 Q3); trace rows CMS-PRD-01.b, CMS-PRC-01.a, CMS-ERROR-01.a.",
+    "G1-traceability": "User at G1 2026-12-22: add products evidence to CMS-ERROR-01.a and CMS-PRD-01.b; IDs and wording unchanged.",
+    "real-api": "Local be-demo ready (health 200) on 2026-12-22, but the AC02 real-API check needs writes (seed product + variant) that G1 did not approve; not run, listed at G2.",
+    "G2": "User approved ship at G2 on 2026-12-22 (answer: có)."
+  },
+  "commits": [
+    {
+      "sha": "8107bd11ab74132702a350c1dade392f95f8826f",
+      "date": "2026-12-22T15:38:32+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "ce31e7d1-3c36-4813-8fb4-1d2eb1f3d738",
+      "agent": "claude",
+      "since": "2026-12-22T07:55:02.765Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T07:56:14.335Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T07:57:35.871Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T07:59:39.374Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T08:32:20.757Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T08:32:35.273Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T08:37:16.121Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T08:37:16.565Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T08:38:06.723Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T08:40:57.537Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T08:40:57.537Z",
+    "reason": "G2 ship approval recorded; current ticket commit created"
+  },
+  "mode": "full",
+  "next": "delivered",
+  "blocked": [],
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T09:00:00Z",
+      "handoff": {
+        "exports": [
+          "apiErrorState(error) in shared/composables/useApiErrors"
+        ],
+        "decisions": [
+          "upload errors per color via useMutationState(productKeys.uploadImage)"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "shipStart": 0,
+  "shipBase": "c5b9d3bb42325e5b83ad37beafd5be9cc171551b"
+}
