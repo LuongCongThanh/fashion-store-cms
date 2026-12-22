@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "shows a duplicate Voucher code on the code field without a toast",
+  "title": "shows a duplicate Voucher code on the code field without a toast",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.3,
+  "files": [],
+  "collectedAt": "2026-12-22T07:40:52.198Z"
+}

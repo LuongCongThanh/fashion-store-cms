@@ -1,0 +1,155 @@
+{
+  "key": "17-06-vouchers-settings",
+  "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/06-vouchers-settings.md",
+  "title": "17-06 vouchers and store settings error display migration",
+  "type": "story",
+  "phase": "ship",
+  "branch": "feature/17-06-vouchers-settings",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/06-vouchers-settings.md",
+      "version": "e2c048240ad53c4ee848d9adc62b3a6cc2e3bef1d6954c7d18a67b15465f5b3e",
+      "snapshot": ".delivery/17-06-vouchers-settings/sources/ticket.md",
+      "sha256": "e2c048240ad53c4ee848d9adc62b3a6cc2e3bef1d6954c7d18a67b15465f5b3e",
+      "fetchedAt": "2026-12-22T07:10:02.425Z",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/06-vouchers-settings.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "f23636f3bac1",
+      "snapshot": ".delivery/17-06-vouchers-settings/sources/spec.md",
+      "sha256": "f23636f3bac14f3b69d8ae3a5889b7ebc5540fa554c4af372f09f5c995c7dc5b",
+      "fetchedAt": "2026-12-22T07:10:02.454Z",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md"
+    },
+    "adr": {
+      "kind": "markdown",
+      "url": "docs/canonical/adr/0006-declarative-error-display.md",
+      "version": "70e6b0179998",
+      "snapshot": ".delivery/17-06-vouchers-settings/sources/adr.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-22T07:10:02.484Z",
+      "ref": "docs/canonical/adr/0006-declarative-error-display.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "^/api/v1/admin/vouchers(/\\{id\\})?$",
+      "scopedSha256": "4080f6550d3c",
+      "version": "4080f6550d3c",
+      "snapshot": ".delivery/17-06-vouchers-settings/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T07:11:05.229Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q1": "Contract defines POST 409 as duplicate code and PATCH 409 as locked field; only the create path maps to code.",
+    "Q3": "errorPolicy.ts toasts every undeclared API error including 422 with fields (PR 186 review); applyApiErrorToForm stays for products until issue 07.",
+    "Q4": "settings:write is a PendingPermission and mock ADMIN lacks PRICING_VOUCHER_*; OrderDetail E2E overrides /me per spec."
+  },
+  "commits": [],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "e927f9f2-36c8-4c92-9006-3c4291e0ce95",
+      "agent": "claude",
+      "since": "2026-12-22T07:12:41.787Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T07:12:41.787Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T07:12:41.846Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T07:13:38.955Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T07:26:18.080Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T07:26:26.899Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T07:32:34.979Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T07:43:50.498Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T07:44:18.885Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-22T07:44:18.885Z",
+    "reason": "G2: user approved ship (commit, push, PR into dev) on 2026-12-22"
+  },
+  "blocked": [],
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T07:13:48Z",
+      "handoff": {
+        "exports": [
+          "Voucher save mutation declares create-only 409 field mapping; editors display through useApiErrors and the default toast"
+        ],
+        "decisions": [
+          "PATCH 409 and DELETE 409 stay default toasts; Store settings declares nothing"
+        ],
+        "forNext": [
+          "No dependent slices"
+        ]
+      }
+    }
+  ],
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "mode": "lite",
+  "currentSlice": "S1",
+  "next": "phase 6: source check, then commit via ship-pr",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 12,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "c5b9d3bb42325e5b83ad37beafd5be9cc171551b"
+}
