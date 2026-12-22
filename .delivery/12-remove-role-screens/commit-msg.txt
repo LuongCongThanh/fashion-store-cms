@@ -1,0 +1,7 @@
+docs: 12-remove-role-screens record the browser check and close the verify gate
+
+- Code shipped earlier in 570bc86 (#185); this delivery runs the missing verify gate only
+- Browser check vi/en x light/dark: Admin 41/41, test Shop manager 33/33 (AC01, AC03, AC04, AC06)
+- No new tests; npm test 691/691, lint, typecheck, i18n, docs:check green
+- Traceability: CMS-PERM-05.a becomes a tombstone (fixed roles, no role editor)
+- Docs: ticket entry, delivery spec, report, state, evidence

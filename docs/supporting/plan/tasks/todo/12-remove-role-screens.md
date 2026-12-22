@@ -1,5 +1,5 @@
 ---
-status: todo
+status: in-progress
 pr:
 blocked-by: []
 ---
@@ -27,4 +27,8 @@ Thực hiện cùng thay đổi CMS pin Contract Version có chứa be-demo#94: 
 
 - [x] Client sinh từ Contract Version chứa be-demo#94 không còn path Vai trò.
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
-- [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.
+- [x] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.
+
+## Comments
+
+- 2026-12-22 (ship): Mã đã giao ở `570bc86` (#185); lần giao này chỉ làm verify gate còn thiếu. Gate verify GREEN: lint, typecheck, cap:i18n, docs:check, scope, ac-trace; `npm test` 78 file, 691/691. Browser check trên Backend local, vi + en × sáng + tối: Admin 41/41 (không còn mục Vai trò trong sidebar, `/roles`, `/roles/new`, `/roles/:id/edit` → 404, Vai trò hiện nhãn cố định ở danh sách, chi tiết Tài khoản nội bộ và Hồ sơ); Quản lý shop thử (tạo qua Lời mời, đặt mật khẩu bằng link trong Mailpit) 33/33 (sidebar không có mục Admin-only, `/internal-accounts` → 403, `/roles*` → 404, Hồ sơ hiện "Quản lý shop" / "Shop manager"). Không chạy E2E (không đổi spec hay view). Traceability: `CMS-PERM-05.a` thành tombstone vì không còn màn hình sửa Vai trò. Chi tiết: `.delivery/tickets/12-remove-role-screens/12-remove-role-screens-report.md`.
