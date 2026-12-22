@@ -1,12 +1,20 @@
 # 06: vouchers, settings
 
-Status: in-progress
+Status: done
 
 **Blocked by:** 01
 
-- [ ] Voucher: `409 → field code (vouchers.codeTaken)` chỉ khi tạo mới (hai mutation hoặc rule theo thao tác); xoá dùng mặc định.
-- [ ] Cài đặt cửa hàng: mặc định (mọi lỗi toast).
-- [ ] Bỏ `try/catch` trong `useVoucherEditor`, `useStoreSettingsEditor`.
+- [x] Voucher: `409 → field code (vouchers.codeTaken)` chỉ khi tạo mới (hai mutation hoặc rule theo thao tác); xoá dùng mặc định.
+- [x] Cài đặt cửa hàng: mặc định (mọi lỗi toast).
+- [x] Bỏ `try/catch` trong `useVoucherEditor`, `useStoreSettingsEditor`.
+
+## Kết quả
+
+- Mutation lưu Voucher khai báo POST 409 → ô `code` (`vouchers.codeTaken`); PATCH 409 (field đã khoá) và DELETE 409 giữ toast mặc định.
+- Lưu Cài đặt cửa hàng không khai báo gì: mọi lỗi là một toast mặc định; 422 có `fields` không còn gắn vào field.
+- `useVoucherEditor`, `useStoreSettingsEditor` bỏ `try/catch` và `applyApiErrorToForm`; lưu thành công, validation và điều hướng giữ nguyên.
+- PR: [#205](https://github.com/LuongCongThanh/fashion-store-cms/pull/205).
+- Chưa kiểm: real API (mọi mục là hành vi UI local; Cài đặt cửa hàng chưa có endpoint Backend). Trạng thái triển khai trong ADR 0006 để issue cuối Ticket 17 cập nhật.
 
 ## Comments
 
