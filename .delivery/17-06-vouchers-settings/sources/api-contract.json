@@ -1,0 +1,774 @@
+{
+  "paths": {
+    "/api/v1/admin/vouchers": {
+      "get": {
+        "operationId": "AdminVoucherController_findAll_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "description": "Part of the code, case-insensitive",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VoucherStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedVoucherResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List vouchers, newest first; search by code, filter by status now",
+        "tags": [
+          "Admin CMS — Vouchers"
+        ]
+      },
+      "post": {
+        "operationId": "AdminVoucherController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVoucherDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoucherResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Code already exists"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a voucher; the code is stored upper case and never changes",
+        "tags": [
+          "Admin CMS — Vouchers"
+        ]
+      }
+    },
+    "/api/v1/admin/vouchers/{id}": {
+      "delete": {
+        "operationId": "AdminVoucherController_remove_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Voucher not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Already used"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an unused voucher; a used one can only be deactivated",
+        "tags": [
+          "Admin CMS — Vouchers"
+        ]
+      },
+      "get": {
+        "operationId": "AdminVoucherController_findOne_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoucherResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Voucher not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a voucher with its use count",
+        "tags": [
+          "Admin CMS — Vouchers"
+        ]
+      },
+      "patch": {
+        "description": "Unused: any field but the code. Used: only endsAt, totalLimit (not below usedCount), perBuyerLimit, isActive.",
+        "operationId": "AdminVoucherController_update_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVoucherDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoucherResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Voucher not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Field locked after first use"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change a voucher",
+        "tags": [
+          "Admin CMS — Vouchers"
+        ]
+      }
+    }
+  },
+  "schemas": {
+    "CreateVoucherDto": {
+      "properties": {
+        "code": {
+          "description": "3–32 letters, digits, - or _; stored upper case (BR-VCH-09)",
+          "type": "string"
+        },
+        "endsAt": {
+          "description": "Exclusive end, after startsAt",
+          "format": "date-time",
+          "type": "string"
+        },
+        "isActive": {
+          "default": true,
+          "type": "boolean"
+        },
+        "maxDiscount": {
+          "description": "PERCENT only; cap in VND",
+          "nullable": true,
+          "type": "number"
+        },
+        "minSubtotal": {
+          "default": 0,
+          "description": "Minimum Subtotal in VND",
+          "type": "number"
+        },
+        "perBuyerLimit": {
+          "description": "null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "startsAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "totalLimit": {
+          "description": "null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VoucherType"
+            }
+          ]
+        },
+        "value": {
+          "description": "PERCENT: 1–100; FIXED: integer VND > 0",
+          "type": "number"
+        }
+      },
+      "required": [
+        "code",
+        "type",
+        "value",
+        "startsAt",
+        "endsAt"
+      ],
+      "type": "object"
+    },
+    "ErrorResponseDto": {
+      "properties": {
+        "code": {
+          "description": "Mã ổn định để client rẽ nhánh giao diện; chỉ có ở vài lỗi (ADR 0025). Rẽ nhánh theo trường này, không theo `message`",
+          "enum": [
+            "invalid_link",
+            "consent_required",
+            "password_not_set",
+            "current_password_incorrect"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "description": "Thông báo lỗi; là mảng khi validate DTO thất bại (mỗi phần tử 1 lỗi field)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "requestId": {
+          "description": "Trùng header X-Request-Id, dùng để tra log",
+          "type": "string"
+        },
+        "statusCode": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "statusCode",
+        "message",
+        "requestId"
+      ],
+      "type": "object"
+    },
+    "PaginatedVoucherResponseDto": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/VoucherResponseDto"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/PaginationMetaDto"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "PaginationMetaDto": {
+      "properties": {
+        "limit": {
+          "type": "number"
+        },
+        "page": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "page",
+        "limit",
+        "total",
+        "totalPages"
+      ],
+      "type": "object"
+    },
+    "UpdateVoucherDto": {
+      "properties": {
+        "endsAt": {
+          "description": "Exclusive end, after startsAt",
+          "format": "date-time",
+          "type": "string"
+        },
+        "isActive": {
+          "default": true,
+          "type": "boolean"
+        },
+        "maxDiscount": {
+          "description": "PERCENT only; cap in VND",
+          "nullable": true,
+          "type": "number"
+        },
+        "minSubtotal": {
+          "default": 0,
+          "description": "Minimum Subtotal in VND",
+          "type": "number"
+        },
+        "perBuyerLimit": {
+          "description": "null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "startsAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "totalLimit": {
+          "description": "null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VoucherType"
+            }
+          ]
+        },
+        "value": {
+          "description": "PERCENT: 1–100; FIXED: integer VND > 0",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "VoucherResponseDto": {
+      "properties": {
+        "code": {
+          "description": "Upper case, immutable",
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "endsAt": {
+          "description": "Exclusive end",
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "maxDiscount": {
+          "description": "PERCENT only; cap in VND, null = no cap",
+          "nullable": true,
+          "type": "number"
+        },
+        "minSubtotal": {
+          "description": "Minimum Subtotal in VND, 0 = none",
+          "type": "number"
+        },
+        "perBuyerLimit": {
+          "description": "Uses per Buyer (account or phone), null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "startsAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VoucherStatus"
+            }
+          ],
+          "description": "At request time"
+        },
+        "totalLimit": {
+          "description": "Total uses, null = unlimited",
+          "nullable": true,
+          "type": "number"
+        },
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VoucherType"
+            }
+          ]
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "usedCount": {
+          "description": "Uses counted so far (orders arrive in slice C)",
+          "type": "number"
+        },
+        "value": {
+          "description": "PERCENT: 1–100; FIXED: integer VND",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "type",
+        "value",
+        "maxDiscount",
+        "minSubtotal",
+        "totalLimit",
+        "perBuyerLimit",
+        "usedCount",
+        "startsAt",
+        "endsAt",
+        "isActive",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "VoucherStatus": {
+      "enum": [
+        "ACTIVE",
+        "UPCOMING",
+        "ENDED",
+        "EXHAUSTED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "VoucherType": {
+      "enum": [
+        "PERCENT",
+        "FIXED"
+      ],
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+fix: 17-06-vouchers-settings declare voucher and store settings error handling
+
+- Voucher create mutation maps a duplicate-code 409 to the code field (AC01)
+- PATCH 409 (locked field) and DELETE 409 keep the default toast
+- Store settings save declares nothing: every error is one default toast (AC02)
+- useVoucherEditor and useStoreSettingsEditor drop try/catch and
+  applyApiErrorToForm; Voucher reads field errors through useApiErrors (AC03)
+- Tests: component specs for 409 field, default toasts, create and delete
+  navigation, validation, settings save; e2e TC-VOU-001, TC-SET-001 (route-mocked)
+- Docs: traceability CMS-ERROR-01.a, ticket file, delivery spec, report, state, evidence

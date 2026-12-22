@@ -16,7 +16,7 @@ export function useSaveStoreSettingsMutation() {
   const http = useHttpClient()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.settings.saveStore' },
+    meta: { errorContext: 'errorContext.settings.saveStore' },
     mutationFn: (input: StoreSettingsInput) => http.put('/settings/store', input),
     onSuccess: () => client.invalidateQueries({ queryKey: ['settings'] }),
   })

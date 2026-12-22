@@ -1,0 +1,141 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "operation",
+            "status"
+          ],
+          "rules": [
+            {
+              "when": {
+                "operation": "POST",
+                "status": "409"
+              },
+              "outcome": "Show vouchers.codeTaken on the code field, no toast"
+            },
+            {
+              "when": {
+                "operation": "POST",
+                "status": "500"
+              },
+              "outcome": "Show one default toast, without a field error"
+            },
+            {
+              "when": {
+                "operation": "PATCH",
+                "status": "409"
+              },
+              "outcome": "Show one default toast, without a field error"
+            },
+            {
+              "when": {
+                "operation": "DELETE",
+                "status": "409"
+              },
+              "outcome": "Show one default toast and stay on the editor"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "POST 409 maps vouchers.codeTaken to the Voucher code field",
+        "POST 500 uses the default toast once",
+        "PATCH 409 uses the default toast without the create-only field mapping",
+        "DELETE 409 uses the default toast once",
+        "TC-VOU-001: duplicate Voucher code appears on the code field"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "save accepted (200)"
+          ],
+          "invalid": [
+            "validation error with fields (422)",
+            "server error (500)"
+          ]
+        }
+      },
+      "cases": [
+        "A 422 with fields on save shows one default toast and no field error",
+        "A 500 on save shows one default toast",
+        "TC-SET-001: a failed Store settings save shows one toast"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "editing",
+              "event": "submit valid",
+              "to": "saved",
+              "outcome": "saved toast; Voucher returns to the list"
+            },
+            {
+              "from": "editing",
+              "event": "submit valid, API error",
+              "to": "failed",
+              "outcome": "policy display; edits kept"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "editing",
+              "event": "submit invalid",
+              "outcome": "validation error shown, no request sent"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "A successful Voucher create returns to the Voucher list",
+        "A Voucher validation error sends no request",
+        "A successful Store settings save shows the saved toast",
+        "A confirmed Voucher delete returns to the Voucher list",
+        "A Store settings validation error sends no request",
+        "TC-VOU-001: duplicate Voucher code appears on the code field",
+        "TC-SET-001: a failed Store settings save shows one toast"
+      ]
+    }
+  ]
+}
