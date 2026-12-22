@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md",
   "title": "View customers and lock their accounts on the real API",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -104,7 +104,12 @@
     "D1": "useCustomerAccountActions.ts added during S2 to keep CustomerDetailView thin (permission + status -> action, lock dialog state, unlock confirm, toasts); plan AC04 row updated",
     "D2": "Code review fixes: CustomerLastDisablement.vue (container without complex markup), customerOrderList.schema.ts (Zod list params in lib/schemas), status badge via slot (module-boundaries), AdminOrderSummary = Contract type (data-flow), DESIGN.md row for account status colours"
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "d9ba6d41564145e6bfc7e4585d470cd39235d97b",
+      "date": "2026-12-23T00:38:43+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -154,17 +159,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T17:07:35.175Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T17:40:20.788Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T17:07:35.175Z",
-    "reason": "user approved shipping 16 at G2"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T17:40:20.788Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
   },
   "branch": "feature/16-customers-view-and-lock",
   "mode": "full",
-  "next": "ship-pr: commit, push, PR into dev",
+  "next": "delivered",
   "blocked": [],
   "currentSlice": "S2",
   "devRecords": [

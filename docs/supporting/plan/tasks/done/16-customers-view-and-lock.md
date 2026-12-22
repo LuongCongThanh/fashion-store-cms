@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 212
 blocked-by: []
 ---
 
@@ -27,6 +27,13 @@ Cross-repo blocked by: none (be-demo#101 đã xong)
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [x] Kiểm trên trình duyệt: vi + en, sáng + tối; khoá một Khách hàng rồi thử đăng nhập storefront bằng Tài khoản đó.
+
+## Kết quả
+
+- Module `customers` gọi API thật `/admin/customers*`. Danh sách tìm theo email hoặc số điện thoại, lọc theo Trạng thái Tài khoản, phân trang trên URL. Chi tiết có hồ sơ, cách đăng nhập, lần khoá gần nhất và đơn của Khách hàng; không còn sổ địa chỉ, hoạt động hay form sửa. Khoá bắt buộc lý do, mở khoá có xác nhận.
+- Contract nâng lên `openapi-v0.22.0`.
+- PR: [#212](https://github.com/LuongCongThanh/fashion-store-cms/pull/212).
+- Chưa kiểm: Quản lý shop với Backend thật (chỉ route-mock); với Backend thật chưa chạy đủ 4 tổ hợp ngôn ngữ × giao diện.
 
 ## Comments
 

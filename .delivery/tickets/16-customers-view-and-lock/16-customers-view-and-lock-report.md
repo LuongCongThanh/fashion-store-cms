@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [16-customers-view-and-lock](../../../docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md) — View customers and lock their accounts on the real API |
+| Ticket | [16-customers-view-and-lock](../../../docs/supporting/plan/tasks/done/16-customers-view-and-lock.md) — View customers and lock their accounts on the real API |
 | Code | `feature/16-customers-view-and-lock` — chưa commit, dừng trước G2 |
 | Date | 2026-12-22 |
 | Mode | full (S1, S2) |

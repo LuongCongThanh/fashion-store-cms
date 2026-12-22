@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [16-customers-view-and-lock](../../../docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md) |
+| Ticket | [16-customers-view-and-lock](../../../docs/supporting/plan/tasks/done/16-customers-view-and-lock.md) |
 | Linked docs | Backend 03-user-stories US-1301, US-1302; 08-customer-account §4.1 (`600f5bcd`) |
 | API contract | `openapi-v0.22.0`, `/admin/customers*`, `GET /admin/orders` (`.delivery/16-customers-view-and-lock/sources/api-contract.json`) |
 | External status | ready: be-demo#101 done (Backend PR #285) |
