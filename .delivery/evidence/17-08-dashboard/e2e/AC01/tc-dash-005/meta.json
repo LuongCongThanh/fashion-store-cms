@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-DASH-005",
+  "title": "TC-DASH-005: reloading the dashboard loads the account once and shows the widgets without an error toast",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 4.2,
+  "files": [],
+  "collectedAt": "2026-12-22T15:27:54.543Z"
+}

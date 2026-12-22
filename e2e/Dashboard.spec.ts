@@ -135,3 +135,22 @@ test('TC-DASH-004 one failing widget shows an error with retry while the others 
   await expect(page.locator('[data-widget="orders"]')).toContainText('1.842')
   await expect(page.locator('[data-widget="products"]')).toContainText('128')
 })
+
+test('TC-DASH-005: reloading the dashboard loads the account once and shows the widgets without an error toast', async ({
+  page,
+}) => {
+  // Đếm lại mỗi lần tải trang: dev server có thể tải lại trang khi tối ưu dependency lần đầu.
+  let accountLoads = 0
+  page.on('request', (request) => {
+    if (request.resourceType() === 'document') accountLoads = 0
+    else if (new URL(request.url()).pathname.endsWith('/me')) accountLoads += 1
+  })
+  await openDashboard(page)
+  await page.reload()
+  await expect(page.getByText('Có 78 việc cần xử lý.')).toBeVisible()
+  await expect(page.locator('[data-widget="products"]')).toContainText('128')
+  await expect(page.getByRole('status', { name: 'Đang tải…' })).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Thông báo (F8)' }).getByRole('listitem')).toHaveCount(0)
+  // Guard nạp Tài khoản trước khi trang mount; trang không nạp lại: lần tải sau F5 chỉ một `GET /me`.
+  expect(accountLoads).toBe(1)
+})

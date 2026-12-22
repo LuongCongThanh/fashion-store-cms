@@ -1,0 +1,8 @@
+fix: 17-08-dashboard drop local error handling around ensureUser
+
+- DashboardView no longer catches ensureUser or calls notify.error: the account load error is
+  already toasted once by loadSessionAccount (mutation cache, ADR 0006); a remaining rejection
+  reaches the app error handler and the notifier shows each error object once [AC01]
+- tests: component test for GET /me 500 before the account is loaded (one error, logged by the
+  app handler, loading ends); e2e TC-DASH-005 reload loads the account once with no error toast
+- docs: CMS-ERROR-01.a evidence, issue 08 status, spec, report, state and evidence

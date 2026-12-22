@@ -1,0 +1,5 @@
+{
+  "shows a failed account load once and stops loading when the dashboard opens before the account is loaded": "AC01",
+  "loads the current user when opening the dashboard directly after a reload": "AC01",
+  "TC-DASH-005": "AC01"
+}
