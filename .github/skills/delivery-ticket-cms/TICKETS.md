@@ -35,7 +35,7 @@ All of them ship in the ticket's own PR ([SHIP.md](SHIP.md)).
 | --- | --- | --- |
 | spec | frontmatter `status: in-progress` | `Status: in-progress`; the folder `spec.md` too while it says `todo` |
 | ship | a dated entry under `## Comments` (create it at the end when missing): commands actually run and their result, browser check, traceability rows changed | the same, in the issue file |
-| done | `pr: <number>`, `status: done`, `## Kết quả` (what changed, PR, what was not verified) | `Status: done`; folder `spec.md` frontmatter `pr:` |
-| done, last open issue | - | `git mv` the folder from `todo/` to `done/`, fix links to it, move its row in `docs/supporting/plan/README.md` |
+| publish | `pr: <number>`, `status: done`, `## Kết quả` (what changed, PR, what was not verified) | `Status: done`; folder `spec.md` frontmatter `pr:` |
+| publish, last open issue | - | `git mv` the folder from `todo/` to `done/`, fix links to it, move its row in `docs/supporting/plan/README.md` |
 
 A one-file ticket closed as done also moves from `todo/` to `done/` with `git mv`, with its row in the plan README. Status words are only those of issue-tracker.md (`done`, never `completed`).
