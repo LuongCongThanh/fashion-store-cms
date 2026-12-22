@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/done/13-set-password-page.md",
   "title": "Add one set-password page for invitations and password resets",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -100,6 +100,11 @@
     {
       "sha": "d413cd78969eb22e9b4aa3b3083331deae431313",
       "date": "2026-12-22T11:00:36+07:00"
+    },
+    {
+      "sha": "64b44ec57265cb587a79666658b7d22f0b38b480",
+      "date": "2026-12-22T11:47:02+07:00",
+      "note": "AC03 real invitation check (repair S2)"
     }
   ],
   "deliveryTarget": "pr",
@@ -191,17 +196,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T04:44:43.093Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T04:48:55.640Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T04:44:43.093Z",
-    "reason": "G2 automatic: checks pass (verify GREEN, VERIFICATION OK, REPORT OK, SHIP OK); follow-up commit + push to PR #203 within saved target pr; writes on be-demo local approved by user (Q9)"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T04:48:55.640Z",
+    "reason": "current ticket commit created (64b44ec); verify rerun GREEN"
   },
   "branch": "feature/13-set-password-page",
   "mode": "full",
-  "next": "wait for the user's explicit yes to ship (overlay SHIP.md G2 question), then follow-up docs commit via ship-pr on PR #203",
+  "next": "delivered",
   "blocked": [],
   "currentSlice": "S2",
   "deliveryMetrics": {
