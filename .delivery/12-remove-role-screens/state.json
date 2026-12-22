@@ -1,0 +1,125 @@
+{
+  "key": "12-remove-role-screens",
+  "url": "docs/supporting/plan/tasks/todo/12-remove-role-screens.md",
+  "title": "Remove custom role screens and use the two fixed roles",
+  "type": "story",
+  "phase": "publish",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "bug": null,
+  "slices": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "version": "5bffb9a1a034",
+      "snapshot": ".delivery/12-remove-role-screens/sources/ticket.md",
+      "sha256": "5bffb9a1a034140124421865c955b8dadb0f6e18b522e6c2a6ec595590f52580",
+      "fetchedAt": "2026-12-22T10:38:51.650Z",
+      "ref": "docs/supporting/plan/tasks/todo/12-remove-role-screens.md"
+    },
+    "apiContract": null
+  },
+  "sinceRef": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02",
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q3": "CMS-PERM-05.a mô tả Staff sửa Role; từ 570bc86 không còn màn hình hay API sửa Vai trò nên criterion không còn đối tượng. Tombstone cần người dùng duyệt ở G2."
+  },
+  "commits": [
+    {
+      "sha": "e3659234da26326d7c0fb3b6a3bac29079147da9",
+      "date": "2026-12-22T20:27:47+07:00"
+    },
+    {
+      "sha": "4c5888d0e26cb678da03a98bf9c7a3f10d5b7922",
+      "date": "2026-12-22T20:29:49+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "88fbf3fe-13ac-4792-b089-a2a220fcc8ec",
+      "agent": "claude",
+      "since": "2026-12-22T10:40:25.469Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T10:40:25.469Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T10:40:39.230Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T10:40:39.296Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T10:40:52.270Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T10:40:52.297Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T10:50:09.984Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T10:50:30.538Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T13:26:51.534Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T13:30:00.482Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T13:30:00.482Z",
+    "reason": "G2 ship approval recorded by user; ticket commits created"
+  },
+  "branch": "feature/12-remove-role-screens",
+  "mode": "lite",
+  "next": "delivered",
+  "blocked": [],
+  "devRecords": [
+    {
+      "id": "t12-shopmgr-1797936414611@example.test",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "Quản lý shop thử: Lời mời POST /admin/staff 201 + set-password 200 (Mailpit); dùng lại cho ticket 15"
+    }
+  ],
+  "deliveryMetrics": {
+    "workers": 0,
+    "reviewFindings": 1,
+    "fixRounds": 0,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02"
+}
