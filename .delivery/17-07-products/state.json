@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/07-products.md",
   "title": "17-07 products error display migration",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "feature/17-07-products",
   "sources": {
     "ticket": {
@@ -55,7 +55,12 @@
     "real-api": "Local be-demo ready (health 200) on 2026-12-22, but the AC02 real-API check needs writes (seed product + variant) that G1 did not approve; not run, listed at G2.",
     "G2": "User approved ship at G2 on 2026-12-22 (answer: có)."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "8107bd11ab74132702a350c1dade392f95f8826f",
+      "date": "2026-12-22T15:38:32+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -105,16 +110,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T08:38:06.723Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T08:40:57.537Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T08:38:06.723Z",
-    "reason": "G2: user answered yes to ship on 2026-12-22; checks green"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T08:40:57.537Z",
+    "reason": "G2 ship approval recorded; current ticket commit created"
   },
   "mode": "full",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [],
   "slices": [
     {

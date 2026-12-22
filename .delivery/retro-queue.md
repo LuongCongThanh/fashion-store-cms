@@ -25,3 +25,9 @@
 - Phiên mới thay phiên cũ cần xoá Query cache: `session.signIn` không tự xoá, chỉ `logout` mới xoá.
 - Nhánh thành công trên API thật cần Mailpit; kiểm Docker trước khi lên lịch browser check của luồng email.
 - Sau PR: Admin local lệch `.env` (401) vì be-demo chưa `db:sync`; mỗi link Lời mời dùng một lần nên vi/en × sáng/tối cần 4 Lời mời. Liệt kê các ghi này ở G1 để khỏi phải hỏi lại khi kiểm.
+
+## 17-07-products (2026-12-22, full, 1 slice)
+- Lint chặn module import `errorPolicy` sau khi đã viết xong composable; đọc luật boundary trong `eslint.config.ts` ở phase plan khi AC cần đọc lỗi ngoài `useApiErrors`.
+- Dev server còn sót trên cổng 3001 chặn webServer của Playwright; kiểm cổng trước phase code.
+- Test real API cần ghi dữ liệu nhưng G1 không liệt kê lượt ghi nên phải bỏ qua; liệt kê ghi seed trên local BE ngay ở G1.
+- Sửa ticket file sau verify làm verification thành stale; ghi entry ship trước lần verify cuối.

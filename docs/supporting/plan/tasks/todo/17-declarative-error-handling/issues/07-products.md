@@ -1,14 +1,21 @@
 # 07: products
 
-Status: in-progress
+Status: done
 
 **Blocked by:** 01
 
-- [ ] Tạo, sửa Sản phẩm: mặc định.
-- [ ] Biến thể: tạo `409 → field sku`; đổi giá `409 → field price (salePrices.priceBelowSale)` theo từng Biến thể; ngừng/bán lại dùng mặc định.
-- [ ] Giá khuyến mãi: `409 → form salePrices.conflict`, `400 → form salePrices.rejected`; kết thúc/xoá dùng mặc định. Bỏ `apiMessage`.
-- [ ] Upload ảnh: `aborted → state cancelled`, `422 → state rejected`, `network`/`default → state failed`; `StorageUploadError` đổi thành `ApiError` mạng ở service.
-- [ ] Bỏ `try/catch`, `onError` trong các composable của products. Một phần đã làm ở PR #186: `useProductImages` bỏ `onError → notify.error` khi đặt ảnh chính và xoá ảnh; vẫn còn kiểm `status === 422` khi upload.
+- [x] Tạo, sửa Sản phẩm: mặc định.
+- [x] Biến thể: tạo `409 → field sku`; đổi giá `409 → field price (salePrices.priceBelowSale)` theo từng Biến thể; ngừng/bán lại dùng mặc định.
+- [x] Giá khuyến mãi: `409 → form salePrices.conflict`, `400 → form salePrices.rejected`; kết thúc/xoá dùng mặc định. Bỏ `apiMessage`.
+- [x] Upload ảnh: `aborted → state cancelled`, `422 → state rejected`, `network`/`default → state failed`; `StorageUploadError` đổi thành `ApiError` mạng ở service.
+- [x] Bỏ `try/catch`, `onError` trong các composable của products. Một phần đã làm ở PR #186: `useProductImages` bỏ `onError → notify.error` khi đặt ảnh chính và xoá ảnh; vẫn còn kiểm `status === 422` khi upload.
+
+## Kết quả
+
+- Mutation của products khai báo lỗi trong `meta.errors`: Biến thể 409 → ô SKU hoặc ô giá, Giá khuyến mãi 409/400 → form, upload ảnh → `cancelled` / `rejected` / `failed`. Tạo và sửa Sản phẩm, ngừng/bán lại Biến thể, kết thúc/xoá Giá khuyến mãi dùng toast mặc định.
+- Các composable của products bỏ `try/catch`, `onError`, `apiMessage` và `applyApiErrorToForm`; lỗi upload đọc theo từng màu qua `useMutationState`.
+- PR: [#206](https://github.com/LuongCongThanh/fashion-store-cms/pull/206).
+- Chưa kiểm: real API cho 409 của Biến thể; browser check `en` và nền tối. Trạng thái triển khai trong ADR 0006 để issue cuối Ticket 17 cập nhật.
 
 ## Comments
 
