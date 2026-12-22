@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [14-staff-invitations](../../../docs/supporting/plan/tasks/todo/14-staff-invitations.md) — Lời mời Tài khoản Quản lý shop trong CMS |
+| Ticket | [14-staff-invitations](../../../docs/supporting/plan/tasks/done/14-staff-invitations.md) — Lời mời Tài khoản Quản lý shop trong CMS |
 | Code | `feature/14-staff-invitations` — commits: `git log --oneline --grep "14"` (chưa commit, đang ở G2) |
 | Date | 2026-12-22 |
 | Mode | full (slices S1, S2; S3 thêm ở G2) |

@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 211
 blocked-by: [12-remove-role-screens, 13-set-password-page]
 ---
 
@@ -31,6 +31,13 @@ Cross-repo blocked by: none (be-demo#97 đã xong)
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [x] Kiểm trên trình duyệt: vi + en, sáng + tối; mời → mở thư ở Mailpit → đặt mật khẩu → đăng nhập bằng Tài khoản Quản lý shop.
+
+## Kết quả
+
+- Danh sách Tài khoản nội bộ có cột Lời mời. Tài khoản Chờ kích hoạt có nút "Gửi lại Lời mời". Họ tên và email sửa trên một form, đổi email thì hỏi xác nhận. Vô hiệu hoá và bật lại đều hỏi xác nhận; bật lại Tài khoản chưa có mật khẩu thì báo cần gửi lại Lời mời. Quản lý shop không vào được mục này.
+- Ô email dài bị cắt để đủ 5 cột ở 1280 px. `ConfirmDialog` dùng chung cho tiêu đề dài xuống dòng.
+- PR: [#211](https://github.com/LuongCongThanh/fashion-store-cms/pull/211).
+- Chưa kiểm: bảng ở 375 px vẫn cuộn ngang trong khung, theo DESIGN.md. Follow-up: `TableLink` dùng chung, factory staff, `FormErrorSummary` cho form sửa inline.
 
 ## Comments
 

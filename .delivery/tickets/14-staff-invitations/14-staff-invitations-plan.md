@@ -25,7 +25,7 @@ Mọi khoá mới có ở cả vi và en.
 | AC06 | — | Không sửa (external) | — | — |
 | AC07 | `src/app/views/cmsRouting.spec.ts`, `e2e/InternalAccounts.spec.ts` | Chỉ thêm test | — | — |
 | AC08 | `src/modules/accounts/InternalAccountCreateView.spec.ts`, `src/modules/accounts/InternalAccountListView.spec.ts`, `src/modules/accounts/InternalAccountEditView.spec.ts`, `src/modules/accounts/lib/api/accounts.api.spec.ts`, `e2e/InternalAccounts.spec.ts` | Test mục 2; TC-ACC-001/002/003 cập nhật vì chữ và hộp xác nhận đổi | — | — |
-| AC08 | `docs/canonical/testing/traceability.md`, `docs/supporting/plan/tasks/todo/14-staff-invitations.md`, `docs/canonical/conventions/module-structure.md` | CMS-ACC-01.b/.c, CMS-PERM-01.a; 02.a–d chỉ khi duyệt (Q9); thao tác `accounts` (review S4) | — | — |
+| AC08 | `docs/canonical/testing/traceability.md`, `docs/supporting/plan/tasks/done/14-staff-invitations.md`, `docs/canonical/conventions/module-structure.md` | CMS-ACC-01.b/.c, CMS-PERM-01.a; 02.a–d chỉ khi duyệt (Q9); thao tác `accounts` (review S4) | — | — |
 
 Shared files (G1 approves each):
 

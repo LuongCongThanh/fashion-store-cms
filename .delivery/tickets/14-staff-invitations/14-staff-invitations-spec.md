@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [14-staff-invitations](../../../docs/supporting/plan/tasks/todo/14-staff-invitations.md) |
+| Ticket | [14-staff-invitations](../../../docs/supporting/plan/tasks/done/14-staff-invitations.md) |
 | Linked docs | Backend 07-identity-access §2.2, §2.3, §3.3; 03-user-stories US-1001; user-profile §4.4 (280953db) |
 | API contract | `openapi-v0.14.1`, `/admin/staff*` (`.delivery/14-staff-invitations/sources/api-contract.json`) |
 | External status | ready: be-demo#97 `done` (Backend ticket 97, PR #265) |

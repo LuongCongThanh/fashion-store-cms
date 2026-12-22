@@ -52,3 +52,8 @@
 - Gate verify sau khi sửa ticket file đỏ ở e2e vì thiếu `--specs`; khi rerun gate cho spec E2E đã plan, luôn truyền `--specs` của plan.
 - Vite và Playwright bị dừng đột ngột để lại `node_modules/.vite/lock/<hash>.json`, lần chạy sau báo "Found another Vite dev process"; xoá lock chỉ sau khi chắc PID đã chết.
 - Nhánh lỗi `/me` của view không tái hiện được trên trình duyệt vì guard nạp Tài khoản trước; ghi giới hạn này ngay ở G1.
+
+## 14-staff-invitations (2026-12-22, full, 3 slices)
+- `collect-evidence` chỉ đọc JSON của test runner, nên kết quả real API từ script (real-A) không vào INDEX và `check-ac-trace` đỏ ở ship cho AC chỉ có real API. Viết real-A thành Playwright test hoặc ghi dòng `real` vào INDEX ngay ở verify.
+- Gate `tests` timeout hàng loạt khi hai worktree chạy test cùng lúc; chạy gate verify cuối khi máy rảnh.
+- Người dùng yêu cầu sửa hai lỗi UI ở G2: browser check nên có khung 1280 và 375 với dữ liệu dài (email dài) ngay từ verify.

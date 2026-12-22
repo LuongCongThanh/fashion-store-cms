@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/14-staff-invitations.md",
   "title": "Invite shop managers by email and manage their invitations",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -136,7 +136,12 @@
     "Q8": "user-profile 4.4: moi truy van /admin/staff loc role STAFF, :id cua Admin -> 404",
     "G1": "automatic G1 per SKILL.md Gates §2, delegated by main session; pre-existing a11y probe on HEAD (list, create, edit): no violation; writes W1-W5 pre-approved by user (main session records approvedMutations)"
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "7514339dd3351c0c4a6a7d8f264be6f11ee470d3",
+      "date": "2026-12-22T23:39:08+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -226,13 +231,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T16:35:22.391Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T16:40:13.877Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T16:35:22.391Z",
-    "reason": "user approved shipping 14 at G2 after the two UI fixes"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T16:40:13.877Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
   },
   "approvedMutations": [
     "W1 be-demo local: invite t14-*@example.test (POST /admin/staff)",
@@ -258,7 +268,7 @@
   "blocked": [],
   "branch": "feature/14-staff-invitations",
   "mode": "full",
-  "next": "ship-pr: commit, push, PR into dev",
+  "next": "delivered",
   "currentSlice": "S3",
   "shipStart": 0,
   "shipBase": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02"
