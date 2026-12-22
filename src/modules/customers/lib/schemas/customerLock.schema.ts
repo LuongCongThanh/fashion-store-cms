@@ -16,4 +16,3 @@ export const customerLockSchema = (t: Translate) =>
       .min(1, t('customers.reasonRequired'))
       .max(LOCK_REASON_MAX, t('customers.reasonTooLong', { max: LOCK_REASON_MAX })),
   })
-export type CustomerLockInput = z.infer<ReturnType<typeof customerLockSchema>>

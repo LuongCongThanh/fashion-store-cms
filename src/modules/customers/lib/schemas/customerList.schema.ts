@@ -19,4 +19,3 @@ export const customerListSchema = z.object({
   search: z.string().trim().max(SEARCH_MAX).default(''),
   status: z.enum(CUSTOMER_STATUSES).optional(),
 })
-export type CustomerListParams = z.infer<typeof customerListSchema>

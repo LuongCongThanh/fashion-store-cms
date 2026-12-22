@@ -28,7 +28,7 @@
 | Component | Vị trí hiện có | Trạng thái |
 |---|---|---|
 | `AppBreadcrumb`, `LanguageSwitcher`, `ThemeSwitcher` | `src/layouts/components/` | implemented |
-| `PageContainer`, `PageTabs` | `src/shared/components/page/` | implemented |
+| `PageContainer` | `src/shared/components/page/` | implemented |
 | `StatusBadge`, `LoadingState` | `src/shared/components/feedback/` | implemented |
 | `FilterDateRange`, `ActiveFilterTags` | `src/shared/components/list/` | implemented |
 | Bảng dùng chung | `src/shared/components/table/DataTable.vue` | implemented |
