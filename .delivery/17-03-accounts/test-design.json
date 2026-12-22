@@ -1,0 +1,45 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["409 duplicate-email response"],
+          "invalid": ["non-409 API error"]
+        }
+      },
+      "cases": [
+        "duplicate email response shows the email-taken message under the email field without a toast",
+        "non-409 create failure shows the default operation toast without an email field error"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "result"],
+          "rules": [
+            {
+              "when": { "operation": "rename", "result": "API error" },
+              "outcome": "the default operation toast is shown"
+            },
+            {
+              "when": { "operation": "status change", "result": "API error" },
+              "outcome": "the default operation toast is shown"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "rename failure displays the default operation toast",
+        "status change failure displays the default operation toast"
+      ]
+    }
+  ]
+}

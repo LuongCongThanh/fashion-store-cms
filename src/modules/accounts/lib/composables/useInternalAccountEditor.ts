@@ -39,7 +39,7 @@ export function useInternalAccountEditor() {
   )
   const nameDirty = computed(() => !!query.data.value && name.value.trim() !== (query.data.value.name ?? ''))
 
-  async function saveName() {
+  function saveName() {
     if (!canWrite.value || !nameDirty.value || rename.isPending.value) return
     const parsed = renameInternalAccountSchema.safeParse({ fullName: name.value })
     if (!parsed.success) {
@@ -47,12 +47,11 @@ export function useInternalAccountEditor() {
       return
     }
     nameError.value = undefined
-    try {
-      await rename.mutateAsync(parsed.data)
-      notify.success('common.saved')
-    } catch (error) {
-      notify.error(error)
-    }
+    rename.mutate(parsed.data, {
+      onSuccess: () => {
+        notify.success('common.saved')
+      },
+    })
   }
 
   async function setStatus(next: 'ACTIVE' | 'DISABLED') {
@@ -68,11 +67,7 @@ export function useInternalAccountEditor() {
       }))
     )
       return
-    try {
-      await status.mutateAsync(next)
-    } catch (error) {
-      notify.error(error)
-    }
+    status.mutate(next)
   }
 
   return {

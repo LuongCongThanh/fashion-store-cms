@@ -53,3 +53,25 @@ it('shows a taken email under the email field', async () => {
   expect(wrapper.text()).toContain('Email đã được dùng')
   expect(notifier.error).not.toHaveBeenCalled()
 })
+
+it('shows the default operation toast for a non-409 create failure', async () => {
+  const { wrapper, notifier } = await renderFeature(InternalAccountCreateView, {
+    path: '/internal-accounts/new',
+    permissions: MANAGE,
+    mock(http) {
+      http.onPost(/\/admin\/staff$/).reply(500, {
+        statusCode: 500,
+        message: 'Server error',
+        requestId: 'r1',
+      })
+    },
+  })
+
+  await wrapper.find('input[name="email"]').setValue('lan@shop.vn')
+  await wrapper.find('form').trigger('submit')
+  await flushPromises()
+
+  expect(notifier.error).toHaveBeenCalledTimes(1)
+  expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status: 500 })
+  expect(wrapper.text()).not.toContain('Email đã được dùng')
+})

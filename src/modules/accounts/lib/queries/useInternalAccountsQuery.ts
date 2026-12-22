@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, toValue } from 'vue'
 
+import type { MutationMeta } from '@tanstack/vue-query'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { useAccountsApi } from '@modules/accounts/lib/api/accounts.api'
@@ -35,10 +36,14 @@ export function useInternalAccountQuery(id: MaybeRefOrGetter<string>) {
 }
 
 /** Mọi thay đổi trả lại tài khoản mới nhất: ghi thẳng vào cache chi tiết, làm mới danh sách. */
-function useAccountMutation<TInput>(errorContext: MessageKey, fn: (input: TInput) => Promise<InternalAccount>) {
+function useAccountMutation<TInput>(
+  errorContext: MessageKey,
+  fn: (input: TInput) => Promise<InternalAccount>,
+  errors?: MutationMeta['errors'],
+) {
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local', errorContext },
+    meta: { errorContext, ...(errors ? { errors } : {}) },
     mutationFn: fn,
     onSuccess: async (account) => {
       client.setQueryData([KEY, 'detail', account.id], account)
@@ -49,8 +54,10 @@ function useAccountMutation<TInput>(errorContext: MessageKey, fn: (input: TInput
 
 export function useCreateInternalAccountMutation() {
   const api = useAccountsApi()
-  return useAccountMutation('errorContext.internalAccounts.create', (input: CreateInternalAccountInput) =>
-    api.create(input),
+  return useAccountMutation(
+    'errorContext.internalAccounts.create',
+    (input: CreateInternalAccountInput) => api.create(input),
+    { 409: { field: 'email', message: 'internalAccounts.emailTaken' } },
   )
 }
 
