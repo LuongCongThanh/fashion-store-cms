@@ -15,7 +15,7 @@ blocked-by: []
 - [ ] Tái hiện: test cho guard khi `POST /auth/refresh` trả `429`, và khi `GET /me` trả `429` sau refresh thành công.
 - [ ] Navigation đầu tiên luôn kết thúc: phiên chưa phục hồi được vì `429` hoặc lỗi mạng không làm router treo.
 - [ ] Người dùng thấy thông báo và cách thử lại (vi + en), thay cho trang trắng. Không đăng xuất người dùng chỉ vì `429`.
-- [ ] Lỗi khai báo theo [ADR 0006](../../../canonical/adr/0006-declarative-error-display.md), không thêm `try/catch` ở view.
+- [ ] Lỗi khai báo theo [ADR 0006](../../../../canonical/adr/0006-declarative-error-display.md), không thêm `try/catch` ở view.
 
 **Ngoài phạm vi.** Đổi giới hạn rate limit của Backend.
 
