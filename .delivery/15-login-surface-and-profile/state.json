@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/15-login-surface-and-profile.md",
   "title": "Send X-Client-Surface, read /me, and add my profile and password page",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -30,7 +30,12 @@
   "notes": {
     "Q4": "Không có Khách hàng seed; tạo Khách hàng (đăng ký storefront) không nằm trong danh sách ghi đã duyệt. Unit LoginView.spec.ts phủ nhánh Backend từ chối CUSTOMER. Browser check làm phương án b, phần mật khẩu đúng để người dùng quyết."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "e08c997639c76fb9ddebfe740df57c51ac01fa30",
+      "date": "2026-12-22T23:08:44+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -80,17 +85,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T16:07:30.372Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T16:09:23.236Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T16:07:30.372Z",
-    "reason": "user approved shipping 15 at G2 after the test Customer check"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T16:09:23.236Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
   },
   "branch": "feature/15-login-surface-and-profile",
   "mode": "lite",
-  "next": "ship-pr: commit, push, PR into dev",
+  "next": "delivered",
   "blocked": [],
   "devRecords": [
     {

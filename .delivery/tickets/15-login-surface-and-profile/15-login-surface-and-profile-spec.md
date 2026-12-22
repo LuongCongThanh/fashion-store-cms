@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [15-login-surface-and-profile](../../../docs/supporting/plan/tasks/todo/15-login-surface-and-profile.md) |
+| Ticket | [15-login-surface-and-profile](../../../docs/supporting/plan/tasks/done/15-login-surface-and-profile.md) |
 | Linked docs | Backend identity/access rules (chỉ tham khảo, không snapshot: mọi AC đã giao) |
 | API contract | openapi-v0.14.1 (không đổi trong lần giao này) |
 | External status | ready (be-demo#99, #100 đã done theo main session, 2026-12-22) |

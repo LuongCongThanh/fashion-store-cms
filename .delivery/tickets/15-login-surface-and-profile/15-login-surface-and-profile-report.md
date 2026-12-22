@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [15-login-surface-and-profile](../../../docs/supporting/plan/tasks/todo/15-login-surface-and-profile.md) — Send X-Client-Surface, read /me, and add my profile and password page |
+| Ticket | [15-login-surface-and-profile](../../../docs/supporting/plan/tasks/done/15-login-surface-and-profile.md) — Send X-Client-Surface, read /me, and add my profile and password page |
 | Code | `feature/15-login-surface-and-profile` — mã đã có trên `dev` qua `570bc86` (#185); lần giao này không có commit mã |
 | Date | 2026-12-22 |
 | Mode | lite (không có slice code) |

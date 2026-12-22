@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 210
 blocked-by: []
 ---
 
@@ -28,6 +28,13 @@ Cross-repo blocked by: none (be-demo#99, be-demo#100 đã xong)
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [x] Kiểm trên trình duyệt: vi + en, sáng + tối; Admin và Quản lý shop.
+
+## Kết quả
+
+- CMS gắn `X-Client-Surface: backoffice` vào mọi request, bỏ nhánh tự chặn `CUSTOMER`, đọc Tài khoản từ `GET /me`. Có trang Hồ sơ của tôi: sửa họ tên, đổi mật khẩu (giữ phiên này, đăng xuất thiết bị khác), đăng xuất khỏi mọi thiết bị. Mã giao ở `570bc86` (#185).
+- Browser check trên Backend local, vi + en × sáng + tối: Admin 47/47, Quản lý shop thử 34/34, Khách hàng thử 20/20 (BR-AUTH-08).
+- PR: [#210](https://github.com/LuongCongThanh/fashion-store-cms/pull/210).
+- Chưa kiểm: đi hết trang Hồ sơ bằng bàn phím.
 
 ## Comments
 

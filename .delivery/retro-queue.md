@@ -42,3 +42,8 @@
 - Năm luồng dùng chung Backend local làm `POST /auth/refresh` bị 429 lúc khởi động; giãn nhịp browser check giữa các luồng.
 - Script Playwright tạm để trong `.playwright-mcp/` bị lint quét và làm gate đỏ; để script ngoài worktree.
 - Sửa traceability ở G2 cần thêm file vào plan lite, không thì `check-scope` đỏ.
+
+## 15-login-surface-and-profile (2026-12-22, lite, không có slice code)
+- Kiểm BR-AUTH-08 cần một Khách hàng có mật khẩu đúng, nhưng danh sách ghi duyệt ở G1 không có; liệt kê việc tạo Khách hàng thử ngay ở G1.
+- Tiêu chí "không giữ phiên" đếm mọi khoá sessionStorage nên bắt nhầm `vue-router:scroll`; chỉ đếm khoá có token/session/auth và cookie.
+- Ba luồng dùng chung Backend local thì `POST /auth/login` trả 429 thường xuyên; script phải đợi rồi thử lại.
