@@ -67,6 +67,7 @@ Mode: lite. Không có slice code (mọi AC đã giao); một slice `S1` chỉ �
 | AC03 | — | Không đổi | `src/modules/accounts/InternalAccountListView.spec.ts` (có sẵn) | — | — | — |
 | AC04 | — | Không đổi | `src/layouts/navigation.spec.ts` (có sẵn) | — | — | — |
 | AC06 | — | Không đổi | `src/app/views/cmsRouting.spec.ts` (có sẵn) | — | — | — |
+| AC01 | `docs/canonical/testing/traceability.md` | `CMS-PERM-05.a` thành tombstone; người dùng chọn ở G2 (Q3) | — | — | — | — |
 
 Browser check (port 3104, Playwright headless, `.playwright-mcp/t12/`): vi + en × sáng + tối; Admin: sidebar có Tài khoản nội bộ, `/roles*` → 404, Vai trò nhãn cố định ở danh sách/chi tiết Tài khoản nội bộ và Hồ sơ. Quản lý shop (Tài khoản thử qua Lời mời + Mailpit): sidebar không có mục Admin-only, `/internal-accounts` → forbidden.
 
