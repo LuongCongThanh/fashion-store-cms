@@ -1,0 +1,13 @@
+feat(auth): add one set-password page for invitations and resets (13)
+
+- Replace ResetPasswordView with SetPasswordView on route auth.set-password (AC01)
+- Show each BR-AUTH-03 condition while typing; block weak or mismatched passwords (AC02)
+- Open the session the Backend issues, load GET /me and go home; drop the cached data
+  of an account already signed in (AC03)
+- One invalid-link state for a 400 or a missing token, with a reset-link button and its
+  scope note, no resend-invitation action (AC04, AC05)
+- Keep the token in memory only and remove it from the address bar (AC06)
+- ForgotPasswordView unchanged (AC07)
+- AC03 on the real API still open: the invitation email needs Mailpit
+- Tests: schema, PasswordRequirements, SetPasswordView, useAuth, auth.api; E2E TC-SETPW-001..004
+- Docs: traceability CMS-AUTH-05.a-d, delivery spec, plan, report, state, evidence

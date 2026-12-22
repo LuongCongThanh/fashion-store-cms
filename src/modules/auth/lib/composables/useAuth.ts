@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/vue-query'
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
@@ -7,7 +8,12 @@ import { ApiError, isApiError } from '@shared/api/errors/apiError'
 import { ErrorCode } from '@shared/api/errors/errorCode'
 import { useSession } from '@shared/api/session/session'
 
-import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modules/auth/lib/api/auth.api'
+import type {
+  ChangePasswordPayload,
+  LoginPayload,
+  SetPasswordPayload,
+  UpdateMePayload,
+} from '@modules/auth/lib/api/auth.api'
 import type { RequiredPermission } from '@modules/auth/lib/types/permission.types'
 
 const isRejected = (error: unknown): error is ApiError =>
@@ -21,6 +27,7 @@ export function useAuth() {
   const session = useSession()
   const store = useAuthStore()
   const api = useAuthApi()
+  const queryClient = useQueryClient()
   // Nạp Tài khoản của phiên đang có (guard, F5). Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
   // (`X-Client-Surface: backoffice`, BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
   const loadSessionAccount = useLoadSessionAccount()
@@ -33,17 +40,36 @@ export function useAuth() {
     return granted.includes(permission)
   }
 
-  async function login(payload: LoginPayload) {
-    const { accessToken } = await api.login(payload)
+  /** Mở phiên từ access token Backend vừa cấp (đăng nhập, đặt mật khẩu từ link email), rồi nạp Tài khoản. */
+  async function openSession(accessToken: string) {
     session.signIn({ accessToken })
     try {
-      // Login không trả Quyền: nạp Tài khoản qua `GET /me`. Chưa có phiên nên không refresh.
+      // Response không mang Quyền: nạp Tài khoản qua `GET /me`. Phiên vừa mở nên không refresh.
       await store.loadUser(() => api.me({ noRefresh: true }))
     } catch (error) {
       // BE đã cấp refresh cookie → thu hồi ngay để F5 không tự đăng nhập lại.
       await endSession({ revoke: true })
       throw isRejected(error) ? new ApiError(error.status, ErrorCode.ACCOUNT_UNAVAILABLE, error.message) : error
     }
+  }
+
+  async function login(payload: LoginPayload) {
+    const { accessToken } = await api.login(payload)
+    await openSession(accessToken)
+  }
+
+  /**
+   * Đặt mật khẩu từ link Lời mời hoặc đặt lại (US-1201, US-1203): Backend cấp phiên cho Tài khoản của link.
+   * Phiên đang có (nếu có) bị thay bằng phiên này.
+   */
+  async function setPassword(payload: SetPasswordPayload) {
+    const { accessToken } = await api.setPassword(payload)
+    if (isAuthenticated.value) {
+      // Link của Tài khoản khác: bỏ Tài khoản và Query cache của phiên cũ (CMS-AUTH-03.b), không về trang đăng nhập.
+      store.clearUser()
+      queryClient.clear()
+    }
+    await openSession(accessToken)
   }
 
   /** Xoá state cục bộ; `revoke` = báo BE thu hồi refresh cookie. Best-effort: lỗi thu hồi không chặn đăng xuất. */
@@ -114,6 +140,7 @@ export function useAuth() {
     logout,
     logoutAll,
     restoreSession,
+    setPassword,
     updateProfile,
   }
 }

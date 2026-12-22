@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "TC-SETPW-002",
+  "title": "TC-SETPW-002 a link without a token shows the invalid-link state and no form",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.7,
+  "files": [],
+  "collectedAt": "2026-12-22T04:43:46.025Z"
+}

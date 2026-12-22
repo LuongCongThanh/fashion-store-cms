@@ -72,8 +72,10 @@ export function createAuthApi(http: HttpClient) {
         if (!hidesAccount) throw error
       })
     },
+    /** Backend cấp phiên như đăng nhập (US-1201 AC1, US-1203): trả access token, refresh cookie do Backend đặt. */
     setPassword: async (payload: SetPasswordPayload) => {
-      await api.post('/auth/set-password', { body: payload, skipAuth: true })
+      const result = await api.post('/auth/set-password', { body: payload, skipAuth: true })
+      return { accessToken: result.accessToken }
     },
     logout: async () => {
       await api.post('/auth/logout', { noRefresh: true })

@@ -44,7 +44,6 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | Ticket | Nội dung | Trạng thái | Phụ thuộc |
 | --- | --- | --- | --- |
 | [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | — |
-| [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo#96, #97 |
 | [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
 | [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
 | [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo#101 |
@@ -63,6 +62,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | 04/12/2026 | [09-backend-code-in-modules](tasks/done/09-backend-code-in-modules/spec.md) | Code gọi Backend: lõi ở `shared/api/`, endpoint ở `lib/api/` của module sở hữu; bỏ `src/integrations` (ADR 0005) | #163–#167 |
 | 07/12/2026 | [10-cms-docs-review](tasks/done/10-cms-docs-review/spec.md) | Rà soát và đồng bộ tài liệu CMS; issue tổng 01 đóng `superseded` (cms#11/06) | #174 |
 | 17/12/2026 | [18-delivery-ticket-overlay](tasks/done/18-delivery-ticket-overlay.md) | Giao ticket bằng `delivering-tickets` cộng overlay `delivery-ticket-cms` (ADR 0007), `agents:check` | #188 |
+| 22/12/2026 | [13-set-password-page](tasks/done/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại; mở phiên sau khi đặt | #203 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 

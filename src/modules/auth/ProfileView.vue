@@ -122,7 +122,7 @@ function changePassword(event: FormSubmitEvent<ChangePasswordInput>) {
             class="w-full sm:w-80"
           />
         </UFormField>
-        <UFormField name="confirmPassword" :label="t('auth.resetPassword.confirmPassword')" required>
+        <UFormField name="confirmPassword" :label="t('auth.setPassword.confirmPassword')" required>
           <UInput
             v-model="password.confirmPassword"
             name="confirmPassword"

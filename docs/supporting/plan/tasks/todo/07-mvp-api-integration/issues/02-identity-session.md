@@ -5,7 +5,7 @@ Blocked by: none
 CMS blocked by: cms#12, cms#13, cms#14, cms#15
 Cross-repo blocked by: be-demo#94, be-demo#96, be-demo#97, be-demo#99, be-demo#100
 
-Ticket CMS: [12](../../12-remove-role-screens.md), [13](../../13-set-password-page.md), [14](../../14-staff-invitations.md), [15](../../15-login-surface-and-profile.md).
+Ticket CMS: [12](../../12-remove-role-screens.md), [13](../../../done/13-set-password-page.md), [14](../../14-staff-invitations.md), [15](../../15-login-surface-and-profile.md).
 
 ## Công việc
 

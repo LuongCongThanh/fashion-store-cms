@@ -1,0 +1,255 @@
+{
+  "key": "13-set-password-page",
+  "url": "docs/supporting/plan/tasks/done/13-set-password-page.md",
+  "title": "Add one set-password page for invitations and password resets",
+  "type": "story",
+  "phase": "publish",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC05",
+        "AC06"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T10:00:00Z",
+      "handoff": {
+        "exports": [
+          "PASSWORD_RULES in profile.schema; setPasswordSchema in login.schema; PasswordRequirements(password)"
+        ],
+        "decisions": [
+          "token kept in view reactive state, removed from URL onMounted"
+        ],
+        "forNext": [
+          "S2: view submit success path and useAuth session, E2E TC-SETPW-003"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03",
+        "AC04",
+        "AC07",
+        "AC08"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-22T10:25:00Z",
+      "handoff": {
+        "exports": [
+          "useAuth.setPassword(payload) opens the issued session"
+        ],
+        "decisions": [
+          "previous session cache cleared without redirect to login"
+        ],
+        "forNext": []
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/13-set-password-page.md",
+      "version": "bf86e5c5c29c257e343cf87e62e8a3022bcd3710d3a429652ad6b6a7ef8948b7",
+      "snapshot": ".delivery/13-set-password-page/sources/ticket-bf86e5c5c29c.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "auth/set-password",
+      "scopedSha256": "32693feaedfe",
+      "version": "32693feaedfe",
+      "snapshot": ".delivery/13-set-password-page/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T03:02:49.233Z"
+    },
+    "userStories": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/03-user-stories.md",
+      "version": "806956c4",
+      "snapshot": ".delivery/13-set-password-page/sources/userStories.md",
+      "sha256": "780773056e5698e8b5532f08fb880a2e80b20a84605d52556ed6ee60d3753c11",
+      "fetchedAt": "2026-12-22T03:02:55.769Z"
+    },
+    "identityAccess": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md",
+      "version": "806956c4",
+      "snapshot": ".delivery/13-set-password-page/sources/identityAccess.md",
+      "sha256": "2c8fbbcae00bff8761c7f31b7fc0ec4646335fd86b1cc658cabc54ab72515efb",
+      "fetchedAt": "2026-12-22T03:03:02.121Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "d413cd78969eb22e9b4aa3b3083331deae431313",
+      "date": "2026-12-22T11:00:36+07:00"
+    },
+    {
+      "sha": "64b44ec57265cb587a79666658b7d22f0b38b480",
+      "date": "2026-12-22T11:47:02+07:00",
+      "note": "AC03 real invitation check (repair S2)"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "61e09a4e-88e5-4c52-80de-9c629d3cd780",
+      "agent": "claude",
+      "since": "2026-12-22T03:03:50.685Z"
+    },
+    {
+      "id": "235fe722-42d8-47dc-b6cd-ac6bd1841ac2",
+      "agent": "claude",
+      "since": "2026-12-22T04:27:45.279Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T03:03:50.685Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T03:05:29.146Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T03:15:50.967Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T03:28:29.659Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T03:29:29.356Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T03:34:07.380Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T03:40:32.794Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T04:00:02.147Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T04:06:00.830Z"
+    },
+    {
+      "from": "publish",
+      "to": "code",
+      "at": "2026-12-22T04:27:45.279Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T04:41:44.023Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T04:41:55.464Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T04:44:00.712Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T04:44:42.892Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T04:44:43.093Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T04:48:55.640Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T04:48:55.640Z",
+    "reason": "current ticket commit created (64b44ec); verify rerun GREEN"
+  },
+  "branch": "feature/13-set-password-page",
+  "mode": "full",
+  "next": "delivered",
+  "blocked": [],
+  "currentSlice": "S2",
+  "deliveryMetrics": {
+    "workers": 0,
+    "reviewFindings": 5,
+    "fixRounds": 2,
+    "firstPass": false
+  },
+  "shipStart": 1,
+  "shipBase": "cca00d1d043c81def227ad30faff8931e396d5ec",
+  "approvedMutations": [
+    "be-demo local: npm run db:sync (Admin matches .env) (user, 2026-12-22)",
+    "be-demo local: 4 test shop-manager invitations + set-password, one per vi/en x light/dark (Q9, user, 2026-12-22)"
+  ],
+  "devRecords": [
+    {
+      "id": "ac03-setpw-1797913988703@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 vi/light"
+    },
+    {
+      "id": "ac03-setpw-1797914317876@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 en/light"
+    },
+    {
+      "id": "ac03-setpw-1797914320856@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 vi/dark"
+    },
+    {
+      "id": "ac03-setpw-1797914323206@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 en/dark"
+    }
+  ]
+}

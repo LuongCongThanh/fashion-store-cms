@@ -87,16 +87,18 @@
       "sent": "If the email exists, we've sent password reset instructions.",
       "backToLogin": "Back to sign in"
     },
-    "resetPassword": {
-      "title": "Reset password",
-      "subtitle": "Create a new password for your account",
+    "setPassword": {
+      "title": "Set your password",
+      "subtitle": "Create a password to sign in to the back office",
       "password": "New password",
       "confirmPassword": "Confirm new password",
-      "submit": "Reset password",
-      "complete": "Your password has been reset. You can now sign in with it.",
-      "missingToken": "This password reset link is invalid. Please request a new email.",
-      "linkRejected": "This link has expired or was already used.",
-      "requestNewLink": "Send a new email"
+      "submit": "Set password",
+      "linkInvalid": "This link is no longer valid. If you were invited, ask an Admin to resend your invitation; if you forgot your password, request a new link.",
+      "requestResetLink": "Request a reset link",
+      "requestResetLinkNote": "Only for accounts that already have a password: invited people who have not set one will not receive any email.",
+      "requirementsLabel": "Password requirements",
+      "requirementMet": "Met",
+      "requirementUnmet": "Not met"
     },
     "validation": {
       "emailInvalid": "Invalid email",

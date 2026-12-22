@@ -1,0 +1,12 @@
+{
+  "TC-SETPW-001": "AC04",
+  "TC-SETPW-002": "AC05",
+  "TC-SETPW-003": "AC03",
+  "TC-SETPW-004": "AC01, AC02, AC06",
+  "shows the same confirmation when the email is unknown": "AC07",
+  "an unknown email still reads as sent, so no email is revealed": "AC07",
+  "opens a session and lands on home after the password is set": "AC08",
+  "shows the invalid-link state with the reset-link button and its scope note on a 400, without a toast": "AC08",
+  "shows the invalid-link state and no form when the link has no token": "AC08",
+  "sends no request for %s": "AC08"
+}

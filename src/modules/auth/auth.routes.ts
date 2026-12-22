@@ -15,12 +15,12 @@ export const authRoutes: RouteRecordRaw[] = [
     meta: { titleKey: 'auth.forgotPassword.title', guestOnly: true },
   },
   {
-    // Backend gửi cùng link `/set-password?token=…` cho Lời mời và đặt lại mật khẩu (Ticket 13 thay view này).
+    // Backend gửi cùng link `/set-password?token=…` cho Lời mời và đặt lại mật khẩu (US-1201, US-1203).
     path: 'set-password',
     name: 'auth.set-password',
-    component: () => import('@modules/auth/ResetPasswordView.vue'),
-    // Không guestOnly: staff đang đăng nhập vẫn phải dùng được link trong email.
-    meta: { titleKey: 'auth.resetPassword.title' },
+    component: () => import('@modules/auth/SetPasswordView.vue'),
+    // Không guestOnly (Ticket 13, Q1): người đang đăng nhập vẫn dùng được link; đặt xong thì phiên mới thay phiên cũ.
+    meta: { titleKey: 'auth.setPassword.title' },
   },
 ]
 

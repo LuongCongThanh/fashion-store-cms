@@ -1,0 +1,11 @@
+{
+  "ac": "AC07",
+  "test": "an unknown email still reads as sent, so no email is revealed",
+  "title": "an unknown email still reads as sent, so no email is revealed",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.9,
+  "files": [],
+  "collectedAt": "2026-12-22T04:43:46.025Z"
+}
