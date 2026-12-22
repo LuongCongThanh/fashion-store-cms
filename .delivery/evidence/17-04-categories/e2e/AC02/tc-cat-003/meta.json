@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-CAT-003",
+  "title": "TC-CAT-003: DELETE conflict announces the blocked state after keyboard confirmation",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.3,
+  "files": [],
+  "collectedAt": "2026-12-20T06:44:56.500Z"
+}

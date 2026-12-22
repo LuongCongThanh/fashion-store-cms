@@ -1,0 +1,157 @@
+{
+  "key": "17-04-categories",
+  "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/04-categories.md",
+  "title": "17-04 categories error display migration",
+  "type": "story",
+  "phase": "done",
+  "gates": {
+    "g1": "2026-12-20",
+    "g2": "2026-12-20"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "handoff": {
+        "exports": [
+          "Category mutations declare POST/PATCH/DELETE error display"
+        ],
+        "decisions": [
+          "POST 409 maps to name field; PATCH 409 remains a toast; DELETE 409 is deleteBlocked"
+        ],
+        "forNext": [
+          "Run final gate across ticket changes, then transition to verify"
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "^/api/v1/admin/categories(/\\{id\\})?$",
+      "scopedSha256": "f35ff03d7d15",
+      "version": "f35ff03d7d15",
+      "snapshot": ".delivery/17-04-categories/sources/api-contract.json",
+      "fetchedAt": "2026-12-20T05:14:03.447Z"
+    },
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/04-categories.md",
+      "version": "98dda3b352957de5e8394caa9b2e3c601bc289d423264adb0f9a9d0d9a1e77ca",
+      "snapshot": ".delivery/17-04-categories/sources/ticket-98dda3b352957de5e8394caa9b2e3c601bc289d423264adb0f9a9d0d9a1e77ca.md",
+      "sha256": "98dda3b352957de5e8394caa9b2e3c601bc289d423264adb0f9a9d0d9a1e77ca",
+      "fetchedAt": "2026-12-20T05:12:46.739Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "snapshot": ".delivery/17-04-categories/sources/spec.md",
+      "sha256": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "fetchedAt": "2026-12-20T05:10:49.928Z"
+    },
+    "adr": {
+      "kind": "markdown",
+      "ref": "docs/canonical/adr/0006-declarative-error-display.md",
+      "version": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "snapshot": ".delivery/17-04-categories/sources/adr.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-20T05:12:46.746Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [
+    ".codex/"
+  ],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q1": "OpenAPI v0.14.1: POST 409 is duplicate name; PATCH 409 is concurrent-edit conflict. ErrorResponseDto has no category-specific code, so status-wide mapping would misclassify PATCH.",
+    "Q2": "User accepted the configured v0.14.1 contract scoped by ^/api/v1/admin/categories(/\\{id\\})?$; accepted snapshot f35ff03d7d15 contains 2 paths and 6 schemas.",
+    "Q3": "Use component seams and route-mock E2E; MockApi grants ADMIN CATALOG_CATEGORY_VIEW and CATALOG_CATEGORY_MANAGE, so category routes are reachable.",
+    "Q5": "User approved the focused role=alert fix for the pre-existing blocked-alert accessibility gap."
+  },
+  "commits": [
+    {
+      "sha": "b83e5e4e9ba8792cda9a310e1adc42974c83d8a4",
+      "date": "2026-12-20T20:46:42+07:00"
+    }
+  ],
+  "sessions": [],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-20T05:16:34.205Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-20T05:27:07.086Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-20T06:04:30.545Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-20T06:28:35.344Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-20T06:29:13.419Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-20T06:32:01.904Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-20T06:46:55.445Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-20T13:44:33.917Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T13:49:07.912Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T13:49:07.912Z",
+    "reason": "PR opened by ship-pr"
+  },
+  "blocked": [],
+  "next": "delivered",
+  "branch": "feature/17-04-categories-work",
+  "mode": "lite",
+  "currentSlice": "S1",
+  "approvedMutations": [],
+  "pushMode": "one-commit",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 3,
+    "fixRounds": 1,
+    "firstPass": true
+  }
+}

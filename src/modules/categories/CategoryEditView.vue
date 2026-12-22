@@ -26,6 +26,7 @@ const { t } = useT()
     </div>
     <UAlert
       v-if="editor.deleteBlocked.value"
+      role="alert"
       color="warning"
       variant="subtle"
       icon="i-lucide-triangle-alert"

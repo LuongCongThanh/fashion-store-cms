@@ -1,7 +1,7 @@
 import type { Category } from '@modules/categories/lib/api/categories.api'
 import type { components } from '@shared/api/generated/api.generated'
 
-type CategoryResponseDto = components['schemas']['CategoryResponseDto']
+export type CategoryResponseDto = components['schemas']['CategoryResponseDto']
 
 /** DTO → Model (§T.3). */
 export function toCategory(dto: CategoryResponseDto): Category {

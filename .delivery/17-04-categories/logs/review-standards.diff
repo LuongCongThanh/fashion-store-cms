@@ -1,0 +1,488 @@
+diff --git a/e2e/CategoryTree.spec.ts b/e2e/CategoryTree.spec.ts
+index a43d856..5a8aa3c 100644
+--- a/e2e/CategoryTree.spec.ts
++++ b/e2e/CategoryTree.spec.ts
+@@ -35,2 +35,49 @@ async function openTree(page: Page, options: { fail?: boolean } = {}) {
+ 
++async function openTreeForCategoryErrors(
++  page: Page,
++  statuses: { create?: number; save?: number; remove?: number },
++) {
++  const categories = [
++    { id: 'ao', name: 'Áo', slug: 'ao', parentId: null, sortOrder: 0, isVisible: true, description: null },
++    { id: 'linen', name: 'Linen', slug: 'linen', parentId: 'ao', sortOrder: 0, isVisible: true, description: null },
++  ]
++  const requests = { create: [] as unknown[], save: [] as unknown[], remove: [] as string[] }
++
++  await mockApi(page, {
++    role: 'ADMIN',
++    handle: (path) => {
++      if (path.endsWith('/admin/categories')) {
++        return { data: categories, meta: { page: 1, limit: 100, total: categories.length, totalPages: 1 } }
++      }
++      if (path.endsWith('/admin/categories/ao')) return categories[0]
++      return undefined
++    },
++  })
++  await page.route((url) => url.pathname.includes('/admin/categories'), async (route) => {
++    const request = route.request()
++    const path = new URL(request.url()).pathname
++    const method = request.method()
++    const respond = (status: number) =>
++      route.fulfill({ status, json: { statusCode: status, message: 'Conflict', requestId: 'category-e2e' } })
++
++    if (method === 'POST' && path.endsWith('/admin/categories') && statuses.create) {
++      requests.create.push(request.postDataJSON())
++      return respond(statuses.create)
++    }
++    if (method === 'PATCH' && path.endsWith('/admin/categories/ao') && statuses.save) {
++      requests.save.push(request.postDataJSON())
++      return respond(statuses.save)
++    }
++    if (method === 'DELETE' && path.endsWith('/admin/categories/ao') && statuses.remove) {
++      requests.remove.push(path.split('/').pop() ?? '')
++      return respond(statuses.remove)
++    }
++    return route.fallback()
++  })
++
++  await page.goto('/categories')
++  await expect(page.getByRole('treeitem')).toHaveCount(2)
++  return requests
++}
++
+ const names = (page: Page) => page.getByRole('treeitem').evaluateAll((rows) => rows.map((r) => r.dataset.category))
+@@ -67,2 +114,101 @@ test('TC-TREE-002 restores the order and shows the error when the move fails', a
+ 
++test('TC-CAT-001: duplicate category name appears on the create field', async ({ page }) => {
++  const requests = await openTreeForCategoryErrors(page, { create: 409 })
++  await page.getByRole('link', { name: 'Thêm danh mục' }).click()
++
++  const editor = page.getByRole('dialog')
++  await expect(editor).toBeVisible()
++  await editor.getByLabel('Tên').fill('Giày')
++  await editor.getByRole('button', { name: 'Lưu', exact: true }).click()
++
++  await expect(editor.getByText('Tên danh mục đã tồn tại', { exact: true })).toBeVisible()
++  await expect(editor.getByLabel('Tên')).toHaveAttribute('aria-invalid', 'true')
++  expect(requests.create).toHaveLength(1)
++  expect(requests.create[0]).toMatchObject({ name: 'Giày' })
++})
++
++test('TC-CAT-002: PATCH conflict stays on the default toast and leaves the name field valid', async ({ page }) => {
++  const requests = await openTreeForCategoryErrors(page, { save: 409 })
++  await page.getByRole('link', { name: 'Chỉnh sửa Áo' }).click()
++
++  const editor = page.getByRole('dialog')
++  await expect(editor).toBeVisible()
++  await editor.getByLabel('Tên').fill('Áo mới')
++  await editor.getByRole('button', { name: 'Lưu', exact: true }).click()
++
++  await expect(page.getByText('Không lưu được danh mục', { exact: true })).toBeVisible()
++  await expect(page.getByText('Dữ liệu đã bị thay đổi hoặc bị trùng.', { exact: true })).toBeVisible()
++  await expect(editor.getByLabel('Tên')).not.toHaveAttribute('aria-invalid', 'true')
++  expect(requests.save).toHaveLength(1)
++  expect(requests.save[0]).toMatchObject({ name: 'Áo mới' })
++})
++
++test('TC-CAT-003: DELETE conflict announces the blocked state after keyboard confirmation', async ({ page }) => {
++  const requests = await openTreeForCategoryErrors(page, { remove: 409 })
++  await page.getByRole('link', { name: 'Chỉnh sửa Áo' }).click()
++
++  const editor = page.getByRole('dialog').first()
++  await expect(editor).toBeVisible()
++  const deleteButton = editor.getByRole('button', { name: 'Xóa', exact: true })
++  await deleteButton.focus()
++  await page.keyboard.press('Enter')
++
++  const confirmation = page.getByRole('dialog').last()
++  await expect(confirmation).toBeVisible()
++  await confirmation.getByRole('button', { name: 'Xóa', exact: true }).focus()
++  await page.keyboard.press('Enter')
++
++  await expect(page.getByRole('alert').filter({ hasText: 'Không xoá được:' })).toContainText(
++    'Không xoá được: danh mục còn danh mục con hoặc Sản phẩm.',
++  )
++  expect(requests.remove).toEqual(['ao'])
++})
++
++test('TC-CAT-004: generic save failure shows one default toast', async ({ page }) => {
++  const requests = await openTreeForCategoryErrors(page, { save: 500 })
++  await page.getByRole('link', { name: 'Chỉnh sửa Áo' }).click()
++
++  const editor = page.getByRole('dialog')
++  await expect(editor).toBeVisible()
++  await editor.getByLabel('Tên').fill('Áo mới')
++  await editor.getByRole('button', { name: 'Lưu', exact: true }).click()
++
++  const notificationTitle = page.getByText('Không lưu được danh mục', { exact: true })
++  await expect(notificationTitle).toHaveCount(1)
++  await expect(notificationTitle).toBeVisible()
++  const notification = notificationTitle.locator('xpath=ancestor::li[1]')
++  await expect(notification).toBeVisible()
++  await expect(notification).toContainText('Máy chủ gặp lỗi. Vui lòng thử lại sau.')
++  await expect(editor.getByLabel('Tên')).not.toHaveAttribute('aria-invalid', 'true')
++  expect(requests.save).toHaveLength(1)
++})
++
++test('TC-CAT-005: create form supports keyboard submit and returns focus after Escape', async ({ page }) => {
++  await openTreeForCategoryErrors(page, { create: 409 })
++  const opener = page.getByRole('link', { name: 'Thêm danh mục' })
++  await opener.focus()
++  await page.keyboard.press('Enter')
++
++  const editor = page.getByRole('dialog').filter({ has: page.getByLabel('Tên') })
++  await expect(editor).toBeVisible()
++  const nameInput = editor.getByLabel('Tên')
++  await nameInput.focus()
++  await expect(nameInput).toBeFocused()
++  await page.keyboard.press('Tab')
++  await expect(editor.getByLabel('Mô tả')).toBeFocused()
++  await page.keyboard.press('Shift+Tab')
++  await expect(nameInput).toBeFocused()
++  await page.keyboard.type('Giày')
++  await page.keyboard.press('Enter')
++  await expect(editor.getByText('Tên danh mục đã tồn tại', { exact: true })).toBeVisible()
++
++  await page.keyboard.press('Escape')
++  const discardDialog = page.getByRole('dialog', { name: 'Bỏ thay đổi chưa lưu?' })
++  await expect(discardDialog).toBeVisible()
++  await discardDialog.getByRole('button', { name: 'Xác nhận', exact: true }).focus()
++  await page.keyboard.press('Enter')
++  await expect(editor).toBeHidden()
++  await expect(opener).toBeFocused()
++})
++
+ for (const width of [375, 1280]) {
+diff --git a/src/modules/categories/CategoryCreateView.spec.ts b/src/modules/categories/CategoryCreateView.spec.ts
+new file mode 100644
+index 0000000..c486787
+--- /dev/null
++++ b/src/modules/categories/CategoryCreateView.spec.ts
+@@ -0,0 +1,37 @@
++import { flushPromises } from '@vue/test-utils'
++import { expect, it } from 'vitest'
++
++import { categoryPage } from '@testing/factories/category.factory'
++import { renderFeature } from '@testing/renderFeature'
++
++import CategoryCreateView from './CategoryCreateView.vue'
++
++it('POST 409 displays categories.nameTaken on the name field and associates the message with the input', async () => {
++  const { wrapper, http, notifier } = await renderFeature(CategoryCreateView, {
++    path: '/categories/new',
++    permissions: ['CATALOG_CATEGORY_MANAGE'],
++    mock(http) {
++      http.onGet(/\/categories$/).reply(200, categoryPage([]))
++      http.onPost(/\/admin\/categories$/).reply(409, {
++        statusCode: 409,
++        message: 'Conflict',
++        requestId: 'category-create',
++      })
++    },
++  })
++
++  const nameInput = wrapper.get('input[name="name"]')
++  await nameInput.setValue('Giày')
++  await wrapper.find('form').trigger('submit')
++  await flushPromises()
++
++  expect(http.history.post).toHaveLength(1)
++  expect(notifier.error).not.toHaveBeenCalled()
++  expect(wrapper.get('[data-error="name"]').text()).toBe('Tên danh mục đã tồn tại')
++  expect(nameInput.attributes('aria-invalid')).toBe('true')
++
++  const describedBy = nameInput.attributes('aria-describedby')?.split(/\s+/) ?? []
++  expect(describedBy.some((id) => document.getElementById(id)?.textContent.includes('Tên danh mục đã tồn tại'))).toBe(
++    true,
++  )
++})
+diff --git a/src/modules/categories/CategoryEditView.spec.ts b/src/modules/categories/CategoryEditView.spec.ts
+index 78dda90..74273df 100644
+--- a/src/modules/categories/CategoryEditView.spec.ts
++++ b/src/modules/categories/CategoryEditView.spec.ts
+@@ -8,4 +8,26 @@ import { findCombobox } from '@testing/select'
+ 
++import type { CategoryResponseDto } from '@modules/categories/lib/api/category.mapper'
++
+ import CategoryEditView from './CategoryEditView.vue'
+ 
++const categoryResponse = (overrides: Partial<CategoryResponseDto> = {}): CategoryResponseDto => ({
++  bannerStorageKey: null,
++  bannerUrl: null,
++  createdAt: '2026-01-01T00:00:00.000Z',
++  description: null,
++  id: 'a',
++  isVisible: true,
++  name: 'Áo',
++  nameEn: null,
++  nameVi: 'Áo',
++  parentId: null,
++  slug: 'ao',
++  sortOrder: 0,
++  thumbnailStorageKey: null,
++  thumbnailUrl: null,
++  translationStatus: 'MANUAL',
++  updatedAt: '2026-01-01T00:00:00.000Z',
++  ...overrides,
++})
++
+ it('excludes descendants from parent choices and rejects a stale cyclic parent submission', async () => {
+@@ -25,11 +47,3 @@ it('excludes descendants from parent choices and rejects a stale cyclic parent s
+       )
+-      http.onGet(/\/categories\/a$/).reply(200, {
+-        id: 'a',
+-        name: 'Áo',
+-        slug: 'ao',
+-        parentId: null,
+-        description: null,
+-        sortOrder: 0,
+-        isVisible: true,
+-      })
++      http.onGet(/\/categories\/a$/).reply(200, categoryResponse())
+     },
+@@ -75 +89,105 @@ it('preserves unsaved edits when a background refresh returns changed server dat
+ })
++
++it('PATCH 409 displays the default toast once and does not mark the name field invalid', async () => {
++  const { wrapper, notifier, http } = await renderFeature(CategoryEditView, {
++    path: '/categories/a/edit',
++    routePath: '/categories/:id/edit',
++    permissions: ['CATALOG_CATEGORY_MANAGE'],
++    mock(http) {
++      http.onGet(/\/categories$/).reply(200, categoryPage([{ id: 'a', name: 'Áo', parentId: null }]))
++      http.onGet(/\/categories\/a$/).reply(200, categoryResponse())
++      http.onPatch(/\/admin\/categories\/a$/).reply(409, {
++        statusCode: 409,
++        message: 'Conflict',
++        requestId: 'category-edit',
++      })
++    },
++  })
++
++  await wrapper.find('input[name="name"]').setValue('Áo mới')
++  await wrapper.find('form').trigger('submit')
++  await flushPromises()
++
++  expect(http.history.patch).toHaveLength(1)
++  expect(notifier.error).toHaveBeenCalledTimes(1)
++  expect(wrapper.find('[data-error="name"]').text()).toBe('')
++  expect(wrapper.get('input[name="name"]').attributes('aria-invalid')).not.toBe('true')
++})
++
++it('DELETE 409 with remaining child categories or products shows deleteBlocked using categories.notEmpty', async () => {
++  const { wrapper, http, notifier } = await renderFeature(CategoryEditView, {
++    path: '/categories/a/edit',
++    routePath: '/categories/:id/edit',
++    permissions: ['CATALOG_CATEGORY_MANAGE'],
++    mock(http) {
++      http.onGet(/\/categories$/).reply(
++        200,
++        categoryPage([
++          { id: 'a', name: 'Áo', parentId: null },
++          { id: 'b', name: 'Linen', parentId: 'a' },
++        ]),
++      )
++      http.onGet(/\/categories\/a$/).reply(200, categoryResponse())
++      http.onDelete(/\/admin\/categories\/a$/).reply(409, {
++        statusCode: 409,
++        message: 'Conflict',
++        requestId: 'category-delete',
++      })
++    },
++  })
++
++  const deleteButton = wrapper.findAll('button').find((button) => button.text().trim() === 'Xóa')
++  if (!deleteButton) throw new Error('Delete action was not rendered')
++  await deleteButton.trigger('click')
++
++  const dialog = await vi.waitFor(() => {
++    const found = document.body.querySelector('[role="dialog"]')
++    if (!found) throw new Error('Delete confirmation dialog was not rendered')
++    return found
++  })
++  const confirmButton = Array.from(dialog.querySelectorAll('button')).find(
++    (button) => button.textContent.trim() === 'Xóa',
++  )
++  if (!confirmButton) throw new Error('Delete confirmation action was not rendered')
++  confirmButton.click()
++  await flushPromises()
++
++  expect(http.history.delete).toHaveLength(1)
++  expect(wrapper.get('[role="alert"]').text()).toContain('Không xoá được')
++  expect(notifier.error).not.toHaveBeenCalled()
++})
++
++it('A generic 500 while saving is reported once through the default toast', async () => {
++  const { wrapper, http, notifier } = await renderFeature(CategoryEditView, {
++    path: '/categories/a/edit',
++    routePath: '/categories/:id/edit',
++    permissions: ['CATALOG_CATEGORY_MANAGE'],
++    mock(http) {
++      http.onGet(/\/categories$/).reply(200, categoryPage([{ id: 'a', name: 'Áo', parentId: null }]))
++      http.onGet(/\/categories\/a$/).reply(200, {
++        id: 'a',
++        name: 'Áo',
++        slug: 'ao',
++        parentId: null,
++        description: null,
++        sortOrder: 0,
++        isVisible: true,
++      })
++      http.onPatch(/\/admin\/categories\/a$/).reply(500, {
++        statusCode: 500,
++        message: 'Server error',
++        requestId: 'category-save',
++      })
++    },
++  })
++
++  const nameInput = wrapper.get('input[name="name"]')
++  await nameInput.setValue('Áo mới')
++  await wrapper.find('form').trigger('submit')
++  await flushPromises()
++
++  expect(http.history.patch).toHaveLength(1)
++  expect(notifier.error).toHaveBeenCalledTimes(1)
++  expect(wrapper.get('[data-error="name"]').text()).toBe('')
++  expect(nameInput.attributes('aria-invalid')).not.toBe('true')
++})
+diff --git a/src/modules/categories/CategoryEditView.vue b/src/modules/categories/CategoryEditView.vue
+index 27518e0..f7478ae 100644
+--- a/src/modules/categories/CategoryEditView.vue
++++ b/src/modules/categories/CategoryEditView.vue
+@@ -28,2 +28,3 @@ const { t } = useT()
+       v-if="editor.deleteBlocked.value"
++      role="alert"
+       color="warning"
+diff --git a/src/modules/categories/lib/api/category.mapper.ts b/src/modules/categories/lib/api/category.mapper.ts
+index 7e799aa..0254e06 100644
+--- a/src/modules/categories/lib/api/category.mapper.ts
++++ b/src/modules/categories/lib/api/category.mapper.ts
+@@ -3,3 +3,3 @@ import type { components } from '@shared/api/generated/api.generated'
+ 
+-type CategoryResponseDto = components['schemas']['CategoryResponseDto']
++export type CategoryResponseDto = components['schemas']['CategoryResponseDto']
+ 
+diff --git a/src/modules/categories/lib/composables/useCategoryEditor.ts b/src/modules/categories/lib/composables/useCategoryEditor.ts
+index 2d442a4..c479149 100644
+--- a/src/modules/categories/lib/composables/useCategoryEditor.ts
++++ b/src/modules/categories/lib/composables/useCategoryEditor.ts
+@@ -1,3 +1,3 @@
+ import { useForm } from 'vee-validate'
+-import { computed, ref } from 'vue'
++import { computed } from 'vue'
+ import { useRoute, useRouter } from 'vue-router'
+@@ -14,8 +14,6 @@ import { categorySchema } from '@modules/categories/lib/schemas/category.schema'
+ import { categoryParentOptions } from '@modules/categories/lib/schemas/categoryTree'
+-import { isApiError } from '@shared/api/errors/apiError'
+ import { useConfirm } from '@shared/components/confirm/useConfirm'
++import { useApiErrors } from '@shared/composables/useApiErrors'
+ import { useHydrateForm } from '@shared/composables/useHydrateForm'
+-import { useNotify } from '@shared/composables/useNotify'
+ import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
+-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
+ 
+@@ -26,3 +24,2 @@ const INITIAL: CategoryInput = { name: '', description: '', parentId: null, sort
+ export function useCategoryEditor() {
+-  const notify = useNotify()
+   const confirm = useConfirm()
+@@ -39,5 +36,7 @@ export function useCategoryEditor() {
+   const canDelete = computed(() => !!id.value && can('CATALOG_CATEGORY_MANAGE'))
+-  /** API trả 409 khi còn danh mục con hoặc Sản phẩm: nói rõ lý do thay vì toast lỗi chung. */
+-  const deleteBlocked = ref(false)
+-  const { values, errors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
++  const { values, errors: formErrors, setValues, setErrors, resetForm, meta } = useForm({ initialValues: INITIAL })
++  const saveErrors = useApiErrors(mutation)
++  const removalErrors = useApiErrors(removal)
++  const errors = computed(() => ({ ...formErrors.value, ...saveErrors.fieldErrors.value }))
++  const deleteBlocked = computed(() => removalErrors.state.value === 'deleteBlocked')
+   const model = computed({
+@@ -64,3 +63,3 @@ export function useCategoryEditor() {
+   useUnsavedGuard(() => meta.value.dirty)
+-  async function submit() {
++  function submit() {
+     if (!can('CATALOG_CATEGORY_MANAGE') || mutation.isPending.value) return
+@@ -78,10 +77,8 @@ export function useCategoryEditor() {
+     setErrors({})
+-    try {
+-      await mutation.mutateAsync(parsed.data)
+-      resetForm({ values: parsed.data })
+-      await router.push('/categories')
+-    } catch (error) {
+-      if (isApiError(error) && error.status === 409) setErrors({ name: t('categories.nameTaken') })
+-      else if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
+-    }
++    mutation.mutate(parsed.data, {
++      onSuccess: () => {
++        resetForm({ values: parsed.data })
++        void router.push('/categories')
++      },
++    })
+   }
+@@ -96,11 +93,8 @@ export function useCategoryEditor() {
+     if (!accepted) return
+-    deleteBlocked.value = false
+-    try {
+-      await removal.mutateAsync(id.value)
+-      resetForm({ values })
+-      await router.push('/categories')
+-    } catch (error) {
+-      if (isApiError(error) && error.status === 409) deleteBlocked.value = true
+-      else notify.error(error)
+-    }
++    removal.mutate(id.value, {
++      onSuccess: () => {
++        resetForm({ values })
++        void router.push('/categories')
++      },
++    })
+   }
+diff --git a/src/modules/categories/lib/queries/useCategoryMutations.ts b/src/modules/categories/lib/queries/useCategoryMutations.ts
+index 134e3c2..0657c6d 100644
+--- a/src/modules/categories/lib/queries/useCategoryMutations.ts
++++ b/src/modules/categories/lib/queries/useCategoryMutations.ts
+@@ -42,16 +42,21 @@ export function useSaveCategoryMutation(id: MaybeRefOrGetter<string>) {
+   const client = useQueryClient()
+-  return useMutation({
+-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.save' },
+-    mutationFn: (input: CategoryInput) => {
+-      const body = {
+-        name: input.name,
+-        description: input.description.trim(),
+-        parentId: input.parentId,
+-        sortOrder: input.sortOrder,
+-        isVisible: input.isVisible,
+-      }
+-      const categoryId = toValue(id)
+-      return categoryId ? api.update(categoryId, body) : api.create(body)
+-    },
+-    onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
++  return useMutation(() => {
++    const categoryId = toValue(id)
++    return {
++      meta: {
++        errorContext: 'errorContext.categories.save',
++        errors: categoryId ? undefined : { 409: { field: 'name', message: 'categories.nameTaken' } },
++      },
++      mutationFn: (input: CategoryInput) => {
++        const body = {
++          name: input.name,
++          description: input.description.trim(),
++          parentId: input.parentId,
++          sortOrder: input.sortOrder,
++          isVisible: input.isVisible,
++        }
++        return categoryId ? api.update(categoryId, body) : api.create(body)
++      },
++      onSuccess: () => client.invalidateQueries({ queryKey: categoryKeys.all() }),
++    }
+   })
+@@ -64,3 +69,6 @@ export function useDeleteCategoryMutation() {
+   return useMutation({
+-    meta: { errorHandling: 'local', errorContext: 'errorContext.categories.delete' },
++    meta: {
++      errorContext: 'errorContext.categories.delete',
++      errors: { 409: { state: 'deleteBlocked' } },
++    },
+     mutationFn: (id: string) => api.remove(id),
