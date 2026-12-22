@@ -25,3 +25,9 @@
 - Phiên mới thay phiên cũ cần xoá Query cache: `session.signIn` không tự xoá, chỉ `logout` mới xoá.
 - Nhánh thành công trên API thật cần Mailpit; kiểm Docker trước khi lên lịch browser check của luồng email.
 - Sau PR: Admin local lệch `.env` (401) vì be-demo chưa `db:sync`; mỗi link Lời mời dùng một lần nên vi/en × sáng/tối cần 4 Lời mời. Liệt kê các ghi này ở G1 để khỏi phải hỏi lại khi kiểm.
+
+## 17-06-vouchers-settings (2026-12-22, lite, 1 slice)
+- `save-snapshot` cần `state.json` có sẵn, và `sources.ticket` thiếu `ref` làm `check-scope` coi file ticket là ngoài plan; tạo state với `ref` cho mọi nguồn ngay từ đầu.
+- Review bắt mock `useConfirm` (bỏ qua dialog thật) và thiếu test xoá thành công, reset sau khi lưu; bấm nút trong `[role="dialog"]` như `ProductEditView.spec.ts` từ lần viết đầu.
+- Test Voucher xanh trên HEAD vì cách cũ cho cùng kết quả; chứng minh bằng revert từng phần (rule 409 tĩnh, toast lặp) thay vì đỏ trước khi sửa.
+- Ghi `## Comments` vào ticket trước G2 vẫn làm verify stale một lần; chạy lại verify gate ngay sau khi ghi.

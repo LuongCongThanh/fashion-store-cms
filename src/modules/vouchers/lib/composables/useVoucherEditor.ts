@@ -10,12 +10,11 @@ import {
   useVoucherQuery,
 } from '@modules/vouchers/lib/queries/useVouchersQuery'
 import { voucherSchema } from '@modules/vouchers/lib/schemas/voucher.schema'
-import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'
 
 import type { MessageKey } from '@i18n/i18n'
@@ -60,7 +59,14 @@ export function useVoucherEditor() {
   const canWrite = computed(() => can('PRICING_VOUCHER_MANAGE'))
   const used = computed(() => (query.data.value?.usedCount ?? 0) > 0)
   const canDelete = computed(() => !!id.value && canWrite.value && !!query.data.value && !used.value)
-  const { values, setValues, setErrors, errors, resetForm, meta } = useForm<VoucherInput>({
+  const {
+    values,
+    setValues,
+    setErrors,
+    errors: formErrors,
+    resetForm,
+    meta,
+  } = useForm<VoucherInput>({
     initialValues: {
       code: '',
       type: 'PERCENT',
@@ -74,6 +80,8 @@ export function useVoucherEditor() {
       isActive: true,
     },
   })
+  const apiErrors = useApiErrors(mutation)
+  const errors = computed(() => ({ ...formErrors.value, ...apiErrors.fieldErrors.value }))
   const model = computed({
     get: () => values,
     set: (value: VoucherInput) => {
@@ -105,7 +113,7 @@ export function useVoucherEditor() {
     return id.value ? terms : { ...terms, code: input.code.toUpperCase() }
   }
 
-  async function submit() {
+  function submit() {
     if (!canWrite.value || mutation.isPending.value) return
     const parsed = voucherSchema.safeParse(values)
     if (!parsed.success) {
@@ -120,15 +128,13 @@ export function useVoucherEditor() {
       return
     }
     setErrors({})
-    try {
-      await mutation.mutateAsync(body(parsed.data))
-      resetForm({ values: parsed.data })
-      notify.success('common.saved')
-      await router.push('/vouchers')
-    } catch (error) {
-      if (isApiError(error) && error.status === 409 && !id.value) setErrors({ code: t('vouchers.codeTaken') })
-      else if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
-    }
+    mutation.mutate(body(parsed.data), {
+      onSuccess: () => {
+        resetForm({ values: parsed.data })
+        notify.success('common.saved')
+        void router.push('/vouchers')
+      },
+    })
   }
 
   async function remove() {
@@ -140,13 +146,12 @@ export function useVoucherEditor() {
       color: 'error',
     })
     if (!accepted) return
-    try {
-      await removal.mutateAsync(id.value)
-      resetForm({ values })
-      await router.push('/vouchers')
-    } catch (error) {
-      notify.error(error)
-    }
+    removal.mutate(id.value, {
+      onSuccess: () => {
+        resetForm({ values })
+        void router.push('/vouchers')
+      },
+    })
   }
 
   return {

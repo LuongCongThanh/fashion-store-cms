@@ -8,7 +8,6 @@ import { storeSettingsSchema } from '@modules/settings/lib/schemas/settings.sche
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { StoreSettingsInput } from '@modules/settings/lib/schemas/settings.schema'
 export function useStoreSettingsEditor() {
@@ -41,7 +40,7 @@ export function useStoreSettingsEditor() {
     },
   )
   useUnsavedGuard(() => meta.value.dirty)
-  async function submit() {
+  function submit() {
     if (!can('settings:write') || mutation.isPending.value) return
     const parsed = storeSettingsSchema.safeParse(values)
     if (!parsed.success) {
@@ -50,13 +49,12 @@ export function useStoreSettingsEditor() {
       )
       return
     }
-    try {
-      await mutation.mutateAsync(parsed.data)
-      resetForm({ values: parsed.data })
-      notify.success('common.saved')
-    } catch (error) {
-      if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
-    }
+    mutation.mutate(parsed.data, {
+      onSuccess: () => {
+        resetForm({ values: parsed.data })
+        notify.success('common.saved')
+      },
+    })
   }
 
   return {
