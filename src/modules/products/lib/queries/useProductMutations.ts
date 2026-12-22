@@ -15,7 +15,7 @@ export function useCreateProductMutation() {
   const api = useProductsApi()
   const client = useQueryClient()
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.products.create' },
+    meta: { errorContext: 'errorContext.products.create' },
     mutationFn: (input: ProductInfoInput) =>
       api.create({
         name: input.name,
@@ -32,7 +32,7 @@ export function useUpdateProductMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const invalidate = useInvalidateProduct(id)
   return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.products.update' },
+    meta: { errorContext: 'errorContext.products.update' },
     mutationFn: (input: ProductInfoInput) =>
       api.update(toValue(id), {
         name: input.name,

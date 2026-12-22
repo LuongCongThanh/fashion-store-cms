@@ -1,21 +1,18 @@
+import { CanceledError } from 'axios'
+
+import { ApiError } from '@shared/api/errors/apiError'
+import { ErrorCode } from '@shared/api/errors/errorCode'
+
 /** Chữ ký upload do Backend cấp (`POST /admin/products/{id}/images/presign`). */
 export interface SignedUpload {
   uploadUrl: string
   fields: Record<string, string>
 }
 
-/** Kho ảnh trả lỗi (status 0 = không tới được kho ảnh). */
-export class StorageUploadError extends Error {
-  readonly status: number
-  constructor(status: number) {
-    super(`Image storage answered HTTP ${status}`)
-    this.status = status
-  }
-}
-
 /**
  * Gửi file thẳng lên kho ảnh (presigned POST, request external, không qua Backend): không gắn token, dùng XHR để có
- * tiến độ; `signal` huỷ upload.
+ * tiến độ; `signal` huỷ upload. Lỗi đi ra cùng kiểu với HttpClient để error policy quyết định (ADR 0006): kho ảnh
+ * trả lỗi hoặc không tới được → `ApiError` mạng (status 0); bị huỷ → `CanceledError` như axios.
  */
 export function postToStorage(
   signed: SignedUpload,
@@ -34,14 +31,14 @@ export function postToStorage(
     }
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) resolve()
-      else reject(new StorageUploadError(xhr.status))
+      else reject(new ApiError(0, ErrorCode.NETWORK_ERROR, `Image storage answered HTTP ${xhr.status}`))
     }
     xhr.onerror = () => {
-      reject(new StorageUploadError(0))
+      reject(new ApiError(0, ErrorCode.NETWORK_ERROR, 'Image storage unreachable'))
     }
     signal.addEventListener('abort', () => {
       xhr.abort()
-      reject(new DOMException('Upload cancelled', 'AbortError'))
+      reject(new CanceledError('Upload cancelled'))
     })
     xhr.send(form)
   })

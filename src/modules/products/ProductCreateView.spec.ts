@@ -78,8 +78,9 @@ describe('ProductCreateView form', () => {
     expect(summary()).toBeNull()
   })
 
-  it('shows a Backend field error from a later 422 in the summary and focuses that field', async () => {
-    const { wrapper } = await renderCreate((http) => {
+  // AC01: tạo Sản phẩm không khai báo lỗi riêng; 422 có `fields` cũng là một toast mặc định (ADR 0006).
+  it('Create 422 with fields shows one default toast and no field error', async () => {
+    const { wrapper, notifier } = await renderCreate((http) => {
       http.onPost(/\/admin\/products$/).reply(422, {
         statusCode: 422,
         code: 'VALIDATION_ERROR',
@@ -93,32 +94,23 @@ describe('ProductCreateView form', () => {
 
     await submit(wrapper)
 
-    expect(summary()?.textContent).toContain('Cân nặng vượt giới hạn')
-    expect(document.activeElement).toBe(wrapper.find('input[data-field="weightGrams"]').element)
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(summary()).toBeNull()
+    expect(wrapper.text()).not.toContain('Cân nặng vượt giới hạn')
+    expect(findField(wrapper, 'Tên').element).toHaveProperty('value', 'Áo linen trắng')
   })
 
-  it('focuses the summary when a 422 error names no field on the form', async () => {
-    const { wrapper } = await renderCreate((http) => {
-      http.onPost(/\/admin\/products$/).reply(422, {
-        statusCode: 422,
-        code: 'VALIDATION_ERROR',
-        message: 'Invalid',
-        details: { fields: { slug: ['Slug đã tồn tại'] } },
-        requestId: 'r1',
-      })
+  it('Product create success opens the edit page', async () => {
+    const { wrapper, router, notifier } = await renderCreate((http) => {
+      http.onPost(/\/admin\/products$/).reply(201, { id: 'p-9' })
     })
     await findField(wrapper, 'Tên').setValue('Áo linen trắng')
     await chooseOption(wrapper, 'Danh mục', 'Áo linen')
 
     await submit(wrapper)
 
-    expect(summary()?.textContent).toContain('Slug đã tồn tại')
-    expect(document.activeElement).toBe(summary())
-
-    ;(document.activeElement as HTMLElement).blur()
-    summaryItem('Slug đã tồn tại').click()
-
-    expect(document.activeElement).toBe(summary())
+    expect(router.currentRoute.value.path).toBe('/products/p-9/edit')
+    expect(notifier.error).not.toHaveBeenCalled()
   })
 
   it('labels every field, links each error to its input and explains the weight unit', async () => {

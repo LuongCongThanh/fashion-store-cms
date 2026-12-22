@@ -25,8 +25,18 @@ export interface UploadImageInput {
 export function useUploadProductImageMutation(id: MaybeRefOrGetter<string>) {
   const api = useProductsApi()
   const client = useQueryClient()
-  return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.products.uploadImage' },
+  return useMutation(() => ({
+    mutationKey: productKeys.uploadImage(toValue(id)),
+    // Mọi lỗi upload hiện ở ô upload của màu đó, không toast (ADR 0006).
+    meta: {
+      errorContext: 'errorContext.products.uploadImage',
+      errors: {
+        aborted: { state: 'cancelled' },
+        422: { state: 'rejected' },
+        network: { state: 'failed' },
+        default: { state: 'failed' },
+      },
+    },
     mutationFn: async ({ file, colorId, isPrimary, signal, onProgress }: UploadImageInput) => {
       const productId = toValue(id)
       // ImageUploader chỉ nhận JPEG/PNG/WebP; API vẫn từ chối loại khác bằng 400.
@@ -36,7 +46,7 @@ export function useUploadProductImageMutation(id: MaybeRefOrGetter<string>) {
       return api.createImage(productId, { colorId, storageKey: signed.storageKey, isPrimary }, signal)
     },
     onSuccess: () => client.invalidateQueries({ queryKey: productKeys.detail(toValue(id)) }),
-  })
+  }))
 }
 
 export function useUpdateProductImageMutation(id: MaybeRefOrGetter<string>) {

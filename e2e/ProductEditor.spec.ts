@@ -116,3 +116,121 @@ for (const viewport of [
     await expect(save).toBeInViewport()
   })
 }
+
+const sizes = [
+  { id: 'size-m', code: 'M', name: 'M', sortOrder: 1, isHidden: false, createdAt: 'x', updatedAt: 'y' },
+  { id: 'size-l', code: 'L', name: 'L', sortOrder: 2, isHidden: false, createdAt: 'x', updatedAt: 'y' },
+]
+const colors = [{ id: 'color-white', code: 'WHT', name: 'White', hex: '#FFFFFF', isHidden: false, createdAt: 'x', updatedAt: 'y' }]
+const SALE_PERMISSIONS = ['PRICING_SALE_PRICE_VIEW', 'PRICING_SALE_PRICE_MANAGE']
+
+/**
+ * Trang sửa với các lỗi Backend do test chọn (ADR 0006: lỗi khai báo hiện tại chỗ, còn lại một toast).
+ * `failures`: "METHOD đuôi-path" → status. `extraPermissions`: thêm vào /me của ADMIN (spec Q7).
+ */
+async function openEditorWithFailures(page: Page, failures: Record<string, number>, extraPermissions: string[] = [], query = '') {
+  await mockApi(page, {
+    role: 'ADMIN',
+    handle: (path) => {
+      if (path.endsWith(`/products/${product.id}`)) return product
+      if (path.endsWith('/categories')) return categories
+      if (path.endsWith('/admin/sizes')) return sizes
+      if (path.endsWith('/admin/colors')) return colors
+      if (path.endsWith('/images/presign')) return { uploadUrl: 'http://localhost:3001/e2e-storage', fields: {}, storageKey: 'products/k' }
+      return undefined
+    },
+  })
+  if (extraPermissions.length)
+    await page.route((url) => url.pathname.startsWith('/api/') && url.pathname.endsWith('/me'), (route) =>
+      route.fulfill({
+        json: {
+          id: 'e2e-user',
+          email: 'e2e@example.com',
+          fullName: 'E2E User',
+          accountType: 'ADMIN',
+          role: 'ADMIN',
+          permissions: [
+            'CATALOG_PRODUCT_VIEW',
+            'CATALOG_PRODUCT_MANAGE',
+            'CATALOG_CATEGORY_VIEW',
+            'CATALOG_PRODUCT_OPTION_VIEW',
+            ...extraPermissions,
+          ],
+        },
+      }),
+    )
+  await page.route('**/e2e-storage', (route) => route.fulfill({ status: 204 }))
+  const requests: string[] = []
+  await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
+    const request = route.request()
+    const key = Object.keys(failures).find((entry) => {
+      const [method, suffix = ''] = entry.split(' ')
+      return request.method() === method && new URL(request.url()).pathname.endsWith(suffix)
+    })
+    if (!key) return route.fallback()
+    requests.push(key)
+    return route.fulfill({
+      status: failures[key],
+      json: { statusCode: failures[key], message: 'E2E failure', requestId: 'e2e' },
+    })
+  })
+  await page.goto(`${EDIT_PATH}${query}`)
+  await expect(page.getByRole('heading', { name: product.name })).toBeVisible()
+  return requests
+}
+
+test('TC-PEF-005: a failed product save shows one toast and keeps the edits', async ({ page }) => {
+  const requests = await openEditorWithFailures(page, { [`PATCH /products/${product.id}`]: 409 })
+  const name = page.getByLabel('Tên', { exact: true })
+  await name.fill('Áo linen mới')
+  await page.getByRole('button', { name: 'Lưu', exact: true }).click()
+
+  const toast = page.getByText('Không lưu được sản phẩm', { exact: true })
+  await expect(toast).toHaveCount(1)
+  await expect(toast).toBeVisible()
+  await expect(name).toHaveValue('Áo linen mới')
+  await expect(name).not.toHaveAttribute('aria-invalid', 'true')
+  expect(requests).toHaveLength(1)
+})
+
+test('TC-PEF-006: duplicate SKU appears on the SKU field', async ({ page }) => {
+  const requests = await openEditorWithFailures(page, { 'POST /variants': 409 }, [], '?tab=variants')
+  await page.getByRole('combobox', { name: 'Màu' }).click()
+  await page.getByRole('option', { name: 'WHT · White' }).click()
+  await page.getByRole('combobox', { name: 'Size' }).click()
+  await page.getByRole('option', { name: 'L · L' }).click()
+  const sku = page.getByLabel('SKU', { exact: true })
+  await expect(sku).toHaveValue('AO-LINEN-WHT-L')
+  await page.getByLabel('Giá', { exact: true }).fill('300000')
+  // Submit bằng bàn phím: Enter trong ô của form thêm Biến thể.
+  await sku.press('Enter')
+
+  await expect(page.getByText('SKU đã tồn tại', { exact: true })).toBeVisible()
+  await expect(sku).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByText('Không thêm được biến thể', { exact: true })).toHaveCount(0)
+  expect(requests).toEqual(['POST /variants'])
+})
+
+test('TC-PEF-007: an overlapping sale price shows the form alert', async ({ page }) => {
+  const requests = await openEditorWithFailures(page, { 'POST /sale-prices': 409 }, SALE_PERMISSIONS, '?tab=sale')
+  await page.getByLabel('Kết thúc', { exact: true }).first().fill('2030-01-01T10:00')
+  await page.getByRole('button', { name: 'Đặt giá khuyến mãi' }).click()
+
+  const alert = page.locator('[data-error="sale-form"]')
+  await expect(alert).toBeVisible()
+  await expect(alert).toContainText('Trùng thời gian với một Giá khuyến mãi khác của cùng Biến thể.')
+  await expect(page.getByText('Không tạo được giá khuyến mãi', { exact: true })).toHaveCount(0)
+  expect(requests).toEqual(['POST /sale-prices'])
+})
+
+test('TC-PEF-008: a rejected image shows the rejected message without retry', async ({ page }) => {
+  const requests = await openEditorWithFailures(page, { [`POST /products/${product.id}/images`]: 422 }, [], '?tab=images')
+  await page.locator('input[type="file"]').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('png') })
+
+  const message = page.getByText('Ảnh bị từ chối: chỉ nhận JPEG, PNG, WebP tối đa 5 MB', { exact: true })
+  await expect(message).toBeVisible()
+  await expect(page.locator('input[type="file"]')).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByRole('button', { name: 'Thử lại' })).toHaveCount(0)
+  await expect(page.getByText('Không tải lên được ảnh', { exact: true })).toHaveCount(0)
+  expect(requests).toEqual([`POST /products/${product.id}/images`])
+})

@@ -16,7 +16,6 @@ import { useConfirm } from '@shared/components/confirm/useConfirm'
 import { useHydrateForm } from '@shared/composables/useHydrateForm'
 import { useNotify } from '@shared/composables/useNotify'
 import { useUnsavedGuard } from '@shared/composables/useUnsavedGuard'
-import { applyApiErrorToForm } from '@shared/form/applyApiErrorToForm'
 
 import type { ProductInfoInput } from '@modules/products/lib/schemas/product.schema'
 
@@ -63,7 +62,7 @@ export function useProductEditor() {
   )
   useUnsavedGuard(() => meta.value.dirty)
 
-  async function save() {
+  function save() {
     if (!canWrite.value || update.isPending.value) return
     // setErrors({}) của vee-validate không xoá lỗi cũ: đặt từng field về undefined để summary và lỗi field ẩn khi đã sửa.
     setErrors(Object.fromEntries(Object.keys(errors.value).map((field) => [field, undefined])))
@@ -74,13 +73,12 @@ export function useProductEditor() {
       )
       return
     }
-    try {
-      await update.mutateAsync(parsed.data)
-      resetForm({ values: parsed.data })
-      notify.success('common.saved')
-    } catch (error) {
-      if (!applyApiErrorToForm(error, setErrors)) notify.error(error)
-    }
+    update.mutate(parsed.data, {
+      onSuccess: () => {
+        resetForm({ values: parsed.data })
+        notify.success('common.saved')
+      },
+    })
   }
 
   async function publish() {

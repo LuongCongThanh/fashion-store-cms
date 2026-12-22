@@ -1,0 +1,113 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "status"],
+          "rules": [
+            { "when": { "operation": "POST", "status": "422 with fields" }, "outcome": "One default toast, no field error" },
+            { "when": { "operation": "PATCH", "status": "409" }, "outcome": "One default toast, edits kept" }
+          ]
+        }
+      },
+      "cases": [
+        "Create 422 with fields shows one default toast and no field error",
+        "Update 409 shows one default toast",
+        "TC-PEF-005: a failed product save shows one toast and keeps the edits"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": ["ui-change", "user-flow", "form-or-modal"],
+      "layers": ["component", "mocked-e2e", "a11y", "keyboard", "real-api"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "status"],
+          "rules": [
+            { "when": { "operation": "create variant", "status": "409" }, "outcome": "products.skuTaken on the sku field, no toast" },
+            { "when": { "operation": "update price", "status": "409" }, "outcome": "salePrices.priceBelowSale on that Variant's price field only, no toast" },
+            { "when": { "operation": "archive", "status": "500" }, "outcome": "One default toast" }
+          ]
+        }
+      },
+      "cases": [
+        "POST 409 shows products.skuTaken on sku without a toast",
+        "PATCH 409 shows priceBelowSale only on the Variant saved",
+        "Archive 500 shows one default toast",
+        "TC-PEF-006: duplicate SKU appears on the SKU field"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": ["ui-change", "user-flow", "form-or-modal"],
+      "layers": ["component", "mocked-e2e", "a11y", "keyboard"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["operation", "status"],
+          "rules": [
+            { "when": { "operation": "create", "status": "409" }, "outcome": "salePrices.conflict in the form alert, no toast" },
+            { "when": { "operation": "create", "status": "400" }, "outcome": "salePrices.rejected in the form alert, no toast" },
+            { "when": { "operation": "update", "status": "409" }, "outcome": "salePrices.conflict on the edited row, no toast" },
+            { "when": { "operation": "end", "status": "409" }, "outcome": "One default toast" }
+          ]
+        }
+      },
+      "cases": [
+        "Create 409 shows salePrices.conflict in the form, no toast",
+        "Create 400 shows salePrices.rejected in the form, no toast",
+        "Edit 409 shows salePrices.conflict as the edit error",
+        "End 409 shows one default toast",
+        "TC-PEF-007: an overlapping sale price shows the form alert"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["unit", "component", "mocked-e2e", "a11y"],
+      "techniques": ["decision-table"],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": ["failure", "status"],
+          "rules": [
+            { "when": { "failure": "attach", "status": "422" }, "outcome": "media.rejected, no retry, no toast" },
+            { "when": { "failure": "storage", "status": "403" }, "outcome": "media.failed with retry, no toast" },
+            { "when": { "failure": "network", "status": "0" }, "outcome": "media.failed with retry, no toast" },
+            { "when": { "failure": "cancel", "status": "aborted" }, "outcome": "media.cancelled with retry, no toast" }
+          ]
+        }
+      },
+      "cases": [
+        "422 on attach shows media.rejected without retry",
+        "Storage failure shows media.failed with retry",
+        "Cancel shows media.cancelled with retry",
+        "A failed color keeps its error while another color uploads",
+        "Storage HTTP and network errors reject ApiError NETWORK_ERROR; abort rejects CanceledError",
+        "TC-PEF-008: a rejected image shows the rejected message without retry"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": ["user-flow"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["save succeeds: reset, success toast, navigation kept"],
+          "invalid": ["client validation fails: no request sent"]
+        }
+      },
+      "cases": [
+        "Variant add success resets the draft",
+        "Sale price create success toasts salePrices.created; edit success closes the row",
+        "Product create success opens the edit page",
+        "TC-PEF-005: a failed product save shows one toast and keeps the edits"
+      ]
+    }
+  ]
+}

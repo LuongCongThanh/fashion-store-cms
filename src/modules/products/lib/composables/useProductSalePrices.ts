@@ -12,8 +12,8 @@ import {
 } from '@modules/products/lib/queries/useSalePriceMutations'
 import { useSalePricesQuery } from '@modules/products/lib/queries/useSalePricesQuery'
 import { discountPercent, salePriceFormSchema } from '@modules/products/lib/schemas/salePrice.schema'
-import { isApiError } from '@shared/api/errors/apiError'
 import { useConfirm } from '@shared/components/confirm/useConfirm'
+import { useApiErrors } from '@shared/composables/useApiErrors'
 import { useNotify } from '@shared/composables/useNotify'
 import { isoToLocal, localToIso } from '@shared/formatting/dateTimeLocal'
 
@@ -44,9 +44,15 @@ export function useProductSalePrices(
 
   const activeVariants = computed(() => (toValue(product)?.variants ?? []).filter((v) => v.status === 'ACTIVE'))
   const form = reactive<SalePriceFormInput>({ variantIds: [], mode: 'percent', amount: 10, startsAt: '', endsAt: '' })
-  const errors = ref<SalePriceFormErrors>({})
+  const createErrors = useApiErrors(create)
+  const updateErrors = useApiErrors(update)
+  /** Lỗi validate phía client; lỗi API của form do mutation khai báo (409/400). */
+  const formErrors = ref<SalePriceFormErrors>({})
+  const errors = computed<SalePriceFormErrors>(() =>
+    createErrors.formError.value ? { ...formErrors.value, form: createErrors.formError.value } : formErrors.value,
+  )
   const editing = ref<SalePriceEdit | null>(null)
-  const editError = ref<string>()
+  const editError = computed(() => updateErrors.formError.value)
 
   // Mặc định chọn mọi Biến thể đang bán ("toàn bộ Biến thể", US-804 AC1).
   watch(
@@ -65,8 +71,10 @@ export function useProductSalePrices(
     })
   })
 
-  async function submit() {
+  function submit() {
     if (create.isPending.value) return
+    // Lỗi API của lần đặt trước không còn đúng cho dữ liệu đang nhập.
+    create.reset()
     const parsed = salePriceFormSchema.safeParse(form)
     const next: SalePriceFormErrors = {}
     if (!parsed.success)
@@ -78,25 +86,27 @@ export function useProductSalePrices(
               ? 'salePrices.invalid.after'
               : 'salePrices.invalid.required',
         )
-    errors.value = next
+    formErrors.value = next
     if (!parsed.success) return
     const { variantIds, mode, amount, startsAt, endsAt } = parsed.data
-    try {
-      await create.mutateAsync({
+    create.mutate(
+      {
         variantIds,
         ...(mode === 'price' ? { price: amount } : { percentOff: amount }),
         ...(startsAt ? { startsAt: localToIso(startsAt) } : {}),
         endsAt: localToIso(endsAt),
-      })
-      Object.assign(form, { startsAt: '', endsAt: '' })
-      notify.success('salePrices.created')
-    } catch (error) {
-      errors.value = { form: apiMessage(error) }
-    }
+      },
+      {
+        onSuccess: () => {
+          Object.assign(form, { startsAt: '', endsAt: '' })
+          notify.success('salePrices.created')
+        },
+      },
+    )
   }
 
   function startEdit(sale: SalePrice) {
-    editError.value = undefined
+    update.reset()
     editing.value = {
       id: sale.id,
       price: sale.price,
@@ -105,19 +115,24 @@ export function useProductSalePrices(
     }
   }
 
-  async function saveEdit(sale: SalePrice) {
+  function saveEdit(sale: SalePrice) {
     const draft = editing.value
     if (!draft || update.isPending.value) return
-    try {
-      await update.mutateAsync(
-        sale.status === 'ACTIVE'
-          ? { id: sale.id, endsAt: localToIso(draft.endsAt) }
-          : { id: sale.id, price: draft.price, startsAt: localToIso(draft.startsAt), endsAt: localToIso(draft.endsAt) },
-      )
-      editing.value = null
-    } catch (error) {
-      editError.value = apiMessage(error)
-    }
+    update.mutate(
+      sale.status === 'ACTIVE'
+        ? { id: sale.id, endsAt: localToIso(draft.endsAt) }
+        : { id: sale.id, price: draft.price, startsAt: localToIso(draft.startsAt), endsAt: localToIso(draft.endsAt) },
+      {
+        onSuccess: () => {
+          editing.value = null
+        },
+      },
+    )
+  }
+
+  function cancelEdit() {
+    update.reset()
+    editing.value = null
   }
 
   async function endNow(row: SalePriceRow) {
@@ -127,12 +142,7 @@ export function useProductSalePrices(
       confirmLabel: t('salePrices.endNow'),
       color: 'error',
     })
-    if (accepted)
-      end.mutate(row.sale.id, {
-        onError: (error) => {
-          notify.error(error)
-        },
-      })
+    if (accepted) end.mutate(row.sale.id)
   }
 
   async function removeUpcoming(row: SalePriceRow) {
@@ -142,20 +152,7 @@ export function useProductSalePrices(
       confirmLabel: t('common.delete'),
       color: 'error',
     })
-    if (accepted)
-      remove.mutate(row.sale.id, {
-        onError: (error) => {
-          notify.error(error)
-        },
-      })
-  }
-
-  /** 409 trùng thời gian / 400 giá không hợp lệ có thông điệp riêng; còn lại dùng thông điệp chung. */
-  function apiMessage(error: unknown): string {
-    if (isApiError(error) && error.status === 409) return t('salePrices.conflict')
-    if (isApiError(error) && error.status === 400) return t('salePrices.rejected')
-    notify.error(error)
-    return ''
+    if (accepted) remove.mutate(row.sale.id)
   }
 
   return {
@@ -173,7 +170,7 @@ export function useProductSalePrices(
     submit,
     startEdit,
     saveEdit,
-    cancelEdit: () => (editing.value = null),
+    cancelEdit,
     endNow,
     removeUpcoming,
   }
