@@ -1,12 +1,12 @@
 ---
-status: todo
+status: in-progress
 pr:
 blocked-by: []
 ---
 
 # Send X-Client-Surface, read /me, and add my profile and password page
 
-Cross-repo blocked by: be-demo#99, be-demo#100
+Cross-repo blocked by: none (be-demo#99, be-demo#100 đã xong)
 
 ## Yêu cầu
 
@@ -27,4 +27,19 @@ Cross-repo blocked by: be-demo#99, be-demo#100
 **Tiêu chí hoàn tất.**
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
-- [ ] Kiểm trên trình duyệt: vi + en, sáng + tối; Admin và Quản lý shop.
+- [x] Kiểm trên trình duyệt: vi + en, sáng + tối; Admin và Quản lý shop.
+
+## Comments
+
+### 2026-12-22: verify, browser check và ship
+
+- Mã của ticket đã giao ở `570bc86` (#185). Lần giao này không đổi mã, chỉ đóng verify gate và browser check còn thiếu.
+- Gate verify (`delivering-tickets slice-gate --label verify`): GREEN gồm lint, typecheck, i18n, `npm run docs:check`, scope, AC trace. `npm test`: 691/691.
+- Browser check trên Backend local, vi + en × sáng + tối, Playwright headless:
+  - Admin (chỉ xem): 47/47.
+  - Quản lý shop thử: 34/34. Đã kiểm sửa họ tên; sai mật khẩu hiện tại báo dưới ô; đổi mật khẩu thì giữ phiên này và đăng xuất thiết bị khác; đăng xuất khỏi mọi thiết bị.
+  - Khách hàng thử: 20/20, tạo ở G2 với sự đồng ý của người dùng. Dùng đúng email và mật khẩu của Khách hàng thì CMS vẫn báo "Email hoặc mật khẩu không đúng", giống hệt email lạ; người dùng ở lại `/login` và không có phiên (BR-AUTH-08).
+- Mọi request `/api/v1` đều có `X-Client-Surface: backoffice`. CMS đọc `GET /me`, không gọi `GET /auth/me` lần nào.
+- Chưa kiểm: đi hết trang Hồ sơ bằng bàn phím. E2E không chạy vì không đổi spec hay view.
+- Traceability: không có dòng nào đổi.
+- Khi nhiều luồng dùng chung Backend, `POST /auth/refresh` bị 429 lúc khởi động sẽ ra trang trắng. Lỗi này có từ trước, đã tách thành Ticket 19.

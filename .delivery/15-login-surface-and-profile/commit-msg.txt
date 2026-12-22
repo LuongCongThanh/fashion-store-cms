@@ -1,0 +1,7 @@
+docs: 15-login-surface-and-profile record the browser check and close the verify gate
+
+- Code shipped earlier in 570bc86 (#185); this delivery runs the missing verify gate only
+- Browser check vi/en x light/dark on local Backend: Admin 47/47, test Shop manager 34/34,
+  test Customer 20/20 (BR-AUTH-08: real Customer credentials get the generic error, no session)
+- No new tests; npm test 691/691, lint, typecheck, i18n, docs:check green
+- Docs: ticket entry, cross-repo blockers cleared, delivery spec, report, state, evidence
