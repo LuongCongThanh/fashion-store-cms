@@ -20,6 +20,7 @@ Spec: [13-set-password-page-spec.md](13-set-password-page-spec.md) (decisions an
 | AC05 | `src/modules/auth/SetPasswordView.vue` | Không có token → cùng nhánh AC04 (bỏ `missingToken` riêng) | xoá `missingToken` | — |
 | AC06 | `src/modules/auth/SetPasswordView.vue` | Đọc `route.query.token` một lần vào `ref`, rồi `router.replace` giữ path, bỏ `token` khỏi query; không ghi storage hay log | — | — |
 | AC07 | — | Không sửa `ForgotPasswordView` | — | — |
+| AC08 | `docs/supporting/plan/tasks/done/13-set-password-page.md`, `docs/supporting/plan/README.md`, `docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md` | Đóng ticket (TICKETS.md): `git mv` sang `done/`, chuyển dòng trong plan README, sửa link trỏ tới ticket | — | — |
 | AC08 | `src/modules/auth/SetPasswordView.spec.ts`, `src/modules/auth/lib/components/PasswordRequirements.spec.ts`, `src/modules/auth/lib/schemas/login.schema.spec.ts`, `src/modules/auth/lib/composables/useAuth.spec.ts`, `src/modules/auth/lib/api/auth.api.spec.ts`, `e2e/Auth.spec.ts` | Test theo mục 2 | — | — |
 
 Shared files (G1 approves each): none. `useAuth.ts` là public entry của `auth`; `login` giữ nguyên hành vi (test `useAuth.spec.ts` hiện có chạy lại). `docs/canonical/testing/traceability.md` chỉ sửa nếu Q7 được duyệt.

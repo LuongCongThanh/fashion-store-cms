@@ -1,9 +1,9 @@
 {
   "key": "13-set-password-page",
-  "url": "docs/supporting/plan/tasks/todo/13-set-password-page.md",
+  "url": "docs/supporting/plan/tasks/done/13-set-password-page.md",
   "title": "Add one set-password page for invitations and password resets",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -96,7 +96,12 @@
   "acceptedPreexisting": [],
   "acceptedRedTests": [],
   "notes": {},
-  "commits": [],
+  "commits": [
+    {
+      "sha": "d413cd78969eb22e9b4aa3b3083331deae431313",
+      "date": "2026-12-22T11:00:36+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -146,17 +151,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T04:00:02.147Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T04:06:00.830Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T04:00:02.147Z",
-    "reason": "G2: user approved shipping (commit, push, PR into dev) on 2026-12-22"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T04:06:00.830Z",
+    "reason": "current ticket commit created; PR #203 opened"
   },
   "branch": "feature/13-set-password-page",
   "mode": "full",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "blocked": [
     {
       "ac": "AC03",

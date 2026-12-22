@@ -18,3 +18,9 @@
 - Phòng ngừa: route mock theo đuôi path (`/admin/<resource>`) và kiểm cổng 4174 trống trước E2E; nên thành gotcha trong `.delivery/gotchas/e2e-and-dev-server.md`.
 - Dev server 3001 có sẵn giữ khóa Vite, phải tự chạy vite `--bypass-lock` với env của config cho E2E; `collect-evidence` không khớp khóa `file#title`, chỉ khớp tên test.
 - Review Spec bắt thiếu test cho nhánh lưu thành công và validation sau khi đổi `mutateAsync` → `mutate`; một vòng sửa.
+
+## 13-set-password-page (2026-12-22, full, 2 slices)
+- Dev server đang chạy giữ khoá Vite làm webServer của Playwright không khởi động; dừng server trước khi chạy E2E.
+- Review bắt hai test yếu (assert `> 0`, thiếu kiểm Web Storage cho AC06); lint `no-misused-spread` khi đọc storage trong E2E.
+- Phiên mới thay phiên cũ cần xoá Query cache: `session.signIn` không tự xoá, chỉ `logout` mới xoá.
+- Nhánh thành công trên API thật cần Mailpit; kiểm Docker trước khi lên lịch browser check của luồng email.

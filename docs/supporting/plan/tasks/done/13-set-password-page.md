@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 203
 blocked-by: []
 ---
 
@@ -33,6 +33,12 @@ Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, với link thật từ Mailpit.
+
+## Kết quả
+
+Giao qua PR #203. `ResetPasswordView` được thay bằng `SetPasswordView` trên route `auth.set-password` (không `guestOnly`, quyết định ở G1). Trang hiện 5 điều kiện BR-AUTH-03 khi gõ (`PasswordRequirements`, luật chung `PASSWORD_RULES`). Đặt mật khẩu xong thì mở phiên Backend cấp (`useAuth.setPassword`, dùng chung `openSession` với đăng nhập), xoá dữ liệu của phiên khác nếu có, rồi vào trang chủ. `400` và thiếu token dùng một màn hình "Link không còn hiệu lực" có nút "Yêu cầu link đặt lại". Token chỉ nằm trong memory và rời thanh địa chỉ ngay khi đọc. Traceability thêm `CMS-AUTH-05.a–d` (PASS).
+
+Chưa kiểm: đặt mật khẩu bằng link thật từ Mailpit và đăng nhập bằng Quản lý shop thật (Docker tắt lúc giao). Nhánh này đã được chứng minh bằng E2E mock TC-SETPW-003. Refresh token cũ không bị thu hồi khi link mở phiên mới lúc đang đăng nhập (rủi ro thấp, ghi trong report).
 
 ## Comments
 

@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [13-set-password-page](../../../docs/supporting/plan/tasks/todo/13-set-password-page.md) — Add one set-password page for invitations and password resets |
+| Ticket | [13-set-password-page](../../../docs/supporting/plan/tasks/done/13-set-password-page.md) — Add one set-password page for invitations and password resets |
 | Code | `feature/13-set-password-page` — commits: `git log --oneline --grep "13"` |
 | Date | 2026-12-22 |
 | Mode | full (slices S1, S2) |

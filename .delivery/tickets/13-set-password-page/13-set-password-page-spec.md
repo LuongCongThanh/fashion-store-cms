@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [13-set-password-page](../../../docs/supporting/plan/tasks/todo/13-set-password-page.md) |
+| Ticket | [13-set-password-page](../../../docs/supporting/plan/tasks/done/13-set-password-page.md) |
 | Linked docs | Backend 07-identity-access §3.3, §3.5 (806956c4); 03-user-stories US-1201, US-1203 (806956c4) |
 | API contract | `openapi-v0.14.1`, `POST /auth/set-password` (`.delivery/13-set-password-page/sources/api-contract.json`) |
 | External status | ready: be-demo#96, #97 đã `done` |
