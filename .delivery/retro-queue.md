@@ -47,3 +47,8 @@
 - Kiểm BR-AUTH-08 cần một Khách hàng có mật khẩu đúng, nhưng danh sách ghi duyệt ở G1 không có; liệt kê việc tạo Khách hàng thử ngay ở G1.
 - Tiêu chí "không giữ phiên" đếm mọi khoá sessionStorage nên bắt nhầm `vue-router:scroll`; chỉ đếm khoá có token/session/auth và cookie.
 - Ba luồng dùng chung Backend local thì `POST /auth/login` trả 429 thường xuyên; script phải đợi rồi thử lại.
+
+## 17-08-dashboard (2026-12-22, lite, 1 slice)
+- Gate verify sau khi sửa ticket file đỏ ở e2e vì thiếu `--specs`; khi rerun gate cho spec E2E đã plan, luôn truyền `--specs` của plan.
+- Vite và Playwright bị dừng đột ngột để lại `node_modules/.vite/lock/<hash>.json`, lần chạy sau báo "Found another Vite dev process"; xoá lock chỉ sau khi chắc PID đã chết.
+- Nhánh lỗi `/me` của view không tái hiện được trên trình duyệt vì guard nạp Tài khoản trước; ghi giới hạn này ngay ở G1.

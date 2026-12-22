@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/08-dashboard.md",
   "title": "17-08 dashboard error display migration",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "feature/17-08-dashboard",
   "sources": {
     "ticket": {
@@ -50,7 +50,12 @@
     "Q1": "Vue callWithAsyncErrorHandling routes a rejected onMounted promise to app.config.errorHandler (installErrorHandling report): console.error + notifier.error; createNotifier keeps a WeakSet so the GET /me error already toasted by the cache is not shown again; a refresh network error (not a mutation) now gets its toast from the same handler.",
     "Q3": "Review r1: the component test now also asserts console.error got exactly that error (only the app error handler logs), so it is red on HEAD and green after; one-toast semantics come from useNotify.spec. E2E counts GET /me per page load (reset on document request)."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "0ab946adc6ed65aa018e5297a1b4ba57e6ed9117",
+      "date": "2026-12-22T22:37:50+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [
@@ -100,16 +105,21 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-22T15:34:28.730Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T15:38:52.555Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-22T15:34:28.730Z",
-    "reason": "user approved shipping 17-08 at G2"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T15:38:52.555Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
   },
   "mode": "lite",
-  "next": "ship-pr: commit, push, PR into dev",
+  "next": "delivered",
   "blocked": [],
   "currentSlice": "S1",
   "slices": [

@@ -1,10 +1,16 @@
 # 08: dashboard
 
-Status: in-progress
+Status: done
 
 **Blocked by:** 01
 
 - [x] `DashboardView`: bỏ `try/catch` quanh `ensureUser`; lỗi đã toast qua `loadSessionAccount`.
+
+## Kết quả
+
+- `DashboardView` không còn `try/catch` hay `useNotify` quanh `ensureUser`. Lỗi `GET /me` hiện một toast qua `loadSessionAccount`; rejection còn lại đi lên error handler của app.
+- PR: [#209](https://github.com/LuongCongThanh/fashion-store-cms/pull/209).
+- Chưa kiểm: nhánh lỗi `/me` trên trình duyệt (chỉ component test); `POST /auth/refresh` lỗi mạng.
 
 ## Comments
 
