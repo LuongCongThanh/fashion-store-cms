@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-SETPW-003",
+  "title": "TC-SETPW-003 setting the password signs in and the header shows the email of an account without a name",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 5.9,
+  "files": [],
+  "collectedAt": "2026-12-22T03:40:08.271Z"
+}

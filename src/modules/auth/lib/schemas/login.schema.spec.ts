@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { forgotPasswordSchema, loginSchema, resetPasswordSchema } from './login.schema'
+import { forgotPasswordSchema, loginSchema, setPasswordSchema } from './login.schema'
 
 const t = (key: string) => key
 
@@ -26,16 +26,31 @@ describe('forgotPasswordSchema', () => {
   })
 })
 
-describe('resetPasswordSchema', () => {
-  it('accepts matching passwords with a token', () => {
-    const input = { token: 't', password: 'a', confirmPassword: 'a' }
-    expect(resetPasswordSchema(t).safeParse(input).success).toBe(true)
+describe('setPasswordSchema', () => {
+  const STRONG = 'Abcdefgh1234!xy'
+  const parse = (password: string, confirmPassword = password) =>
+    setPasswordSchema(t).safeParse({ token: 't', password, confirmPassword })
+  const messages = (password: string) => parse(password).error?.issues.map((i) => i.message) ?? []
+
+  it.each([
+    ['14 characters', 'Abcdefgh1234!x', false],
+    ['15 characters', 'Abcdefgh1234!xy', true],
+    ['16 characters', 'Abcdefgh1234!xyz', true],
+  ])('applies the BR-AUTH-03 length boundary at %s', (_label, password, ok) => {
+    expect(parse(password).success).toBe(ok)
+  })
+
+  it.each([
+    ['a lowercase letter', 'ABCDEFGH1234!XY', 'auth.validation.passwordLowercase'],
+    ['an uppercase letter', 'abcdefgh1234!xy', 'auth.validation.passwordUppercase'],
+    ['a number', 'Abcdefghijkl!xy', 'auth.validation.passwordDigit'],
+    ['a special character', 'Abcdefgh1234xyz', 'auth.validation.passwordSpecial'],
+  ])('reports a password without %s', (_label, password, message) => {
+    expect(messages(password)).toEqual([message])
   })
 
   it('reports a mismatch on confirmPassword', () => {
-    const result = resetPasswordSchema(t).safeParse({ token: 't', password: 'a', confirmPassword: 'b' })
-
-    expect(result.error?.issues).toEqual([
+    expect(parse(STRONG, `${STRONG}x`).error?.issues).toEqual([
       expect.objectContaining({ path: ['confirmPassword'], message: 'auth.validation.passwordMismatch' }),
     ])
   })

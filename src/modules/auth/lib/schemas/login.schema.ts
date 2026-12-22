@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { strongPassword } from '@modules/auth/lib/schemas/profile.schema'
+
 import type { MessageKey } from '@i18n/i18n'
 
 type Translate = (key: MessageKey) => string
@@ -16,15 +18,16 @@ export type LoginInput = z.infer<ReturnType<typeof loginSchema>>
 export const forgotPasswordSchema = (t: Translate) => loginSchema(t).pick({ email: true })
 export type ForgotPasswordInput = z.infer<ReturnType<typeof forgotPasswordSchema>>
 
-export const resetPasswordSchema = (t: Translate) =>
+/** Đặt mật khẩu từ link email (Lời mời hoặc đặt lại): BR-AUTH-03 và nhập lại khớp; Backend vẫn kiểm cuối. */
+export const setPasswordSchema = (t: Translate) =>
   z
     .object({
       token: z.string().min(1, t('auth.validation.required')),
-      password: z.string().min(1, t('auth.validation.required')),
+      password: strongPassword(t),
       confirmPassword: z.string().min(1, t('auth.validation.required')),
     })
     .refine((value) => value.password === value.confirmPassword, {
       error: t('auth.validation.passwordMismatch'),
       path: ['confirmPassword'],
     })
-export type ResetPasswordInput = z.infer<ReturnType<typeof resetPasswordSchema>>
+export type SetPasswordInput = z.infer<ReturnType<typeof setPasswordSchema>>

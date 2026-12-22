@@ -1,0 +1,286 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "screen-or-modal",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "link with token"
+          ],
+          "invalid": [
+            "link without token"
+          ]
+        }
+      },
+      "cases": [
+        "a link with a token opens the set-password form under the new title"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "validation",
+        "business-rule",
+        "numeric-boundary",
+        "multi-condition",
+        "form-or-modal",
+        "ui-change"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard"
+      ],
+      "techniques": [
+        "boundary-value",
+        "decision-table",
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "boundary-value": [
+          {
+            "variable": "password length",
+            "points": [
+              "14",
+              "15",
+              "16"
+            ]
+          }
+        ],
+        "equivalence-partition": {
+          "valid": [
+            "strong password, matching confirmation"
+          ],
+          "invalid": [
+            "weak password",
+            "mismatched confirmation"
+          ]
+        },
+        "decision-table": {
+          "conditions": [
+            "length>=15",
+            "lowercase",
+            "uppercase",
+            "digit",
+            "special"
+          ],
+          "rules": [
+            {
+              "when": {
+                "length>=15": true,
+                "lowercase": true,
+                "uppercase": true,
+                "digit": true,
+                "special": true
+              },
+              "outcome": "all conditions met, submit allowed"
+            },
+            {
+              "when": {
+                "length>=15": false,
+                "lowercase": true,
+                "uppercase": true,
+                "digit": true,
+                "special": true
+              },
+              "outcome": "length condition shown unmet, no API call"
+            },
+            {
+              "when": {
+                "length>=15": true,
+                "lowercase": false,
+                "uppercase": true,
+                "digit": true,
+                "special": true
+              },
+              "outcome": "lowercase condition shown unmet"
+            },
+            {
+              "when": {
+                "length>=15": true,
+                "lowercase": true,
+                "uppercase": false,
+                "digit": true,
+                "special": true
+              },
+              "outcome": "uppercase condition shown unmet"
+            },
+            {
+              "when": {
+                "length>=15": true,
+                "lowercase": true,
+                "uppercase": true,
+                "digit": false,
+                "special": true
+              },
+              "outcome": "digit condition shown unmet"
+            },
+            {
+              "when": {
+                "length>=15": true,
+                "lowercase": true,
+                "uppercase": true,
+                "digit": true,
+                "special": false
+              },
+              "outcome": "special condition shown unmet"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "each unmet BR-AUTH-03 condition is shown while typing",
+        "a 14-character password is rejected, a 15-character one is accepted",
+        "a weak password or a mismatched confirmation sends no request"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "user-flow",
+        "workflow",
+        "endpoint-change",
+        "backend-dependent",
+        "ui-change"
+      ],
+      "layers": [
+        "service-contract",
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "no session",
+              "event": "set password accepted",
+              "to": "signed in",
+              "outcome": "home page, header shows the account"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "no session",
+              "event": "GET /me rejected after set password",
+              "outcome": "session revoked, error toast, stays signed out"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "a successful set-password opens a session and lands on home",
+        "the header shows the email when the account has no full name",
+        "a failed account load revokes the session",
+        "an account already signed in loses its cached data when the link opens another session"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "400 invalid_link"
+          ],
+          "invalid": [
+            "429 rate limit (toast)"
+          ]
+        }
+      },
+      "cases": [
+        "a 400 shows the invalid-link alert with the request-reset button and its scope note, without a toast",
+        "no resend-invitation action exists"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "a link without a token shows the invalid-link alert and no form"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the token leaves the address bar after it is read and is still sent on submit"
+      ]
+    },
+    {
+      "id": "AC07",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "forgot password still shows the generic sent message"
+      ]
+    },
+    {
+      "id": "AC08",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "component and E2E tests cover password rules, success, 400 and missing token"
+      ]
+    }
+  ]
+}

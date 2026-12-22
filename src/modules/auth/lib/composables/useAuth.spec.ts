@@ -48,6 +48,48 @@ describe('useAuth', () => {
     expect(auth().can('CATALOG_CATEGORY_MANAGE')).toBe(false)
   })
 
+  it('sets the password from an email link and opens a session for that account', async () => {
+    const { http, wrapper, auth, runtime } = renderAuth()
+    http.onPost(/\/auth\/set-password$/).reply(200, {
+      accessToken: 'at-new',
+      user: { id: USER.id, email: USER.email, fullName: null, role: 'STAFF', emailVerified: true },
+    })
+    http.onGet(/\/me$/).reply(200, ME)
+
+    await auth().setPassword({ token: 'tok', password: 'Abcdefgh1234!xy' })
+    await flushPromises()
+
+    expect(runtime.session.getAccessToken()).toBe('at-new')
+    expect(wrapper.text()).toBe('Lan')
+    expect(auth().can('CATALOG_CATEGORY_VIEW')).toBe(true)
+  })
+
+  it('drops the data of an account already signed in when a set-password link opens another session', async () => {
+    const { http, auth, runtime } = renderAuth({ accessToken: 'at-admin' })
+    runtime.queryClient.setQueryData(['admin-only'], { secret: true })
+    http.onPost(/\/auth\/set-password$/).reply(200, { accessToken: 'at-new', user: { id: USER.id } })
+    http.onGet(/\/me$/).reply(200, ME)
+
+    await auth().setPassword({ token: 'tok', password: 'Abcdefgh1234!xy' })
+    await flushPromises()
+
+    expect(runtime.queryClient.getQueryData(['admin-only'])).toBeUndefined()
+    expect(runtime.session.getAccessToken()).toBe('at-new')
+  })
+
+  it('revokes the new session when the account cannot be loaded after setting the password', async () => {
+    const { http, auth, runtime } = renderAuth()
+    http.onPost(/\/auth\/set-password$/).reply(200, { accessToken: 'at-new', user: { id: USER.id } })
+    http.onGet(/\/me$/).reply(403, { code: 'FORBIDDEN' })
+    http.onPost(/\/auth\/logout$/).reply(204)
+
+    await expect(auth().setPassword({ token: 'tok', password: 'Abcdefgh1234!xy' })).rejects.toBeDefined()
+    await flushPromises()
+
+    expect(runtime.session.getAccessToken()).toBeNull()
+    expect(http.history.post.map((r) => r.url)).toContain('/auth/logout')
+  })
+
   it('logs out: clears the user and goes back to login', async () => {
     const { http, wrapper, auth, runtime } = renderAuth({ accessToken: 'at' })
     http.onGet(/\/me$/).reply(200, ME)

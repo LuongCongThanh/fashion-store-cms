@@ -113,17 +113,85 @@ test.describe('forgot password', () => {
   })
 })
 
-test('an expired or used set-password link shows the rejected-link state', async ({ page }) => {
-  await mockApi(page)
-  await page.route('**/api/auth/set-password', (route) => route.fulfill(apiError(400, 'VALIDATION_FAILED')))
-  await page.goto('/set-password?token=used-token')
+test.describe('set password', () => {
+  const LINK_INVALID = 'Link không còn hiệu lực'
 
-  await page.getByLabel('Mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
-  await page.getByLabel('Xác nhận mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
-  await page.getByRole('button', { name: 'Đặt lại mật khẩu' }).click()
+  test('TC-SETPW-001 a used or expired link shows the invalid-link state with the reset-link button', async ({
+    page,
+  }) => {
+    await mockApi(page)
+    await page.route('**/api/auth/set-password', (route) => route.fulfill(apiError(400, 'invalid_link')))
+    await page.goto('/set-password?token=used-token')
 
-  await expect(page.getByText('Liên kết đã hết hạn hoặc đã được sử dụng.')).toBeVisible()
-  await expect(toast(page, 'Không đặt được mật khẩu')).toHaveCount(0)
+    await page.getByLabel('Mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
+    await page.getByLabel('Xác nhận mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
+    await page.getByRole('button', { name: 'Đặt mật khẩu' }).click()
+
+    const alert = page.getByRole('alert').filter({ hasText: LINK_INVALID })
+    await expect(alert).toBeVisible()
+    await expect(alert).toContainText('chỉ dành cho Tài khoản đã đặt mật khẩu')
+    await expect(alert.getByRole('link', { name: 'Yêu cầu link đặt lại' })).toHaveAttribute('href', '/forgot-password')
+    await expect(page.getByRole('button', { name: /Lời mời/ })).toHaveCount(0)
+    await expect(toast(page, 'Không đặt được mật khẩu')).toHaveCount(0)
+  })
+
+  test('TC-SETPW-002 a link without a token shows the invalid-link state and no form', async ({ page }) => {
+    await mockApi(page)
+    await page.goto('/set-password')
+
+    await expect(page.getByRole('alert').filter({ hasText: LINK_INVALID })).toBeVisible()
+    await expect(page.getByLabel('Mật khẩu mới', { exact: true })).toHaveCount(0)
+  })
+
+  test('TC-SETPW-003 setting the password signs in and the header shows the email of an account without a name', async ({
+    page,
+  }) => {
+    await mockApi(page)
+    await page.route('**/api/auth/set-password', (route) =>
+      route.fulfill({ json: { accessToken: 'e2e-access-token', user: { id: 'e2e-staff' } } }),
+    )
+    await page.route('**/api/me', (route) =>
+      route.fulfill({
+        json: {
+          id: 'e2e-staff',
+          email: 'invited@example.com',
+          fullName: null,
+          accountType: 'STAFF',
+          role: 'STAFF',
+          permissions: ['CATALOG_PRODUCT_VIEW'],
+        },
+      }),
+    )
+    await page.goto('/set-password?token=invite-token')
+
+    await page.getByLabel('Mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
+    await page.getByLabel('Xác nhận mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
+    await page.getByRole('button', { name: 'Đặt mật khẩu' }).click()
+
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByRole('button', { name: 'Menu tài khoản' })).toContainText('invited@example.com')
+  })
+
+  test('TC-SETPW-004 the token leaves the address bar and the password conditions follow typing', async ({ page }) => {
+    await mockApi(page)
+    await page.goto('/set-password?token=fresh-token')
+
+    await expect(page.getByRole('heading', { name: 'Đặt mật khẩu' })).toBeVisible()
+    await expect(page).toHaveURL(/\/set-password$/)
+    const stored = await page.evaluate(() =>
+      [localStorage, sessionStorage].flatMap((store) => Object.keys(store).map((key) => store.getItem(key) ?? '')).join('|'),
+    )
+    expect(stored).not.toContain('fresh-token')
+    const requirements = page.getByRole('list', { name: 'Điều kiện mật khẩu' })
+    await expect(requirements.getByText('Chưa đạt')).toHaveCount(5)
+
+    await page.getByLabel('Mật khẩu mới', { exact: true }).fill('Abcdefgh1234!x')
+    await expect(requirements.getByText('Chưa đạt')).toHaveCount(1)
+    await expect(requirements.locator('li', { hasText: 'Chưa đạt' })).toContainText('Ít nhất 15 ký tự')
+
+    await page.getByLabel('Mật khẩu mới', { exact: true }).fill(STRONG_PASSWORD)
+    await expect(requirements.getByText('Chưa đạt')).toHaveCount(0)
+  })
 })
 
 test('a wrong current password shows under that field, not as a toast', async ({ page }) => {

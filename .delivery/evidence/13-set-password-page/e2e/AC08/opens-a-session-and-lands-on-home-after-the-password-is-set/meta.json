@@ -1,0 +1,11 @@
+{
+  "ac": "AC08",
+  "test": "opens a session and lands on home after the password is set",
+  "title": "opens a session and lands on home after the password is set",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-22T03:40:08.271Z"
+}

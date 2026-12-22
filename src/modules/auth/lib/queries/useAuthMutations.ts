@@ -3,7 +3,12 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
 import { ErrorCode } from '@shared/api/errors/errorCode'
 
-import type { ChangePasswordPayload, LoginPayload, UpdateMePayload } from '@modules/auth/lib/api/auth.api'
+import type {
+  ChangePasswordPayload,
+  LoginPayload,
+  SetPasswordPayload,
+  UpdateMePayload,
+} from '@modules/auth/lib/api/auth.api'
 
 /**
  * Mutation của module auth. Mỗi mutation khai báo thao tác (`errorContext`) và lỗi nào hiện riêng (`errors`,
@@ -56,12 +61,14 @@ export function useForgotPasswordMutation() {
   })
 }
 
-/** Backend trả 400 cho token sai, hết hạn hoặc đã dùng: màn hình báo link không còn dùng được. */
-export function useSetPasswordMutation() {
-  const api = useAuthApi()
+/**
+ * Backend trả 400 cho mọi link không dùng được (sai, hết hạn, đã dùng, đã bị thay): màn hình báo link không còn
+ * hiệu lực. `set` là `useAuth().setPassword` (gọi endpoint, mở phiên Backend cấp, nạp Tài khoản).
+ */
+export function useSetPasswordMutation(set: (payload: SetPasswordPayload) => Promise<void>) {
   return useMutation({
     meta: { errorContext: 'errorContext.auth.setPassword', errors: { 400: { state: 'linkRejected' } } },
-    mutationFn: api.setPassword,
+    mutationFn: set,
   })
 }
 

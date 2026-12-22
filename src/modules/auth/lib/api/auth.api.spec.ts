@@ -97,7 +97,8 @@ describe('createAuthApi', () => {
     mock.onPost(`${BASE}/auth/set-password`).reply(200, { accessToken: 'at', user: { id: 'u1' } })
 
     await api.forgotPassword({ email: 'lan@shop.vn' })
-    await api.setPassword({ token: 't', password: 'Abcdefgh1234!xy' })
+    // Backend cấp phiên như đăng nhập (US-1201 AC1): trả access token cho useAuth mở phiên.
+    await expect(api.setPassword({ token: 't', password: 'Abcdefgh1234!xy' })).resolves.toEqual({ accessToken: 'at' })
 
     expect(mock.history.post.map((r) => [r.url, JSON.parse(String(r.data)), r.headers?.Authorization])).toEqual([
       ['/auth/forgot-password', { email: 'lan@shop.vn' }, undefined],

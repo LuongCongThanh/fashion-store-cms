@@ -1,0 +1,180 @@
+{
+  "key": "13-set-password-page",
+  "url": "docs/supporting/plan/tasks/todo/13-set-password-page.md",
+  "title": "Add one set-password page for invitations and password resets",
+  "type": "story",
+  "phase": "ship",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC05",
+        "AC06"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T10:00:00Z",
+      "handoff": {
+        "exports": [
+          "PASSWORD_RULES in profile.schema; setPasswordSchema in login.schema; PasswordRequirements(password)"
+        ],
+        "decisions": [
+          "token kept in view reactive state, removed from URL onMounted"
+        ],
+        "forNext": [
+          "S2: view submit success path and useAuth session, E2E TC-SETPW-003"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03",
+        "AC04",
+        "AC07",
+        "AC08"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-22T10:25:00Z",
+      "handoff": {
+        "exports": [
+          "useAuth.setPassword(payload) opens the issued session"
+        ],
+        "decisions": [
+          "previous session cache cleared without redirect to login"
+        ],
+        "forNext": []
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/13-set-password-page.md",
+      "version": "bf86e5c5c29c257e343cf87e62e8a3022bcd3710d3a429652ad6b6a7ef8948b7",
+      "snapshot": ".delivery/13-set-password-page/sources/ticket-bf86e5c5c29c.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "auth/set-password",
+      "scopedSha256": "32693feaedfe",
+      "version": "32693feaedfe",
+      "snapshot": ".delivery/13-set-password-page/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T03:02:49.233Z"
+    },
+    "userStories": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/03-user-stories.md",
+      "version": "806956c4",
+      "snapshot": ".delivery/13-set-password-page/sources/userStories.md",
+      "sha256": "780773056e5698e8b5532f08fb880a2e80b20a84605d52556ed6ee60d3753c11",
+      "fetchedAt": "2026-12-22T03:02:55.769Z"
+    },
+    "identityAccess": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md",
+      "version": "806956c4",
+      "snapshot": ".delivery/13-set-password-page/sources/identityAccess.md",
+      "sha256": "2c8fbbcae00bff8761c7f31b7fc0ec4646335fd86b1cc658cabc54ab72515efb",
+      "fetchedAt": "2026-12-22T03:03:02.121Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "61e09a4e-88e5-4c52-80de-9c629d3cd780",
+      "agent": "claude",
+      "since": "2026-12-22T03:03:50.685Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T03:03:50.685Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T03:05:29.146Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T03:15:50.967Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T03:28:29.659Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T03:29:29.356Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T03:34:07.380Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T03:40:32.794Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T04:00:02.147Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-22T04:00:02.147Z",
+    "reason": "G2: user approved shipping (commit, push, PR into dev) on 2026-12-22"
+  },
+  "branch": "feature/13-set-password-page",
+  "mode": "full",
+  "next": "phase 6: source check, then commit",
+  "blocked": [
+    {
+      "ac": "AC03",
+      "summary": "real invitation flow needs Mailpit; Docker Desktop is off on this machine",
+      "since": "2026-12-22",
+      "request": ".delivery/tickets/13-set-password-page/13-set-password-page-report.md#3-external-requests",
+      "recheck": "curl -sf http://localhost:8025",
+      "decision": "continue",
+      "resumePhase": "verify"
+    }
+  ],
+  "currentSlice": "S2",
+  "deliveryMetrics": {
+    "workers": 0,
+    "reviewFindings": 5,
+    "fixRounds": 2,
+    "firstPass": false
+  },
+  "shipStart": 0,
+  "shipBase": "b9fba7c2a0539b9049184f267ee430538af25195"
+}
