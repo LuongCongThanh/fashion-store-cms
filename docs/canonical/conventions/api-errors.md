@@ -61,7 +61,6 @@ Các module tiêu thụ chỉ là adapter mỏng:
 - `shared/composables/useNotify.ts` — chỉ hiển thị: `error(e)` = toast tiêu đề `t(errorContextOf(e))`, mô tả `t(messageKeyOf(e, te))` (không có thao tác thì tiêu đề là lý do); bỏ qua nếu `isSilent(e)` hoặc lỗi đó đã hiện.
 - `shared/composables/useApiErrors.ts` — view đọc `{ fieldErrors, formError, state }` của một mutation (`errorDisplayOf(mutation.error)`); chỉ có giá trị khi mutation khai báo `field`/`form`/`state`; không tự quyết định.
 - `shared/components/feedback/ErrorState.vue` — chỗ trống + nút Retry khi query lỗi; tiêu đề là thao tác (`errorContextOf`, không có thì `common.loadFailed`), không lặp lại lý do đã toast.
-- `shared/form/applyApiErrorToForm.ts` — cách cũ, chỉ còn ở màn hình chưa chuyển (Ticket 17).
 - `app/providers/errorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
 - `toApiError` trong `httpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
 
