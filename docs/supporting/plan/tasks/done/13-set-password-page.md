@@ -32,14 +32,15 @@ Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-
 **Tiêu chí hoàn tất.**
 
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
-- [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, với link thật từ Mailpit.
+- [x] Kiểm trên trình duyệt: vi + en, sáng + tối, với link thật từ Mailpit.
 
 ## Kết quả
 
 Giao qua PR #203. `ResetPasswordView` được thay bằng `SetPasswordView` trên route `auth.set-password` (không `guestOnly`, quyết định ở G1). Trang hiện 5 điều kiện BR-AUTH-03 khi gõ (`PasswordRequirements`, luật chung `PASSWORD_RULES`). Đặt mật khẩu xong thì mở phiên Backend cấp (`useAuth.setPassword`, dùng chung `openSession` với đăng nhập), xoá dữ liệu của phiên khác nếu có, rồi vào trang chủ. `400` và thiếu token dùng một màn hình "Link không còn hiệu lực" có nút "Yêu cầu link đặt lại". Token chỉ nằm trong memory và rời thanh địa chỉ ngay khi đọc. Traceability thêm `CMS-AUTH-05.a–d` (PASS).
 
-Chưa kiểm: đặt mật khẩu bằng link thật từ Mailpit và đăng nhập bằng Quản lý shop thật (Docker tắt lúc giao). Nhánh này đã được chứng minh bằng E2E mock TC-SETPW-003. Refresh token cũ không bị thu hồi khi link mở phiên mới lúc đang đăng nhập (rủi ro thấp, ghi trong report).
+Đặt mật khẩu bằng link Lời mời thật từ Mailpit đã kiểm sau khi giao (vi + en, sáng + tối, 4 Quản lý shop thử trên be-demo local). Refresh token cũ không bị thu hồi khi link mở phiên mới lúc đang đăng nhập (rủi ro thấp, ghi trong report).
 
 ## Comments
 
 - 2026-12-22 (ship): Gate verify 13/13 GREEN (lint, typecheck, unit 107/107 module `auth`, E2E `e2e/Auth.spec.ts` 12/12, i18n, docs:check, scope, ac-trace, agents:check, build, format, git-policy:test, `npm test`). Backend local: token giả → `400 invalid_link`, màn hình "Link không còn hiệu lực" đúng ở vi + en, sáng + tối; token rời URL, không có trong Web Storage; Tab/Enter dùng được. Chưa kiểm nhánh thành công bằng link thật: Mailpit cần Docker, đang tắt (AC03 đã chứng minh bằng E2E mock TC-SETPW-003). Route giữ không `guestOnly` (quyết định ở G1). Traceability: thêm `CMS-AUTH-05.a–d`, cả bốn `PASS`. Chi tiết: `.delivery/tickets/13-set-password-page/13-set-password-page-report.md`.
+- 2026-12-22 (AC03 thật): Mailpit chạy lại; `npm run db:sync` của be-demo để Admin local khớp `.env`. Mỗi tổ hợp vi/en × sáng/tối: Admin tạo Lời mời (`POST /admin/staff` 201), link lấy từ thư trong Mailpit, CMS đặt mật khẩu (`POST /auth/set-password` 200), vào `/`, header hiện email được mời: 4/4 PASS. Traceability không đổi (`CMS-AUTH-05.b` đã `PASS`). Chi tiết: `.delivery/evidence/13-set-password-page/real-api/AC03-invitation.md`.

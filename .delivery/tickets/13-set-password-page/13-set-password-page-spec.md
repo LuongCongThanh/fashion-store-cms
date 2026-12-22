@@ -60,5 +60,6 @@ New errors to handle: `400 invalid_link` → màn hình link không còn hiệu 
 | Q6 | AC01 | Tên view và khoá i18n | giữ `ResetPassword*` / đổi `SetPassword*` | Đổi theo AC01 ("thay `ResetPasswordView`") | đổi | default: AC wording | no |
 | Q7 | AC08 | Traceability chưa có tiêu chí cho trang đặt mật khẩu | thêm `CMS-AUTH-05.a–d` / không | Thêm 4 dòng `Not assessed`: kiểm mật khẩu, mở phiên, link không còn hiệu lực/thiếu token, token khỏi URL | Thêm CMS-AUTH-05.a–d, Not assessed | user, 2026-12-22 (G1) | no |
 | Q8 | AC03 | Lời mời thật cần Mailpit, Docker đang tắt | chờ / tiếp tục với mock E2E | Tiếp tục; kiểm thật khi Mailpit chạy | continue | default: blocker rule (independent work) | no |
+| Q9 | AC03 | Kiểm AC03 thật cần ghi lên be-demo local (tạo Lời mời, `POST /auth/set-password`) | ghi / giữ AC03 mở | Ghi: chỉ be-demo local, một Quản lý shop thử | Cho phép tạo một Lời mời Quản lý shop thử và đặt mật khẩu trên be-demo local | user, 2026-12-22 (publish) | no |
 
 New glossary terms: none (Lời mời, Trạng thái Tài khoản do Backend định nghĩa).

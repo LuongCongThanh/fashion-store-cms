@@ -24,3 +24,4 @@
 - Review bắt hai test yếu (assert `> 0`, thiếu kiểm Web Storage cho AC06); lint `no-misused-spread` khi đọc storage trong E2E.
 - Phiên mới thay phiên cũ cần xoá Query cache: `session.signIn` không tự xoá, chỉ `logout` mới xoá.
 - Nhánh thành công trên API thật cần Mailpit; kiểm Docker trước khi lên lịch browser check của luồng email.
+- Sau PR: Admin local lệch `.env` (401) vì be-demo chưa `db:sync`; mỗi link Lời mời dùng một lần nên vi/en × sáng/tối cần 4 Lời mời. Liệt kê các ghi này ở G1 để khỏi phải hỏi lại khi kiểm.

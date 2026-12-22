@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/done/13-set-password-page.md",
   "title": "Add one set-password page for invitations and password resets",
   "type": "story",
-  "phase": "publish",
+  "phase": "ship",
   "gates": {
     "g1": "2026-12-22",
     "g2": "2026-12-22"
@@ -109,6 +109,11 @@
       "id": "61e09a4e-88e5-4c52-80de-9c629d3cd780",
       "agent": "claude",
       "since": "2026-12-22T03:03:50.685Z"
+    },
+    {
+      "id": "235fe722-42d8-47dc-b6cd-ac6bd1841ac2",
+      "agent": "claude",
+      "since": "2026-12-22T04:27:45.279Z"
     }
   ],
   "transitions": [
@@ -156,28 +161,48 @@
       "from": "ship",
       "to": "publish",
       "at": "2026-12-22T04:06:00.830Z"
+    },
+    {
+      "from": "publish",
+      "to": "code",
+      "at": "2026-12-22T04:27:45.279Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T04:41:44.023Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T04:41:55.464Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T04:44:00.712Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T04:44:42.892Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T04:44:43.093Z"
     }
   ],
   "lastTransition": {
-    "from": "ship",
-    "to": "publish",
-    "at": "2026-12-22T04:06:00.830Z",
-    "reason": "current ticket commit created; PR #203 opened"
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-22T04:44:43.093Z",
+    "reason": "G2 automatic: checks pass (verify GREEN, VERIFICATION OK, REPORT OK, SHIP OK); follow-up commit + push to PR #203 within saved target pr; writes on be-demo local approved by user (Q9)"
   },
   "branch": "feature/13-set-password-page",
   "mode": "full",
-  "next": "delivered",
-  "blocked": [
-    {
-      "ac": "AC03",
-      "summary": "real invitation flow needs Mailpit; Docker Desktop is off on this machine",
-      "since": "2026-12-22",
-      "request": ".delivery/tickets/13-set-password-page/13-set-password-page-report.md#3-external-requests",
-      "recheck": "curl -sf http://localhost:8025",
-      "decision": "continue",
-      "resumePhase": "verify"
-    }
-  ],
+  "next": "wait for the user's explicit yes to ship (overlay SHIP.md G2 question), then follow-up docs commit via ship-pr on PR #203",
+  "blocked": [],
   "currentSlice": "S2",
   "deliveryMetrics": {
     "workers": 0,
@@ -185,6 +210,36 @@
     "fixRounds": 2,
     "firstPass": false
   },
-  "shipStart": 0,
-  "shipBase": "b9fba7c2a0539b9049184f267ee430538af25195"
+  "shipStart": 1,
+  "shipBase": "cca00d1d043c81def227ad30faff8931e396d5ec",
+  "approvedMutations": [
+    "be-demo local: npm run db:sync (Admin matches .env) (user, 2026-12-22)",
+    "be-demo local: 4 test shop-manager invitations + set-password, one per vi/en x light/dark (Q9, user, 2026-12-22)"
+  ],
+  "devRecords": [
+    {
+      "id": "ac03-setpw-1797913988703@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 vi/light"
+    },
+    {
+      "id": "ac03-setpw-1797914317876@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 en/light"
+    },
+    {
+      "id": "ac03-setpw-1797914320856@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 vi/dark"
+    },
+    {
+      "id": "ac03-setpw-1797914323206@example.com",
+      "date": "2026-12-22",
+      "state": "active",
+      "note": "AC03 en/dark"
+    }
+  ]
 }
