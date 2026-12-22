@@ -1,0 +1,8 @@
+fix: 17-05-colors-sizes declare color and size mutation error handling
+
+- Color and Size create mutations map a duplicate-code 409 to the code field (AC01, AC02)
+- PATCH keeps the default toast because the contract defines no 409 for edits
+- useColorEditor and useSizeEditor drop local try/catch and read useApiErrors (AC03)
+- Tests: component specs for 409 field, default toast, edit 409, success navigation and
+  validation; e2e/ColorAndSize.spec.ts TC-COL-001, TC-SIZ-001 (route-mocked)
+- Docs: traceability CMS-ERROR-01.a, ticket file, delivery spec, report, state, evidence

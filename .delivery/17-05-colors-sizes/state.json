@@ -1,0 +1,162 @@
+{
+  "key": "17-05-colors-sizes",
+  "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/05-colors-sizes.md",
+  "title": "17-05 colors and sizes error display migration",
+  "type": "story",
+  "phase": "done",
+  "branch": "feature/17-05-colors-sizes",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/05-colors-sizes.md",
+      "version": "9aced567e63a947915edffa7dc944a0503d76d6f7587b8c44aabb753b0071d29",
+      "snapshot": ".delivery/17-05-colors-sizes/sources/ticket-9aced567e63a947915edffa7dc944a0503d76d6f7587b8c44aabb753b0071d29.md",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/05-colors-sizes.md",
+      "sha256": "9aced567e63a947915edffa7dc944a0503d76d6f7587b8c44aabb753b0071d29",
+      "fetchedAt": "2026-12-20T16:46:23.799Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "snapshot": ".delivery/17-05-colors-sizes/sources/spec.md",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "sha256": "e11c9ff54e7bfe0ec08db88a5c356b4dc05378e927d6a5af4a78aaf7a2c96bbb",
+      "fetchedAt": "2026-12-20T16:45:46.612Z"
+    },
+    "adr": {
+      "kind": "markdown",
+      "ref": "docs/canonical/adr/0006-declarative-error-display.md",
+      "version": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "snapshot": ".delivery/17-05-colors-sizes/sources/adr.md",
+      "url": "docs/canonical/adr/0006-declarative-error-display.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-20T16:45:46.622Z"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "^/api/v1/admin/(colors|sizes)(/\\{id\\})?$",
+      "scopedSha256": "2caf71a91ea4",
+      "version": "2caf71a91ea4",
+      "snapshot": ".delivery/17-05-colors-sizes/sources/api-contract.json",
+      "fetchedAt": "2026-12-20T16:45:47.479Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q1": "The contract only returns duplicate-code 409 on POST; follow the existing dynamic mutation-metadata pattern to avoid applying field mapping to edits.",
+    "Q2": "Use the configured v0.14.1 source, previously accepted for this epic and confirmed by the user for this ticket.",
+    "Q3": "User confirmed component seams; check-ac-trace requires E2E for all three ACs, then user approved route-mocked create cases."
+  },
+  "commits": [
+    {
+      "sha": "c3731e9e18508d7a0c0f4e2628516a3cab52e986",
+      "date": "2026-12-21T01:01:44+07:00"
+    }
+  ],
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "96657aec-f2a3-4646-af20-fec489b17c97",
+      "agent": "claude",
+      "since": "2026-12-20T17:35:58.171Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-20T17:04:20.905Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-20T17:12:02.152Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-20T17:14:11.317Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-20T17:34:57.280Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-20T17:36:23.581Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-20T17:48:02.465Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-20T18:00:26.866Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-20T18:01:12.791Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T18:02:42.554Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T18:02:42.554Z",
+    "reason": "PR opened by ship-pr"
+  },
+  "mode": "lite",
+  "next": "delivered",
+  "blocked": [],
+  "currentSlice": "S1",
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-20T17:15:39+00:00",
+      "handoff": {
+        "exports": [
+          "Color and Size save mutations declare create-only 409 field mapping; editors display through useApiErrors"
+        ],
+        "decisions": [
+          "PATCH 409 remains a default toast"
+        ],
+        "forNext": [
+          "No dependent slices"
+        ]
+      }
+    }
+  ],
+  "gates": {
+    "g1": "2026-12-20",
+    "g2": "2026-12-20"
+  },
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 11,
+    "fixRounds": 1,
+    "firstPass": false
+  }
+}

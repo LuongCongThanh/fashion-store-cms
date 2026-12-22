@@ -1,0 +1,14 @@
+{
+  "TC-COL-001": "AC01",
+  "TC-SIZ-001": "AC02",
+  "shows a duplicate Color code on the code field without a toast": "AC03",
+  "uses one default toast for an unconfigured Color create error": "AC03",
+  "uses the default toast for a 409 while editing a Color": "AC01",
+  "shows a duplicate Size code on the code field without a toast": "AC03",
+  "uses one default toast for an unconfigured Size create error": "AC03",
+  "uses the default toast for a 409 while editing a Size": "AC02",
+  "returns to the Color list after a successful create": "AC03",
+  "shows the Color validation error without sending the create request": "AC03",
+  "returns to the Size list after a successful create": "AC03",
+  "shows the Size validation error without sending the create request": "AC03"
+}

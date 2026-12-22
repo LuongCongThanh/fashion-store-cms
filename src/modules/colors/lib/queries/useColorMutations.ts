@@ -11,13 +11,18 @@ import type { ColorInput } from '@modules/colors/lib/schemas/color.schema'
 export function useSaveColorMutation(id: MaybeRefOrGetter<string>) {
   const api = useColorsApi()
   const client = useQueryClient()
-  return useMutation({
-    meta: { errorHandling: 'local', errorContext: 'errorContext.colors.save' },
-    mutationFn: (input: ColorInput) => {
-      const colorId = toValue(id)
-      if (colorId) return api.update(colorId, { name: input.name, hex: input.hex, isHidden: input.isHidden })
-      return api.create({ code: input.code, name: input.name, hex: input.hex, isHidden: input.isHidden })
-    },
-    onSuccess: () => client.invalidateQueries({ queryKey: ['colors'] }),
+  return useMutation(() => {
+    const colorId = toValue(id)
+    return {
+      meta: {
+        errorContext: 'errorContext.colors.save',
+        errors: colorId ? undefined : { 409: { field: 'code', message: 'colors.codeTaken' } },
+      },
+      mutationFn: (input: ColorInput) => {
+        if (colorId) return api.update(colorId, { name: input.name, hex: input.hex, isHidden: input.isHidden })
+        return api.create({ code: input.code, name: input.name, hex: input.hex, isHidden: input.isHidden })
+      },
+      onSuccess: () => client.invalidateQueries({ queryKey: ['colors'] }),
+    }
   })
 }

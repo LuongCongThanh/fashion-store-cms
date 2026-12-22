@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "uses one default toast for an unconfigured Size create error",
+  "title": "uses one default toast for an unconfigured Size create error",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-20T17:59:54.923Z"
+}
