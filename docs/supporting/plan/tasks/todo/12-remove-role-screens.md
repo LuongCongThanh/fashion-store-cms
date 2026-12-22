@@ -6,8 +6,6 @@ blocked-by: []
 
 # Remove custom role screens and use the two fixed roles
 
-Cross-repo blocked by: be-demo#94
-
 Thực hiện cùng thay đổi CMS pin Contract Version có chứa be-demo#94: path Vai trò biến mất khỏi client sinh ra nên build đỏ tới khi màn hình Vai trò được gỡ.
 
 ## Yêu cầu
