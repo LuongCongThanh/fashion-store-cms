@@ -1,6 +1,6 @@
 // Widget Order, tồn kho, doanh thu: path chưa có trong API Contract (pending-api, gap G1–G3); chỉ Sản phẩm là endpoint thật.
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, onMounted } from 'vue'
 
 import type MockAdapter from 'axios-mock-adapter'
@@ -200,6 +200,23 @@ it('loads the current user when opening the dashboard directly after a reload', 
   stubQueue(http, {})
   await flushPromises()
   expect(wrapper.find('[data-widget="products"]').text()).toContain('12')
+})
+
+it('shows a failed account load once and stops loading when the dashboard opens before the account is loaded', async () => {
+  // View không bắt lỗi: error handler của app ghi console rồi báo notifier (§O.4).
+  const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  const { wrapper, http, notifier } = renderWithPlugins(DashboardView)
+  http.onGet(/\/me$/).reply(500, { statusCode: 500, message: 'Unavailable' })
+  await flushPromises()
+  // Mutation cache toast lỗi `GET /me`; error handler của app nhận lại đúng object đó, notifier thật chỉ hiện mỗi
+  // object một lần (useNotify.spec), nên chỉ được có một lỗi.
+  const reported = new Set(notifier.error.mock.calls.map(([error]) => error))
+  expect(reported.size).toBe(1)
+  const [error] = reported
+  expect(error).toMatchObject({ status: 500 })
+  expect(logged.mock.calls).toEqual([[error]])
+  expect(wrapper.find('[role="status"][aria-label="Đang tải…"]').exists()).toBe(false)
+  expect(wrapper.text()).toContain('Chưa có dữ liệu')
 })
 
 describe('DashboardView widgets (AC05, AC06)', () => {

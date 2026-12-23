@@ -1,0 +1,332 @@
+{
+  "paths": {
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired, or reused refresh token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "summary": "Rotate the refresh token cookie and issue a new access token",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "MeController_getProfile_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the signed-in account; internal accounts also get their role and permissions",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      },
+      "patch": {
+        "operationId": "MeController_updateProfile_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input, or a customer-only field sent by an internal account"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the signed-in account: name for everyone; phone and languages for customers only. Email cannot be changed",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      }
+    }
+  },
+  "schemas": {
+    "ErrorResponseDto": {
+      "properties": {
+        "code": {
+          "description": "Mã ổn định để client rẽ nhánh giao diện; chỉ có ở vài lỗi (ADR 0025). Rẽ nhánh theo trường này, không theo `message`",
+          "enum": [
+            "invalid_link",
+            "consent_required",
+            "password_not_set",
+            "current_password_incorrect"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "description": "Thông báo lỗi; là mảng khi validate DTO thất bại (mỗi phần tử 1 lỗi field)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "requestId": {
+          "description": "Trùng header X-Request-Id, dùng để tra log",
+          "type": "string"
+        },
+        "statusCode": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "statusCode",
+        "message",
+        "requestId"
+      ],
+      "type": "object"
+    },
+    "MeResponseDto": {
+      "properties": {
+        "accountType": {
+          "enum": [
+            "CUSTOMER",
+            "STAFF",
+            "ADMIN"
+          ],
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "emailLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "fullName": {
+          "description": "Null for an invited staff account that has not filled it in yet",
+          "nullable": true,
+          "type": "string"
+        },
+        "googleLinked": {
+          "description": "Customer accounts only. True when a Google account is linked",
+          "type": "boolean"
+        },
+        "hasPassword": {
+          "description": "Customer accounts only. True when the account has a password (forgot password sets one)",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "interfaceLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "permissions": {
+          "description": "Internal accounts only: every permission for ADMIN, the staff set for STAFF",
+          "items": {
+            "$ref": "#/components/schemas/Permission"
+          },
+          "type": "array"
+        },
+        "phone": {
+          "description": "Customer accounts only",
+          "nullable": true,
+          "type": "string"
+        },
+        "role": {
+          "description": "Internal accounts only: the fixed role",
+          "enum": [
+            "STAFF",
+            "ADMIN"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "fullName",
+        "accountType"
+      ],
+      "type": "object"
+    },
+    "Permission": {
+      "description": "Internal accounts only: every permission for ADMIN, the staff set for STAFF",
+      "enum": [
+        "CATALOG_PRODUCT_VIEW",
+        "CATALOG_PRODUCT_MANAGE",
+        "CATALOG_CATEGORY_VIEW",
+        "CATALOG_CATEGORY_MANAGE",
+        "CATALOG_PRODUCT_OPTION_VIEW",
+        "CATALOG_PRODUCT_OPTION_MANAGE",
+        "PRICING_SALE_PRICE_VIEW",
+        "PRICING_SALE_PRICE_MANAGE",
+        "PRICING_VOUCHER_VIEW",
+        "PRICING_VOUCHER_MANAGE",
+        "ADMINISTRATION_INTERNAL_ACCOUNT_VIEW",
+        "ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE"
+      ],
+      "type": "string"
+    },
+    "RefreshResponseDto": {
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accessToken"
+      ],
+      "type": "object"
+    },
+    "UpdateMeDto": {
+      "properties": {
+        "emailLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        },
+        "interfaceLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "phone": {
+          "description": "Customer accounts only",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

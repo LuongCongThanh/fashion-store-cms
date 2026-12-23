@@ -1,0 +1,21 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": ["ui-change"],
+      "layers": ["component", "mocked-e2e"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["GET /me 200 after a reload: loading ends and the permitted widgets load, no error toast"],
+          "invalid": ["GET /me 500 before the account is loaded: one error reported (the GET /me 500), loading ends, empty state"]
+        }
+      },
+      "cases": [
+        "shows a failed account load once and stops loading when the dashboard opens before the account is loaded",
+        "loads the current user when opening the dashboard directly after a reload",
+        "TC-DASH-005: reloading the dashboard loads the account once and shows the widgets without an error toast"
+      ]
+    }
+  ]
+}

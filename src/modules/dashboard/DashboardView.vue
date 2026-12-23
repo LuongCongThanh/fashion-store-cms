@@ -17,7 +17,6 @@ import OrderStatusBadge from '@modules/orders/lib/components/common/OrderStatusB
 import EmptyState from '@shared/components/feedback/EmptyState.vue'
 import LoadingState from '@shared/components/feedback/LoadingState.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
-import { useNotify } from '@shared/composables/useNotify'
 import { useFormat } from '@shared/formatting/format'
 
 import type { MessageKey } from '@i18n/i18n'
@@ -29,18 +28,14 @@ import type { DashboardWidget as Widget } from '@modules/dashboard/lib/types/das
  */
 const { t, tn } = useT()
 const { can, ensureUser } = useAuth()
-const notify = useNotify()
 const formatter = useFormat()
 const loadingUser = ref(true)
-onMounted(async () => {
-  try {
-    await ensureUser()
-  } catch (error) {
-    notify.error(error)
-  } finally {
+// Lỗi nạp Tài khoản đã toast qua mutation cache (ADR 0006); view không bắt, chỉ tắt trạng thái tải.
+onMounted(() =>
+  ensureUser().finally(() => {
     loadingUser.value = false
-  }
-})
+  }),
+)
 const definitions: Widget[] = [
   { key: 'revenue', title: 'dashboard.revenue7d', kind: 'stat', permission: 'order:read', format: 'money' },
   { key: 'revenue-chart', title: 'dashboard.revenue7d', kind: 'chart', permission: 'order:read', format: 'money' },
