@@ -2,12 +2,12 @@
 
 **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-Đây là **đề xuất**, chuyển từ `canonical/architecture/app-capabilities.md` ngày 07/12/2026 vì chưa có trong `src/`. Chỉ thành yêu cầu khi một Ticket hoặc ADR chấp nhận. Phần đã có (Navigation, `useUnsavedGuard`, tool cho dev) ở [Navigation và tiện ích vận hành](../../canonical/architecture/app-capabilities.md). Ticket đang theo dõi command palette: [01-ui-ux-hardening issue 15](../plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md).
+Đây là **đề xuất**, chuyển từ `canonical/architecture/app-capabilities.md` ngày 07/12/2026 vì chưa có trong `src/`. Chỉ thành yêu cầu khi một Ticket hoặc ADR chấp nhận. Phần đã có (Navigation, command palette, `useUnsavedGuard`, tool cho dev) ở [Navigation và tiện ích vận hành](../../canonical/architecture/app-capabilities.md). Command palette đã làm ở [01-ui-ux-hardening issue 15](../plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md) (#197); bảng dưới chỉ còn phần mở rộng chưa làm.
 
 | Tính năng | Cách làm đề xuất | Phase dự kiến cũ | Hiện trạng `src/` |
 | --- | --- | --- | --- |
-| Command palette (`Ctrl/⌘ + K`) | `UCommandPalette` của Nuxt UI trong `layouts/components/CommandPalette.vue`, render `useNavigation().commands`. Nhóm "Đi tới" từ route có `meta.command`; nhóm "Hành động nhanh" (Tạo Sản phẩm, Tạo danh mục…) khai báo bằng `meta.command` của route create; nhóm "Tìm kiếm" gọi query tìm kiếm của module | P5 | Chưa có component. `buildNavigation` đã tính `commands` |
-| Phím tắt | `defineShortcuts` của Nuxt UI đọc `useNavigation().shortcuts`, gộp phím từ `meta.command.shortcut` (`g d`, `g p`, `g o`, `n`) với phím toàn cục (`/`, `?`, `Ctrl/⌘+K`) | P5 | Chưa gọi `defineShortcuts`. Chỉ route dashboard khai báo `shortcut: ['g', 'd']` |
+| Mở rộng command palette | Nhóm "Hành động nhanh" (Tạo Sản phẩm, Tạo danh mục…) khai `meta.command.group: 'create'` trên route create; nhóm "Tìm kiếm" gọi query tìm kiếm của module | P5 | Palette đã có trong `AppShell.vue` và đã render nhóm `create`, nhưng chưa route nào khai `group: 'create'`. Chưa có nhóm Tìm kiếm |
+| Phím tắt | `defineShortcuts` của Nuxt UI đọc `useNavigation().shortcuts`, gộp phím từ `meta.command.shortcut` (`g d`, `g p`, `g o`, `n`) với phím toàn cục (`/`, `?`, `Ctrl/⌘+K`) | P5 | `defineShortcuts` mới chỉ gắn `Ctrl/⌘+K` mở palette (`AppShell.vue`); chưa đọc `useNavigation().shortcuts`. Chỉ route dashboard khai báo `shortcut: ['g', 'd']` |
 | Bảng phím tắt | `layouts/components/ShortcutsHelpModal.vue`, render `useNavigation().shortcuts` | P5 | Chưa có |
 | Bộ lọc đã lưu | Trong `useListState.ts`: lưu và đặt tên tổ hợp filter vào `localStorage` theo route (`cms.views.<routeName>`) | P5 | Chưa có |
 | Xem gần đây | `shared/composables/useRecentItems.ts` lưu 10 bản ghi vừa mở (id, title, route), hiện trong command palette | P5 | Chưa có |
