@@ -51,6 +51,3 @@ scripts/check-pr-command.mjs
 .agents/skills/to-tickets/
 .claude/skills/to-tickets/
 .github/skills/to-tickets/
-.agents/skills/api-security-review/
-.claude/skills/api-security-review/
-.github/skills/api-security-review/
