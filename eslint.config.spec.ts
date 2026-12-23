@@ -104,8 +104,8 @@ const MODULE_CASES: [string, string, boolean][] = [
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/products/lib/api/products.api', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', 'vue-router', true],
   ['src/modules/products/lib/components/common/ProductStatusBadge.vue', '@modules/auth/lib/composables/useAuth', true],
-  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@modules/auth/lib/types/permission.types', false],
-  ['src/modules/roles/lib/components/common/PermissionMatrix.vue', '@shared/api/session/session', true],
+  ['src/modules/orders/lib/components/common/OrderStatusBadge.vue', '@modules/auth/lib/types/permission.types', false],
+  ['src/modules/orders/lib/components/common/OrderStatusBadge.vue', '@shared/api/session/session', true],
   // Route chỉ router import
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
   ['src/app/router/routes.ts', '@modules/products/products.routes', false],
@@ -164,8 +164,8 @@ const API_CORE_CASES: [string, string, boolean][] = [
   // Mọi nơi: errors/apiError, errors/errorCode; endpoint của module khác chỉ qua MODULE_PUBLIC
   ['src/layouts/navigation.ts', '@modules/auth/lib/types/permission.types', false],
   ['src/app/runtime.ts', '@modules/auth/lib/api/auth.api', false],
-  ['src/app/runtime.ts', '@modules/roles/lib/api/roles.api', true],
-  ['src/modules/roles/lib/schemas/role.schema.ts', '@modules/auth/lib/api/auth.api', true],
+  ['src/app/runtime.ts', '@modules/vouchers/lib/api/vouchers.api', true],
+  ['src/modules/colors/lib/schemas/color.schema.ts', '@modules/auth/lib/api/auth.api', true],
   ['src/modules/vouchers/VoucherListView.vue', '@modules/vouchers/lib/api/vouchers.api', false],
   ['src/modules/products/ProductListView.vue', '@shared/api/errors/errorCode', false],
   // Phần riêng tư
