@@ -9,6 +9,8 @@ The repo's tracker rules are [docs/agents/issue-tracker.md](../../../docs/agents
 | `NN` | `docs/supporting/plan/tasks/todo/NN-<slug>.md` | `NN-<slug>` | that file |
 | `NN-II` | `docs/supporting/plan/tasks/todo/NN-<slug>/issues/II-<issue-slug>.md` | `NN-II-<issue-slug>` | the issue file and the folder's `spec.md` |
 
+Create the state before `save-snapshot`, and give every source entry a `ref` (its path): `check-scope` counts a source without `ref`, the ticket file included, as a file outside the plan.
+
 A slug key already given (`18-delivery-ticket-overlay`) is used as is. `git.keyPattern` (`\d+`) matches its leading number, so commits are still found by that number.
 
 No match under `todo/` → the ticket is closed or misnumbered: ask the user. Status `needs-triage`, `needs-info` or `ready-for-human`, or an open `blocked-by` / `Blocked by:` / `Cross-repo blocked by:` → *needs user* before phase spec goes on.
@@ -34,7 +36,7 @@ All of them ship in the ticket's own PR ([SHIP.md](SHIP.md)).
 | When | One-file ticket | Issue of a folder ticket |
 | --- | --- | --- |
 | spec | frontmatter `status: in-progress` | `Status: in-progress`; the folder `spec.md` too while it says `todo` |
-| ship | a dated entry under `## Comments` (create it at the end when missing): commands actually run and their result, browser check, traceability rows changed | the same, in the issue file |
+| verify, before the final gate ([VERIFY.md](VERIFY.md#check-set-by-change-group)) | a dated entry under `## Comments` (create it at the end when missing): commands actually run and their result, browser check, traceability rows changed | the same, in the issue file |
 | publish | `pr: <number>`, `status: done`, `## Kết quả` (what changed, PR, what was not verified) | `Status: done`; folder `spec.md` frontmatter `pr:` |
 | publish, last open issue | - | `git mv` the folder from `todo/` to `done/`, fix links to it, move its row in `docs/supporting/plan/README.md` |
 
