@@ -12,7 +12,7 @@ const { t } = useT()
 const badge = computed(() => {
   if (props.status === 'ACTIVE') return { label: t('common.active'), color: 'success' as const }
   if (props.status === 'PENDING') return { label: t('internalAccounts.statusPending'), color: 'warning' as const }
-  return { label: t('common.inactive'), color: 'neutral' as const }
+  return { label: t('internalAccounts.statusDisabled'), color: 'neutral' as const }
 })
 </script>
 

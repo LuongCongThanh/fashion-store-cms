@@ -1,0 +1,275 @@
+{
+  "key": "14-staff-invitations",
+  "url": "docs/supporting/plan/tasks/todo/14-staff-invitations.md",
+  "title": "Invite shop managers by email and manage their invitations",
+  "type": "story",
+  "phase": "publish",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC07"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T10:49:38Z",
+      "handoff": {
+        "exports": [
+          "InternalAccount.invitationStatus; InvitationStatus type; InternalAccountInvitationBadge(status)"
+        ],
+        "decisions": [
+          "DISABLED label internalAccounts.statusDisabled; errorContext rename -> update (locale has S2 keys already)"
+        ],
+        "forNext": [
+          "S2: update/resendInvitation api, editor confirm flows, TC-ACC-005..007"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC08"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-22T10:55:40Z",
+      "handoff": {
+        "exports": [
+          "accounts.api update(id, body) and resendInvitation(id); useUpdateInternalAccountMutation (409 -> email field), useResendInvitationMutation"
+        ],
+        "decisions": [
+          "email change confirm has a DISABLED variant (Q4); enable result PENDING -> enabledNeedsInvitation toast (Q6)"
+        ],
+        "forNext": []
+      }
+    },
+    {
+      "id": "S3",
+      "acs": [
+        "AC02",
+        "AC04"
+      ],
+      "dependsOn": [
+        "S2"
+      ],
+      "status": "done",
+      "handoff": {
+        "exports": [
+          "email cell truncated with title; name cell max-w-64 + truncate; ConfirmDialog title pe-8 wrap-anywhere"
+        ],
+        "decisions": [
+          "G2 request: 5 columns fit 1280px; at 375px the table scrolls inside its frame (DESIGN.md)"
+        ],
+        "forNext": []
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/14-staff-invitations.md",
+      "version": "7e7397a115d4538a8b18c91d6ef9510a01e8ca7bb6a57d6c940c1266ad33d3b6",
+      "snapshot": ".delivery/14-staff-invitations/sources/ticket-7e7397a115d4.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "pattern": "admin/staff",
+      "scopedSha256": "b708d3c17a5d",
+      "version": "b708d3c17a5d",
+      "snapshot": ".delivery/14-staff-invitations/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T10:41:15.443Z"
+    },
+    "identityAccess": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/07-identity-access.md",
+      "version": "280953db",
+      "snapshot": ".delivery/14-staff-invitations/sources/identityAccess.md",
+      "sha256": "2c8fbbcae00bff8761c7f31b7fc0ec4646335fd86b1cc658cabc54ab72515efb",
+      "fetchedAt": "2026-12-22T10:41:44.709Z"
+    },
+    "userStories": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/business/03-user-stories.md",
+      "version": "280953db",
+      "snapshot": ".delivery/14-staff-invitations/sources/userStories.md",
+      "sha256": "780773056e5698e8b5532f08fb880a2e80b20a84605d52556ed6ee60d3753c11",
+      "fetchedAt": "2026-12-22T10:41:44.753Z"
+    },
+    "userProfileModule": {
+      "kind": "url",
+      "url": "https://github.com/LuongCongThanh/be-demo/blob/dev/docs/canonical/architecture/modules/user-profile.md",
+      "version": "280953db",
+      "snapshot": ".delivery/14-staff-invitations/sources/userProfileModule.md",
+      "sha256": "a58203cbb44c566e29ea9e8ba0b39f609c046dc829e0d3d328b8c618cac7cb45",
+      "fetchedAt": "2026-12-22T10:41:44.847Z"
+    }
+  },
+  "sinceRef": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02",
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [
+    {
+      "date": "2026-12-22",
+      "request": "G2: at 1280px a long email must not push the Invitation column out of view (truncate email cell, full email kept); shared confirm dialog title must wrap and leave room for the close X",
+      "files": [
+        "src/modules/accounts/lib/components/InternalAccountTable.vue",
+        "src/shared/components/confirm/ConfirmDialog.vue"
+      ]
+    }
+  ],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q4": "07 §2.2: doi email Tai khoan DISABLED giu DISABLED, xoa mat khau, khong gui Loi moi; ticket AC4 viet cho truong hop thuong",
+    "Q8": "user-profile 4.4: moi truy van /admin/staff loc role STAFF, :id cua Admin -> 404",
+    "G1": "automatic G1 per SKILL.md Gates §2, delegated by main session; pre-existing a11y probe on HEAD (list, create, edit): no violation; writes W1-W5 pre-approved by user (main session records approvedMutations)"
+  },
+  "commits": [
+    {
+      "sha": "7514339dd3351c0c4a6a7d8f264be6f11ee470d3",
+      "date": "2026-12-22T23:39:08+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "88fbf3fe-13ac-4792-b089-a2a220fcc8ec",
+      "agent": "claude",
+      "since": "2026-12-22T10:43:49.024Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T10:43:49.024Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T10:46:58.677Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T10:49:32.746Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T11:08:51.196Z"
+    },
+    {
+      "from": "test-real",
+      "to": "blocked",
+      "at": "2026-12-22T15:32:53.707Z"
+    },
+    {
+      "from": "blocked",
+      "to": "blocked",
+      "at": "2026-12-22T15:59:37.426Z"
+    },
+    {
+      "from": "blocked",
+      "to": "test-real",
+      "at": "2026-12-22T15:59:37.467Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T16:10:17.320Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T16:13:43.463Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T16:13:48.585Z"
+    },
+    {
+      "from": "g2",
+      "to": "code",
+      "at": "2026-12-22T16:18:09.172Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T16:29:17.831Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T16:29:17.866Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T16:34:32.369Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T16:34:32.819Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T16:35:22.391Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T16:40:13.877Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T16:40:13.877Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
+  },
+  "approvedMutations": [
+    "W1 be-demo local: invite t14-*@example.test (POST /admin/staff)",
+    "W2 be-demo local: resend invitation of t14 test accounts",
+    "W3 be-demo local: edit full name/email of t14 test accounts (PATCH)",
+    "W4 be-demo local: disable/enable t14 test accounts",
+    "W5 be-demo local: set password of t14 test accounts via Mailpit link"
+  ],
+  "devRecords": [
+    {
+      "id": "t14-b-1797955204755@example.test",
+      "date": "2026-12-22",
+      "state": "PENDING",
+      "note": "W1 invite as t14-a-1797955204755@example.test, W2 resend, W3 renamed + email changed, W4 disabled then re-enabled (real-A R2-R5)"
+    },
+    {
+      "id": "t14-c-1797955204755@example.test",
+      "date": "2026-12-22",
+      "state": "ACTIVE",
+      "note": "W1 invite + W5 password set via Mailpit, signed in as shop manager (real-A R6)"
+    }
+  ],
+  "blocked": [],
+  "branch": "feature/14-staff-invitations",
+  "mode": "full",
+  "next": "delivered",
+  "currentSlice": "S3",
+  "shipStart": 0,
+  "shipBase": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02"
+}

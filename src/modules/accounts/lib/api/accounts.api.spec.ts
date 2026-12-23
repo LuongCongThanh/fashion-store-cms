@@ -66,11 +66,18 @@ describe('createAccountsApi', () => {
       { email: 'a@b.vn' },
     ],
     [
-      'rename',
-      (api: ReturnType<typeof setup>['accounts']) => api.rename('u1', { fullName: 'B' }),
+      'update',
+      (api: ReturnType<typeof setup>['accounts']) => api.update('u1', { email: 'b@shop.vn' }),
       'patch',
       '/admin/staff/u1',
-      { fullName: 'B' },
+      { email: 'b@shop.vn' },
+    ],
+    [
+      'resendInvitation',
+      (api: ReturnType<typeof setup>['accounts']) => api.resendInvitation('u1'),
+      'post',
+      '/admin/staff/u1/invitations',
+      undefined,
     ],
     [
       'enable',
@@ -96,13 +103,16 @@ describe('createAccountsApi', () => {
 
   it('maps an invited account without a name and in PENDING status', async () => {
     const { mock, accounts } = setup()
-    mock.onGet(`${BASE}/admin/staff/u2`).reply(200, { ...staffDto, id: 'u2', fullName: null, status: 'PENDING' })
+    mock
+      .onGet(`${BASE}/admin/staff/u2`)
+      .reply(200, { ...staffDto, id: 'u2', fullName: null, status: 'PENDING', invitationStatus: 'PENDING' })
 
     await expect(accounts.detail('u2')).resolves.toEqual({
       id: 'u2',
       name: null,
       email: 'lan@shop.vn',
       status: 'PENDING',
+      invitationStatus: 'PENDING',
       createdAt: '2026-12-01T00:00:00.000Z',
     })
   })

@@ -232,8 +232,9 @@
       "list": "Could not load internal accounts",
       "detail": "Could not load the internal account",
       "create": "Could not create the internal account",
-      "rename": "Could not rename the account",
-      "status": "Could not change the account status"
+      "update": "Could not save the account details",
+      "status": "Could not change the account status",
+      "resendInvitation": "Could not resend the invitation"
     },
     "settings": {
       "store": "Could not load store settings",
@@ -508,7 +509,27 @@
     "role": "Role",
     "roleStaff": "Shop manager",
     "statusPending": "Awaiting activation",
-    "invitationSent": "Invitation sent"
+    "invitationSent": "Invitation sent",
+    "statusDisabled": "Disabled",
+    "invitation": "Invitation",
+    "invitationStatus": {
+      "PENDING": "Pending",
+      "ACCEPTED": "Accepted",
+      "EXPIRED": "Expired"
+    },
+    "resendInvitation": "Resend invitation",
+    "invitationResent": "Invitation resent",
+    "changeEmail": {
+      "title": "Change the email to \"{email}\"?",
+      "description": "This person is signed out on every device, the old password is removed and the account goes back to Awaiting activation. A new invitation is sent to the new email.",
+      "descriptionDisabled": "This person is signed out on every device and the old password is removed. The account is disabled, so no invitation is sent: re-enable it, then resend the invitation.",
+      "confirm": "Change email"
+    },
+    "emailChanged": "Email changed and a new invitation sent",
+    "enableTitle": "Re-enable account \"{name}\"?",
+    "enableDescription": "An account with a password can sign in again right away. An account without a password goes back to Awaiting activation and needs a new invitation.",
+    "enabled": "Account re-enabled",
+    "enabledNeedsInvitation": "Account re-enabled. It has no password yet: resend the invitation so this person can set one."
   },
   "settings": {
     "title": "Settings",

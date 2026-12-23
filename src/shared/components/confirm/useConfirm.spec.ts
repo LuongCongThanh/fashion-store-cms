@@ -57,4 +57,19 @@ describe('useConfirm', () => {
 
     expect(wrapper.find('#open').text()).toBe('false')
   })
+
+  it('wraps a long title and keeps it clear of the close button', async () => {
+    const title = 'Đổi email thành "mot-dia-chi-email-rat-dai-khong-co-khoang-trang@example.test"?'
+    const { wrapper } = renderHost({ title, confirmLabel: 'Đổi email' })
+
+    await wrapper.find('#open').trigger('click')
+    await flushPromises()
+    const heading = [...document.body.querySelectorAll('[role="dialog"] h2')].find((h) => h.textContent === title)
+
+    // jsdom không đo layout: kiểm class cho phép xuống dòng giữa chuỗi liền và chừa lề phải cho nút đóng.
+    expect(heading?.className).toContain('wrap-anywhere')
+    expect(heading?.className).toContain('pe-8')
+    buttonByText('Huỷ').click()
+    await flushPromises()
+  })
 })

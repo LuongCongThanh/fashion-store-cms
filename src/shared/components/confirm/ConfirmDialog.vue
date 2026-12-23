@@ -14,6 +14,8 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [confirmed: boolean] }>()
 
 const { t } = useT()
+// Tiêu đề/mô tả có thể chứa chuỗi liền rất dài (email): cho xuống dòng ở bất kỳ đâu, chừa lề phải cho nút đóng.
+const DIALOG_UI = { title: 'pe-8 wrap-anywhere', description: 'wrap-anywhere' }
 </script>
 
 <template>
@@ -21,6 +23,7 @@ const { t } = useT()
     :title="props.title"
     :description="props.description"
     :dismissible="true"
+    :ui="DIALOG_UI"
     @update:open="(open: boolean) => !open && emit('close', false)"
   >
     <template #footer>

@@ -1,0 +1,311 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "form-or-modal",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "new email"
+          ],
+          "invalid": [
+            "email already used (409)",
+            "other failure (500)"
+          ]
+        }
+      },
+      "cases": [
+        "the invite form has only the email field and sends { email }",
+        "a 409 shows 'Email đã được sử dụng' under the email field without a toast",
+        "success returns to the list with 'Đã gửi Lời mời'"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "service-contract",
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "status PENDING",
+            "status ACTIVE",
+            "status DISABLED",
+            "invitation PENDING",
+            "invitation ACCEPTED",
+            "invitation EXPIRED"
+          ],
+          "invalid": [
+            "invitation null (never invited)",
+            "fullName null"
+          ]
+        }
+      },
+      "cases": [
+        "each account status shows Chờ kích hoạt, Hoạt động or Vô hiệu hoá",
+        "each invitation status shows Đang chờ, Đã chấp nhận or Hết hạn, and null shows a dash",
+        "an account without a name shows its email"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "endpoint-change"
+      ],
+      "layers": [
+        "service-contract",
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "status",
+            "canManage"
+          ],
+          "rules": [
+            {
+              "when": {
+                "status": "PENDING",
+                "canManage": true
+              },
+              "outcome": "resend button shown"
+            },
+            {
+              "when": {
+                "status": "ACTIVE",
+                "canManage": true
+              },
+              "outcome": "resend button hidden"
+            },
+            {
+              "when": {
+                "status": "DISABLED",
+                "canManage": true
+              },
+              "outcome": "resend button hidden"
+            },
+            {
+              "when": {
+                "status": "PENDING",
+                "canManage": false
+              },
+              "outcome": "resend button hidden"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "the resend button shows only for a pending account and posts to /invitations",
+        "a resend success shows 'Đã gửi lại Lời mời'"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "form-or-modal",
+        "endpoint-change",
+        "user-flow"
+      ],
+      "layers": [
+        "service-contract",
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard",
+        "real-api"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "emailChanged",
+            "status",
+            "confirmed"
+          ],
+          "rules": [
+            {
+              "when": {
+                "emailChanged": false,
+                "status": "ACTIVE",
+                "confirmed": "n/a"
+              },
+              "outcome": "no dialog, PATCH { fullName }"
+            },
+            {
+              "when": {
+                "emailChanged": true,
+                "status": "ACTIVE",
+                "confirmed": "no"
+              },
+              "outcome": "dialog, no request"
+            },
+            {
+              "when": {
+                "emailChanged": true,
+                "status": "ACTIVE",
+                "confirmed": "yes"
+              },
+              "outcome": "dialog names sign-out, password removal, new invitation; PATCH { email }"
+            },
+            {
+              "when": {
+                "emailChanged": true,
+                "status": "DISABLED",
+                "confirmed": "yes"
+              },
+              "outcome": "dialog says no invitation while disabled; PATCH { email }"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "changing the email asks for confirmation naming sign-out, password removal and the new invitation",
+        "cancelling the dialog sends nothing",
+        "a 409 shows 'Email đã được sử dụng' under the email field",
+        "changing only the name saves without a dialog"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change",
+        "form-or-modal",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard",
+        "real-api"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "ACTIVE",
+              "event": "disable (confirmed)",
+              "to": "DISABLED",
+              "outcome": "disable request sent"
+            },
+            {
+              "from": "DISABLED",
+              "event": "enable (confirmed), has password",
+              "to": "ACTIVE",
+              "outcome": "toast 'account re-enabled'"
+            },
+            {
+              "from": "DISABLED",
+              "event": "enable (confirmed), no password",
+              "to": "PENDING",
+              "outcome": "toast 'resend the invitation'"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "DISABLED",
+              "event": "enable cancelled",
+              "outcome": "no request"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "disabling and enabling both ask for confirmation",
+        "enabling an account without a password says the invitation must be resent"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "backend-dependent"
+      ],
+      "layers": [
+        "real-api"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "the staff list on the local Backend does not contain the signed-in Admin, and the Admin id returns 404"
+      ]
+    },
+    {
+      "id": "AC07",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "Admin permissions"
+          ],
+          "invalid": [
+            "Shop manager permissions"
+          ]
+        }
+      },
+      "cases": [
+        "shop manager permissions get forbidden on /internal-accounts and no sidebar link; Admin gets the link"
+      ]
+    },
+    {
+      "id": "AC08",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "a failed save shows the default operation toast"
+      ]
+    }
+  ]
+}

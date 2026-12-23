@@ -1,0 +1,19 @@
+feat(accounts): manage staff invitations in internal accounts (14)
+
+- List shows account status and invitation status per row; never-invited shows "-" [AC02]
+- Pending accounts offer "Resend invitation"; a refused resend shows the operation toast [AC03]
+- Edit form saves full name and email together, sending only changed fields; a new email
+  asks for confirmation naming sign-out, password removal and a new invitation; a taken
+  email shows under the field; unsaved changes guard the route [AC04]
+- Disable and re-enable both confirm; re-enabling an account without a password says the
+  invitation must be resent [AC05]
+- Long emails are truncated in the list (full text in title) so all five columns fit at
+  1280px; the shared confirm dialog wraps long titles clear of the close button [AC02, AC04]
+- Shop managers get no internal accounts link and the routes are forbidden [AC07]
+- Invite form with email only and 409 under the field came with ticket 15; this updates
+  the message and asserts aria-invalid [AC01]; Admin is absent from the list by Backend
+  filtering, verified on local Backend [AC06]
+- Tests: component (create, list, edit, routing), API client, e2e TC-ACC-001..008,
+  real-API real-A R1-R6 on local Backend with Mailpit [AC08]
+- Docs: traceability CMS-ACC-01.b/c, CMS-ACC-02.a-d, CMS-PERM-01.a; module-structure;
+  ticket status; spec, plan, report, state, evidence
