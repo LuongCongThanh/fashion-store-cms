@@ -2,7 +2,7 @@
 
 Status: needs-triage
 
-**What to build:** Mỗi `lib/api/<entity>.mapper.ts` có spec cạnh nó, theo [ADR 0005](../../../../../../canonical/adr/0005-backend-code-in-owning-module.md) và [luồng dữ liệu](../../../../../../canonical/architecture/data-flow.md#dto-không-đi-ra-khỏi-libapi). Hiện chỉ `auth.mapper.ts` có `auth.mapper.spec.ts`. Issue này sửa code, nằm ngoài phạm vi docs của Ticket 11; triage quyết định giữ ở đây hay chuyển sang Ticket riêng.
+**What to build:** Mỗi `lib/api/<entity>.mapper.ts` có spec cạnh nó, theo [ADR 0005](../../../../../../canonical/adr/0005-backend-code-in-owning-module.md) và [luồng dữ liệu](../../../../../../canonical/architecture/data-flow.md#dto-không-đi-ra-khỏi-libapi). Hiện chỉ `auth.mapper.ts` và `customer.mapper.ts` (Ticket 16) có spec. Issue này sửa code, nằm ngoài phạm vi docs của Ticket 11; triage quyết định giữ ở đây hay chuyển sang Ticket riêng.
 
 **Blocked by:** —
 

@@ -32,7 +32,7 @@ Test: DashboardView spec cho widget theo quyền, hàng đợi điều hướng 
 Giao một phần qua PR #195. Đã làm:
 
 - header kèm câu tóm tắt, ẩn khi còn ô đang đếm hoặc lỗi (AC01);
-- hàng đợi "Cần xử lý" 4 ô, link tới list đã lọc (AC02);
+- hàng đợi "Cần xử lý" 4 ô, link tới list đã lọc (AC02). Chỉ ô "Bản nháp" đọc API thật; 3 ô đơn và tồn kho đọc `orders.pending-api.ts` và `inventory.pending-api.ts` với Quyền pending `order:read`, `inventory:read` (`useDashboardQueue.ts`), nên trên Backend thật chỉ ô "Bản nháp" có số;
 - mỗi widget có loading, empty và error có thử lại (AC06);
 - spec của view, của từng widget và E2E TC-DASH-001..004 (AC07).
 
@@ -42,7 +42,7 @@ Phía CMS cũng đã làm AC03–AC05:
 - delta đi qua badge;
 - đơn gần đây, và sắp hết hàng với tồn `0` hiện "Hết".
 
-Còn mở: AC03–AC05 chờ Backend có báo cáo doanh thu, delta, list Order admin và tồn kho (gap G1–G3 trong `.delivery/tickets/01-12-dashboard-reference/`). Issue giữ `in-progress` tới khi các AC này chạy trên API thật.
+Còn mở: AC03–AC05 chờ Backend có báo cáo doanh thu, delta, list Order admin và tồn kho (gap G1–G3 trong `.delivery/tickets/01-12-dashboard-reference/`). Từ `openapi-v0.22.0` list Order admin và tồn kho đã có; hàng đợi (AC02) và danh sách (`useDashboardLists.ts`) chỉ còn chờ CMS chuyển sang API thật ở issue 03 và 04 của [07-mvp-api-integration](../../07-mvp-api-integration/spec.md). Doanh thu và delta vẫn chưa có trong Contract. Issue giữ `in-progress` tới khi các AC này chạy trên API thật.
 
 Chưa kiểm:
 
