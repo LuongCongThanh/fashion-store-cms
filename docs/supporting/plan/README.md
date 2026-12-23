@@ -23,7 +23,7 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
+| [tasks/todo/](tasks/todo)           | 4         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
 | [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
@@ -32,8 +32,8 @@ docs/supporting/plan/
 
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`. Đã xong 01–06, 10, 11, 15, 16 |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
+| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress` (giao một phần ở #191, #195); 13 `ready-for-agent`; 14, 17 `needs-triage`. Đã xong 01–06, 10, 11, 15, 16 |
+| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01–05 `needs-triage`; 01, 02 không còn blocker; 03, 04, 05 chờ issue 02. Mọi blocker Backend đã đóng |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 | [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 09 `ready-for-agent` (bỏ `errorHandling: 'local'`, chặn bằng ESLint, đóng ADR 0006). Đã xong 01, 02 (#186), 03 (#199), 04 (#200), 05 (#201), 06 (#205), 07 (#206), 08 (#209) |
 
@@ -81,8 +81,8 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 
 Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Các Ticket vẫn thuộc tracker CMS; dòng `Cross-repo blocked by:` chỉ ghi nhận phụ thuộc Backend, không chuyển quyền sở hữu hay trạng thái Ticket sang repo khác.
 
-- **01 UI/UX hardening:** 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13; 17 chờ 09. Blocker của 09 và 12 đã hoàn tất.
-- **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
+- **01 UI/UX hardening:** 07 `ready-for-human`; 08 `ready-for-agent`; 09, 12 `in-progress`; 13 `ready-for-agent`; 14, 17 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13; 17 chờ 09. Blocker của 09 và 12 đã hoàn tất. 09 và 12 mới giao một phần (#191, #195): AC02 của 09 cần màn Order chuyển sang API thật (07/03); phần đơn và tồn kho của 12 cần list Order và tồn kho thật, còn báo cáo doanh thu và delta vẫn chưa có trong Contract `openapi-v0.22.0`.
+- **07 API MVP:** 01–05 đều `needs-triage`. Issue 01 không có blocker. 02 viết lại theo ADR 0022 của be-demo; Ticket CMS 12–15 và các Backend Ticket của nó đều đã xong, nên 02 hết blocker. 03, 04, 05 chỉ còn chờ issue 02: Backend Ticket 53 đã xong; Backend Ticket 65 đã `wontfix` vì được gộp vào Ticket 51, mà 51 đã xong. Contract `openapi-v0.22.0` đang pin đã có Order và tồn kho cho admin, nhưng code vẫn gọi `orders.pending-api.ts` và `inventory.pending-api.ts`.
 - **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò và đóng ở #207. Ticket 15 (`X-Client-Surface`, `/me` và hồ sơ) đã đóng ở #210. Ticket 13 đã xong ở #203. Ticket 14 (Lời mời) đã đóng ở #211. Ticket 16 (Khách hàng, nâng Contract lên `openapi-v0.22.0`) đã đóng ở #212.
 - **11 Docs normalization:** 01–04, 06 `done`; 05 `needs-triage` (spec cho sáu mapper).
 - **17 Declarative error handling:** 01–08 `done` (module cuối là `dashboard`, #209). Còn 09 `ready-for-agent`: đã hết blocker; xong 09 thì ADR 0006 thành `implementation: full` và chuyển Ticket sang `tasks/done/`.
@@ -96,7 +96,7 @@ Thứ tự Phase ban đầu: Phase 0 (Foundation), Phase 1 (catalog/UI), Phase 2
 ## Quy tắc cập nhật
 
 - Effort mới đặt tại `tasks/todo/<NN>-<feature-slug>/`, `NN` là số kế tiếp sau số lớn nhất ở cả `todo/`, `done/` và `wontfix/` (không dùng lại số), và thêm một dòng vào bảng **Chưa hoàn tất**.
-- Từ trạng thái: issue triển khai dùng nhãn triage (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) cùng `done` và `superseded`; ticket Wayfinder dùng `claimed`/`resolved`. Không dùng từ đồng nghĩa như `completed`.
+- Từ trạng thái: issue triển khai dùng nhãn triage (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) cùng `in-progress` (đã giao một phần, còn tiêu chí mở), `done` và `superseded`; ticket Wayfinder dùng `claimed`/`resolved`. Không dùng từ đồng nghĩa như `completed`.
 - Khi mọi issue của effort đã `done`, `superseded` hoặc `wontfix`: `git mv` cả thư mục sang `tasks/done/`, chuyển dòng xuống cuối bảng **Đã hoàn tất** kèm ngày xong và sửa link trỏ tới nó trong cùng thay đổi.
 - Khi quyết định bỏ: ghi quyết định và lý do trong spec, đặt `Status: wontfix`, rồi chuyển cả thư mục sang `tasks/wontfix/`. Chưa rõ hoặc đang bị chặn thì vẫn ở `tasks/todo/`.
 - `Blocked by` ghi số issue trong cùng effort; không ghi `todo/`, `done/` hay `wontfix/`.

@@ -19,3 +19,5 @@ Sau khi Backend Ticket 53 phát hành Contract Version chứa các operation c�
 - [ ] Report ghi Contract Version, lệnh và kết quả.
 
 ## Comments
+
+- 2026-12-23: đối chiếu blocker. Backend Ticket 53 đã `done` (be-demo PR #340). Contract `openapi-v0.22.0` mà CMS đang pin đã có `/api/v1/admin/orders`, `/admin/orders/{id}` kèm `allowedActions`, `confirm` và `start-packing` (từng đơn và theo lô), `cancel` (từng đơn). Code CMS vẫn gọi `src/modules/orders/lib/api/orders.pending-api.ts`. Còn chờ issue 02.
