@@ -25,7 +25,6 @@ export const MODULES = [
   'inventory',
   'orders',
   'products',
-  'roles',
   'settings',
   'sizes',
   'vouchers',
@@ -56,7 +55,6 @@ export const MODULE_PUBLIC: Record<string, string[]> = {
     'lib/components/common/OrderStatusBadge.vue',
   ],
   products: ['lib/queries/useProductCountQuery'],
-  roles: ['lib/api/roles.api', 'lib/queries/useRolesQuery'],
   sizes: ['lib/api/sizes.api', 'lib/queries/useSizesQuery'],
 }
 
@@ -373,6 +371,8 @@ export default defineConfig(
       'dev-dist/',
       'playwright-report/',
       'test-results/',
+      // Ảnh chụp và script nháp của lần kiểm giao diện (docs/supporting/guides/local-ui-check.md); đã có trong .gitignore.
+      '.playwright-mcp/',
       'src/shared/api/generated/**',
       'commitlint.config.mjs',
       'scripts/git-policy.mjs',
