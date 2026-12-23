@@ -1,0 +1,304 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "endpoint-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "service-contract",
+        "unit",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "customer with full name and phone",
+            "customer with null full name and phone"
+          ],
+          "invalid": [
+            "unknown customer id returns 404"
+          ]
+        }
+      },
+      "cases": [
+        "the list call sends limit and returns the page size",
+        "disable sends the reason and enable sends no body",
+        "null full name and phone map to null in the model"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "email fragment",
+            "phone digits",
+            "status PENDING",
+            "status ACTIVE",
+            "status DISABLED",
+            "no filter"
+          ],
+          "invalid": [
+            "empty search sends no q"
+          ]
+        }
+      },
+      "cases": [
+        "search, status and page from the URL are sent as q, status, page and limit",
+        "typing a search sets q and goes back to page 1",
+        "choosing a status sends that status"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "screen-or-modal",
+        "backend-dependent",
+        "multi-condition"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "real-api"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "hasPassword",
+            "googleLinked"
+          ],
+          "rules": [
+            {
+              "when": {
+                "hasPassword": true,
+                "googleLinked": true
+              },
+              "outcome": "password and Google"
+            },
+            {
+              "when": {
+                "hasPassword": true,
+                "googleLinked": false
+              },
+              "outcome": "password"
+            },
+            {
+              "when": {
+                "hasPassword": false,
+                "googleLinked": true
+              },
+              "outcome": "Google"
+            },
+            {
+              "when": {
+                "hasPassword": false,
+                "googleLinked": false
+              },
+              "outcome": "none yet"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "the detail shows name, email, phone, status, created date, sign-in methods and the latest disablement",
+        "the order table asks for this customer's orders and shows number, date, status and total",
+        "no address book, activity or edit form is shown",
+        "without the order permission no order request is sent"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "validation",
+        "form-or-modal",
+        "workflow",
+        "ui-change",
+        "backend-dependent"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e",
+        "a11y",
+        "keyboard",
+        "real-api"
+      ],
+      "techniques": [
+        "state-transition",
+        "equivalence-partition",
+        "boundary-value"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "PENDING",
+              "event": "lock with reason",
+              "to": "DISABLED",
+              "outcome": "detail shows Disabled and the reason"
+            },
+            {
+              "from": "ACTIVE",
+              "event": "lock with reason",
+              "to": "DISABLED",
+              "outcome": "detail shows Disabled and the reason"
+            },
+            {
+              "from": "DISABLED",
+              "event": "unlock",
+              "to": "ACTIVE",
+              "outcome": "detail shows the status Backend returns"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "DISABLED",
+              "event": "lock with reason",
+              "outcome": "no lock button"
+            },
+            {
+              "from": "ACTIVE",
+              "event": "unlock",
+              "outcome": "no unlock button"
+            },
+            {
+              "from": "ANONYMIZED",
+              "event": "lock with reason",
+              "outcome": "no button at all"
+            }
+          ]
+        },
+        "equivalence-partition": {
+          "valid": [
+            "reason with text"
+          ],
+          "invalid": [
+            "empty reason",
+            "whitespace-only reason"
+          ]
+        },
+        "boundary-value": [
+          {
+            "variable": "reason length after trim",
+            "points": [
+              "0",
+              "1",
+              "500",
+              "501"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        "an empty or whitespace reason sends no request",
+        "the lock button shows for pending and active, unlock for disabled, none otherwise",
+        "locking sends the trimmed reason and the detail shows Disabled",
+        "a 409 shows the operation toast and reloads the detail"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "view",
+            "manage"
+          ],
+          "rules": [
+            {
+              "when": {
+                "view": true,
+                "manage": true
+              },
+              "outcome": "screens and buttons"
+            },
+            {
+              "when": {
+                "view": true,
+                "manage": false
+              },
+              "outcome": "screens without buttons"
+            },
+            {
+              "when": {
+                "view": false,
+                "manage": false
+              },
+              "outcome": "route forbidden"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "a shop manager opens the list and the detail",
+        "without the manage permission no lock or unlock button is shown"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "validation"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "filters sent as query",
+            "reason given"
+          ],
+          "invalid": [
+            "empty reason"
+          ]
+        }
+      },
+      "cases": [
+        "filter and search send the right query",
+        "the lock dialog cannot submit an empty reason",
+        "the buttons follow the status"
+      ]
+    }
+  ]
+}

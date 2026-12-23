@@ -1,0 +1,196 @@
+{
+  "key": "16-customers-view-and-lock",
+  "url": "docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md",
+  "title": "View customers and lock their accounts on the real API",
+  "type": "story",
+  "phase": "publish",
+  "gates": {
+    "g1": "2026-12-22",
+    "g2": "2026-12-22"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC05"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-22T11:00:00Z",
+      "handoff": {
+        "exports": [
+          "customers.api.ts: Customer, CustomerDetail(signInMethods,lastDisablement), createCustomersApi",
+          "useCustomersQuery.ts: useCustomersQuery, useCustomerQuery, useCustomerLockMutation, useCustomerUnlockMutation"
+        ],
+        "decisions": [
+          "URL key stays search (debounced by useListState), sent as q",
+          "customers.pending-api.ts deleted in S2 with the detail view"
+        ],
+        "forNext": [
+          "S2: detail view, orders.api.ts, lock dialog, delete pending-api/types/Address/Activity"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-22T11:30:00Z",
+      "handoff": {
+        "exports": [
+          "orders.api.ts: AdminOrderSummary, createOrdersApi.listByCustomer",
+          "useCustomerOrdersQuery (public entry for customers)",
+          "useCustomerAccountActions: accountActionFor, lock/unlock flow"
+        ],
+        "decisions": [
+          "D1: lock/unlock logic in composable useCustomerAccountActions (not in plan at G1)",
+          "order date stacked under order number so status and total fit at 1280",
+          "MockApi grants OPERATIONS_ORDER_VIEW to both roles (matches Backend role-permissions)"
+        ],
+        "forNext": [
+          "verify: contract-diff RED only before commit; real API blocked (Backend down)"
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md",
+      "version": "f5147789811ef3815faa5bdc671952a7a88f8fba218497abe722282271231ed5",
+      "snapshot": ".delivery/16-customers-view-and-lock/sources/ticket-f51477898119.md"
+    },
+    "userStories": {
+      "kind": "file",
+      "ref": "be-demo docs/canonical/business/03-user-stories.md (US-1301, US-1302)",
+      "version": "600f5bcd",
+      "snapshot": ".delivery/16-customers-view-and-lock/sources/userStories.md"
+    },
+    "customerAccount": {
+      "kind": "file",
+      "ref": "be-demo docs/canonical/business/08-customer-account.md (4.1)",
+      "version": "600f5bcd",
+      "snapshot": ".delivery/16-customers-view-and-lock/sources/customerAccount.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "admin/customers|admin/orders$",
+      "scopedSha256": "fcde8fafdfb5",
+      "version": "fcde8fafdfb5",
+      "snapshot": ".delivery/16-customers-view-and-lock/sources/api-contract.json",
+      "fetchedAt": "2026-12-22T10:43:50.470Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "G1": "automatic G1 per SKILL.md Gates §2, delegated by main session; traceability rows CMS-CUS-02.a-c proposed as Not assessed, confirmed at G2",
+    "Q11": "Mailpit came back up at 18:07; W1 register + activation via Mailpit passed and storefront login before lock returned 200. Backend local then stopped, so W2/W3 and the post-lock storefront check did not run.",
+    "D1": "useCustomerAccountActions.ts added during S2 to keep CustomerDetailView thin (permission + status -> action, lock dialog state, unlock confirm, toasts); plan AC04 row updated",
+    "D2": "Code review fixes: CustomerLastDisablement.vue (container without complex markup), customerOrderList.schema.ts (Zod list params in lib/schemas), status badge via slot (module-boundaries), AdminOrderSummary = Contract type (data-flow), DESIGN.md row for account status colours"
+  },
+  "commits": [
+    {
+      "sha": "d9ba6d41564145e6bfc7e4585d470cd39235d97b",
+      "date": "2026-12-23T00:38:43+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "88fbf3fe-13ac-4792-b089-a2a220fcc8ec",
+      "agent": "claude",
+      "since": "2026-12-22T10:45:11.748Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-22T10:45:11.748Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-22T10:47:56.740Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-22T10:48:03.258Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-22T15:34:31.054Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-22T16:08:41.326Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-22T16:41:03.754Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-22T16:41:03.932Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-22T17:07:35.175Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-22T17:40:20.788Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-22T17:40:20.788Z",
+    "reason": "G2 ship approval recorded; ship-pr opened or updated the PR"
+  },
+  "branch": "feature/16-customers-view-and-lock",
+  "mode": "full",
+  "next": "delivered",
+  "blocked": [],
+  "currentSlice": "S2",
+  "devRecords": [
+    {
+      "id": "t16-<base36>@example.test (Customer)",
+      "date": "2026-12-22",
+      "state": "ACTIVE, never locked",
+      "note": "W1: POST /auth/register + set-password via Mailpit; W2/W3 not sent (Backend stopped)"
+    },
+    {
+      "id": "t16-<base36>@example.test (Customer)",
+      "date": "2026-12-22",
+      "state": "ACTIVE; lastDisablement giữ lý do \"Kiểm thử T16 qua giao diện\"",
+      "note": "W2 disable và W3 enable: 1 lượt qua API (real2.mjs), 3 lượt qua UI ở 3103; cuối cùng ACTIVE"
+    }
+  ],
+  "shipStart": 0,
+  "shipBase": "1b96ca58fbbc06800ab89cc4eee6b44f34f12f02"
+}

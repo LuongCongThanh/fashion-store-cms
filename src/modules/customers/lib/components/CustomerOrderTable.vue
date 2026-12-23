@@ -5,20 +5,38 @@ import type { TableColumn } from '@nuxt/ui/components/Table.vue'
 
 import { useT } from '@i18n/i18n'
 import DataTable from '@shared/components/table/DataTable.vue'
-import TableLink from '@shared/components/table/TableLink.vue'
+import { useFormat } from '@shared/formatting/format'
 
-import type { Order } from '@modules/orders/lib/types/order.types'
-defineProps<{ data: Order[]; loading: boolean; error?: unknown }>()
+import type { AdminOrderSummary } from '@modules/orders/lib/api/orders.api'
+
+/** Đơn đã gắn với Khách hàng. Mã đơn là chữ: màn chi tiết đơn còn chờ API thật (spec Q8). */
+defineProps<{ data: AdminOrderSummary[]; loading: boolean; error?: unknown }>()
 const emit = defineEmits<{ retry: [] }>()
+// Badge trạng thái đơn thuộc `orders`: view truyền vào qua slot `status` (module-boundaries.md).
+const slots = defineSlots<{ status(props: { order: AdminOrderSummary }): unknown }>()
 const { t } = useT()
-const columns = computed<TableColumn<Order>[]>(() => [
+const format = useFormat()
+const columns = computed<TableColumn<AdminOrderSummary>[]>(() => [
   {
-    accessorKey: 'number',
-    header: t('nav.orders'),
+    // Ngày đặt nằm dưới mã đơn: bảng trong cột chính hẹp vẫn hiện đủ trạng thái và tổng tiền không cần cuộn ngang.
+    accessorKey: 'orderNumber',
+    header: t('customers.orderNumber'),
     cell: ({ row }) =>
-      h(TableLink, { to: `/orders/${encodeURIComponent(row.original.id)}`, label: row.original.number }),
+      h('div', { class: 'flex flex-col' }, [
+        h('span', { class: 'font-mono' }, row.original.orderNumber),
+        h('span', { class: 'text-xs text-muted tabular-nums' }, format.dateTime(row.original.placedAt)),
+      ]),
   },
-  { accessorKey: 'total', header: t('orders.total') },
+  {
+    accessorKey: 'status',
+    header: t('common.status'),
+    cell: ({ row }) => slots.status({ order: row.original }),
+  },
+  {
+    accessorKey: 'total',
+    header: () => h('span', { class: 'block text-right' }, t('customers.orderTotal')),
+    cell: ({ row }) => h('span', { class: 'block text-right tabular-nums' }, format.money(row.original.total)),
+  },
 ])
 </script>
 

@@ -217,11 +217,14 @@
     },
     "orders": {
       "list": "Could not load orders",
-      "detail": "Could not load the order"
+      "detail": "Could not load the order",
+      "byCustomer": "Could not load the customer's orders"
     },
     "customers": {
       "list": "Could not load customers",
-      "detail": "Could not load the customer"
+      "detail": "Could not load the customer",
+      "lock": "Could not lock the account",
+      "unlock": "Could not unlock the account"
     },
     "inventory": {
       "list": "Could not load inventory",
@@ -423,12 +426,41 @@
     }
   },
   "customers": {
-    "profile": "Profile",
-    "addresses": "Addresses",
-    "activity": "Activity",
-    "default": "Default",
     "phone": "Phone",
-    "totalSpent": "Total spent"
+    "searchPlaceholder": "Search by email or phone number",
+    "status": {
+      "PENDING": "Pending activation",
+      "ACTIVE": "Active",
+      "DISABLED": "Disabled"
+    },
+    "info": "Details",
+    "signInMethods": "Sign-in methods",
+    "signIn": {
+      "password": "Password",
+      "google": "Google",
+      "none": "None yet"
+    },
+    "lastDisablement": "Latest lock",
+    "disabledAt": "Locked at",
+    "disabledBy": "Locked by",
+    "reason": "Reason",
+    "noReason": "No reason recorded",
+    "orders": "Orders",
+    "orderNumber": "Order number",
+    "orderTotal": "Order total",
+    "lock": "Lock account",
+    "unlock": "Unlock",
+    "lockTitle": "Lock the account of {name}?",
+    "lockDescription": "The customer is signed out on every device at once and can no longer sign in with this account. They can still buy as a guest. No email is sent to the customer.",
+    "reasonLabel": "Reason for locking",
+    "reasonHelp": "Required, {count}/{max} characters. The reason is kept in the history.",
+    "reasonRequired": "Enter a reason for locking",
+    "reasonTooLong": "The reason can be at most {max} characters",
+    "reasonInvalid": "The reason is not valid",
+    "unlockTitle": "Unlock the account of {name}?",
+    "unlockDescription": "The account becomes Active if the customer has a password or a linked Google account; otherwise it goes back to Pending activation.",
+    "locked": "Account locked",
+    "unlocked": "Account unlocked"
   },
   "inventory": {
     "status": {

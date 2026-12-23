@@ -24,7 +24,7 @@ const { t } = useT()
 const format = useFormat()
 
 const images = computed(() => {
-  const byColor = new Map<string, string>()
+  const byColor = new Map<string | null, string>()
   for (const image of props.detail?.images ?? []) {
     if (image.url && (image.isPrimary || !byColor.has(image.colorId))) byColor.set(image.colorId, image.url)
   }

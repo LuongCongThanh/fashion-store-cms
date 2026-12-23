@@ -42,7 +42,7 @@
     "i18n": { "enabled": true, "check": "{dt} check-i18n-keys" },
     "api-contract": {
       "enabled": true,
-      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.14.1/openapi.json",
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
       "headers": {}
     },
     "e2e": {

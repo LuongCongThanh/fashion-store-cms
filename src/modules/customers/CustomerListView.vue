@@ -1,15 +1,24 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import { useT } from '@i18n/i18n'
-import { useCustomersQuery } from '@modules/customers/lib/api/customers.pending-api'
 import CustomerFilters from '@modules/customers/lib/components/CustomerFilters.vue'
 import CustomerTable from '@modules/customers/lib/components/CustomerTable.vue'
+import { useCustomersQuery } from '@modules/customers/lib/queries/useCustomersQuery'
 import { customerListSchema } from '@modules/customers/lib/schemas/customerList.schema'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'
 const { t } = useT()
-const { params, setFilter, setPage, setSort } = useListState(customerListSchema)
-const query = useCustomersQuery(params)
+const { params, setFilter, setPage } = useListState(customerListSchema)
+const query = useCustomersQuery(
+  computed(() => ({
+    page: params.value.page,
+    pageSize: params.value.pageSize,
+    q: params.value.search,
+    status: params.value.status,
+  })),
+)
 </script>
 
 <template>
@@ -20,8 +29,6 @@ const query = useCustomersQuery(params)
       :data="query.data.value?.data ?? []"
       :loading="query.isPending.value"
       :error="query.error.value"
-      :sort="params.sort"
-      @sort="setSort"
       @retry="query.refetch()"
     />
     <DataTablePagination

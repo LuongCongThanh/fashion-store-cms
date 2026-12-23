@@ -57,3 +57,9 @@
 - `collect-evidence` chỉ đọc JSON của test runner, nên kết quả real API từ script (real-A) không vào INDEX và `check-ac-trace` đỏ ở ship cho AC chỉ có real API. Viết real-A thành Playwright test hoặc ghi dòng `real` vào INDEX ngay ở verify.
 - Gate `tests` timeout hàng loạt khi hai worktree chạy test cùng lúc; chạy gate verify cuối khi máy rảnh.
 - Người dùng yêu cầu sửa hai lỗi UI ở G2: browser check nên có khung 1280 và 375 với dữ liệu dài (email dài) ngay từ verify.
+
+## 16-customers-view-and-lock (2026-12-23, full, 2 slices, nâng Contract)
+- `script:contract-diff` so file sinh với index, nên trước khi stage `api.generated.ts` nó luôn RED và chặn verify → review; stage file sinh ngay trước gate verify cuối.
+- `check-staged` chặn `.env.development`/`.env.example` theo mẫu `.env.*` dù chúng được git theo dõi và chỉ chứa `OPENAPI_URL`; cần ngoại lệ cho file env không chứa bí mật trong `secretPaths`.
+- Mật khẩu Khách hàng thử không được giữ nên không kiểm được tiêu chí "khoá rồi đăng nhập storefront"; giữ mật khẩu thử ngoài repo khi tiêu chí cần đăng nhập lại.
+- Gate `tests` timeout hàng loạt khi hai worktree chạy test cùng lúc; chạy gate cuối khi máy rảnh.
