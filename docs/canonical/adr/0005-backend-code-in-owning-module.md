@@ -54,5 +54,5 @@ src/modules/<m>/lib/api/         # code gọi Backend của module
 ## Trạng thái triển khai
 
 - Cây `src/shared/api/` và `lib/api/` của 13 module đã theo ADR này; `src/integrations` không còn (task 09). ESLint thực thi ranh giới (`noGenerated`, `noApiCoreUpward`, `MODULE_API_CORE_EXTRA` trong `eslint.config.ts`).
-- **Chưa đủ:** luật "mapper có spec" mới có ở `auth` (`auth.mapper.spec.ts`) và `customers` (`customer.mapper.spec.ts`, ticket 16). Bảy mapper chưa có spec, theo dõi ở [issue 05 của Ticket 11](../../supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md). Không coi bảy mapper đó là đã có test.
+- **Chưa đủ:** luật "mapper có spec" mới có ở `auth` (`auth.mapper.spec.ts`) và `customers` (`customer.mapper.spec.ts`, ticket 16). Sáu mapper chưa có spec, theo dõi ở [issue 05 của Ticket 11](../../supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md). Không coi sáu mapper đó là đã có test.
 - Kiểu `Permission` khai báo ở `modules/auth/lib/api/auth.api.ts` (lấy từ Generated API); `modules/auth/lib/types/permission.types.ts` giữ `PendingPermission` và `RequiredPermission`.
