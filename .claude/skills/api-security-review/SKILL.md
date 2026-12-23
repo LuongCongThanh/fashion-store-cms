@@ -1,62 +1,42 @@
 ---
 name: api-security-review
-description: Comprehensive API security review against OWASP API Security Top 10 (2023). Use when reviewing OpenAPI/Swagger specs, auditing REST/GraphQL/gRPC implementations, testing authentication mechanisms, or checking API gateway configurations. Covers BOLA/IDOR, broken auth, mass assignment, rate limiting, SSRF, and more with real-world attack scenarios.
-license: CC-BY-4.0
+description: Static, read-only security review of the CMS client and the pinned API Contract. Use when a change touches Session or tokens, HttpClient, permissions, uploads, rendering of untrusted data or client env/config, or when the user asks for an API security review.
 ---
 
-# API Security Review
+# API security review
 
-Perform comprehensive API security assessment following `plays/api-security-review.md`.
+A **static** review: read source, config and the pinned API Contract, then report. Evidence is a `file:line` or a contract operation. Sending requests to a running service, active scanning and using credentials are outside this skill, and so is editing code: the user decides what to fix.
+
+The client is never the authorization boundary. A permission check here is UX; whether Backend enforces it (BOLA, BFLA, rate limits, SSRF) can only be verified in the Backend repo. Report such doubts under *Verify in Backend*, not as CMS findings.
 
 ## Steps
 
-1. **Discovery & Reconnaissance**
-   - Parse OpenAPI/Swagger specs or scan code for endpoints
-   - Identify authentication mechanisms (JWT, OAuth 2.0, API keys, mTLS)
-   - Map API gateway and middleware configurations
-   - Enumerate all API versions and deprecated endpoints
+1. **Pin the scope.** Take the diff, module or question the user named; with none, review the whole client surface below. Read `docs/canonical/architecture/http-session.md`, plus `docs/canonical/adr/0003-backend-api-boundary.md` when endpoints or contract types are in scope.
+2. **Walk the checklist.** Give every row in scope a result: finding, clean (with the evidence read) or not applicable.
+3. **Try to disprove each finding.** Trace it from source to sink, and look for the guard, type or test that already prevents it. Keep only what survives; label what static reading cannot settle as *unconfirmed*.
+4. **Report** in the format below.
 
-2. **Authentication Deep Dive**
-   - JWT security (algorithm confusion, weak signing, token expiration)
-   - OAuth 2.0 flows (PKCE, state parameter, redirect URI validation)
-   - API key exposure and rotation policies
-   - Session management and token storage
+## Checklist
 
-3. **Assess All 10 OWASP API Risks** with attack scenarios:
-   - **API1 BOLA** — IDOR via predictable IDs, batch endpoint bypasses, ownership verification gaps
-   - **API2 Broken Authentication** — JWT attacks, OAuth flaws, brute force, credential stuffing
-   - **API3 BOPA** — Mass assignment, response over-exposure, field-level authz bypasses
-   - **API4 Resource Consumption** — Rate limit bypasses, pagination abuse, GraphQL DoS
-   - **API5 BFLA** — Admin endpoint discovery, horizontal/vertical privilege escalation
-   - **API6 Business Flows** — Automated abuse, inventory exhaustion, scraping attacks
-   - **API7 SSRF** — URL bypasses, DNS rebinding, cloud metadata access
-   - **API8 Misconfiguration** — CORS bypasses, verbose errors, missing headers
-   - **API9 Inventory** — Shadow APIs, zombie endpoints, version confusion
-   - **API10 Unsafe Consumption** — XXE, deserialization, webhook replay attacks
+| Area | Start at | Check |
+| --- | --- | --- |
+| Session and tokens | `src/shared/api/session/`, `src/app/runtime.ts` | The access token stays in memory: absent from Web Storage, URLs, logs and error messages. Logout and expired session clear the token, user and Query cache. |
+| HTTP client | `src/shared/api/client/` | Tokens go only to the Backend base URL. Every `skipAuth` call is meant to be anonymous. A failed refresh cannot loop. Errors shown to the user carry no internal detail. |
+| Permissions | `src/app/router/guards.ts`, `*.routes.ts`, `src/layouts/navigation.ts`, `can()` callers | Each protected route and action declares the `Permission` its contract operation needs. Checks use permissions, not role names. `PendingPermission` is never granted. |
+| Navigation | `redirect` query handling, dynamic `href` and `window.open` | Redirect targets stay inside the app. Links built from data allow only safe URL schemes. |
+| Untrusted data | `v-html`, `innerHTML`, rich text, image URLs | Backend or user content is rendered escaped or sanitized. |
+| Requests | `src/modules/*/lib/api/` | Bodies send only the fields the form owns. IDs and filters go through typed params, not string-built paths. `*.pending-api.ts` calls are listed as unverified against the contract. |
+| Uploads | `src/modules/products/lib/services/storageUpload.service.ts` | Requests to storage carry no token or cookies. Type and size are checked before upload. |
+| API Contract | `src/shared/api/generated/api.generated.ts`, `OPENAPI_URL` in `.env.development` | Responses the client reads expose no secret or needless personal data. Each operation in scope declares its auth and 401/403 responses. |
+| Config and delivery | `.env.*` tracked by git, `vite.config.ts`, `src/pwa/`, `docker/nginx.conf` | `VITE_*` values are public by design. The service worker does not cache authenticated responses. Security headers are set here or known to be set upstream. |
 
-4. **Automated Testing**
-   - Run API security scanners (OWASP ZAP, Burp Suite, Postman tests)
-   - Test for common vulnerabilities with specific payloads
-   - Validate rate limiting and throttling mechanisms
+## Report
 
-5. **API Gateway & Infrastructure Review**
-   - Kong, nginx, Envoy, AWS API Gateway configurations
-   - WAF rules and bypass opportunities
-   - TLS configuration and certificate validation
+Write the report in Vietnamese, in the reply, most severe first. For each finding:
 
-## Output
+- **Severity**: high, medium or low, judged by what an attacker gains in this app.
+- **Evidence**: `file:line` or contract operation, with its OWASP API Security Top 10 (2023) category when one fits.
+- **Scenario**: who does what, and what they get.
+- **Fix**: the smallest change, at the layer that owns the behavior.
 
-Comprehensive API security report including:
-- API surface inventory with authentication mechanisms
-- Risk matrix with severity ratings for all 10 categories
-- Detailed findings with proof-of-concept examples
-- Exploit scenarios and business impact analysis
-- Prioritized remediation roadmap with code examples
-- Testing artifacts and vulnerability evidence
-
-## OWASP References
-
-- OWASP API Security Top 10 (2023)
-- OWASP ASVS v5.0 — V13: API and Web Service
-- OWASP Testing Guide: WSTG-APIT
-- OWASP Cheat Sheet: REST Security, GraphQL Security, JWT Security, OAuth 2.0
+Then list *Verify in Backend*, the checklist rows found clean, and what was not reviewed.

@@ -28,7 +28,7 @@ Người dùng duyệt ngày 17/12/2026. Skill dùng chung [delivering-tickets](
 
 ## Hệ quả
 
-- Overlay yêu cầu shared skill từ v0.6.0 để dùng được state `publish` và `deliveryTarget`. Bản mới của skill dùng chung có hiệu lực ngay; overlay chỉ chứa phần khác.
+- Overlay yêu cầu shared skill từ v0.6.1 để dùng được state `publish`, `deliveryTarget` (từ 0.6.0) và ticket retro (từ 0.6.1). Bản mới của skill dùng chung có hiệu lực ngay; overlay chỉ chứa phần khác.
 - Việc dở tiếp tục được trên máy khác sau khi pull branch của ticket; người review đọc được spec, plan, report trong PR.
 - PR của ticket có thêm file trong `.delivery/`; chúng không làm nặng nhóm thay đổi. `dt check-staged` chặn secret trong `.delivery/` trước khi commit.
 - `dt check-ship` vẫn chạy; overlay thay phần stage/commit ở phase 6 và các bước push/PR/CI ở publish bằng `ship-pr` và điểm dừng của CMS.

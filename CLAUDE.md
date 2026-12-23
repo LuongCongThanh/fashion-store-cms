@@ -23,6 +23,8 @@ Giao một ticket từ spec tới PR: skill dùng chung `delivering-tickets` c�
 
 Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`. Xem `docs/agents/domain.md`.
 
+ADR bị thay thì giữ lại: ADR mới ghi `supersedes`, ADR cũ ghi `superseded-by` ([docs-structure](docs/agents/docs-structure.md)). Luật này thắng câu bảo xóa ADR cũ trong skill `domain-modeling`; chỉ xóa ADR khi người dùng yêu cầu.
+
 ## Làm việc trong repo này
 
 - Đọc `docs/canonical/conventions/README.md` trước khi sửa code ứng dụng, và `docs/canonical/architecture/README.md` khi thay đổi vượt ranh giới module hoặc API.
