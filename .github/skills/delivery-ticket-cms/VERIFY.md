@@ -11,8 +11,8 @@ Report each command with its real result. A check not run is listed as not run, 
 
 ## Before any E2E or browser run
 
-- `npm ci` when `package-lock.json` changed since the last install: stale `node_modules` breaks the app load.
-- Ports 3001 (dev) and 4174 (Playwright `webServer`) are free and `node_modules/.vite/lock/` holds no lock of a dead PID ([gotchas](../../../.delivery/gotchas/e2e-and-dev-server.md)). Stop only processes you started, by PID.
+- `npm ci` when `package-lock.json` changed since the last install, then `npx playwright install chromium`: stale `node_modules` or a missing browser breaks the app load.
+- Port 4174 (Playwright `webServer`) is free, and `node_modules/.vite/lock/` holds no lock of a dead PID. Port 3001 is free or holds the user's own dev server, which stays: then run the E2E vite yourself as the [gotchas](../../../.delivery/gotchas/e2e-and-dev-server.md) show. Stop only processes you started, by PID.
 - Temporary Playwright scripts go outside the worktree (the session scratchpad): lint scans `.playwright-mcp/` and turns the gate red.
 
 ## Browser check
