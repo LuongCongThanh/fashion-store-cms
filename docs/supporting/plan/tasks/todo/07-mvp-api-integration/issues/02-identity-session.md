@@ -23,3 +23,4 @@ Nghiệm thu đăng nhập, session và Quyền trên Backend thật sau khi Tic
 ## Comments
 
 - 2026-12-07: viết lại theo ADR 0022 của be-demo (hai Vai trò cố định, Lời mời, `X-Client-Surface`, `/me`); bỏ tiêu chí gán Vai trò qua API thật.
+- 2026-12-23: đối chiếu blocker. Ticket CMS 12–15 đã ở `done/` (#203, #207, #210, #211). Backend Ticket 94, 96, 97, 99, 100 đã ở `done/` của be-demo. Issue này không còn blocker; Contract CMS đang pin là `openapi-v0.22.0` (từ Ticket 16, #212). Status giữ `needs-triage` tới khi triage.

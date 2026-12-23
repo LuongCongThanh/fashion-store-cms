@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Blocked by: 02
-Cross-repo blocked by: be-demo#65
+Cross-repo blocked by: be-demo#51
 
 ## Công việc
 
@@ -18,3 +18,5 @@ Slice 06/12 đã hoàn tất. Contract hiện pin (`openapi-v0.14.1`) có API t�
 - [ ] Report ghi Contract Version, lệnh và kết quả.
 
 ## Comments
+
+- 2026-12-23: đối chiếu blocker. Backend Ticket 65 đã `wontfix`, vì yêu cầu được gộp vào [Ticket 51](https://github.com/LuongCongThanh/be-demo/blob/dev/docs/supporting/plan/tasks/done/51-order-stock-movements-and-inventory-history.md) (quyết định ngày 2026-12-15). Ticket 51 đã `done`, nên dòng `Cross-repo blocked by` đổi từ be-demo#65 sang be-demo#51. Contract `openapi-v0.22.0` mà CMS đang pin đã có `/api/v1/admin/inventory`, `/admin/inventory/movements`, điều chỉnh và kiểm kê. Code CMS vẫn gọi `src/modules/inventory/lib/api/inventory.pending-api.ts`. Phần "Công việc" ở trên viết theo `openapi-v0.14.1`; triage cần viết lại. Còn chờ issue 02.

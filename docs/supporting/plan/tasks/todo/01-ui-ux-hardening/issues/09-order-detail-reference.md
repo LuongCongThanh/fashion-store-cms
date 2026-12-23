@@ -35,6 +35,10 @@ Test: OrderDetailView spec cho đúng nút tiếp theo theo `nextOrderStatuses`,
   - Đơn đã huỷ hoặc hoàn hàng chỉ hiện alert, không thấy đơn đã tới bước nào trước khi huỷ.
   - `thead` của bảng sản phẩm không dính như `DESIGN.md` yêu cầu cho bảng nghiệp vụ: xem issue 17.
 
+### 2026-12-23 — đối chiếu Contract
+
+- Phía Backend không còn chặn AC02: Contract `openapi-v0.22.0` mà CMS đang pin đã có `/api/v1/admin/orders/{id}` kèm `allowedActions` (`StaffOrderAction[]`), cùng `confirm`, `start-packing` và `cancel`. Màn vẫn đọc qua `orders.pending-api.ts`; khi chuyển sang API thật (issue 03 của [07-mvp-api-integration](../../07-mvp-api-integration/issues/03-cod-orders.md)) mới làm được AC02. Status giữ `in-progress`.
+
 ## Kết quả
 
 Giao một phần qua PR #191. Đã làm: header có link quay lại, mã, badge (AC01); thanh tiến trình trạng thái với `aria-current=step`, đơn huỷ hoặc hoàn hàng hiện alert (AC03); lưới `lg:grid-cols-[1fr_22rem]` với sidebar dính (AC04); bảng sản phẩm compact, SKU mono, số căn phải `tabular-nums` (AC05); spec OrderDetailView, OrderProgress, OrderItems và E2E TC-ODR-001..004 (AC06).

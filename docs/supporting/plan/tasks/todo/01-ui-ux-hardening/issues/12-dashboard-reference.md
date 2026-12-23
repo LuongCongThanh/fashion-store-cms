@@ -25,6 +25,7 @@ Test: DashboardView spec cho widget theo quyền, hàng đợi điều hướng 
   - Kiểm trình duyệt (route-mock): vi/en × sáng/tối × 1280/375, Tab qua hàng đợi, chart đọc từng cột bằng bàn phím. Không chạy với API thật (be-demo local tắt).
   - Traceability: thêm CMS-UI-05.a, .f `PASS`; .b–.e `PARTIAL` (pending API).
   - Mở: public entry `.vue` cho `OrderStatusBadge` (luật ranh giới mới); ô "SKU sắp hết hàng" chưa đếm SKU đã hết; KPI hero `text-3xl` dưới `sm` (DESIGN.md ghi `text-4xl`).
+- 2026-12-23: đối chiếu Contract `openapi-v0.22.0` mà CMS đang pin. Đã có list Order admin (`/api/v1/admin/orders`) và tồn kho (`/api/v1/admin/inventory`), nên phần đơn gần đây và sắp hết hàng hết chờ Backend. Vẫn chưa có báo cáo doanh thu hay delta (không có path `reports` hoặc `dashboard`). `dashboard.pending-api.ts` vẫn gọi các path cũ. Status giữ `in-progress`.
 
 ## Kết quả
 
