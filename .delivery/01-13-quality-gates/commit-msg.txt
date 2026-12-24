@@ -1,0 +1,7 @@
+chore: 01-13-quality-gates add report-only UI quality checks
+
+- Compare 40 screenshots of seven screens with baselines made in the Playwright image.
+- Scan the same screens with axe and turn red only on violations not on the known list.
+- Measure the JavaScript each main route loads against a budget.
+- Run the suite in its own workflow, outside the required checks.
+- Allow layout E2E for criteria only a real browser can prove, and open tickets 20, 21 and 22.

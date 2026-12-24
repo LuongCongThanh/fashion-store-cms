@@ -43,6 +43,9 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | Ticket | Nội dung | Trạng thái | Phụ thuộc |
 | --- | --- | --- | --- |
 | [19](tasks/todo/19-refresh-throttled-blank-page.md) | Màn hình thử lại khi phục hồi phiên bị `429` lúc khởi động | needs-triage | — |
+| [20](tasks/todo/20-light-contrast-and-account-menu-name.md) | Tương phản badge và header bảng ở light mode; tên truy cập của nút tài khoản | needs-triage | — |
+| [21](tasks/todo/21-bundle-runtime-icons.md) | Đóng gói 22 icon đang tải từ `api.iconify.design` lúc chạy | needs-triage | — |
+| [22](tasks/todo/22-product-edit-overflow.md) | Form sửa Sản phẩm tràn ngang khi tên Danh mục dài | needs-triage | — |
 
 ## Đã hoàn tất (`tasks/done/`)
 

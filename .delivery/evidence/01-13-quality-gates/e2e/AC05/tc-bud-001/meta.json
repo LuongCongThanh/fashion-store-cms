@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "TC-BUD-001",
+  "title": "TC-BUD-001: every route loads no more JavaScript than its budget",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}

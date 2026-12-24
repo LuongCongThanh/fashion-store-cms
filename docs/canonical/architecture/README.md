@@ -96,7 +96,7 @@ HTML rich text cần được xử lý an toàn ở boundary render; việc pack
 
 ### Testing
 
-Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, `docs:check`, kiểm tra commit message, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
+Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, `docs:check`, kiểm tra commit message, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only; [`ui-quality.yml`](../../../.github/workflows/ui-quality.yml) báo cáo ảnh chuẩn, axe và ngân sách JS mà không chặn merge. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
 
 ### Environment
 
@@ -104,7 +104,7 @@ Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử]
 
 ### Development Commands
 
-Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `docs:check`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
+Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `test:quality`, `docs:check`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
 
 ## Trạng thái tài liệu và tích hợp
 

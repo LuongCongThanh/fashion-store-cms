@@ -1,0 +1,38 @@
+{
+  "login": {
+    "layout": "src/layouts/AuthLayout.vue",
+    "view": "src/modules/auth/LoginView.vue",
+    "baselineKb": 205.5,
+    "limitKb": 236
+  },
+  "dashboard": {
+    "layout": "src/layouts/DashboardLayout.vue",
+    "view": "src/modules/dashboard/DashboardView.vue",
+    "baselineKb": 274.7,
+    "limitKb": 375
+  },
+  "products": {
+    "layout": "src/layouts/DashboardLayout.vue",
+    "view": "src/modules/products/ProductListView.vue",
+    "baselineKb": 308.1,
+    "limitKb": 354
+  },
+  "products/:id/edit": {
+    "layout": "src/layouts/DashboardLayout.vue",
+    "view": "src/modules/products/ProductEditView.vue",
+    "baselineKb": 331,
+    "limitKb": 381
+  },
+  "categories": {
+    "layout": "src/layouts/DashboardLayout.vue",
+    "view": "src/modules/categories/CategoryListView.vue",
+    "baselineKb": 274,
+    "limitKb": 315
+  },
+  "orders/:id": {
+    "layout": "src/layouts/DashboardLayout.vue",
+    "view": "src/modules/orders/OrderDetailView.vue",
+    "baselineKb": 275,
+    "limitKb": 316
+  }
+}

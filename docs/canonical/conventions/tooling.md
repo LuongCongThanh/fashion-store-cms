@@ -12,7 +12,7 @@
 | lint-staged         | Chạy trên file staged     | `lint-staged`                                                                                                                                                           |
 | commitlint          | Kiểm tra commit           | `@commitlint/cli`, `@commitlint/config-conventional`                                                                                                                    |
 | vue-tsc             | Typecheck                 | `vue-tsc`                                                                                                                                                               |
-| Vitest / Playwright | Test                      | `vitest`, `@vue/test-utils`, `jsdom`, `@vitest/coverage-v8`, `axios-mock-adapter`, `@playwright/test` ([§I](../testing/runtime.md))                                                |
+| Vitest / Playwright | Test                      | `vitest`, `@vue/test-utils`, `jsdom`, `@vitest/coverage-v8`, `axios-mock-adapter`, `@playwright/test`, `@axe-core/playwright` ([§I](../testing/runtime.md))                                                |
 | openapi-typescript  | Sinh type API             | `npm run gen:api` (`scripts/GenApi.ts`)                                                                                                                                 |
 
 npm scripts:

@@ -1,0 +1,11 @@
+{
+  "ac": "AC03, AC06",
+  "test": "TC-FIX-001",
+  "title": "TC-FIX-001: App shell mobile renders from fixtures only at 768px in dark",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 7,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}

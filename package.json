@@ -21,6 +21,7 @@
     "docs:check": "tsx scripts/CheckDocs.ts",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:quality": "playwright test --config playwright.quality.config.ts",
     "pwa:assets": "pwa-assets-generator",
     "knip": "knip",
     "analyze": "vite build --mode analyze",
@@ -28,6 +29,7 @@
     "git-policy:test": "node --test scripts/git-policy.test.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "@faker-js/faker": "^10.6.0",

@@ -1,0 +1,174 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "each of the seven screens matches its stored screenshot",
+        "the mobile app shell is captured with its menu open",
+        "a changed layout makes the matching screen fail"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "375",
+            "768",
+            "1280",
+            "light",
+            "dark"
+          ],
+          "invalid": [
+            "mobile app shell at 1280 (the sidebar is shown instead)"
+          ]
+        }
+      },
+      "cases": [
+        "every screen is captured at 375, 768 and 1280 in light and dark",
+        "the app shell is captured at 375 and 768 only"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "every screen renders from fixtures without a request leaving the app origin",
+        "long names, long emails and large money amounts do not scroll the page sideways"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "no violation",
+            "only known violations"
+          ],
+          "invalid": [
+            "a new rule",
+            "more elements than the known count"
+          ]
+        }
+      },
+      "cases": [
+        "a screen with only known violations passes and reports them",
+        "a new violation fails and names the rule and element"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "business-rule",
+        "numeric-boundary"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "boundary-value"
+      ],
+      "techniqueChecks": {
+        "boundary-value": [
+          {
+            "variable": "route gzip bytes",
+            "points": [
+              "max-1",
+              "max",
+              "max+1"
+            ]
+          }
+        ]
+      },
+      "cases": [
+        "a route at its limit passes and one byte above fails",
+        "a chunk shared by layout and view counts once",
+        "a budget route missing from the manifest is an error"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "business-rule"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "report-only workflow"
+          ],
+          "invalid": [
+            "quality spec picked up by test:e2e",
+            "quality check called from ci.yml",
+            "check step without continue-on-error"
+          ]
+        }
+      },
+      "cases": [
+        "the required E2E run ignores e2e/quality",
+        "a failing quality check leaves the workflow job green and its report uploaded"
+      ]
+    },
+    {
+      "id": "AC07",
+      "traits": [
+        "layout-change"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [],
+      "techniqueChecks": {},
+      "cases": [
+        "strategy.md states when a layout E2E is allowed and where it runs",
+        "the existing layout E2E specs still run in the required E2E run"
+      ]
+    }
+  ]
+}

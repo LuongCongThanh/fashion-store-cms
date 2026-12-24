@@ -1,0 +1,1772 @@
+{
+  "paths": {
+    "/api/v1/admin/categories": {
+      "get": {
+        "operationId": "AdminCategoryController_findAll_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List every category flat, including hidden ones (paginated, STAFF/ADMIN)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      },
+      "post": {
+        "operationId": "AdminCategoryController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Parent category not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category name already exists, or the parent holds products (reassign them first)"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a category, optionally under a parent (ADMIN only)",
+        "tags": [
+          "Admin CMS — Categories"
+        ]
+      }
+    },
+    "/api/v1/admin/products": {
+      "get": {
+        "operationId": "AdminProductController_findAll_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "categoryId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/ProductStatus"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Substring of the product name or a variant SKU, case-insensitive. Trimmed; empty means no search.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedProductResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List products of any status (paginated, filterable by category/status, STAFF/ADMIN)",
+        "tags": [
+          "Admin CMS — Products"
+        ]
+      },
+      "post": {
+        "operationId": "AdminProductController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid body, or the category has subcategories (products go to leaf categories only)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Category not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Product name already exists"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a product; it starts as DRAFT (ADMIN only)",
+        "tags": [
+          "Admin CMS — Products"
+        ]
+      }
+    },
+    "/api/v1/admin/products/{id}": {
+      "get": {
+        "operationId": "AdminProductController_findOne_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetailResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input (validation failed or malformed id)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Product not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a product of any status with all its variants (STAFF/ADMIN)",
+        "tags": [
+          "Admin CMS — Products"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminProductController_update_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid body or status transition, or the new category has subcategories (leaf categories only)"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Authenticated user lacks the required permission or account type"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Product or category not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Product name already exists"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a product; changing status follows DRAFT → ACTIVE ↔ ARCHIVED (ADMIN only)",
+        "tags": [
+          "Admin CMS — Products"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired, or reused refresh token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit store unavailable — retry later"
+          }
+        },
+        "summary": "Rotate the refresh token cookie and issue a new access token",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "MeController_getProfile_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the signed-in account; internal accounts also get their role and permissions",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      },
+      "patch": {
+        "operationId": "MeController_updateProfile_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Invalid input, or a customer-only field sent by an internal account"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Missing, invalid, or expired access token"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            },
+            "description": "Rate limit exceeded — retry after the window resets"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the signed-in account: name for everyone; phone and languages for customers only. Email cannot be changed",
+        "tags": [
+          "Storefront — Authentication"
+        ]
+      }
+    }
+  },
+  "schemas": {
+    "AdminBespokeResponseDto": {
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "fabricIds": {
+          "description": "Fabrics a buyer can choose, hidden ones included; set with PUT /admin/products/:id/fabrics",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "priceFrom": {
+          "description": "Starting price, integer VND; null when not set",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "priceFrom",
+        "fabricIds"
+      ],
+      "type": "object"
+    },
+    "BespokeInputDto": {
+      "properties": {
+        "enabled": {
+          "description": "Sell bespoke; defaults to false on create",
+          "type": "boolean"
+        },
+        "priceFrom": {
+          "description": "Starting price in integer VND; null clears it (a DRAFT may leave it empty)",
+          "minimum": 1,
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "BespokeResponseDto": {
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "priceFrom": {
+          "description": "Starting price, integer VND; null when not set",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "priceFrom"
+      ],
+      "type": "object"
+    },
+    "CategoryResponseDto": {
+      "properties": {
+        "bannerStorageKey": {
+          "nullable": true,
+          "type": "string"
+        },
+        "bannerUrl": {
+          "nullable": true,
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "description": {
+          "nullable": true,
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "isVisible": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameEn": {
+          "nullable": true,
+          "type": "string"
+        },
+        "nameVi": {
+          "type": "string"
+        },
+        "parentId": {
+          "nullable": true,
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "thumbnailStorageKey": {
+          "nullable": true,
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "nullable": true,
+          "type": "string"
+        },
+        "translationStatus": {
+          "enum": [
+            "PENDING",
+            "TRANSLATED",
+            "MANUAL",
+            "REVIEW",
+            "FAILED"
+          ],
+          "type": "string"
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nameEn",
+        "nameVi",
+        "translationStatus",
+        "thumbnailStorageKey",
+        "bannerStorageKey",
+        "thumbnailUrl",
+        "bannerUrl",
+        "id",
+        "name",
+        "slug",
+        "description",
+        "parentId",
+        "sortOrder",
+        "isVisible",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "ColorSummaryDto": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "hex": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "hex"
+      ],
+      "type": "object"
+    },
+    "CreateCategoryDto": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "isVisible": {
+          "default": true,
+          "description": "Hidden categories (and their subtree) leave the storefront",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 150,
+          "type": "string"
+        },
+        "nameEn": {
+          "description": "Compatibility input for the English category translation; a name sets MANUAL, null requests automatic translation",
+          "maxLength": 150,
+          "nullable": true,
+          "type": "object"
+        },
+        "parentId": {
+          "description": "Parent category; omit or null for a root category",
+          "nullable": true,
+          "type": "string"
+        },
+        "sortOrder": {
+          "default": 0,
+          "description": "Ascending order among siblings",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "CreateProductDto": {
+      "properties": {
+        "bespoke": {
+          "$ref": "#/components/schemas/BespokeInputDto"
+        },
+        "categoryId": {
+          "description": "UUID của Category đã tồn tại",
+          "type": "string"
+        },
+        "description": {
+          "description": "Plain text, Vietnamese only (BR-CAT-10); empty string clears it",
+          "maxLength": 5000,
+          "type": "string"
+        },
+        "fit": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fit"
+            }
+          ],
+          "description": "Required to publish any garment type except SUIT (BR-CAT-22)",
+          "nullable": true
+        },
+        "garmentType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GarmentType"
+            }
+          ],
+          "description": "Only with gender MEN or WOMEN (BR-CAT-22)",
+          "nullable": true
+        },
+        "gender": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Gender"
+            }
+          ],
+          "description": "Who the product is for (BR-CAT-14)"
+        },
+        "name": {
+          "maxLength": 255,
+          "type": "string"
+        },
+        "readyToWear": {
+          "$ref": "#/components/schemas/ReadyToWearInputDto"
+        },
+        "weightGrams": {
+          "description": "Shipping weight in grams (BR-CAT-06); a DRAFT may leave it empty; null clears it on update",
+          "minimum": 1,
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "categoryId",
+        "gender"
+      ],
+      "type": "object"
+    },
+    "ErrorResponseDto": {
+      "properties": {
+        "code": {
+          "description": "Mã ổn định để client rẽ nhánh giao diện; chỉ có ở vài lỗi (ADR 0025). Rẽ nhánh theo trường này, không theo `message`",
+          "enum": [
+            "invalid_link",
+            "consent_required",
+            "password_not_set",
+            "current_password_incorrect",
+            "invalid_transition"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "description": "Thông báo lỗi; là mảng khi validate DTO thất bại (mỗi phần tử 1 lỗi field)",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "requestId": {
+          "description": "Trùng header X-Request-Id, dùng để tra log",
+          "type": "string"
+        },
+        "statusCode": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "statusCode",
+        "message",
+        "requestId"
+      ],
+      "type": "object"
+    },
+    "Fit": {
+      "description": "Fit; null when not set (BR-CAT-22)",
+      "enum": [
+        "SLIM",
+        "REGULAR",
+        "LOOSE"
+      ],
+      "type": "string"
+    },
+    "GarmentType": {
+      "description": "Garment type; null when not set (BR-CAT-22)",
+      "enum": [
+        "JACKET",
+        "TROUSERS",
+        "WAISTCOAT",
+        "SHIRT",
+        "SUIT"
+      ],
+      "type": "string"
+    },
+    "Gender": {
+      "enum": [
+        "MEN",
+        "WOMEN",
+        "KIDS",
+        "UNISEX"
+      ],
+      "type": "string"
+    },
+    "ImageResponseDto": {
+      "properties": {
+        "altText": {
+          "nullable": true,
+          "type": "string"
+        },
+        "colorId": {
+          "description": "Color of the image; null for a shared image of the product",
+          "nullable": true,
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "storageKey": {
+          "type": "string"
+        },
+        "url": {
+          "description": "Public image URL; null when image storage is not configured",
+          "nullable": true,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "colorId",
+        "storageKey",
+        "url",
+        "altText",
+        "sortOrder",
+        "isPrimary",
+        "createdAt"
+      ],
+      "type": "object"
+    },
+    "MeResponseDto": {
+      "properties": {
+        "accountType": {
+          "enum": [
+            "CUSTOMER",
+            "STAFF",
+            "ADMIN"
+          ],
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "emailLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "fullName": {
+          "description": "Null for an invited staff account that has not filled it in yet",
+          "nullable": true,
+          "type": "string"
+        },
+        "googleLinked": {
+          "description": "Customer accounts only. True when a Google account is linked",
+          "type": "boolean"
+        },
+        "hasPassword": {
+          "description": "Customer accounts only. True when the account has a password (forgot password sets one)",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "interfaceLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "permissions": {
+          "description": "Internal accounts only: every permission for ADMIN, the staff set for STAFF",
+          "items": {
+            "$ref": "#/components/schemas/Permission"
+          },
+          "type": "array"
+        },
+        "phone": {
+          "description": "Customer accounts only",
+          "nullable": true,
+          "type": "string"
+        },
+        "role": {
+          "description": "Internal accounts only: the fixed role",
+          "enum": [
+            "STAFF",
+            "ADMIN"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "fullName",
+        "accountType"
+      ],
+      "type": "object"
+    },
+    "PaginatedCategoryResponseDto": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/CategoryResponseDto"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/PaginationMetaDto"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "PaginatedProductResponseDto": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/components/schemas/ProductResponseDto"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/PaginationMetaDto"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "PaginationMetaDto": {
+      "properties": {
+        "limit": {
+          "type": "number"
+        },
+        "page": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "page",
+        "limit",
+        "total",
+        "totalPages"
+      ],
+      "type": "object"
+    },
+    "Permission": {
+      "description": "Internal accounts only: every permission for ADMIN, the staff set for STAFF",
+      "enum": [
+        "CATALOG_PRODUCT_VIEW",
+        "CATALOG_PRODUCT_MANAGE",
+        "CATALOG_CATEGORY_VIEW",
+        "CATALOG_CATEGORY_MANAGE",
+        "CATALOG_PRODUCT_OPTION_VIEW",
+        "CATALOG_PRODUCT_OPTION_MANAGE",
+        "PRICING_SALE_PRICE_VIEW",
+        "PRICING_SALE_PRICE_MANAGE",
+        "PRICING_VOUCHER_VIEW",
+        "PRICING_VOUCHER_MANAGE",
+        "OPERATIONS_INVENTORY_VIEW",
+        "OPERATIONS_INVENTORY_MANAGE",
+        "OPERATIONS_ORDER_VIEW",
+        "OPERATIONS_ORDER_MANAGE",
+        "ADMINISTRATION_INTERNAL_ACCOUNT_VIEW",
+        "ADMINISTRATION_INTERNAL_ACCOUNT_MANAGE",
+        "ADMINISTRATION_CUSTOMER_ACCOUNT_VIEW",
+        "ADMINISTRATION_CUSTOMER_ACCOUNT_MANAGE",
+        "ADMINISTRATION_SETTINGS_VIEW",
+        "ADMINISTRATION_SETTINGS_MANAGE",
+        "ADMINISTRATION_AUDIT_LOG_VIEW",
+        "ADMINISTRATION_DATA_ACCESS_LOG_VIEW"
+      ],
+      "type": "string"
+    },
+    "ProductDetailResponseDto": {
+      "properties": {
+        "bespoke": {
+          "$ref": "#/components/schemas/AdminBespokeResponseDto"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "description": {
+          "nullable": true,
+          "type": "string"
+        },
+        "fit": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fit"
+            }
+          ],
+          "description": "Fit; null when not set (BR-CAT-22)",
+          "nullable": true
+        },
+        "garmentType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GarmentType"
+            }
+          ],
+          "description": "Garment type; null when not set (BR-CAT-22)",
+          "nullable": true
+        },
+        "gender": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Gender"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "description": "Images grouped by color via colorId, ordered by sortOrder",
+          "items": {
+            "$ref": "#/components/schemas/ImageResponseDto"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "publishedAt": {
+          "description": "First time the product became ACTIVE",
+          "format": "date-time",
+          "nullable": true,
+          "type": "string"
+        },
+        "readyToWear": {
+          "$ref": "#/components/schemas/ReadyToWearResponseDto"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/ProductStatus"
+            }
+          ]
+        },
+        "suitComponents": {
+          "description": "Components of a suit, set with PUT /admin/products/:id/suit-components; [] for other products",
+          "items": {
+            "$ref": "#/components/schemas/SuitComponentResponseDto"
+          },
+          "type": "array"
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "variants": {
+          "description": "Storefront: ACTIVE variants only. Back-office: every variant.",
+          "items": {
+            "$ref": "#/components/schemas/VariantResponseDto"
+          },
+          "type": "array"
+        },
+        "weightGrams": {
+          "description": "Shipping weight in grams; null while a DRAFT has none",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "readyToWear",
+        "bespoke",
+        "id",
+        "categoryId",
+        "name",
+        "slug",
+        "description",
+        "weightGrams",
+        "gender",
+        "garmentType",
+        "fit",
+        "status",
+        "publishedAt",
+        "createdAt",
+        "updatedAt",
+        "variants",
+        "images",
+        "suitComponents"
+      ],
+      "type": "object"
+    },
+    "ProductResponseDto": {
+      "properties": {
+        "bespoke": {
+          "$ref": "#/components/schemas/BespokeResponseDto"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "description": {
+          "nullable": true,
+          "type": "string"
+        },
+        "fit": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fit"
+            }
+          ],
+          "description": "Fit; null when not set (BR-CAT-22)",
+          "nullable": true
+        },
+        "garmentType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GarmentType"
+            }
+          ],
+          "description": "Garment type; null when not set (BR-CAT-22)",
+          "nullable": true
+        },
+        "gender": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Gender"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "publishedAt": {
+          "description": "First time the product became ACTIVE",
+          "format": "date-time",
+          "nullable": true,
+          "type": "string"
+        },
+        "readyToWear": {
+          "$ref": "#/components/schemas/ReadyToWearResponseDto"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/ProductStatus"
+            }
+          ]
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "weightGrams": {
+          "description": "Shipping weight in grams; null while a DRAFT has none",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "readyToWear",
+        "bespoke",
+        "id",
+        "categoryId",
+        "name",
+        "slug",
+        "description",
+        "weightGrams",
+        "gender",
+        "garmentType",
+        "fit",
+        "status",
+        "publishedAt",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "ProductStatus": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "ARCHIVED"
+      ],
+      "type": "string"
+    },
+    "ReadyToWearInputDto": {
+      "properties": {
+        "enabled": {
+          "description": "Sell ready-to-wear (variants with stock); defaults to true on create",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ReadyToWearResponseDto": {
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "inStock": {
+          "description": "At least one ACTIVE variant has available stock; null when ready-to-wear is disabled or not computed (no out-of-stock label then)",
+          "nullable": true,
+          "type": "boolean"
+        },
+        "maxPrice": {
+          "description": "Highest price among ACTIVE variants, integer VND; null when disabled, not loaded or no variants",
+          "nullable": true,
+          "type": "number"
+        },
+        "minPrice": {
+          "description": "Lowest price among ACTIVE variants, integer VND; null when disabled, not loaded or no variants",
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "minPrice",
+        "maxPrice",
+        "inStock"
+      ],
+      "type": "object"
+    },
+    "RefreshResponseDto": {
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accessToken"
+      ],
+      "type": "object"
+    },
+    "SizeSummaryDto": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name"
+      ],
+      "type": "object"
+    },
+    "SuitComponentResponseDto": {
+      "properties": {
+        "garmentType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/SuitComponentType"
+            }
+          ]
+        },
+        "productId": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "garmentType",
+        "productId"
+      ],
+      "type": "object"
+    },
+    "SuitComponentType": {
+      "enum": [
+        "JACKET",
+        "TROUSERS",
+        "WAISTCOAT"
+      ],
+      "type": "string"
+    },
+    "UpdateMeDto": {
+      "properties": {
+        "emailLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        },
+        "interfaceLocale": {
+          "description": "Customer accounts only",
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "type": "string"
+        },
+        "phone": {
+          "description": "Customer accounts only",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateProductDto": {
+      "properties": {
+        "bespoke": {
+          "$ref": "#/components/schemas/BespokeInputDto"
+        },
+        "categoryId": {
+          "description": "UUID của Category đã tồn tại",
+          "type": "string"
+        },
+        "description": {
+          "description": "Plain text, Vietnamese only (BR-CAT-10); empty string clears it",
+          "maxLength": 5000,
+          "type": "string"
+        },
+        "fit": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fit"
+            }
+          ],
+          "description": "null clears it (BR-CAT-22)",
+          "nullable": true
+        },
+        "garmentType": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GarmentType"
+            }
+          ],
+          "description": "null clears it (BR-CAT-22)",
+          "nullable": true
+        },
+        "gender": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Gender"
+            }
+          ],
+          "description": "Who the product is for (BR-CAT-14)"
+        },
+        "name": {
+          "maxLength": 255,
+          "type": "string"
+        },
+        "readyToWear": {
+          "$ref": "#/components/schemas/ReadyToWearInputDto"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/ProductStatus"
+            }
+          ],
+          "description": "DRAFT → ACTIVE, ACTIVE ↔ ARCHIVED, DRAFT → ARCHIVED; never back to DRAFT"
+        },
+        "weightGrams": {
+          "description": "Shipping weight in grams (BR-CAT-06); a DRAFT may leave it empty; null clears it on update",
+          "minimum": 1,
+          "nullable": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "VariantResponseDto": {
+      "properties": {
+        "color": {
+          "$ref": "#/components/schemas/ColorSummaryDto"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "price": {
+          "description": "Integer VND",
+          "type": "number"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "size": {
+          "$ref": "#/components/schemas/SizeSummaryDto"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VariantStatus"
+            }
+          ]
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "sku",
+        "size",
+        "color",
+        "price",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "VariantStatus": {
+      "enum": [
+        "ACTIVE",
+        "ARCHIVED"
+      ],
+      "type": "string"
+    }
+  }
+}

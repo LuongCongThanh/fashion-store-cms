@@ -45,6 +45,23 @@ Cấm `vi.mock` vào file nội bộ của module (`lib/api/`, `lib/stores/`…)
 
 Chạy coverage bằng `npm run test:coverage` theo package.json.
 
+## Cổng chất lượng giao diện
+
+`npm run test:quality` dùng [`playwright.quality.config.ts`](../../../playwright.quality.config.ts): tự build ra `node_modules/.cache/ui-quality`, phục vụ ở cổng 4175 rồi chạy `e2e/quality/`. `npm run test:e2e` bỏ qua thư mục này. Cổng nào chặn merge: [chiến lược](strategy.md#cổng-chất-lượng-giao-diện).
+
+- **Màn và dữ liệu:** `Screens.ts` khai báo màn × rộng × theme và chiều cao viewport đủ để không cắt nội dung; `Fixtures.ts` giữ dữ liệu xấu nhất (tên dài, số tiền lớn, tồn 0). Giờ, múi giờ, animation và icon đều cố định; request ra ngoài, API chưa có fixture hoặc icon không có trong package làm test đỏ. Ngoại lệ tới khi xong [Ticket 21](../../supporting/plan/tasks/todo/21-bundle-runtime-icons.md): request tới `api.iconify.design` được trả lời từ package đã cài (`Icons.ts`), không tính là đỏ.
+- **axe:** `KnownViolations.ts` ghi cặp màu thiếu tương phản có sẵn theo màn, và nút tài khoản. Cặp màu hoặc rule khác là vi phạm mới. Phần tử mới dùng đúng cặp đã biết thì không đỏ, vì cùng một chỗ sửa. Test ghi annotation khi một cặp không còn vi phạm. Chỉ xoá mục khi đã sửa giao diện; không thêm mục để làm test xanh.
+- **Ngân sách JS:** hạn mức ở `scripts/bundle-budget.json`, tính bằng KB gzip của mọi chunk import tĩnh mà route tải.
+- **Ảnh chuẩn:** `e2e/quality/baselines/` tạo trong image Playwright cùng phiên bản với `@playwright/test`. Hệ điều hành khác Linux render chữ khác nên config không chạy các test ảnh ở đó; phần còn lại vẫn chạy.
+
+Đổi giao diện có chủ đích thì tạo lại ảnh trong image, xem từng ảnh đã đổi rồi mới commit. Không tạo lại ảnh chỉ để check xanh. Lệnh cho PowerShell và bash, thay phiên bản theo `package-lock.json`:
+
+```bash
+docker run --rm --ipc=host -v "${PWD}:/work" -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble sh -c "npm ci --ignore-scripts && npm run test:quality -- Visual --update-snapshots=changed"
+```
+
+Nâng `@playwright/test` thường đổi Chromium, nên tạo lại ảnh trong cùng PR.
+
 ---
 
 Tra cứu: [Mục lục chủ đề](../conventions/README.md) · [Toàn bộ tài liệu](../../README.md).
