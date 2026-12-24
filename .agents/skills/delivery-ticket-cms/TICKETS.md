@@ -20,7 +20,7 @@ No match under `todo/` → the ticket is closed or misnumbered: ask the user. St
 - **ACs** (spec section 2): each checklist item of `**Phạm vi.**` (one-file ticket) or `**What to build:**` / `## Công việc` (issue), one AC per item, its wording kept. Items already ticked are done work: list them, prove nothing new for them.
 - **`Tiêu chí hoàn tất`** is not an AC. Its commands and its browser check form the verify gate ([VERIFY.md](VERIFY.md)).
 - **Ngoài phạm vi** goes to spec section 1 as out of scope.
-- **Mode:** lite when all hold: ≤ 3 ACs, no new route, view or module, no API Contract change. Otherwise full.
+- **Mode:** lite when the shared skill's lite conditions hold and the ticket adds no module and changes no API Contract. Otherwise full.
 - **Named screens still exist.** Before the plan, check that each screen, route or view the ticket names is still in `src/`: one merged since the ticket was written may have removed it. An AC with nothing left to change → say so in spec section 1 and ask at G1.
 - **Route permissions on a `pending-api` screen.** Compare the route's `meta.permission` with the permissions `e2e/MockApi.ts` grants. A permission the Backend never grants (a `PendingPermission`) keeps the E2E test off the screen: ask at G1 how the test gets in.
 - **Traceability:** for each AC, find its criteria in [traceability.md](../../../docs/canonical/testing/traceability.md) (`CMS-<AREA>-NN.x`) and write them in the AC row. An AC with no criterion → propose a new row (next free number in that area, status `Not assessed`) at G1; add it only when the user approves. Never invent an ID outside G1.
