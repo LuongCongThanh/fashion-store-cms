@@ -1,0 +1,161 @@
+{
+  "key": "01-07-product-list-reference",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md",
+  "title": "07 — Phase 4.1: Product list làm reference cho archetype List",
+  "type": "story",
+  "phase": "ship",
+  "branch": "feature/01-07-product-list-reference",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T02:42:33Z",
+      "handoff": {
+        "exports": [
+          "SavedFilterTabs.vue: props label, items {key,label,to,current}",
+          "useListState().filterLocation(key, value)"
+        ],
+        "decisions": [
+          "aria-current is passed explicitly: RouterLink marks every link that differs only by query",
+          "e2e/ProductList.spec.ts runs in one worker: six cold pages at once exceed the 5 s wait"
+        ],
+        "forNext": [
+          "01-08 reuses SavedFilterTabs, filterLocation, FilterBar + ActiveFilterTags and the pinned menu column classes in ProductTable"
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "version": "eab8e6354f4f",
+      "snapshot": ".delivery/01-07-product-list-reference/sources/ticket.md",
+      "sha256": "eab8e6354f4f68088d042d070e20a42c404eb15cf87b84c5ef25f54d11b56e48",
+      "fetchedAt": "2026-12-24T01:47:14.590Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "version": "e8aa61f20d40",
+      "snapshot": ".delivery/01-07-product-list-reference/sources/spec.md",
+      "sha256": "e8aa61f20d4068126da94fec88b41b170feceb5222e866a2980a54b9e7c14962",
+      "fetchedAt": "2026-12-24T01:47:14.622Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md"
+    },
+    "design": {
+      "kind": "file",
+      "version": "bcceda388913",
+      "snapshot": ".delivery/01-07-product-list-reference/sources/design.md",
+      "sha256": "bcceda38891323ae8b7b9290a4638ce2ba3e0497b80553e2dc9820534f495b7b",
+      "fetchedAt": "2026-12-24T01:47:14.651Z",
+      "ref": "DESIGN.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "^/api/v1/admin/products(/\\{id\\})?$",
+      "scopedSha256": "b9f820f38218",
+      "version": "b9f820f38218",
+      "snapshot": ".delivery/01-07-product-list-reference/sources/api-contract.json",
+      "fetchedAt": "2026-12-24T01:47:15.559Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [
+    {
+      "date": "2026-12-24",
+      "request": "below sm the filter controls wrap to full-width rows; one line from sm",
+      "files": [
+        "src/shared/components/list/FilterBar.vue",
+        "src/modules/products/lib/components/ProductFilters.vue",
+        "DESIGN.md"
+      ]
+    }
+  ],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q1": "User decided no per-tab counts on 2026-12-23; DESIGN.md still says every tab carries one. Proposed text: \"mỗi tab kèm số đếm khi API trả số đếm theo bộ lọc; API không trả thì tab chỉ có nhãn, không gọi list API nhiều lần để đếm\".",
+    "Q2": "Probe at 1280x800: table top 318 with FilterBar, 544 high, pager at y=890, so page and table both scroll. Fitting the page needs about 25rem, which leaves 267px of table at 375x667. DataTable is shared by every list.",
+    "Q3": "CSS probe with worst-case data: clamping the category fits 1280 (menu x=1185, frame ends 1256); at 768 and 640 the menu is still at x=831. With sticky right it is at 678 and 550. Pinning is done by meta.class in ProductTable, DataTable is unchanged.",
+    "Q4": "Other lanes of this batch may also take CMS-UI-06; the main session settles the number.",
+    "Q5": "components/ may not import vue-router, but RouterLink is registered globally and TableLink, DashboardQueue already render it from a to prop. Order, Customer, Inventory and Voucher list schemas have status; Internal account has none.",
+    "probe": "HEAD probe of /products with a mocked API, vi/en, light/dark, 1280/768/375: no control without a name, no console error. Defects found are listed in spec section 4."
+  },
+  "commits": [],
+  "deliveryTarget": "pr",
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-07-product-list-reference.md",
+  "mode": "lite",
+  "currentSlice": "S1",
+  "sessions": [
+    {
+      "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
+      "agent": "claude",
+      "since": "2026-12-24T01:48:05.529Z"
+    }
+  ],
+  "next": "source check, then commit",
+  "blocked": [],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-24T04:22:45.853Z",
+    "reason": "G2: user 2026-12-24 approved shipping (commit, push, PR into dev) and accepted the tall Order filter bar at 375px until 01-08"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T01:48:05.529Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T01:48:05.610Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T02:41:22.106Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T03:22:40.891Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T03:22:40.919Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T03:27:10.071Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T04:22:45.633Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T04:22:45.853Z"
+    }
+  ],
+  "pushMode": "one-commit",
+  "shipStart": 0,
+  "shipBase": "da9d05106f5b1adc8a4035f8bded6dc4583a6766"
+}

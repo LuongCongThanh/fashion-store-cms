@@ -47,6 +47,7 @@
     "to": "To date",
     "clearAll": "Clear filters",
     "removeFilter": "Remove {label} filter",
+    "statusTabs": "Filter by status",
     "createdAt": "Created at",
     "active": "Active",
     "inactive": "Inactive",

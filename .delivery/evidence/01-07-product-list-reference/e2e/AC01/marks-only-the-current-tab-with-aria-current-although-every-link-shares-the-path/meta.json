@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "marks only the current tab with aria-current although every link shares the path",
+  "title": "marks only the current tab with aria-current although every link shares the path",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

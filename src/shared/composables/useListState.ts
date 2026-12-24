@@ -20,7 +20,7 @@ export function useListState<S extends z.ZodObject>(schema: S) {
     }
     return schema.parse(values)
   })
-  function update(values: Record<string, unknown>) {
+  function toQuery(values: Record<string, unknown>) {
     const query: LocationQueryRaw = { ...route.query }
     for (const [key, value] of Object.entries(values)) {
       if (value === undefined || value === null || value === '') query[key] = undefined
@@ -29,7 +29,14 @@ export function useListState<S extends z.ZodObject>(schema: S) {
         query[key] = String(value)
       else query[key] = JSON.stringify(value)
     }
-    return router.push({ query })
+    return query
+  }
+  function update(values: Record<string, unknown>) {
+    return router.push({ query: toQuery(values) })
+  }
+  /** Đích của một link lọc (VD tab trạng thái): cùng query mà `setFilter` tạo ra. */
+  function filterLocation(key: string, value: unknown) {
+    return { query: toQuery({ [key]: value, page: 1 }) }
   }
   let timer: ReturnType<typeof setTimeout> | undefined
   onScopeDispose(() => {
@@ -46,6 +53,7 @@ export function useListState<S extends z.ZodObject>(schema: S) {
   return {
     params,
     setFilter,
+    filterLocation,
     setPage: (page: number) => update({ page }),
     setSort: (sort: string) => update({ sort, page: 1 }),
     reset: () => {

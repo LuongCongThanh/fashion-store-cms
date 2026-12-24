@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "shows initials instead of an image when a variant colour has none",
+  "title": "shows initials instead of an image when a variant colour has none",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}
