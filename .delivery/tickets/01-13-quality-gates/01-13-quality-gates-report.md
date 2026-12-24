@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên bản build production và chỉ báo cáo. Sáu test đỏ là TC-FIX-001 của Product edit: lỗi tràn ngang có thật, user quyết để đỏ tới khi xong Ticket 22. Verify gate còn đỏ ở đúng một bước, `ac-trace`: công cụ không đọc được file PNG khi chưa commit. Workflow chưa từng chạy trên GitHub.
+Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên bản build production và chỉ báo cáo. Sáu test đỏ là TC-FIX-001 của Product edit: lỗi tràn ngang có thật, user quyết để đỏ tới khi xong Ticket 22. Verify gate xanh cả 12 bước trên commit tại máy. Workflow chưa từng chạy trên GitHub.
 
 ## 2. Results per AC
 
@@ -24,11 +24,11 @@ Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên
 | AC06 | Chỉ báo cáo | `scripts/UiQualityGate.spec.ts` | — | ✅ về cấu hình; chưa chạy trên GitHub | `INDEX.md` |
 | AC07 | Quyết định trong `strategy.md` | `e2e/OrderDetail.spec.ts`, `e2e/ProductEditor.spec.ts`, `docs:check` | — | ✅ | verify log |
 
-Evidence index: `.delivery/evidence/01-13-quality-gates/INDEX.md`. Mỗi mã TC chỉ có một dòng (lần chạy cuối), nên 6 lần đỏ của TC-FIX-001 được tách thành dòng riêng. Hai file unit hiện FAIL với lý do "verify gate not green": công cụ hạ kết quả vì gate đỏ ở `ac-trace`; chính các test đạt 32/32. Look first: `test/visual-snapshots/`.
+Evidence index: `.delivery/evidence/01-13-quality-gates/INDEX.md`. Mỗi mã TC chỉ có một dòng (lần chạy cuối), nên 6 lần đỏ của TC-FIX-001 được tách thành dòng riêng. Hai file unit hiện FAIL vì index được ghi khi gate còn đỏ ở `ac-trace`; các test đạt 32/32 và gate cuối xanh. Look first: `test/visual-snapshots/`.
 
 ### Verification
 
-- Gate verify: xanh `lint`, `typecheck`, `tests`, `e2e`, `i18n`, `docs:check`, `scope`, `build`, `format`, `git-policy:test`, `test`; đỏ `ac-trace` ("stream did not contain valid UTF-8"). Để tạm ảnh ra ngoài thì `check-ac-trace` đạt; trong một clone thử, commit ảnh rồi thì cũng đạt.
+- Gate verify: xanh cả 12 bước. Các lần đỏ trước đó: `ac-trace` (công cụ đọc mọi file trong `e2e/` như văn bản, nên ảnh chuyển sang `test/visual-snapshots/`); `git-policy:test` (vị trí ảnh đầu tiên sai nhóm file); TC-CUS-001 quá hạn 5 giây một lần khi máy tải nặng, chạy lại xanh, không đổi code.
 - Bước `e2e` của gate dùng config chính, config này bỏ qua `e2e/quality/`. Kết quả bộ chất lượng là lần chạy riêng trong image Linux.
 - 40 ảnh khớp 200/200 (5 lần) trước review, và 40/40 ở lần chạy cuối sau khi sửa theo review. Trước đó 2 ảnh Product list ở 768px lệch 45–48 pixel ở chữ của cột ghim trong một phần các lần chạy; đã sửa bằng cách dựng lại layout bảng trước khi chụp (`Screens.ts`), không nới ngưỡng.
 - Ảnh Product list ở 768px không thấy cột Trạng thái và Cập nhật (nằm sau cột ghim, phải cuộn bảng): thay đổi hai cột này ở 768px không bị ảnh phát hiện.
@@ -48,8 +48,8 @@ Không có.
 | Mode | parallel: hai reviewer độc lập, chỉ đọc |
 | Standards sources | `docs/canonical/conventions`, `docs/canonical/testing` |
 | Spec inputs | spec, plan, ticket; không có API contract liên quan |
-| Mechanical checks | check-state, check-test-design, check-scope, knip: OK; check-ac-trace: đỏ khi ảnh chưa commit, OK khi để ảnh ra ngoài |
-| Rounds | 1 round; gate `verify` sau khi sửa: đỏ chỉ ở `ac-trace` |
+| Mechanical checks | check-state, check-test-design, check-scope, knip: OK; check-ac-trace: OK sau khi chuyển ảnh ra khỏi `e2e/` |
+| Rounds | 1 round; gate `verify` cuối: xanh. Sau round 1 phiên chính đổi vị trí ảnh và cách loại test ảnh ngoài Linux |
 
 Báo cáo gốc: `logs/review-standards.md`, `logs/review-spec.md`. Không có finding chặn.
 
@@ -112,7 +112,6 @@ SCOPE OK. File dùng chung: `traceability.md` (chỉ hai dòng CMS-UI-07). Khôn
 | --- | --- | --- | --- |
 | 1 | Workflow `ui-quality.yml` chưa chạy trên GitHub | trung bình | phiên chính, sau khi mở PR |
 | 2 | Cổng chưa có người phụ trách (user, G2 2026-12-24: để sau) | thấp | user |
-| 3 | Kế hoạch giao, chưa làm: user duyệt ship → commit tại máy → chạy lại verify gate (chờ `ac-trace` xanh) → chỉ push khi gate xanh | trung bình | phiên chính |
 | 4 | PR đổi giao diện phải tạo lại ảnh trong image Linux | thấp | người mở PR |
 
 ## 6. Data left on shared environments

@@ -3,12 +3,12 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md",
   "title": "13 — Phase 6: visual regression + a11y + performance budget",
   "type": "story",
-  "phase": "verify",
+  "phase": "ship",
   "branch": "chore/01-13-quality-gates",
   "mode": "full",
   "gates": {
     "g1": "2026-12-24",
-    "g2": null
+    "g2": "2026-12-24"
   },
   "slices": [
     {
@@ -112,6 +112,10 @@
     {
       "sha": "9488c3c2d793c7d4114cb85d279544c3eae7f6d4",
       "date": "2026-12-24T13:48:22+07:00"
+    },
+    {
+      "sha": "dc9cc3547c808b3db7c3f5f44ddffe0e4a573d98",
+      "date": "2026-12-24T13:57:10+07:00"
     }
   ],
   "deliveryTarget": "pr",
@@ -148,15 +152,32 @@
       "from": "test-real",
       "to": "verify",
       "at": "2026-12-24T06:45:35.175Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T07:02:20.212Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T07:02:20.818Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T07:02:21.785Z"
     }
   ],
   "lastTransition": {
-    "from": "test-real",
-    "to": "verify",
-    "at": "2026-12-24T06:45:35.175Z",
-    "reason": "plan has no real-API test (all fixtures)"
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-24T07:02:21.785Z",
+    "reason": "G2: user approved shipping 2026-12-24, push only with a green gate"
   },
-  "next": "verify gate",
+  "next": "push and open the PR",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-13-quality-gates.md",
-  "currentSlice": "S4"
+  "currentSlice": "S4",
+  "shipStart": 2,
+  "shipBase": "dc9cc3547c808b3db7c3f5f44ddffe0e4a573d98"
 }
