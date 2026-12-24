@@ -1,0 +1,7 @@
+feat: 01-07-product-list-reference align product list with the list design
+
+- Turn the status tabs into links that change the URL and mark the current one.
+- Keep the filters on one line from sm and stack them at full width below sm.
+- Pin the row menu to the table edge and truncate long category names.
+- Show initials for a variant without an image.
+- Settle the tab count, pinned column and table height rules in DESIGN.md.

@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "builds the location of a filter with the same query as setFilter",
+  "title": "builds the location of a filter with the same query as setFilter",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

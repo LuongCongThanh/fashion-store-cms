@@ -1,0 +1,18 @@
+{
+  "marks only the current tab with aria-current although every link shares the path": "AC01",
+  "a status tab sets status, returns to page 1 and keeps the other filters": "AC01",
+  "builds the location of a filter with the same query as setFilter": "AC01",
+  "a tab clicked before the search debounce ends keeps both the status and the typed search": "AC01",
+  "closes the open variant preview when the tab changes": "AC01",
+  "TC-PRL-001": "AC01",
+  "removes one active filter without dropping the others: Tìm kiếm": "AC02",
+  "removes one active filter without dropping the others: Trạng thái": "AC02",
+  "removes one active filter without dropping the others: Danh mục": "AC02",
+  "keeps the full value of a long filter as a title on its chip": "AC02",
+  "clears every filter from the bar": "AC02",
+  "TC-PRL-002": "AC02",
+  "keeps a named row menu on every row with worst-case names": "AC03",
+  "keeps the full long category name as a title in its table cell": "AC03",
+  "shows initials instead of an image when a variant colour has none": "AC03",
+  "TC-PRL-003": "AC03"
+}

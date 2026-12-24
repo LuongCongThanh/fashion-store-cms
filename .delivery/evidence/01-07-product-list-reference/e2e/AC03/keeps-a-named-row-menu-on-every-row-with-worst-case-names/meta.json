@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "keeps a named row menu on every row with worst-case names",
+  "title": "keeps a named row menu on every row with worst-case names",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

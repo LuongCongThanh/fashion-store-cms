@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "keeps the full long category name as a title in its table cell",
+  "title": "keeps the full long category name as a title in its table cell",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

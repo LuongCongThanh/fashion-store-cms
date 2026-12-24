@@ -1,0 +1,63 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e", "a11y"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["no status: the All tab is current", "status DRAFT, ACTIVE or ARCHIVED: only that tab is current"],
+          "invalid": ["unknown status in the URL: the All tab is current"]
+        }
+      },
+      "cases": [
+        "marks only the current tab with aria-current although every link shares the path",
+        "a status tab sets status, returns to page 1 and keeps the other filters",
+        "builds the location of a filter with the same query as setFilter",
+        "a tab clicked before the search debounce ends keeps both the status and the typed search",
+        "closes the open variant preview when the tab changes",
+        "TC-PRL-001: a status tab changes the URL and the product request, by click and by Enter, and Back restores the previous tab"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e", "a11y"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["one active filter", "search, status and category active together", "category with a very long name"],
+          "invalid": ["no active filter: no chip and no clear button"]
+        }
+      },
+      "cases": [
+        "removes one active filter without dropping the others: Tìm kiếm",
+        "removes one active filter without dropping the others: Trạng thái",
+        "removes one active filter without dropping the others: Danh mục",
+        "keeps the full value of a long filter as a title on its chip",
+        "clears every filter from the bar",
+        "TC-PRL-002: the filter bar stays on one line without page overflow at 1280px and 640px, and each chip removes its filter",
+        "TC-PRL-002: the filter controls stack at full width and stay fully visible at 375px, and a chip removes its filter"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": ["ui-change", "user-flow"],
+      "layers": ["component", "mocked-e2e", "a11y"],
+      "techniques": ["equivalence-partition"],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": ["short name and category", "long name with spaces, long name without spaces, long category name", "variant colour with an image"],
+          "invalid": ["variant colour without an image: placeholder with initials"]
+        }
+      },
+      "cases": [
+        "keeps a named row menu on every row with worst-case names",
+        "keeps the full long category name as a title in its table cell",
+        "shows initials instead of an image when a variant colour has none",
+        "TC-PRL-003: the row menu stays inside the table frame and opens at 1280px, 768px and 375px with worst-case data"
+      ]
+    }
+  ]
+}

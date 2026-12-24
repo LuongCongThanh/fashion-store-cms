@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
-import UIcon from '@nuxt/ui/components/Icon.vue'
 import { computed } from 'vue'
 
 import { useT } from '@i18n/i18n'
@@ -23,6 +22,16 @@ const emit = defineEmits<{ toggle: []; retry: [] }>()
 const { t } = useT()
 const format = useFormat()
 
+/** Chữ viết tắt cho ảnh giả: chữ đầu của hai từ đầu trong tên Sản phẩm. */
+const initials = computed(() =>
+  props.item.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? '')
+    .join('')
+    .toLocaleUpperCase('vi'),
+)
 const images = computed(() => {
   const byColor = new Map<string | null, string>()
   for (const image of props.detail?.images ?? []) {
@@ -65,7 +74,12 @@ const images = computed(() => {
             loading="lazy"
             class="size-10 rounded object-cover"
           />
-          <UIcon v-else name="i-lucide-image" class="mx-2 size-6 shrink-0 text-muted" />
+          <span
+            v-else
+            aria-hidden="true"
+            class="flex size-10 shrink-0 items-center justify-center rounded border border-dashed border-accented bg-elevated font-medium text-dimmed"
+            >{{ initials }}</span
+          >
           <div class="min-w-0 grow wrap-anywhere whitespace-normal">
             <div class="font-mono">{{ variant.sku }}</div>
             <div class="text-muted">

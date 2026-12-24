@@ -77,3 +77,29 @@ it('debounces search without dropping it when another filter changes', async () 
     vi.useRealTimers()
   }
 })
+
+it('builds the location of a filter with the same query as setFilter', async () => {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/products', component: { render: () => null } }],
+  })
+  await router.push('/products?page=3&search=shirt&tab=overview')
+  let list: ReturnType<typeof useListState<typeof schema>> | undefined
+  renderWithPlugins(
+    defineComponent({
+      setup() {
+        list = useListState(schema)
+        return () => h('div')
+      },
+    }),
+    { router },
+  )
+
+  const draft = router.resolve(list?.filterLocation('status', 'draft') ?? '/missing')
+  expect(draft.query).toEqual({ page: '1', search: 'shirt', tab: 'overview', status: 'draft' })
+  await list?.setFilter('status', 'draft')
+  expect(router.currentRoute.value.fullPath).toBe(draft.fullPath)
+
+  const all = router.resolve(list?.filterLocation('status', undefined) ?? '/missing')
+  expect(all.query).toEqual({ page: '1', search: 'shirt', tab: 'overview' })
+})

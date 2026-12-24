@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "a tab clicked before the search debounce ends keeps both the status and the typed search",
+  "title": "a tab clicked before the search debounce ends keeps both the status and the typed search",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.4,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

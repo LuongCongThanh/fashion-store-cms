@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "a status tab sets status, returns to page 1 and keeps the other filters",
+  "title": "a status tab sets status, returns to page 1 and keeps the other filters",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

@@ -10,7 +10,7 @@ const { t } = useT()
 </script>
 
 <template>
-  <div v-if="filters.length" class="flex shrink-0 items-center gap-2">
+  <div v-if="filters.length" class="flex shrink-0 items-center gap-2 max-sm:shrink max-sm:flex-wrap">
     <UBadge
       v-for="filter in filters"
       :key="filter.key"
@@ -19,7 +19,7 @@ const { t } = useT()
       size="sm"
       class="gap-1 whitespace-nowrap"
     >
-      {{ filter.label }}: {{ filter.value }}
+      {{ filter.label }}: <span class="max-w-40 truncate" :title="filter.value">{{ filter.value }}</span>
       <button
         type="button"
         :aria-label="t('common.removeFilter', { label: filter.label })"

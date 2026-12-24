@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "closes the open variant preview when the tab changes",
+  "title": "closes the open variant preview when the tab changes",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}

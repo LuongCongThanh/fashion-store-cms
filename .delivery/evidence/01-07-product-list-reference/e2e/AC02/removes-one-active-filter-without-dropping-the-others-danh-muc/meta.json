@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "removes one active filter without dropping the others: Danh mục",
+  "title": "removes one active filter without dropping the others: Danh mục",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T04:20:43.057Z"
+}
