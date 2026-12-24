@@ -1,15 +1,13 @@
 # G2, ship and publish
 
-The shared flow defaults to `deliveryTarget=pr` and automatically closes G2 when its checks pass. This overlay overrides both behaviors: keep the target at `review` until the user answers the explicit G2 ship question with yes. A yes authorizes the CMS `ship-pr` workflow and the `pr` target; otherwise save the state and stop without committing, pushing or opening a PR.
-
-The shared phase 6 checks and report steps still apply. This file replaces shared phase 6 steps 3–5 and the shared publish steps that push, create or monitor a PR, or ask to merge. The CMS delivery ends with one open PR into `dev`; never wait for CI or merge.
+This file replaces shared phase 6 steps 3–5 and the shared publish steps that push, create or monitor a PR, or ask to merge. The other phase 6 checks and report steps still apply.
 
 ## G2
 
-Show the shared G2 summary with its review-gap questions, then ask: **"Ship ticket `<KEY>` now (commit, push, PR into dev)?"** Do not close G2 until the user explicitly answers yes.
+Show the shared G2 summary with its review-gap questions, then ask: **"Ship ticket `<KEY>` now (commit, push, PR into dev)?"** Only an explicit yes closes G2.
 
-- If the user declines or defers, keep `deliveryTarget=review`, save the state at G2 and stop. The shared G2 completion at target `review` has already written the ticket retro and retro note, uncommitted.
-- If the user answers yes, record the approval and run `<dt> set-state --key <KEY> --set deliveryTarget=pr` before any ship action.
+- Any other answer: keep `deliveryTarget=review`, save the state at G2 and stop. The shared G2 completion at target `review` has already written the ticket retro and retro note, uncommitted.
+- Yes: record the approval and run `<dt> set-state --key <KEY> --set deliveryTarget=pr` before any ship action.
 
 ## Ship
 
@@ -25,6 +23,6 @@ The ship step is complete when `ship-pr` reports one open PR into `dev` containi
 1. Write the ticket retro and its retro note, or update them when a declined G2 already wrote them (shared phase 7 → *Ticket retro*), then `<dt> set-state --key <KEY> --set next="delivered"`.
 2. Complete the closing edits in [TICKETS.md](TICKETS.md) (`pr:`, status `done`, `## Kết quả`, `git mv` and plan README when the ticket or effort closes). Stage only those intended files with the ticket retro (`state.retroFile`) and `.delivery/retro-queue.md`, run `<dt> check-staged --key <KEY>`, then use `ship-pr` to add the docs commit to the existing PR.
 3. Run `<dt> check-ship --key <KEY>`. A `FAIL commits` line → show the commits and let the user decide.
-4. Confirm the PR remains open into `dev`, report the final commit SHAs, per-AC result, traceability rows changed, browser check, what was not verified and whether retro is due. Stop without waiting for CI or asking to merge.
+4. Confirm the PR remains open into `dev`, report the final commit SHAs, per-AC result, traceability rows changed, browser check, what was not verified and whether retro is due. The delivery ends here.
 
 Done when the open PR contains the ticket changes and delivery records, the state is in `publish`, and `git status --porcelain` lists nothing from this ticket.
