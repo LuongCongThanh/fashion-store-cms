@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test'
 import { baselineNames, SCREENS } from './Screens.js'
 
 test('the baseline folder holds one image per screen, width and theme, and no other', () => {
-  const images = readdirSync('e2e/quality/baselines').sort()
+  const images = readdirSync('test/visual-snapshots').sort()
 
   expect(images).toEqual(
     SCREENS.flatMap(baselineNames)

@@ -14,7 +14,7 @@ export default defineConfig({
   // Không chạy lại: đỏ rồi xanh là một lần đỏ sai, phải thấy được (docs/canonical/testing/strategy.md).
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }], ['./e2e/quality/SummaryReporter.ts']],
-  snapshotPathTemplate: '{testDir}/baselines/{arg}{ext}',
+  snapshotPathTemplate: 'test/visual-snapshots/{arg}{ext}',
   expect: { toHaveScreenshot: { animations: 'disabled', caret: 'hide' } },
   use: {
     baseURL: `http://localhost:${PORT}`,

@@ -24,7 +24,7 @@ Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên
 | AC06 | Chỉ báo cáo | `scripts/UiQualityGate.spec.ts` | — | ✅ về cấu hình; chưa chạy trên GitHub | `INDEX.md` |
 | AC07 | Quyết định trong `strategy.md` | `e2e/OrderDetail.spec.ts`, `e2e/ProductEditor.spec.ts`, `docs:check` | — | ✅ | verify log |
 
-Evidence index: `.delivery/evidence/01-13-quality-gates/INDEX.md`. Mỗi mã TC chỉ có một dòng (lần chạy cuối), nên 6 lần đỏ của TC-FIX-001 được tách thành dòng riêng. Hai file unit hiện FAIL với lý do "verify gate not green": công cụ hạ kết quả vì gate đỏ ở `ac-trace`; chính các test đạt 32/32. Look first: `e2e/quality/baselines/`.
+Evidence index: `.delivery/evidence/01-13-quality-gates/INDEX.md`. Mỗi mã TC chỉ có một dòng (lần chạy cuối), nên 6 lần đỏ của TC-FIX-001 được tách thành dòng riêng. Hai file unit hiện FAIL với lý do "verify gate not green": công cụ hạ kết quả vì gate đỏ ở `ac-trace`; chính các test đạt 32/32. Look first: `test/visual-snapshots/`.
 
 ### Verification
 

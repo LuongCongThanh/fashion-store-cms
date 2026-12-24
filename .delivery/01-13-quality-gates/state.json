@@ -108,7 +108,12 @@
     "Q6": "dev has 12 required checks; e2e is one of them. A new workflow stays non-blocking as long as its job is not added there.",
     "shell": "Git Bash rewrites VITE_API_BASE_URL=/api into a Windows path and breaks the build; set MSYS2_ENV_CONV_EXCL or use PowerShell."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "9488c3c2d793c7d4114cb85d279544c3eae7f6d4",
+      "date": "2026-12-24T13:48:22+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "sessions": [

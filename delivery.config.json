@@ -67,7 +67,7 @@
     "scoped-typecheck": { "enabled": false, "reason": "npm run typecheck is clean on dev; the whole typecheck is stricter." },
     "boundaries": { "enabled": false, "reason": "Module boundaries are enforced by eslint (npm run lint)." },
     "design-assets": { "enabled": false, "reason": "Tickets carry no mockups; DESIGN.md is the UI contract." },
-    "visual": { "enabled": false, "reason": "Baselines in e2e/quality/baselines/ are report-only and compared on Linux only (npm run test:quality)." },
+    "visual": { "enabled": false, "reason": "Baselines in test/visual-snapshots/ are report-only and compared on Linux only (npm run test:quality)." },
     "evidence-media": { "enabled": false, "reason": "Screenshots stay in .playwright-mcp/ and are never committed." }
   },
   "projectScripts": [

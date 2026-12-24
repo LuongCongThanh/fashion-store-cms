@@ -16,7 +16,7 @@ blocked-by: []
 
 - [ ] Ô Danh mục co theo cột và cắt tên dài, form không tràn ngang.
 - [ ] Kiểm các form khác đặt `USelect` trong grid có cùng lỗi không; sửa nếu có.
-- [ ] Tạo lại và xem 6 ảnh chuẩn `e2e/quality/baselines/product-edit-*.png`; ảnh hiện tại đang chụp lỗi này.
+- [ ] Tạo lại và xem 6 ảnh chuẩn `test/visual-snapshots/product-edit-*.png`; ảnh hiện tại đang chụp lỗi này.
 
 **Ngoài phạm vi.** Đổi bố cục form Sản phẩm.
 

@@ -52,7 +52,7 @@ Chạy coverage bằng `npm run test:coverage` theo package.json.
 - **Màn và dữ liệu:** `Screens.ts` khai báo màn × rộng × theme và chiều cao viewport đủ để không cắt nội dung; `Fixtures.ts` giữ dữ liệu xấu nhất (tên dài, số tiền lớn, tồn 0). Giờ, múi giờ, animation và icon đều cố định; request ra ngoài, API chưa có fixture hoặc icon không có trong package làm test đỏ. Ngoại lệ tới khi xong [Ticket 21](../../supporting/plan/tasks/todo/21-bundle-runtime-icons.md): request tới `api.iconify.design` được trả lời từ package đã cài (`Icons.ts`), không tính là đỏ.
 - **axe:** `KnownViolations.ts` ghi cặp màu thiếu tương phản có sẵn theo màn, và nút tài khoản. Cặp màu hoặc rule khác là vi phạm mới. Phần tử mới dùng đúng cặp đã biết thì không đỏ, vì cùng một chỗ sửa. Test ghi annotation khi một cặp không còn vi phạm. Chỉ xoá mục khi đã sửa giao diện; không thêm mục để làm test xanh.
 - **Ngân sách JS:** hạn mức ở `scripts/bundle-budget.json`, tính bằng KB gzip của mọi chunk import tĩnh mà route tải.
-- **Ảnh chuẩn:** `e2e/quality/baselines/` tạo trong image Playwright cùng phiên bản với `@playwright/test`. Hệ điều hành khác Linux render chữ khác nên config không chạy các test ảnh ở đó; phần còn lại vẫn chạy.
+- **Ảnh chuẩn:** `test/visual-snapshots/` tạo trong image Playwright cùng phiên bản với `@playwright/test`. Hệ điều hành khác Linux render chữ khác nên config không chạy các test ảnh ở đó; phần còn lại vẫn chạy.
 
 Đổi giao diện có chủ đích thì tạo lại ảnh trong image, xem từng ảnh đã đổi rồi mới commit. Không tạo lại ảnh chỉ để check xanh. Lệnh cho PowerShell và bash, thay phiên bản theo `package-lock.json`:
 

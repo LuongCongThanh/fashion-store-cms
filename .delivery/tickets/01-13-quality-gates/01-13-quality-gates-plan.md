@@ -10,7 +10,7 @@ Spec: [01-13-quality-gates-spec.md](01-13-quality-gates-spec.md) (decisions and 
 | S1 | AC03, AC04 | `playwright.quality.config.ts`, `e2e/quality/Fixtures.ts`, `e2e/quality/Screens.ts`, `e2e/quality/Accessibility.spec.ts` | `scripts/UiQualityGate.spec.ts` | TC-AXE-001..007, TC-FIX-001 | — |
 | S2 | AC05 | `scripts/BundleBudget.ts`, `scripts/bundle-budget.json`, `e2e/quality/Budget.spec.ts` | `scripts/BundleBudget.spec.ts` | TC-BUD-001 | S1 |
 | S3 | AC06, AC07 | `.github/workflows/ui-quality.yml`, `docs/canonical/testing/strategy.md`, `docs/canonical/testing/runtime.md` | `scripts/UiQualityGate.spec.ts` | spec E2E cũ chạy lại | S1, S2 |
-| S4 | AC01, AC02 | `e2e/quality/Visual.spec.ts`, `e2e/quality/baselines/` | `scripts/UiQualityGate.spec.ts` | TC-VIS-001..007 | S1, S3 |
+| S4 | AC01, AC02 | `e2e/quality/Visual.spec.ts`, `test/visual-snapshots/` | `scripts/UiQualityGate.spec.ts` | TC-VIS-001..007 | S1, S3 |
 
 **Thứ tự với lane 07.** S1–S3 không phụ thuộc Product list. S4 tạo trước 34 ảnh của 6 màn kia. Khi 07 đã vào `dev`, phiên chính cập nhật branch từ `dev`, rồi mới tạo 6 ảnh Product list (TC-VIS-003) và chạy lại cả bộ. 07 chưa vào `dev` khi S4 xong → S4 dừng ở TC-VIS-003, không tạo ảnh từ giao diện cũ.
 
@@ -18,7 +18,7 @@ Spec: [01-13-quality-gates-spec.md](01-13-quality-gates-spec.md) (decisions and 
 
 | AC | Files (new / changed) | Change | Strings / locale keys | Loading / error / empty |
 | --- | --- | --- | --- | --- |
-| AC01 | `e2e/quality/Visual.spec.ts`, `e2e/quality/Baselines.spec.ts`, `e2e/quality/baselines/*.png` | `toHaveScreenshot` cho 7 màn, App shell chụp khi menu đang mở | — | Chờ nội dung thật, không chụp skeleton |
+| AC01 | `e2e/quality/Visual.spec.ts`, `e2e/quality/Baselines.spec.ts`, `test/visual-snapshots/*.png` | `toHaveScreenshot` cho 7 màn, App shell chụp khi menu đang mở | — | Chờ nội dung thật, không chụp skeleton |
 | AC02 | `e2e/quality/Screens.ts` | Bảng màn × rộng × theme, chiều cao viewport khai báo theo màn; tổng 40 ảnh | — | — |
 | AC03 | `e2e/quality/Fixtures.ts`, `playwright.quality.config.ts`, `playwright.config.ts`, `tsconfig.node.json`, `docs/supporting/plan/tasks/todo/21-bundle-runtime-icons.md`, `docs/supporting/plan/tasks/todo/22-product-edit-overflow.md`, `docs/supporting/plan/README.md` | Tên dài, email dài, 1.550.000.000 ₫, tồn 0; `clock.setFixedTime`, `Asia/Ho_Chi_Minh`, `reducedMotion`, chặn service worker, icon từ `@iconify-json/lucide`, mọi request ra ngoài khác bị chặn và làm test đỏ. Config chính thêm `testIgnore: 'quality/**'` | — | — |
 | AC04 | `package.json`, `package-lock.json`, `e2e/quality/Accessibility.spec.ts`, `e2e/quality/KnownViolations.ts`, `delivery.config.json`, `docs/supporting/plan/tasks/todo/20-light-contrast-and-account-menu-name.md` | `@axe-core/playwright` `^4.14.1` như các dependency khác, lockfile giữ 4.14.1 (lệch plan gốc: ghim đúng bản) (MPL-2.0, chỉ dev); tag WCAG 2 A/AA; 375 và 1280 × 2 theme. Vi phạm đã biết ghi theo màn, theme và cặp màu; cặp khác → đỏ | — | — |
