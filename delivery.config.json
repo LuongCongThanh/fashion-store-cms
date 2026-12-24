@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "language": "vi",
   "agents": ["claude", "copilot", "codex"],
+  "instructionBlocks": false,
   "git": {
     "baseBranch": "dev",
     "protectedBranches": ["main", "dev", "master"],
