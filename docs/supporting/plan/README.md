@@ -48,6 +48,7 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | [22](tasks/todo/22-product-edit-overflow.md) | Form sửa Sản phẩm tràn ngang khi tên Danh mục dài | needs-triage | — |
 | [23](tasks/todo/23-logout-expired-token-keeps-session.md) | Đăng xuất khi access token đã hết hạn không thu hồi phiên: tải lại trang là vào lại tài khoản cũ | ready-for-agent | — |
 | [24](tasks/todo/24-clear-account-data-on-session-expiry.md) | Hết phiên giữa chừng không xoá dữ liệu đã tải: tài khoản đăng nhập sau trong cùng tab có thể thấy thoáng (mới đọc mã) | needs-triage | — |
+| [25](tasks/todo/25-product-list-filter-chips-overflow.md) | Danh sách Sản phẩm: từ tìm kiếm dài đẩy chip lọc ra ngoài thanh lọc ở 640 và 1280px | needs-triage | — |
 
 ## Đã hoàn tất (`tasks/done/`)
 
