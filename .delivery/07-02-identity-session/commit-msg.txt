@@ -1,0 +1,10 @@
+docs: 07-02-identity-session record session checks on the real API
+
+- Record sign-in, token refresh, sign-out, permissions and password reset against the local Backend
+  on openapi-v0.22.0.
+- Tick criteria 2, 5 and 6. Criterion 1 stays open: signing out with an expired access token leaves
+  the Backend session alive, so a page reload signs the old account back in.
+- Open ticket 23 for that bug, and ticket 24 for account data kept when a session expires midway,
+  found by reading the code only.
+- Update five traceability rows and add CMS-AUTH-03.c and CMS-AUTH-06.a.
+- Add the spec, plan, report, evidence, state and ticket retro.

@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "real-A R5",
+  "title": "real-A R5",
+  "kind": "real",
+  "result": "FAIL",
+  "error": "F5 đăng nhập lại: refresh 200, URL /",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T09:05:49.734Z"
+}

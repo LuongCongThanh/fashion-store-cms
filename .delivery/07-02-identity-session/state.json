@@ -1,0 +1,200 @@
+{
+  "key": "07-02-identity-session",
+  "url": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md",
+  "title": "Đăng nhập, session và quyền trên API thật",
+  "type": "story",
+  "phase": "publish",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC06"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "handoff": {
+        "exports": [],
+        "decisions": [
+          "R5 đỏ: Ticket 23, không sửa ở đây"
+        ],
+        "forNext": []
+      }
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md",
+      "version": "ae01ba800afc",
+      "snapshot": ".delivery/07-02-identity-session/sources/ticket.md",
+      "sha256": "ae01ba800afc6d8cc060aab958f362c92548cdb89d32f1ffeb863088d680a579",
+      "fetchedAt": "2026-12-24T01:47:21.904Z",
+      "ref": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md"
+    },
+    "folderSpec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/spec.md",
+      "version": "cb624aaef5de",
+      "snapshot": ".delivery/07-02-identity-session/sources/folderSpec.md",
+      "sha256": "cb624aaef5de5a6290013460289aba89d107e7c6d8e253c1d7dc834da12789f1",
+      "fetchedAt": "2026-12-24T01:47:21.927Z",
+      "ref": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/spec.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "^/api/v1/(auth/(login|refresh|logout|logout-all|forgot-password|set-password)|me|admin/staff(/\\{id\\}(/disable)?)?)$",
+      "scopedSha256": "c7d1bd73e8e9",
+      "version": "c7d1bd73e8e9",
+      "snapshot": ".delivery/07-02-identity-session/sources/api-contract.json",
+      "fetchedAt": "2026-12-24T01:48:45.190Z"
+    }
+  },
+  "sinceRef": "65f8b30712d1db1df97c281110e5986dce55bbcb",
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [
+    {
+      "date": "2026-12-24",
+      "request": "Ticket 23: đăng xuất gặp lỗi mạng, 5xx, 429 thì báo người dùng",
+      "files": [
+        "docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "request": "Tạo Ticket 24: dữ liệu còn lại khi hết phiên giữa chừng",
+      "files": [
+        "docs/supporting/plan/tasks/todo/24-clear-account-data-on-session-expiry.md"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "request": "Thêm CMS-AUTH-03.c và CMS-AUTH-06.a",
+      "files": [
+        "docs/canonical/testing/traceability.md"
+      ]
+    }
+  ],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "approvedMutations": [
+    "W1 Admin invites t0702-exp and t0702-mgr test accounts",
+    "W2 first set-password for both test accounts",
+    "W3 login, refresh, logout for Admin and test accounts",
+    "W4 logout-all as t0702-mgr",
+    "W5 forgot-password for t0702-mgr",
+    "W6 reset set-password for t0702-mgr and one link reuse",
+    "W7 expected-403 calls as t0702-mgr: invite x2, disable t0702-exp"
+  ],
+  "devRecords": [
+    {
+      "id": "t0702-exp-1798097959007-…@example.test",
+      "date": "2026-12-24",
+      "state": "ACTIVE, STAFF",
+      "note": "W1-W3; không xoá được"
+    },
+    {
+      "id": "t0702-mgr-1798097959007-…@example.test",
+      "date": "2026-12-24",
+      "state": "ACTIVE, STAFF, mật khẩu đã đặt lại",
+      "note": "W1-W7; không xoá được"
+    }
+  ],
+  "blocked": [
+    {
+      "ac": "AC01",
+      "summary": "Đăng xuất khi access token hết hạn không thu hồi phiên (R5 đỏ)",
+      "since": "2026-12-24",
+      "request": ".delivery/tickets/07-02-identity-session/07-02-identity-session-report.md#3-external-requests",
+      "recheck": "test -f docs/supporting/plan/tasks/done/23-logout-expired-token-keeps-session.md",
+      "decision": "continue",
+      "resumePhase": "test-real"
+    }
+  ],
+  "notes": {
+    "Q2": "Backend từ chối token hết hạn ở cùng guard với token hỏng (JwtStrategy, ignoreExpiration false), nhưng chỉ token quá exp mới chứng minh chữ \"hết hạn\". TTL mặc định 15m; script đọc exp thật.",
+    "Q3": "logout-all tăng session_version và thu hồi mọi refresh token: access token cũ 401 ngay, refresh 401 (session.service.ts của be-demo).",
+    "Q5": "Trang chi tiết Tài khoản nội bộ cần GET thành công mới hiện nút, nên dùng trang mời: chỉ có một request POST /admin/staff. Không giả response nào ngoài permissions của GET /me.",
+    "Q9": "auth.api.ts gọi logout và logoutAll với noRefresh; useAuth nuốt lỗi; Backend đặt @Authorize() trên cả hai nên 401 trước khi thu hồi phiên và xoá cookie."
+  },
+  "commits": [
+    {
+      "sha": "2190147851272e16713b236a860f3a5ddfbf77bf",
+      "date": "2026-12-24T16:06:57+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "branch": "chore/07-02-identity-session",
+  "mode": "full",
+  "next": "delivered",
+  "sessions": [
+    {
+      "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
+      "agent": "claude",
+      "since": "2026-12-24T01:48:45.271Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T01:48:45.271Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T01:48:52.894Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T02:43:33.403Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T08:39:47.253Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T08:39:47.408Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T09:06:44.894Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T09:06:45.248Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T09:06:45.611Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T09:07:48.176Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T09:07:48.176Z",
+    "reason": "G2 ship approval recorded; ticket commit made, PR into dev follows"
+  },
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/07-02-identity-session.md",
+  "currentSlice": "S1",
+  "shipStart": 0,
+  "shipBase": "65f8b30712d1db1df97c281110e5986dce55bbcb"
+}
