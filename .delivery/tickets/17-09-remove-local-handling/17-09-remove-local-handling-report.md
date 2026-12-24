@@ -3,7 +3,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [17-09](../../../docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/09-remove-local-handling.md) — bỏ `errorHandling: 'local'` |
+| Ticket | [17-09](../../../docs/supporting/plan/tasks/done/17-declarative-error-handling/issues/09-remove-local-handling.md) — bỏ `errorHandling: 'local'` |
 | Code | `chore/17-09-remove-local-handling` — commits: `git log --oneline --grep "17-09"` |
 | Date | 2026-12-24 |
 | Mode | lite (slice S1) |
@@ -11,7 +11,7 @@
 
 ## 1. Summary
 
-AC01 và AC03 đạt. AC04 đạt phần code (`InventoryListView.vue`); ADR 0006 và việc chuyển Ticket 17 sang `done/` làm lúc publish.
+AC01, AC03 và AC04 đạt. ADR 0006 đã `done` và Ticket 17 đã chuyển sang `done/` ở bước publish (PR #223).
 
 Không đổi gì người dùng thấy. Luật ESLint cấm mọi lời gọi `x.error(...)` trừ `console` trong `*.vue` và `lib/composables/`, vì selector không lần theo được biến giữ `useNotify()`.
 
@@ -23,7 +23,7 @@ Real API: no real API needed: không gọi endpoint nào có trên Backend, khô
 | --- | --- | --- | --- | --- | --- |
 | AC01 | Bỏ kiểu và nhánh `local` | `queryClient.spec.ts` TC-ERR-001; `runtime.spec.ts` TC-ERR-002; hồi quy TC-COL-001, TC-SET-001 | mock HTTP; route-mock | ✅ | `.delivery/evidence/17-09-remove-local-handling/INDEX.md` |
 | AC03 | ESLint chặn `isApiError` và `useNotify().error` | `eslint.config.spec.ts` TC-LINT-001 đến TC-LINT-004; `npm run lint` xanh trên toàn repo | đoạn code mẫu | ✅ | `.delivery/evidence/17-09-remove-local-handling/INDEX.md` |
-| AC04 | ADR 0006 `done`; Ticket 17 sang `done/` | `InventoryListView.spec.ts` TC-INV-001; `docs:check` | mock HTTP | ✅ phần code; phần tài liệu chờ publish | `.delivery/evidence/17-09-remove-local-handling/INDEX.md` |
+| AC04 | ADR 0006 `done`; Ticket 17 sang `done/` | `InventoryListView.spec.ts` TC-INV-001; `docs:check` | mock HTTP | ✅ | `.delivery/evidence/17-09-remove-local-handling/INDEX.md` |
 
 Evidence index: `.delivery/evidence/17-09-remove-local-handling/INDEX.md`. Look first: `noErrorToast` trong `eslint.config.ts` và nhóm test "view và composable không tự hiển thị lỗi" trong `eslint.config.spec.ts`.
 
@@ -76,7 +76,7 @@ Không finding nào chặn.
 | --- | --- | --- | --- |
 | AC01 | `queryClient.spec.ts:17`, `runtime.spec.ts:80` | yes | typecheck giữ phần "không khai lại được" |
 | AC03 | `eslint.config.spec.ts:363`, `:387`, `:397`, `:402` | yes, trừ G2 | chạy ESLint thật trên mẫu; `npm run lint` xanh |
-| AC04 | `InventoryListView.spec.ts:103` | phần code | phần tài liệu làm lúc publish |
+| AC04 | `InventoryListView.spec.ts:103` | yes | phần tài liệu: `docs:check` xanh sau khi chuyển thư mục |
 
 ### 4.4 Scope
 
@@ -102,7 +102,6 @@ Không finding nào chặn.
 | R1 | Luật lint chặn cả `x.error(...)` không phải notifier trong view và composable; hiện không có chỗ nào như vậy | low | — |
 | R2 | Lint không bắt `n.error` truyền qua biến tên khác (G2 mục 4.6) | low | user |
 | R3 | Hai check của `dt` mâu thuẫn về ô E2E "không áp dụng" | low | skill dùng chung |
-| R4 | Còn làm lúc publish: ADR 0006 dòng 4 và mục "Trạng thái triển khai" (cả link `todo/`); `docs/supporting/plan/README.md` dòng 38 và 88 (`full` thành `done`, `todo/` thành `done/`); chuyển Ticket 17 sang `done/` | — | phiên chính |
 
 ## 6. Data left on shared environments
 

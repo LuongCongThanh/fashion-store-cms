@@ -3,8 +3,8 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [17-09](../../../docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/09-remove-local-handling.md) |
-| Linked docs | [Spec Ticket 17](../../../docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md) / [ADR 0006](../../../docs/canonical/adr/0006-declarative-error-display.md) |
+| Ticket | [17-09](../../../docs/supporting/plan/tasks/done/17-declarative-error-handling/issues/09-remove-local-handling.md) |
+| Linked docs | [Spec Ticket 17](../../../docs/supporting/plan/tasks/done/17-declarative-error-handling/spec.md) / [ADR 0006](../../../docs/canonical/adr/0006-declarative-error-display.md) |
 | API contract | — (không đổi, không gọi endpoint mới) |
 | External status | — |
 
@@ -12,9 +12,7 @@
 
 Issue cuối của Ticket 17: bỏ lối thoát `errorHandling: 'local'` để mọi lỗi mutation đi qua error policy, thêm ESLint để view và composable không tự hiển thị lỗi, rồi đóng ADR 0006 và Ticket 17. Không đổi API, chuỗi hay giao diện.
 
-Issue 01–08 đều `done`; 09 là issue mở duy nhất.
-
-Đối chiếu `src/` trước khi sửa: không mutation nào khai `errorHandling`; còn kiểu, nhánh policy và hai test dùng nó. Không `*.vue` nào dùng `isApiError`; không view hay composable nào gọi `useNotify().error`. **Còn lệch ADR 0006:** `InventoryListView.vue` `try/catch` quanh `mutateAsync` (Q5, sửa ở đây).
+`src/` trước khi sửa: không mutation nào khai `errorHandling`; còn kiểu, nhánh policy và hai test dùng nó. Không `*.vue` nào dùng `isApiError`; không view hay composable nào gọi `useNotify().error`. **Còn lệch ADR 0006:** `InventoryListView.vue` `try/catch` quanh `mutateAsync` (Q5, sửa ở đây).
 
 Ngoài phạm vi: `isApiError` trong `lib/composables/` (user quyết 2026-12-23), `useAuth`, `lib/queries/`, `error instanceof ApiError`.
 
@@ -66,7 +64,7 @@ Mode: lite. One slice `S1`.
 | --- | --- | --- | --- | --- | --- | --- |
 | AC01 | `src/app/providers/vueQuery.d.ts`; `src/app/providers/queryClient.ts`; `src/app/providers/queryClient.spec.ts`; `src/app/runtime.spec.ts`; `docs/canonical/conventions/api-errors.md`; `docs/canonical/testing/traceability.md` | Bỏ `errorHandling` khỏi `mutationMeta`, bỏ nhánh `return` sớm; bỏ câu "cách cũ" ở bảng §O.4 | `TC-ERR-001` (thay ca `local` cũ); `TC-ERR-002` (thay ca `local` của runtime) | Chạy lại 5 spec đã dẫn ở CMS-ERROR-01.a | — | — |
 | AC03 | `eslint.config.ts`; `eslint.config.spec.ts`; `docs/canonical/conventions/module-boundaries.md` | Block `src/**/*.vue` và block `src/modules/*/lib/composables/**/*.ts`; mỗi block kê lại selector `../` | `TC-LINT-001` đến `TC-LINT-004` | Không áp dụng: luật lint, không đổi luồng nào (Q7) | — | — |
-| AC04 | `docs/canonical/adr/0006-declarative-error-display.md`; `docs/supporting/plan/README.md`; `docs/supporting/plan/tasks/todo/17-declarative-error-handling/`; `docs/supporting/plan/tasks/done/17-declarative-error-handling/`; `src/modules/inventory/InventoryListView.vue`, `src/modules/inventory/InventoryListView.spec.ts` | Sửa đóng lúc publish; Q5: `mutate(..., { onSuccess })` thay `try/catch` | `TC-INV-001`; `docs:check` | Không áp dụng: tài liệu và viết lại giữ nguyên luồng (Q7) | — | — |
+| AC04 | `docs/canonical/adr/0006-declarative-error-display.md`; `docs/supporting/plan/README.md`; `docs/supporting/plan/tasks/done/17-declarative-error-handling/` (chuyển từ `todo/`: `01-core-policy.md 02-auth.md 03-accounts.md 04-categories.md 05-colors-sizes.md 06-vouchers-settings.md 07-products.md 08-dashboard.md review-pr-186.md spec.md`); `src/modules/inventory/InventoryListView.vue`, `src/modules/inventory/InventoryListView.spec.ts` | Sửa đóng lúc publish; Q5: `mutate(..., { onSuccess })` thay `try/catch` | `TC-INV-001`; `docs:check` | Không áp dụng: tài liệu và viết lại giữ nguyên luồng (Q7) | — | — |
 
 Test cases:
 

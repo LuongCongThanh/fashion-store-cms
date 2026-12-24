@@ -1,0 +1,1 @@
+- 17-09-remove-local-handling (2026-12-24, lite, 1 slices): timeout khi nhiều lane chạy song song → docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/17-09-remove-local-handling.md
