@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md",
   "title": "13 — Phase 6: visual regression + a11y + performance budget",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "chore/01-13-quality-gates",
   "mode": "full",
   "gates": {
@@ -116,6 +116,10 @@
     {
       "sha": "dc9cc3547c808b3db7c3f5f44ddffe0e4a573d98",
       "date": "2026-12-24T13:57:10+07:00"
+    },
+    {
+      "sha": "231857b50989736a0ea7880b8635e7e6dacdb8d8",
+      "date": "2026-12-24T14:03:19+07:00"
     }
   ],
   "deliveryTarget": "pr",
@@ -167,15 +171,20 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-24T07:02:21.785Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T07:03:29.790Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-24T07:02:21.785Z",
-    "reason": "G2: user approved shipping 2026-12-24, push only with a green gate"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T07:03:29.790Z",
+    "reason": "G2 ship approval recorded; PR #225 opened"
   },
-  "next": "push and open the PR",
+  "next": "delivered",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-13-quality-gates.md",
   "currentSlice": "S4",
   "shipStart": 2,

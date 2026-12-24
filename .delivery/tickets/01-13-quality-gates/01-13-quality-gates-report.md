@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên bản build production và chỉ báo cáo. Sáu test đỏ là TC-FIX-001 của Product edit: lỗi tràn ngang có thật, user quyết để đỏ tới khi xong Ticket 22. Verify gate xanh cả 12 bước trên commit tại máy. Workflow chưa từng chạy trên GitHub.
+Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên bản build production và chỉ báo cáo. Sáu test đỏ là TC-FIX-001 của Product edit: lỗi tràn ngang có thật, user quyết để đỏ tới khi xong Ticket 22. Verify gate xanh cả 12 bước trên commit tại máy. Lần chạy đầu trên GitHub (PR #225) cho cùng kết quả.
 
 ## 2. Results per AC
 
@@ -21,7 +21,7 @@ Bộ `npm run test:quality` (40 ảnh chuẩn, axe, ngân sách JS) chạy trên
 | AC03 | Fixture ổn định, không cần Backend | TC-FIX-001 (`Stability.spec.ts:29`–`:33`), `scripts/UiQualityGate.spec.ts:24` | như trên | ❌ một phần: 34 đạt, 6 đỏ ở Product edit (Ticket 22) | `INDEX.md`, các dòng FAIL |
 | AC04 | axe | TC-AXE-001 tới TC-AXE-007 (`Accessibility.spec.ts:30`), `scripts/UiQualityGate.spec.ts:72` | như trên | ✅ không có vi phạm mới; vi phạm đã biết chờ Ticket 20 | `.delivery/evidence/01-13-quality-gates/e2e/AC04/` |
 | AC05 | Ngân sách JS | TC-BUD-001, `scripts/BundleBudget.spec.ts` | bản build | ✅ | `.delivery/evidence/01-13-quality-gates/e2e/AC05/` |
-| AC06 | Chỉ báo cáo | `scripts/UiQualityGate.spec.ts` | — | ✅ về cấu hình; chưa chạy trên GitHub | `INDEX.md` |
+| AC06 | Chỉ báo cáo | `scripts/UiQualityGate.spec.ts` | — | ✅ job xanh trên PR #225 dù có 6 test đỏ | `INDEX.md` |
 | AC07 | Quyết định trong `strategy.md` | `e2e/OrderDetail.spec.ts`, `e2e/ProductEditor.spec.ts`, `docs:check` | — | ✅ | verify log |
 
 Evidence index: `.delivery/evidence/01-13-quality-gates/INDEX.md`. Mỗi mã TC chỉ có một dòng (lần chạy cuối), nên 6 lần đỏ của TC-FIX-001 được tách thành dòng riêng. Hai file unit hiện FAIL vì index được ghi khi gate còn đỏ ở `ac-trace`; các test đạt 32/32 và gate cuối xanh. Look first: `test/visual-snapshots/`.
@@ -104,13 +104,13 @@ SCOPE OK. File dùng chung: `traceability.md` (chỉ hai dòng CMS-UI-07). Khôn
 
 | # | Gap | Touches (AC id / behavior / safety / none; keep these words) | Recommendation | Decision (user, date: answer; "not asked: reason" only for none) |
 | --- | --- | --- | --- | --- |
-| 1 | Workflow chưa chạy trên GitHub | AC06 | Xem lần chạy đầu trên PR | user, G2 2026-12-24: ship, xem lần chạy đầu trên PR |
+| 1 | Workflow chưa chạy trên GitHub (đã đóng: chạy trên PR #225, 102 đạt, 6 đỏ đã biết, job xanh) | AC06 | Xem lần chạy đầu trên PR | user, G2 2026-12-24: ship, xem lần chạy đầu trên PR |
 
 ## 5. Risks and open items
 
 | # | Item | Severity | Owner |
 | --- | --- | --- | --- |
-| 1 | Workflow `ui-quality.yml` chưa chạy trên GitHub | trung bình | phiên chính, sau khi mở PR |
+| 1 | Sáu test TC-FIX-001 đỏ tới khi xong Ticket 22 | thấp | Ticket 22 |
 | 2 | Cổng chưa có người phụ trách (user, G2 2026-12-24: để sau) | thấp | user |
 | 4 | PR đổi giao diện phải tạo lại ảnh trong image Linux | thấp | người mở PR |
 
