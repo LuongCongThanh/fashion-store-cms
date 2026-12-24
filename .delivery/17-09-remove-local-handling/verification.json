@@ -1,0 +1,114 @@
+{
+  "fingerprint": "56d9e20568890a87a8799b28f6328206887f443043b7018867ab998bc9044f93",
+  "checks": [
+    {
+      "name": "lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 11841,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 7712,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "tests",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 21360,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "e2e",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 18228,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "cap:i18n",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 203,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:docs:check",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 1362,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "scope",
+      "status": "PASS",
+      "required": true,
+      "exitCode": null,
+      "durationMs": 250,
+      "reason": "ok",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "ac-trace",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 392,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:build",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 17736,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:format",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 3266,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:git-policy:test",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 872,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:test",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 25471,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    }
+  ],
+  "summaryHash": "ff76c155c1c6a61e7f1bd35eeef97e4bccbaaba6b6fc20cba9b37c03835a6d45"
+}

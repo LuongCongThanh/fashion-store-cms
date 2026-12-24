@@ -337,6 +337,73 @@ describe('import động / vi.* không dùng ../', () => {
   })
 })
 
+describe('view và composable không tự hiển thị lỗi (ADR 0006)', () => {
+  const VIEW = 'src/modules/colors/ColorEditView.vue'
+  const LAYOUT = 'src/layouts/DashboardLayout.vue'
+  const COMPOSABLE = 'src/modules/colors/lib/composables/useColorEditor.ts'
+
+  /** Thông điệp của mọi lỗi no-restricted-syntax trong script và template. */
+  const reports = async (filePath: string, script: string, template = '<div />') => {
+    const code = filePath.endsWith('.vue')
+      ? `<script setup lang="ts">\n${script}\n</script>\n\n<template>\n  ${template}\n</template>\n`
+      : `${script}\n`
+    const [result] = await eslint.lintText(code, { filePath })
+    const messages = result?.messages ?? []
+    // Mẫu sai cú pháp không được tính là "không vi phạm".
+    expect(messages.filter((m) => m.fatal)).toEqual([])
+    return messages
+      .filter((m) => m.ruleId === 'no-restricted-syntax' || m.ruleId === 'vue/no-restricted-syntax')
+      .map((m) => m.message)
+  }
+
+  it.each([
+    "import { isApiError } from '@shared/api/errors/apiError'",
+    "import { isApiError as check } from '@shared/api/errors/apiError'",
+    "import * as errors from '@shared/api/errors/apiError'\nerrors.isApiError(1)",
+  ])('TC-LINT-001: isApiError in a .vue file is reported: %s', async (script) => {
+    expect(await reports(VIEW, script)).toEqual([expect.stringContaining('isApiError')])
+  })
+
+  it.each([
+    [VIEW, 'const notify = useNotify()\nnotify.error(1)', undefined],
+    [VIEW, 'useNotify().error(1)', undefined],
+    [VIEW, 'const n = useNotify()\nn.error(1)', undefined],
+    [VIEW, 'const { error } = useNotify()', undefined],
+    [VIEW, 'const { error: fail } = useNotify()', undefined],
+    [VIEW, 'const notifier = useNotify()\nrun({ onError: notifier.error })', undefined],
+    [VIEW, 'const notify = useNotify()', '<button @click="notify.error(1)" />'],
+    [VIEW, 'const notify = useNotify()', '<ColorForm @failed="notify.error" />'],
+    [LAYOUT, 'const notify = useNotify()\nnotify.error(1)', undefined],
+    [COMPOSABLE, 'const notify = useNotify()\nnotify.error(1)', undefined],
+    [COMPOSABLE, 'const { error } = useNotify()', undefined],
+    [COMPOSABLE, 'const notify = useNotify()\nrun({ onError: notify.error })', undefined],
+    [COMPOSABLE, 'run({ onError: useNotify().error })', undefined],
+    [VIEW, 'const fail = useNotify().error', undefined],
+    [VIEW, 'const notify = useNotify()\nconst { error } = notify', undefined],
+    [VIEW, 'const notifier = useNotify()\nconst { error: fail } = notifier', undefined],
+    [VIEW, "const notify = useNotify()\nnotify['error'](1)", undefined],
+    [VIEW, "const notify = useNotify()\nrun({ onError: notify['error'] })", undefined],
+    [VIEW, 'const notify = useNotify()', `<button @click="notify['error'](1)" />`],
+  ])('TC-LINT-002: useNotify().error is reported in %s: %s %s', async (filePath, script, template) => {
+    expect(await reports(filePath, script, template)).toEqual([expect.stringContaining('meta.errors')])
+  })
+
+  it.each([
+    [VIEW, "const notify = useNotify()\nnotify.success('common.saved')\nconsole.error(1)", '<p>{{ mutation.error }}</p>'],
+    [VIEW, "const { error } = query\nrun(query.error.value, parsed.error, query['error'])", '<ErrorState :error="query.error.value" />'],
+    ['src/modules/auth/lib/composables/useAuth.ts', "import { isApiError } from '@shared/api/errors/apiError'\nisApiError(1)", undefined],
+    ['src/modules/colors/lib/composables/useColorEditor.spec.ts', 'expect(notifier.error).toHaveBeenCalledTimes(1)', undefined],
+    ['src/app/runtime.ts', 'notifier.error(1)', undefined],
+  ])('TC-LINT-003: allowed error reads and success toasts are not reported in %s', async (filePath, script, template) => {
+    expect(await reports(filePath, script, template)).toEqual([])
+  })
+
+  // Block sau thay (không gộp) no-restricted-syntax của block trước: luật ../ phải được kê lại.
+  it.each([VIEW, COMPOSABLE])('TC-LINT-004: dynamic parent imports stay reported in %s', async (filePath) => {
+    expect(await reports(filePath, "void import('../api/colors.api')")).toEqual([expect.stringContaining('../')])
+  })
+})
+
 describe('đặt tên file', () => {
   it('báo lỗi tên file kebab-case trong src/', async () => {
     const [result] = await eslint.lintText('export {}\n', { filePath: 'src/foo-bar.ts' })

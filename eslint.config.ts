@@ -338,6 +338,51 @@ const toFlatConfig = (rows: typeof BOUNDARIES): Linter.Config[] =>
     rules: { 'no-restricted-imports': ['error', { patterns }] },
   }))
 
+// ── Cú pháp bị cấm (no-restricted-syntax) ────────────────────────────────────────────────────────────
+
+type SyntaxRestriction = { message: string; selector: string }
+/** import() động và vi.mock()/vi.importActual() cũng phải dùng alias, không dùng ../ */
+const noDynamicParentImport: SyntaxRestriction[] = [
+  {
+    selector: `ImportExpression[source.value=/${PARENT_PATH}/]`,
+    message: 'Relative parent imports (../) are not allowed; use an alias (§N).',
+  },
+  {
+    selector: `CallExpression[callee.object.name='vi'][arguments.0.value=/${PARENT_PATH}/]`,
+    message: 'Relative parent paths (../) are not allowed in vi.*; use an alias (§N).',
+  },
+]
+const NO_API_ERROR_CHECK =
+  'Views only display errors: declare them in meta.errors and read useApiErrors() instead of isApiError (ADR 0006).'
+const noApiErrorCheck: SyntaxRestriction[] = [
+  { selector: "ImportSpecifier[imported.name='isApiError']", message: NO_API_ERROR_CHECK },
+  { selector: "MemberExpression[property.name='isApiError']", message: NO_API_ERROR_CHECK },
+]
+const NO_ERROR_TOAST =
+  'Views and their composables do not toast errors: declare them in meta.errors on the mutation (ADR 0006).'
+/**
+ * Cấm mọi lời gọi `x.error(...)` trừ `console`, lấy `error` ra khỏi notifier (destructure) và truyền
+ * `notify.error` làm callback. Giới hạn: selector không lần theo được biến giữ `useNotify()`, nên khi không gọi mà
+ * chỉ truyền thì chỉ bắt được `useNotify()` và biến tên `notify`/`notifier`; `const n = useNotify()` rồi
+ * `{ onError: n.error }` lọt. Không cấm mọi `x.error` vì sẽ chặn cả `query.error`.
+ */
+const NOTIFIER_NAME = '/^notif(y|ier)$/'
+const noErrorToast: SyntaxRestriction[] = [
+  {
+    selector:
+      "CallExpression:matches([callee.property.name='error'], [callee.property.value='error'])[callee.object.name!='console']",
+    message: NO_ERROR_TOAST,
+  },
+  {
+    selector: `VariableDeclarator:matches([init.callee.name='useNotify'], [init.name=${NOTIFIER_NAME}]) > ObjectPattern > Property[key.name='error']`,
+    message: NO_ERROR_TOAST,
+  },
+  {
+    selector: `MemberExpression:matches([object.callee.name='useNotify'], [object.name=${NOTIFIER_NAME}]):matches([property.name='error'], [property.value='error']):not(CallExpression > .callee)`,
+    message: NO_ERROR_TOAST,
+  },
+]
+
 const SUFFIX = '?(.api|.mapper|.routes|.store|.schema|.types|.config|.factory|.generated|.d)?(.spec)'
 
 // Thư mục đặt tên theo ADR 0001. Phần còn lại (assets/, e2e/, scripts/) giữ quy ước cũ.
@@ -522,21 +567,23 @@ export default defineConfig(
     },
   },
   {
-    // import() động và vi.mock()/vi.importActual() cũng phải dùng alias, không dùng ../
     files: ['src/**/*.{ts,vue}'],
+    rules: { 'no-restricted-syntax': ['error', ...noDynamicParentImport] },
+  },
+  {
+    // Hai block dưới THAY block trên cho file của chúng (hành vi flat config) nên kê lại noDynamicParentImport.
+    files: ['src/**/*.vue'],
     rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: `ImportExpression[source.value=/${PARENT_PATH}/]`,
-          message: 'Relative parent imports (../) are not allowed; use an alias (§N).',
-        },
-        {
-          selector: `CallExpression[callee.object.name='vi'][arguments.0.value=/${PARENT_PATH}/]`,
-          message: 'Relative parent paths (../) are not allowed in vi.*; use an alias (§N).',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...noDynamicParentImport, ...noApiErrorCheck, ...noErrorToast],
+      // Rule lõi chỉ đọc <script>; bản của plugin vue đọc biểu thức trong <template>.
+      'vue/no-restricted-syntax': ['error', ...noErrorToast],
     },
+  },
+  {
+    // isApiError được phép ở đây: useAuth dùng nó để kết thúc phiên, không để hiển thị lỗi.
+    files: ['src/modules/*/lib/composables/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...noDynamicParentImport, ...noErrorToast] },
   },
   ...toFlatConfig(BOUNDARIES),
   prettier,

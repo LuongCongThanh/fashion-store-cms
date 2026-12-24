@@ -23,8 +23,8 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 4         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
-| [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
+| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
+| [tasks/done/](tasks/done)           | 8         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
@@ -35,7 +35,6 @@ docs/supporting/plan/
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 08 `ready-for-agent`; 09, 12 `in-progress` (giao một phần ở #191, #195); 13 `ready-for-agent`; 14, 17 `needs-triage`. Đã xong 01–07, 10, 11, 15, 16 |
 | [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 02 `ready-for-agent` (tiêu chí 3, 4 đã xong qua Ticket 13–15); 01, 03–05 `needs-triage`; 03, 04, 05 chờ issue 02. Mọi blocker Backend đã đóng |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
-| [17-declarative-error-handling](tasks/todo/17-declarative-error-handling/spec.md) | [ADR 0006](../../canonical/adr/0006-declarative-error-display.md): lỗi khai báo trên query/mutation, view chỉ hiển thị | 09 `ready-for-agent` (bỏ `errorHandling: 'local'`, chặn bằng ESLint, đóng ADR 0006). Đã xong 01, 02 (#186), 03 (#199), 04 (#200), 05 (#201), 06 (#205), 07 (#206), 08 (#209) |
 
 ### Ticket một file (`tasks/todo/NN-<slug>.md`)
 
@@ -64,6 +63,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | 22/12/2026 | [15-login-surface-and-profile](tasks/done/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, Hồ sơ của tôi, đổi mật khẩu và đăng xuất mọi thiết bị | #185, #210 |
 | 22/12/2026 | [14-staff-invitations](tasks/done/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời: cột Lời mời, gửi lại, sửa email có xác nhận, bật/tắt | #211 |
 | 23/12/2026 | [16-customers-view-and-lock](tasks/done/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật; Contract `openapi-v0.22.0` | #212 |
+| 24/12/2026 | [17-declarative-error-handling](tasks/done/17-declarative-error-handling/spec.md) | Lỗi khai báo trên mutation, view chỉ hiển thị; ESLint chặn view tự xử lý lỗi (ADR 0006) | #186, #199, #200, #201, #205, #206, #209, #223 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 
@@ -85,7 +85,7 @@ Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ t�
 - **07 API MVP:** 02 `ready-for-agent`; 01, 03–05 `needs-triage`. Issue 01 không có blocker. 02 viết lại theo ADR 0022 của be-demo; Ticket CMS 12–15 và các Backend Ticket của nó đều đã xong, nên 02 hết blocker. Tiêu chí 3, 4 của 02 đã chạy thật ở Ticket 13–15; còn refresh, 403 từ Backend, quên mật khẩu và report gộp. 03, 04, 05 chỉ còn chờ issue 02: Backend Ticket 53 đã xong; Backend Ticket 65 đã `wontfix` vì được gộp vào Ticket 51, mà 51 đã xong. Contract `openapi-v0.22.0` đang pin đã có Order và tồn kho cho admin, nhưng code vẫn gọi `orders.pending-api.ts` và `inventory.pending-api.ts`.
 - **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** Contract Version `openapi-v0.14.1` đã phát hành. Ticket 12 đã gỡ màn hình Vai trò và đóng ở #207. Ticket 15 (`X-Client-Surface`, `/me` và hồ sơ) đã đóng ở #210. Ticket 13 đã xong ở #203. Ticket 14 (Lời mời) đã đóng ở #211. Ticket 16 (Khách hàng, nâng Contract lên `openapi-v0.22.0`) đã đóng ở #212.
 - **11 Docs normalization:** 01–04, 06 `done`; 05 `needs-triage` (spec cho sáu mapper).
-- **17 Declarative error handling:** 01–08 `done` (module cuối là `dashboard`, #209). Còn 09 `ready-for-agent`: đã hết blocker; xong 09 thì ADR 0006 thành `implementation: full` và chuyển Ticket sang `tasks/done/`.
+- **17 Declarative error handling:** 01–09 `done`, đóng ở #223; ADR 0006 `implementation: done`.
 
 ## Lịch sử Phase 0–5
 

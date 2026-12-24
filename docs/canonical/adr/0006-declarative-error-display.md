@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-11
-implementation: partial
+implementation: done
 superseded-by: []
 supersedes: []
 ---
@@ -47,5 +47,7 @@ Người dùng duyệt ngày 11/12/2026, sau khi sửa lỗi toast lặp ở tra
 
 ## Trạng thái triển khai
 
-- Đã có: lõi (`resolveErrorDisplay`, `tagErrorDisplay`/`errorDisplayOf`, cache, `useApiErrors`) và module `auth` (đăng nhập, quên mật khẩu, đặt mật khẩu, hồ sơ, đổi mật khẩu).
-- **Chưa có:** accounts, categories, colors, sizes, vouchers, settings, products, dashboard vẫn tự `catch` qua `meta.errorHandling: 'local'` và `applyApiErrorToForm`. Theo dõi ở [Ticket 17](../../supporting/plan/tasks/todo/17-declarative-error-handling/spec.md); không coi các màn hình đó là đã theo ADR này.
+- Lõi: `resolveErrorDisplay`, `tagErrorDisplay`/`errorDisplayOf` ở `shared/api/errors/errorPolicy.ts`; hai cache ở `app/providers/queryClient.ts`; view đọc qua `useApiErrors`. Kiểu `meta` không còn `errorHandling`, nên không mutation nào tự tách khỏi policy.
+- Mọi module đã theo ADR này: view không `try/catch` lỗi API và không tự toast lỗi. `catch` còn lại nằm ở service và endpoint của `auth` (kết thúc phiên, chống dò email), đúng chỗ của luật nghiệp vụ.
+- ESLint giữ quyết định này trong `*.vue` và `lib/composables/`; phạm vi và giới hạn ở [ranh giới module](../conventions/module-boundaries.md#eslint-rules).
+- Lịch sử chuyển đổi: [Ticket 17](../../supporting/plan/tasks/done/17-declarative-error-handling/spec.md).

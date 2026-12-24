@@ -14,20 +14,26 @@ function setup() {
 const failWith = (status: number) => () => Promise.reject(new ApiError(status, 'X', 'raw'))
 
 describe('createAppQueryClient', () => {
-  it('tags a locally handled mutation error with its operation before the screen catches it', async () => {
+  it('TC-ERR-001: a mutation cannot opt out of the error policy with errorHandling local', async () => {
     const { client, onError } = setup()
 
     const error = await client
       .getMutationCache()
       .build(client, {
         mutationFn: failWith(500),
-        meta: { errorHandling: 'local', errorContext: 'errorContext.vouchers.save' },
+        meta: {
+          errorContext: 'errorContext.vouchers.save',
+          // @ts-expect-error kiểu `meta` không còn `errorHandling`: mọi lỗi đi qua ErrorPolicy (ADR 0006)
+          errorHandling: 'local',
+        },
       })
       .execute(undefined)
       .catch((e: unknown) => e)
 
+    expect(onError).toHaveBeenCalledTimes(1)
+    expect(onError).toHaveBeenCalledWith(error)
     expect(errorContextOf(error)).toBe('errorContext.vouchers.save')
-    expect(onError).not.toHaveBeenCalled()
+    expect(errorDisplayOf(error)).toEqual({ kind: 'toast' })
   })
 
   it('shows a declared mutation error where it was declared, without a toast', async () => {

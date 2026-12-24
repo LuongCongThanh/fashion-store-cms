@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-ERR-002",
+  "title": "TC-ERR-002: the runtime toasts an undeclared mutation error once and leaves a declared one to the view",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:32:51.421Z"
+}

@@ -21,7 +21,7 @@ const query = useInventoryQuery(params)
 const mutation = useStockAdjustMutation()
 const selected = ref<InventoryItem>()
 const errors = ref<Record<string, string>>({})
-async function adjust(input: { quantity: number; reason: string }) {
+function adjust(input: { quantity: number; reason: string }) {
   if (!selected.value || !can('inventory:write') || mutation.isPending.value) return
   const parsed = stockAdjustSchema.safeParse(input)
   if (!parsed.success) {
@@ -31,12 +31,14 @@ async function adjust(input: { quantity: number; reason: string }) {
     return
   }
   errors.value = {}
-  try {
-    await mutation.mutateAsync({ id: selected.value.id, ...parsed.data })
-    selected.value = undefined
-  } catch {
-    /* Global mutation policy displays API errors. */
-  }
+  mutation.mutate(
+    { id: selected.value.id, ...parsed.data },
+    {
+      onSuccess: () => {
+        selected.value = undefined
+      },
+    },
+  )
 }
 function openAdjust(item: InventoryItem) {
   selected.value = item

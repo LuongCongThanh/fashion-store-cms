@@ -51,7 +51,7 @@ Bảng chuẩn hoá lỗi (`toApiError`, nội bộ):
 
 **Error policy** (`shared/api/errors/errorPolicy.ts`, D39) là nơi duy nhất trả lời "lỗi này xử lý thế nào". Bảng dưới là đặc tả của nó; `errorPolicy.spec.ts` có một ca cho mỗi dòng. Cách hiển thị theo khai báo: [ADR 0006](../adr/0006-declarative-error-display.md).
 
-**Khai báo riêng:** query/mutation khai `meta.errors` cho lỗi cần hiện khác mặc định, VD `errors: { 409: { field: 'code', message: 'colors.codeTaken' } }`. Khoá tra: mã BE → status → `aborted`/`network` → `default`; giá trị `{ field, message }`, `{ form }`, `{ state }`, `'toast'`, `'silent'`. `resolveErrorDisplay` trả `field`/`form`/`state`/`toast`/`silent`.
+**Khai báo riêng:** mutation khai `meta.errors` cho lỗi cần hiện khác mặc định (query chỉ khai `errorContext`), VD `errors: { 409: { field: 'code', message: 'colors.codeTaken' } }`. Khoá tra: mã BE → status → `aborted`/`network` → `default`; giá trị `{ field, message }`, `{ form }`, `{ state }`, `'toast'`, `'silent'`. `resolveErrorDisplay` trả `field`/`form`/`state`/`toast`/`silent`.
 
 > Nguồn: [`src/shared/api/errors/errorPolicy.ts`](../../../src/shared/api/errors/errorPolicy.ts) — tài liệu không chép lại code, đọc file.
 
@@ -64,7 +64,7 @@ Các module tiêu thụ chỉ là adapter mỏng:
 - `app/providers/errorHandling.ts` — chỉ glue Vue (`errorHandler`, `unhandledrejection`, `router.onError`), dùng `isSilent` + notifier.
 - `toApiError` trong `httpClient.ts` là bước transport (axios → `ApiError`), không phải policy.
 
-Nguyên tắc: **mọi lỗi API (query lẫn mutation) mặc định toast global**, tiêu đề là thao tác, mô tả là lý do theo mã lỗi; lỗi cần hiện khác (dưới field, trong form, trạng thái màn hình) thì khai báo trên query/mutation hoặc ở service của module, không xử lý ở view.
+Nguyên tắc: **mọi lỗi API (query lẫn mutation) mặc định toast global**, tiêu đề là thao tác, mô tả là lý do theo mã lỗi; lỗi cần hiện khác (dưới field, trong form, trạng thái màn hình) thì khai báo trên mutation hoặc ở service của module, không xử lý ở view.
 
 | Tình huống                                             | Ai xử lý                                                            | Hiển thị                                                                                                 |
 | ------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ Nguyên tắc: **mọi lỗi API (query lẫn mutation) mặc định toast glob
 | Nạp Tài khoản của phiên (`GET /me` ở guard, F5)        | Global — mutation `loadSessionAccount` (`errorContext.auth.loadAccount`) | Một toast cho 401/403/mạng; 401/403 thì `useAuth` kết thúc phiên và về `/login`. Lúc đăng nhập thì `useAuth.login` đổi 401/403 thành mã `ErrorCode.ACCOUNT_UNAVAILABLE`, mutation đăng nhập khai báo hiện trong form |
 | Query lỗi (list, detail), kể cả 403/404                | **Global** — `QueryCache.onError`                                   | Toast lỗi theo [§O.2](#mã-lỗi-errorcodets); trang hiện `ErrorState` (tiêu đề thao tác + nút Retry), không lặp lại lý do. Route bị guard chặn từ trước thì vào `ForbiddenView` |
 | Mutation lỗi, kể cả 400 / 422 có `fields`, 409, 403, 429, 5xx, mạng | **Global** — `MutationCache.onError`                   | Toast lỗi theo [§O.2](#mã-lỗi-errorcodets)                                                               |
-| Query/mutation cần hiện riêng (VD 409 → field, 400 → trạng thái) | Khai báo `meta.errors` trên query/mutation              | `field`/`form`/`state` qua `useApiErrors`; không toast. `errorHandling: 'local'` là cách cũ, bỏ ở Ticket 17 |
+| Mutation cần hiện riêng (VD 409 → field, 400 → trạng thái) | Khai báo `meta.errors` trên mutation              | `field`/`form`/`state` qua `useApiErrors`; không toast |
 | Lỗi JS không bắt (render, watcher, promise)            | Global — `app.config.errorHandler`, `unhandledrejection`            | Toast `errors.UNKNOWN` + `console.error` (sau này gửi Sentry)                                            |
 | Lỗi tải chunk khi đổi route                            | Global — `router.onError`                                           | Reload trang một lần                                                                                     |
 
@@ -84,7 +84,7 @@ Nguyên tắc: **mọi lỗi API (query lẫn mutation) mặc định toast glob
 
 `notifier` tạo bằng `createNotifier({ toast, t, te })` trong `useNotify.ts`, runtime truyền `useToast()` của Nuxt UI và `translate`/`has` của i18n — dùng được ngoài `setup`. Test truyền notifier giả (`createFakeNotifier()` trong `src/testing/render.ts`). `useNotify()` inject đúng instance đó.
 
-View và composable của view **không** `try/catch`, không kiểm `status`/`code`, không `notify.error`: gọi `mutate(...)` rồi hiển thị `useApiErrors(...)`. Chỉ toast **thành công** qua `useNotify().success(...)`. Luật nghiệp vụ về lỗi (VD chống dò email) nằm ở endpoint hoặc service của module.
+View và composable của view **không** `try/catch`, không kiểm `status`/`code`, không `notify.error`: gọi `mutate(...)` rồi hiển thị `useApiErrors(...)`. Chỉ toast **thành công** qua `useNotify().success(...)`. ESLint chặn `isApiError` trong `*.vue` và `useNotify().error` trong `*.vue`, `lib/composables/` ([§E](module-boundaries.md#eslint-rules)). Luật nghiệp vụ về lỗi (VD chống dò email) nằm ở endpoint hoặc service của module.
 
 ---
 

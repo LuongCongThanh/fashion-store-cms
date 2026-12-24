@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-ERR-001",
+  "title": "TC-ERR-001: a mutation cannot opt out of the error policy with errorHandling local",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:32:51.421Z"
+}
