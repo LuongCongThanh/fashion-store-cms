@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-LINT-001",
+  "title": "TC-LINT-001: isApiError in a .vue file is reported: import * as errors from '@shared/api/errors/apiError'\nerrors.isApiError(1)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:32:51.421Z"
+}

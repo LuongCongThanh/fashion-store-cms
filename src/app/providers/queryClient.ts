@@ -20,8 +20,6 @@ export function createAppQueryClient(opts: {
    */
   function handle(error: unknown, meta: ErrorMeta | undefined) {
     tagErrorContext(error, meta?.errorContext)
-    // Cách cũ: màn hình tự `catch` (Ticket 17 bỏ dần).
-    if (meta?.errorHandling === 'local' && !meta.errors) return
     const display = resolveErrorDisplay(error, meta?.errors)
     tagErrorDisplay(error, display)
     if (display.kind === 'toast') opts.onError(error)

@@ -1,0 +1,91 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "business-rule"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "mutation error declared as a field: shown at the field, no toast"
+          ],
+          "invalid": [
+            "mutation that still passes errorHandling local: type error, and the error is toasted"
+          ]
+        }
+      },
+      "cases": [
+        "TC-ERR-001: a mutation cannot opt out of the error policy with errorHandling local",
+        "TC-ERR-002: the runtime toasts an undeclared mutation error once and leaves a declared one to the view"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "business-rule"
+      ],
+      "layers": [
+        "unit"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "notify.success, console.error and mutation.error in a view",
+            "isApiError in lib/composables/useAuth.ts",
+            "notifier.error in a spec and in app/runtime.ts"
+          ],
+          "invalid": [
+            "isApiError imported, renamed or read from a namespace in a .vue file",
+            "useNotify().error called, renamed, destructured or passed on in a .vue script, a template or lib/composables",
+            "import() of a parent path in a .vue file or lib/composables"
+          ]
+        }
+      },
+      "cases": [
+        "TC-LINT-001: isApiError in a .vue file is reported",
+        "TC-LINT-002: useNotify().error in a .vue file or lib/composables is reported",
+        "TC-LINT-003: allowed error reads and success toasts are not reported",
+        "TC-LINT-004: dynamic parent imports stay reported in .vue files and lib/composables"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "business-rule"
+      ],
+      "layers": [
+        "unit",
+        "component"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "stock adjustment saved: dialog closes and the list reloads",
+            "every link to the moved Ticket 17 folder resolves (docs:check)"
+          ],
+          "invalid": [
+            "POST stock adjustment 500: one toast, dialog open, input kept"
+          ]
+        }
+      },
+      "cases": [
+        "TC-INV-001: a failed stock adjustment shows one toast and keeps the dialog and its input",
+        "npm run docs:check passes after Ticket 17 moves to done/"
+      ]
+    }
+  ]
+}

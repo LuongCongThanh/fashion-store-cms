@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-LINT-002",
+  "title": "TC-LINT-002: useNotify().error is reported in src/modules/colors/ColorEditView.vue: const notify = useNotify() <button @click=\"notify['error'](1)\" />",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:32:51.421Z"
+}
