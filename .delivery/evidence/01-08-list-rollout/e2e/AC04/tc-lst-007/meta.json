@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-LST-007",
+  "title": "TC-LST-007: the voucher tabs and filter bar fit without page overflow at 375px, and code and status stay inside the table frame",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.9,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

@@ -1,11 +1,11 @@
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 
 import { plainSpaces, withLocaleSwitch } from '@testing/intl'
 import { renderWithPlugins } from '@testing/render'
 
-import { formatDateTime, formatMoney, formatNumber, formatPercent, useFormat } from './format'
+import { formatDate, formatDateTime, formatMoney, formatNumber, formatPercent, useFormat } from './format'
 
 /** Render chuỗi do `useFormat()` tạo ra, kèm nút đổi sang tiếng Anh. */
 function probe(render: (format: ReturnType<typeof useFormat>) => string) {
@@ -39,6 +39,20 @@ describe('useFormat', () => {
       vi: '08:42 9/11/2026',
       en: '11/9/2026, 08:42 AM',
     })
+  })
+
+  it('formats a calendar date without a time and follows the app locale', async () => {
+    expect(await shownInViThenEn((f) => f.date('2026-11-09'))).toEqual({ vi: '9/11/2026', en: '11/9/2026' })
+  })
+
+  it('keeps the calendar date on a machine west of UTC', () => {
+    // Ở UTC-5, nửa đêm UTC vẫn là ngày hôm trước. Giả múi giờ mặc định của `Intl` nên test bắt được lỗi trên mọi máy.
+    const RealFormat = Intl.DateTimeFormat
+    vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(function (locale, options) {
+      return new RealFormat(locale, { timeZone: 'America/New_York', ...options })
+    })
+    expect(formatDateTime('2026-11-09T00:00:00.000Z', 'vi')).toContain('8/11/2026')
+    expect(formatDate('2026-11-09', 'vi')).toBe('9/11/2026')
   })
 
   it('formats a percentage with at most one decimal and follows the app locale', async () => {
@@ -81,5 +95,10 @@ describe('formatters outside a component', () => {
     expect(plainSpaces(formatDateTime(iso, 'vi'))).toBe('08:42 9/11/2026')
     expect(formatDateTime(null, 'vi')).toBe('—')
     expect(formatDateTime('not-a-date', 'vi')).toBe('—')
+  })
+
+  it('shows a dash for a missing or invalid calendar date', () => {
+    expect(formatDate(undefined, 'vi')).toBe('—')
+    expect(formatDate('not-a-date', 'vi')).toBe('—')
   })
 })

@@ -1,0 +1,17 @@
+{
+  "TC-LST-001": "AC01, AC06",
+  "TC-LST-002": "AC01",
+  "TC-LST-003": "AC01, AC06",
+  "TC-LST-004": "AC03",
+  "TC-LST-005": "AC03, AC06",
+  "TC-LST-006": "AC02",
+  "TC-LST-007": "AC04",
+  "TC-LST-008": "AC05, AC06",
+  "TC-LST-009": "AC01, AC02, AC03, AC04, AC05",
+  "TC-LST-010": "AC01, AC05",
+  "TC-LST-011": "AC01, AC02, AC03, AC04, AC05",
+  "TC-LST-012": "AC01, AC06",
+  "TC-LST-013": "AC03",
+  "TC-LST-014": "AC02, AC03, AC04",
+  "step:script:docs:check": "AC06"
+}

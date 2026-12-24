@@ -1,0 +1,11 @@
+{
+  "ac": "AC01, AC06",
+  "test": "TC-LST-003",
+  "title": "TC-LST-003: at 375px the order filters stack, more filters opens from the keyboard and every control is fully visible",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.2,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

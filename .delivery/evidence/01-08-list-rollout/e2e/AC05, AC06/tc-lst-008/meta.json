@@ -1,0 +1,11 @@
+{
+  "ac": "AC05, AC06",
+  "test": "TC-LST-008",
+  "title": "TC-LST-008: the internal account name and status stay inside the table frame at 375px and the page does not scroll sideways",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.7,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

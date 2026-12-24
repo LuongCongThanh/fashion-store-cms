@@ -97,3 +97,18 @@ it('keeps a long email on one line and its full text in the title so the status 
   expect(cell?.text()).toBe(long)
   expect(cell?.classes()).toEqual(expect.arrayContaining(['truncate']))
 })
+
+it('shows neither status tabs nor a search box because the API takes no filter', async () => {
+  const { wrapper } = await renderFeature(InternalAccountListView, {
+    path: '/internal-accounts',
+    mock(http) {
+      http.onGet(/\/admin\/staff$/).reply(200, {
+        data: [staff('lan', 'Lan', 'ACTIVE', 'ACCEPTED')],
+        meta: { page: 1, limit: 20, total: 1, totalPages: 1 },
+      })
+    },
+  })
+  expect(wrapper.get('tbody').text()).toContain('Lan')
+  expect(wrapper.find('nav[aria-label="Lọc theo trạng thái"]').exists()).toBe(false)
+  expect(wrapper.find('input').exists()).toBe(false)
+})

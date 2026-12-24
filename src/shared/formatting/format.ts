@@ -15,6 +15,7 @@ const DATE_TIME: Intl.DateTimeFormatOptions = {
   hour: '2-digit',
   minute: '2-digit',
 }
+const DATE: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }
 const INTL_LOCALES: Record<AppLocale, string> = { vi: 'vi-VN', en: 'en-US' }
 
 /** Tiền VND theo locale của app: `1.890.000 ₫` (vi) / `₫1,890,000` (en). Dùng được ngoài `setup`. */
@@ -46,6 +47,14 @@ export function formatDateTime(value: Date | string | null | undefined, locale: 
   return new Intl.DateTimeFormat(INTL_LOCALES[locale], DATE_TIME).format(date)
 }
 
+/** Ngày không kèm giờ (`YYYY-MM-DD`, VD bộ lọc ngày) theo locale của app: đọc và in cùng UTC nên không lệch ngày theo múi giờ. */
+export function formatDate(value: string | null | undefined, locale: AppLocale): string {
+  if (value == null) return MISSING
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return MISSING
+  return new Intl.DateTimeFormat(INTL_LOCALES[locale], DATE).format(date)
+}
+
 /** Trong component: các formatter trên, tự theo locale hiện tại của app (DESIGN.md). */
 export function useFormat() {
   const { locale } = useLocale()
@@ -53,6 +62,7 @@ export function useFormat() {
     money: (value: number | null | undefined) => formatMoney(value, locale.value),
     number: (value: number | null | undefined) => formatNumber(value, locale.value),
     percent: (value: number | null | undefined) => formatPercent(value, locale.value),
+    date: (value: string | null | undefined) => formatDate(value, locale.value),
     dateTime: (value: Date | string | null | undefined) => formatDateTime(value, locale.value),
     value: (value: number | null | undefined, kind: ValueFormat) =>
       kind === 'money' ? formatMoney(value, locale.value) : formatNumber(value, locale.value),

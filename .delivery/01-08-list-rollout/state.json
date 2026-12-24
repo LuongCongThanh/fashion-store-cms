@@ -1,0 +1,175 @@
+{
+  "key": "01-08-list-rollout",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md",
+  "title": "08 — Phase 4.1: rollout archetype List",
+  "type": "story",
+  "phase": "ship",
+  "branch": "feature/01-08-list-rollout",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T04:45:54Z",
+      "handoff": "SavedFilterTabs cuộn tab đang chọn vào khung (watch key + useResizeObserver). format.date cho ngày không giờ. e2e/ListLayout.ts: expectNoPageOverflow, expectOneLine, expectStacked, expectInsideFrame, tableFrame. ListRollout.spec.ts: openList({url, api, rows}) với /me riêng. Nút Bộ lọc khác không icon (icon chưa được đóng gói)."
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC03"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-24T04:59:02Z",
+      "handoff": "PINNED_RIGHT ở shared/components/table/pinnedColumn.ts dùng cho ProductTable và InventoryTable. Ô tìm sm:w-72 sm:min-w-48 để thanh vừa 640px khi có hai chip. e2e: expectTabsAndBar(page, width, searchName) dùng lại được cho Khách hàng, Voucher."
+    },
+    {
+      "id": "S3",
+      "acs": [
+        "AC02",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "dependsOn": [
+        "S1",
+        "S2"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-24T05:04:17Z",
+      "handoff": "Trạng thái đứng ngay sau tên ở Khách hàng, Voucher. FILL_SM và STATUS_SM ở năm bảng: cột đầu nhận phần còn lại dưới sm. TC-LST-009 thêm cho nhãn tiếng Anh ở 375px."
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "version": "647883a44dbb",
+      "snapshot": ".delivery/01-08-list-rollout/sources/ticket.md",
+      "sha256": "647883a44dbbb9923ced17807a4219ab42eb3f5a722816bb228d1266b665b02d",
+      "fetchedAt": "2026-12-24T04:33:37.262Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "version": "e8aa61f20d40",
+      "snapshot": ".delivery/01-08-list-rollout/sources/spec.md",
+      "sha256": "e8aa61f20d4068126da94fec88b41b170feceb5222e866a2980a54b9e7c14962",
+      "fetchedAt": "2026-12-24T04:33:37.407Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md"
+    },
+    "reference": {
+      "kind": "markdown",
+      "version": "9c115c26ddf3",
+      "snapshot": ".delivery/01-08-list-rollout/sources/reference.md",
+      "sha256": "9c115c26ddf3226f4203434ea865298fc6bf1f857b73feaf2d8e8d46bbf2500f",
+      "fetchedAt": "2026-12-24T04:33:37.545Z",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md"
+    },
+    "design": {
+      "kind": "file",
+      "version": "10a596787ad1",
+      "snapshot": ".delivery/01-08-list-rollout/sources/design.md",
+      "sha256": "10a596787ad11e6b07ffbf53a7ec3780abc56cb1fe3ebdf02ea86278f20ef606",
+      "fetchedAt": "2026-12-24T04:33:37.673Z",
+      "ref": "DESIGN.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "^/api/v1/admin/(customers|vouchers|staff)$",
+      "scopedSha256": "948fad9f4a37",
+      "version": "948fad9f4a37",
+      "snapshot": ".delivery/01-08-list-rollout/sources/api-contract.json",
+      "fetchedAt": "2026-12-24T04:33:38.855Z"
+    }
+  },
+  "sinceRef": "bfd11dac65f9d3b57edbf1fabbff4f1e0db36b57",
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "base": "Branch starts at a2669a3 (ticket 07, PR #224, not merged). Ship only after 07 is in dev; the main session updates the branch then. The closing edits of 07 touch issues/07 and issues/08, so the ticket and reference hashes will change: comments only.",
+    "Q1": "Measured in the browser by editing the DOM, search 288px wide. Bar height at 375: today 482, A 162 closed (row of five opens to 318), B 102 closed, C 422. At 1280 the bar has 926px: A uses 618 and leaves room for chips, B and C need about 1180, so the last fields and the chips are off screen. The existing spec reads the \"Từ ngày\" field on load, so the closed row stays in the DOM (v-show).",
+    "Q2": "CustomerListView.spec.ts \"choosing a status sends that status...\" drives FilterSelect through getComponent. Dropping the select turns it red; it moves to the tab with the same URL and request assertions. No other existing list spec touches a status select. Ticket 07 did the same for Product.",
+    "Q3": "Ticket 01-13 uses CMS-UI-07.a and .b on its branch; 06.d and 06.e are free there and here.",
+    "Q5": "useListState returns optional keys with the value undefined; OrderListView filters only the empty string and prints String(undefined). Confirmed at 1280px on /orders without a query.",
+    "Q6": "TableLink is also used by Dashboard, Product, Color and Size; LowStockList.spec.ts asserts line-clamp-1. Changing it would alter the Dashboard and Product baselines of ticket 01-13.",
+    "Q7": "No table combines selection with a pinned column today; the selected-row colour is checked by hand in the browser.",
+    "baselines": "None of the seven screens with baselines in 01-13 is one of the five lists. Product list uses SavedFilterTabs and the moved pinned classes and must stay pixel-identical."
+  },
+  "commits": [],
+  "deliveryTarget": "pr",
+  "mode": "full",
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-08-list-rollout.md",
+  "currentSlice": "S1",
+  "sessions": [
+    {
+      "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
+      "agent": "claude",
+      "since": "2026-12-24T04:34:58.680Z"
+    }
+  ],
+  "next": "commit, push, PR into dev",
+  "blocked": [],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-24T09:49:51.115Z",
+    "reason": "user approved shipping when the gate is green, 2026-12-24"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T04:34:58.680Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T04:35:45.103Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T04:40:46.038Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T05:21:39.803Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T05:21:39.841Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T07:58:04.164Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T09:49:50.953Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T09:49:51.115Z"
+    }
+  ],
+  "pushMode": "one-commit",
+  "shipStart": 0,
+  "shipBase": "bfd11dac65f9d3b57edbf1fabbff4f1e0db36b57"
+}

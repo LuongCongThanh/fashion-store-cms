@@ -1,0 +1,11 @@
+feat: 01-08-list-rollout apply the product list pattern to five lists
+
+- Add status tabs, translated filter chips and a clear button to Order, Customer,
+  Inventory and Voucher; drop their status selects.
+- Fold five Order filters behind a "More filters" button that counts the active ones.
+- Put Status right after the name or code column on all five lists, and hide the
+  other columns below 640px.
+- Pin the Inventory adjust button and show the available quantity under the SKU on phones.
+- Keep the current status tab in view when the tab group scrolls.
+- Share the table column classes, and record the reusable rules in DESIGN.md and
+  CMS-UI-06.d and .e.

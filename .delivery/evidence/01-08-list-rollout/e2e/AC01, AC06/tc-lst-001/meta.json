@@ -1,0 +1,11 @@
+{
+  "ac": "AC01, AC06",
+  "test": "TC-LST-001",
+  "title": "TC-LST-001: opening the order list on its last status shows that tab inside the frame at 375px, and a tab changes the URL and the request",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.5,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

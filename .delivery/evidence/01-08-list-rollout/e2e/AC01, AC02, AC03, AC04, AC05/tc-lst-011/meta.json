@@ -1,0 +1,11 @@
+{
+  "ac": "AC01, AC02, AC03, AC04, AC05",
+  "test": "TC-LST-011",
+  "title": "TC-LST-011: below 640px the internal account list shows only its name, status and action columns",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.6,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import type { Page, Route } from '@playwright/test'
 
+import { expectNoPageOverflow } from './ListLayout.js'
 import { mockApi } from './MockApi.js'
 
 // Các test mở cùng một màn; chạy lần lượt trong một worker vì nhiều trang cùng tải khi dev server vừa khởi động thì quá hạn chờ.
@@ -57,17 +58,6 @@ async function openProducts(page: Page, search = '') {
 
 const statusTabs = (page: Page) => page.getByRole('navigation', { name: 'Lọc theo trạng thái' })
 const currentTab = (page: Page) => statusTabs(page).locator('[aria-current="page"]')
-
-/** Thân trang (panel) không cuộn ngang: chỉ bảng và thanh lọc được cuộn trong khung của mình. */
-async function expectNoPageOverflow(page: Page) {
-  const overflow = await page.getByRole('table').evaluate((table) => {
-    const wider: string[] = []
-    for (let el = table.parentElement?.parentElement; el; el = el.parentElement)
-      if (el.scrollWidth > el.clientWidth) wider.push(el.className)
-    return wider
-  })
-  expect(overflow).toEqual([])
-}
 
 test('TC-PRL-001: a status tab changes the URL and the product request, by click and by Enter, and Back restores the previous tab', async ({
   page,
