@@ -1,0 +1,192 @@
+{
+  "key": "01-13-quality-gates",
+  "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md",
+  "title": "13 — Phase 6: visual regression + a11y + performance budget",
+  "type": "story",
+  "phase": "publish",
+  "branch": "chore/01-13-quality-gates",
+  "mode": "full",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T02:44:18Z"
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC05"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "S3",
+      "acs": [
+        "AC06",
+        "AC07"
+      ],
+      "dependsOn": [
+        "S1",
+        "S2"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "S4",
+      "acs": [
+        "AC01",
+        "AC02"
+      ],
+      "dependsOn": [
+        "S1",
+        "S3"
+      ],
+      "status": "done"
+    }
+  ],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md",
+      "version": "4b974a70bfd4",
+      "snapshot": ".delivery/01-13-quality-gates/sources/ticket.md",
+      "sha256": "4b974a70bfd485befe79f7a0e65f8742f4a22503ff11f2fcbba65a857af02b05",
+      "fetchedAt": "2026-12-24T01:51:01.649Z"
+    },
+    "spec": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/spec.md",
+      "version": "e8aa61f20d40",
+      "snapshot": ".delivery/01-13-quality-gates/sources/spec.md",
+      "sha256": "e8aa61f20d4068126da94fec88b41b170feceb5222e866a2980a54b9e7c14962",
+      "fetchedAt": "2026-12-24T01:51:01.681Z"
+    },
+    "baseline": {
+      "kind": "file",
+      "ref": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/baseline.md",
+      "version": "01d549014db2",
+      "snapshot": ".delivery/01-13-quality-gates/sources/baseline.md",
+      "sha256": "01d549014db253acd316bd4e5891f4ac0ce51cb06a531e2f4a2f0e96ab39200f",
+      "fetchedAt": "2026-12-24T01:51:01.711Z"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "^/api/v1/(me|auth/refresh|admin/products(/\\{id\\})?|admin/categories)$",
+      "scopedSha256": "2520bc08deb4",
+      "version": "2520bc08deb4",
+      "snapshot": ".delivery/01-13-quality-gates/sources/api-contract.json",
+      "fetchedAt": "2026-12-24T01:51:02.650Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "approvedMutations": [],
+  "devRecords": [],
+  "blocked": [],
+  "notes": {
+    "probe": "Scratch production build served by vite preview on 3103, 40 viewport screenshots, two takes each byte-equal; no app or test code written.",
+    "Q2": "Contrast measured with a canvas on computed styles in light mode: warning 1.96, success 2.24, error 3.28, primary 4.00, muted table header 4.35; dark had none below the threshold. Axe itself has not run yet. The first probe used an invalid Product status, fixed for the contrast run.",
+    "Q3": "CMS-UI-04.c and .d are PASS through test:e2e; CMS-FORM-02.b is still Not assessed. Moving them into a report-only suite would remove their merge protection.",
+    "Q4": "Playwright image 1.66.0-noble exists; amd64 layers sum to 999 MB compressed. Not pulled. Windows needs its own node_modules volume in the container because the native build packages differ.",
+    "Q5": "The #01 column comes from rebuilding commit 9725bd0 in the scratchpad; its index chunk is 192.95 KB gzip against 192.94 in baseline.md.",
+    "Q6": "dev has 12 required checks; e2e is one of them. A new workflow stays non-blocking as long as its job is not added there.",
+    "shell": "Git Bash rewrites VITE_API_BASE_URL=/api into a Windows path and breaks the build; set MSYS2_ENV_CONV_EXCL or use PowerShell."
+  },
+  "commits": [
+    {
+      "sha": "9488c3c2d793c7d4114cb85d279544c3eae7f6d4",
+      "date": "2026-12-24T13:48:22+07:00"
+    },
+    {
+      "sha": "dc9cc3547c808b3db7c3f5f44ddffe0e4a573d98",
+      "date": "2026-12-24T13:57:10+07:00"
+    },
+    {
+      "sha": "231857b50989736a0ea7880b8635e7e6dacdb8d8",
+      "date": "2026-12-24T14:03:19+07:00"
+    }
+  ],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
+      "agent": "claude",
+      "since": "2026-12-24T01:52:21.787Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T01:52:21.787Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T01:52:21.812Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T02:43:33.339Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T06:45:35.148Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T06:45:35.175Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T07:02:20.212Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T07:02:20.818Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T07:02:21.785Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T07:03:29.790Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T07:03:29.790Z",
+    "reason": "G2 ship approval recorded; PR #225 opened"
+  },
+  "next": "delivered",
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-13-quality-gates.md",
+  "currentSlice": "S4",
+  "shipStart": 2,
+  "shipBase": "dc9cc3547c808b3db7c3f5f44ddffe0e4a573d98"
+}

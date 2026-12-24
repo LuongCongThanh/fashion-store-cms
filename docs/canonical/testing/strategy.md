@@ -38,7 +38,16 @@ Quy ước của CMS:
 | Giai đoạn | Chạy                                                                                  |
 | --------- | ------------------------------------------------------------------------------------- |
 | Required gate | `lint`, `format:check`, `docs:check`, kiểm tra commit message, `typecheck`, `test:coverage`, contract diff, `build`, `test:e2e` (route-mock Backend) |
-| Informational | Coverage report chưa có threshold; `knip` hiện `continue-on-error`                                         |
+| Informational | Coverage report chưa có threshold; `knip` hiện `continue-on-error`; cổng chất lượng giao diện (`test:quality`) |
+
+### Cổng chất lượng giao diện
+
+[`ui-quality.yml`](../../../.github/workflows/ui-quality.yml) chạy `npm run test:quality` trên bản build production: ảnh chuẩn của các màn chính, axe WCAG 2 A/AA và ngân sách JS mỗi route. Cổng này chỉ báo cáo: tên từng test đỏ hiện trong step summary, chi tiết trong artifact `playwright-report`, không làm job đỏ và không thuộc required checks. Cách chạy: [runtime](runtime.md#cổng-chất-lượng-giao-diện).
+
+Chỉ xét chuyển sang chặn merge khi đủ hai điều kiện:
+
+1. 10 PR liên tiếp không có lần đỏ sai (đỏ mà giao diện không đổi, hoặc chạy lại thì xanh). Bộ này không tự chạy lại test, nên mọi lần đỏ đều thấy được.
+2. Có người phụ trách được nêu tên ở đây, duyệt ảnh chuẩn mới và danh sách vi phạm đã biết. **Người phụ trách: chưa phân công.**
 
 Không coi coverage hiện tại là acceptance criterion. Sau khi audit P0/P1, loại test-support/Generated API/declaration khỏi baseline rồi mới quyết định ratchet; không chọn một tỷ lệ tùy ý.
 
@@ -50,7 +59,9 @@ Không coi coverage hiện tại là acceptance criterion. Sau khi audit P0/P1, 
 4. Một create/edit journey đại diện → lưu thành công → cache/danh sách cập nhật.
 5. Expired session trong lúc thao tác → xoá cache → về Login an toàn.
 
-Chi tiết Order, Refund, Return và Inventory thuộc component/integration tests. E2E route mock không chứng minh Backend authorization hay persistence.
+Chi tiết Order, Refund, Return và Inventory thuộc component/integration tests, trừ phần layout dưới đây. E2E route mock không chứng minh Backend authorization hay persistence.
+
+E2E layout được phép cho criterion chỉ trình duyệt thật chứng minh được: vị trí, dính khi cuộn, tràn ngang, style đã tính. Test đo hình học hoặc style, không so ảnh; nằm trong spec của feature và chạy ở `test:e2e`. Bộ ảnh chuẩn chỉ phát hiện thay đổi, không làm bằng chứng `PASS` khi còn ở chế độ báo cáo.
 
 ## Phạm vi theo mức ưu tiên
 

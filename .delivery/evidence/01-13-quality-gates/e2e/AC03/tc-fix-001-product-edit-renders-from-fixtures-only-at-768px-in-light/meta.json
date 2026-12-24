@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-FIX-001: Product edit renders from fixtures only at 768px in light",
+  "title": "TC-FIX-001: Product edit renders from fixtures only at 768px in light",
+  "kind": "e2e",
+  "result": "FAIL",
+  "error": "Error: expect(received).toBe(expected) // Object.is equality",
+  "seconds": 4.1,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}

@@ -1,0 +1,57 @@
+name: UI quality
+
+# Ảnh chuẩn, axe và ngân sách JS: chỉ báo cáo, không thuộc required checks.
+# Điều kiện để chặn merge ở docs/canonical/testing/strategy.md.
+on:
+  pull_request:
+
+concurrency:
+  group: ui-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Image phải cùng phiên bản với @playwright/test, nếu không Chromium và font khác ảnh chuẩn.
+  playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.lock.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: lock
+        run: echo "version=$(jq -r '.packages["node_modules/@playwright/test"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
+      options: --user 1001 --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Screenshots, axe and JavaScript budget
+        id: quality
+        continue-on-error: true
+        run: npm run test:quality
+      - name: Report the result without failing the job
+        if: always()
+        env:
+          OUTCOME: ${{ steps.quality.outcome }}
+        run: |
+          echo "UI quality suite: **$OUTCOME**. Details are in the playwright-report artifact." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$OUTCOME" = failure ]; then echo "::warning title=UI quality::A UI quality check is red (report only)"; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-AXE-007",
+  "title": "TC-AXE-007: App shell mobile has no new axe violation at 375px in dark",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 7.2,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}

@@ -54,9 +54,9 @@
     },
     "a11y": {
       "enabled": true,
-      "tool": "manual",
-      "helper": "getByRole/getByLabel assertions in component and E2E tests; keyboard walk in the browser check",
-      "reason": "No axe package yet; adding one is its own ticket."
+      "tool": "@axe-core/playwright",
+      "helper": "npm run test:quality runs axe on the main screens (e2e/quality/Accessibility.spec.ts); getByRole/getByLabel assertions in component and E2E tests; keyboard walk in the browser check",
+      "reason": "The axe suite only reports; docs/canonical/testing/strategy.md says when it may block a merge."
     },
     "related-tests": { "enabled": true, "tool": "npx vitest related --run {files}" },
     "real-api": {
@@ -67,7 +67,7 @@
     "scoped-typecheck": { "enabled": false, "reason": "npm run typecheck is clean on dev; the whole typecheck is stricter." },
     "boundaries": { "enabled": false, "reason": "Module boundaries are enforced by eslint (npm run lint)." },
     "design-assets": { "enabled": false, "reason": "Tickets carry no mockups; DESIGN.md is the UI contract." },
-    "visual": { "enabled": false, "reason": "No screenshot baselines in the project." },
+    "visual": { "enabled": false, "reason": "Baselines in test/visual-snapshots/ are report-only and compared on Linux only (npm run test:quality)." },
     "evidence-media": { "enabled": false, "reason": "Screenshots stay in .playwright-mcp/ and are never committed." }
   },
   "projectScripts": [

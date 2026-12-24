@@ -4,6 +4,7 @@ const PORT = 4174
 
 export default defineConfig({
   testDir: 'e2e',
+  testIgnore: 'quality/**', // cổng báo cáo, có config riêng: playwright.quality.config.ts
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

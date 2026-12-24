@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "the baseline folder holds one image per screen, width and theme, and no other",
+  "title": "the baseline folder holds one image per screen, width and theme, and no other",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}

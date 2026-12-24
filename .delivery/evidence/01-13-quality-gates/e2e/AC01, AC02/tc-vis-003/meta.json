@@ -1,0 +1,11 @@
+{
+  "ac": "AC01, AC02",
+  "test": "TC-VIS-003",
+  "title": "TC-VIS-003: Product list matches its baseline at 1280px in dark",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.5,
+  "files": [],
+  "collectedAt": "2026-12-24T05:31:59.778Z"
+}
