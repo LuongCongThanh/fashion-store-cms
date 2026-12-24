@@ -228,3 +228,81 @@ test('an expired session toasts the failed operation and returns to login with ?
   await expect(page).toHaveURL(/\/login\?redirect=\/products$/)
   await expect(toast(page, 'Không tải được danh sách sản phẩm')).toHaveCount(1)
 })
+
+test.describe('sign out', () => {
+  const NOT_REVOKED = 'Có thể phiên chưa được đóng. Hãy đăng nhập lại rồi đăng xuất lần nữa.'
+
+  /**
+   * Backend giả giữ một phiên: refresh chỉ thành công khi phiên còn sống; `logout` từ chối token đầu tiên (đã hết hạn)
+   * và thu hồi phiên khi nhận token mới. Trả các lệnh auth đã gửi từ lúc bấm đăng xuất.
+   */
+  async function mockSession(page: Page) {
+    const session = { isAlive: true, calls: [] as string[] }
+    let issued = 0
+    await mockApi(page, { role: 'ADMIN' })
+    await page.route('**/api/auth/refresh', (route) => {
+      session.calls.push('refresh')
+      issued += 1
+      return route.fulfill(session.isAlive ? { json: { accessToken: `token-${String(issued)}` } } : apiError(401, 'UNAUTHORIZED'))
+    })
+    await page.route('**/api/auth/logout', (route) => {
+      session.calls.push('logout')
+      if (route.request().headers().authorization === 'Bearer token-1') return route.fulfill(apiError(401, 'UNAUTHORIZED'))
+      session.isAlive = false
+      return route.fulfill({ json: { message: 'ok' } })
+    })
+    await page.goto('/profile')
+    await expect(page.getByRole('heading', { name: 'Hồ sơ của tôi' })).toBeVisible()
+    session.calls = []
+    return session
+  }
+
+  async function signOut(page: Page) {
+    await page.getByRole('button', { name: 'Menu tài khoản' }).click()
+    await page.getByRole('menuitem', { name: 'Đăng xuất', exact: true }).click()
+  }
+
+  test('TC-LOGOUT-001 signing out with an expired access token ends the session, so a reload stays on login', async ({
+    page,
+  }) => {
+    const session = await mockSession(page)
+
+    await signOut(page)
+
+    await expect(page).toHaveURL(/\/login$/)
+    expect(session.calls).toEqual(['logout', 'refresh', 'logout'])
+    await expect(toast(page, NOT_REVOKED)).toHaveCount(0)
+
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Đăng nhập' })).toBeVisible()
+    await expect(page).toHaveURL(/\/login$/)
+  })
+
+  test('TC-LOGOUT-002 a failed sign-out still goes to login and says once that the session may be open', async ({
+    page,
+  }) => {
+    await mockSession(page)
+    await page.route('**/api/auth/logout', (route) => route.fulfill(apiError(500)))
+
+    await signOut(page)
+
+    await expect(page).toHaveURL(/\/login$/)
+    await expect(toast(page, 'Không xác nhận được việc đăng xuất')).toHaveCount(1)
+    await expect(toast(page, NOT_REVOKED)).toHaveCount(1)
+  })
+
+  test('TC-LOGOUT-003 signing out of a session that already ended goes to a plain login page without a toast', async ({
+    page,
+  }) => {
+    const session = await mockSession(page)
+    session.isAlive = false
+
+    await signOut(page)
+
+    await expect(page).toHaveURL(/\/login$/)
+    await expect(page.getByRole('button', { name: 'Đăng nhập' })).toBeVisible()
+    expect(session.calls).toEqual(['logout', 'refresh'])
+    await expect(toast(page, NOT_REVOKED)).toHaveCount(0)
+    await expect(toast(page, 'Phiên đăng nhập đã hết hạn')).toHaveCount(0)
+  })
+})

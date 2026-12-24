@@ -1,0 +1,9 @@
+{
+  "src/modules/auth/lib/composables/useAuth.spec.ts": "AC01, AC02, AC03, AC04",
+  "src/shared/api/session/session.spec.ts": "AC02",
+  "TC-LOGOUT-001": "AC01",
+  "TC-LOGOUT-002": "AC03",
+  "real-A L1": "AC01",
+  "real-A L2": "AC01",
+  "TC-LOGOUT-003": "AC02, AC04"
+}

@@ -1,0 +1,185 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "workflow",
+        "user-flow",
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "real-api"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "access token expired",
+              "event": "sign out",
+              "to": "session revoked",
+              "outcome": "one refresh, second call carries the new token, login page"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "new token refused",
+              "event": "sign out",
+              "outcome": "no second refresh, login page"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "an expired token is refreshed once and the sign-out is sent again with the new token",
+        "after signing out with an expired token a reload stays on the login page"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "workflow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "session dead",
+              "event": "sign out",
+              "to": "guest",
+              "outcome": "plain login page, no toast"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "refresh refused",
+              "event": "sign out",
+              "outcome": "no second refresh and no ?redirect="
+            }
+          ]
+        }
+      },
+      "cases": [
+        "a refresh refused with 401 leads to /login without a query, without a toast, after exactly one refresh"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "multi-condition",
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "unit",
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "failing",
+            "status"
+          ],
+          "rules": [
+            {
+              "when": {
+                "failing": "logout",
+                "status": "network"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            },
+            {
+              "when": {
+                "failing": "logout",
+                "status": "5xx"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            },
+            {
+              "when": {
+                "failing": "logout",
+                "status": "429"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            },
+            {
+              "when": {
+                "failing": "refresh",
+                "status": "network"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            },
+            {
+              "when": {
+                "failing": "refresh",
+                "status": "5xx"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            },
+            {
+              "when": {
+                "failing": "refresh",
+                "status": "429"
+              },
+              "outcome": "login page, local state cleared, one notice"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "each failure at the sign-out or refresh call ends on the login page with exactly one notice",
+        "a browser that is offline signs out at once instead of waiting for the network"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "business-rule"
+      ],
+      "layers": [
+        "unit",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "access token dead",
+              "event": "sign out",
+              "to": "guest",
+              "outcome": "the replaced test expects one refresh"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "refresh refused",
+              "event": "sign out",
+              "outcome": "no toast"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "the test that expected no refresh on a dead token is replaced by the new behaviour"
+      ]
+    }
+  ]
+}

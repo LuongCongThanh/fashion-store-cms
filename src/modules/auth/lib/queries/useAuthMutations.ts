@@ -36,6 +36,24 @@ export function useLoadSessionAccount() {
 }
 
 /**
+ * Đăng xuất do người dùng bấm; `useAuth` truyền `signOut` (thu hồi phiên, xoá state cục bộ) vào. Lỗi toast một lần.
+ * Dựng thẳng trên mutation cache vì cùng lý do với `useLoadSessionAccount`. `networkMode: 'always'`: mặc định Vue
+ * Query tạm dừng mutation khi mất mạng, còn đăng xuất phải xoá state cục bộ ngay.
+ */
+export function useSignOut() {
+  const queryClient = useQueryClient()
+  return (signOut: () => Promise<void>) =>
+    queryClient
+      .getMutationCache()
+      .build(queryClient, {
+        meta: { errorContext: 'errorContext.auth.logout' },
+        networkMode: 'always',
+        mutationFn: signOut,
+      })
+      .execute(undefined)
+}
+
+/**
  * 401 ở `POST /auth/login` gồm cả sai mật khẩu và Tài khoản Khách hàng sai bề mặt (BR-AUTH-08): một thông báo chung.
  * `signIn` là `useAuth().login` (mở phiên, nạp Tài khoản, hoàn tác khi lỗi).
  */

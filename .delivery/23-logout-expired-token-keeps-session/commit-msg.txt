@@ -1,0 +1,14 @@
+fix: 23-logout-expired-token-keeps-session revoke the session on sign-out
+
+- Refresh once and send the sign-out again when the access token has expired, for this device
+  and for all devices. [AC01]
+- Go to a plain login page without a toast when the session is already dead. [AC02]
+- Still clear local data and go to login when the session cannot be revoked, and say once that it
+  may still be open. [AC03]
+- Stop a live refresh cookie from reopening the session after sign-out: Session drops the result
+  of a refresh in flight and does not refresh again until the next sign-in. [AC03]
+- Root cause: the sign-out calls skip the 401 refresh and useAuth swallowed the error, so the
+  Backend session stayed alive.
+- Replace the test that locked the old behaviour; add unit and E2E tests. [AC04]
+- Record the check on the local Backend with a truly expired token, close criterion 1 of 07-02,
+  set CMS-AUTH-03.c to PASS and add CMS-AUTH-03.d.

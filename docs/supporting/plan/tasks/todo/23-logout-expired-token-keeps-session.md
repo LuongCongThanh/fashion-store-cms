@@ -1,5 +1,5 @@
 ---
-status: ready-for-agent
+status: in-progress
 pr:
 blocked-by: []
 ---
@@ -31,10 +31,10 @@ blocked-by: []
 
 **Phạm vi.**
 
-- [ ] `logout` và `logoutAll` nhận `401` thì refresh đúng một lần rồi gọi lại đúng một lần.
-- [ ] Refresh cũng bị từ chối `401` (phiên đã chết): về Login như hiện nay, không toast hết phiên, không thêm `?redirect=`, không vòng lặp.
-- [ ] Người dùng đăng xuất mà không thu hồi được phiên vì mất mạng, `5xx` hoặc `429` (ở lệnh đăng xuất hoặc ở lần refresh): vẫn xoá state cục bộ và về Login, kèm thông báo phiên có thể chưa được đóng. Áp dụng cho cả hai kiểu đăng xuất. Chữ đề xuất: vi "Có thể phiên chưa được đóng. Hãy đăng nhập lại rồi đăng xuất lần nữa."; en "Your session may still be open. Sign in again, then sign out."
-- [ ] Sửa test đang khoá hành vi cũ: `useAuth.spec.ts`, `logs out without a session-expired toast when the access token is already dead`.
+- [x] `logout` và `logoutAll` nhận `401` thì refresh đúng một lần rồi gọi lại đúng một lần.
+- [x] Refresh cũng bị từ chối `401` (phiên đã chết): về Login như hiện nay, không toast hết phiên, không thêm `?redirect=`, không vòng lặp.
+- [x] Người dùng đăng xuất mà không thu hồi được phiên vì mất mạng, `5xx` hoặc `429` (ở lệnh đăng xuất hoặc ở lần refresh): vẫn xoá state cục bộ và về Login, kèm thông báo phiên có thể chưa được đóng. Áp dụng cho cả hai kiểu đăng xuất. Chữ đề xuất: vi "Có thể phiên chưa được đóng. Hãy đăng nhập lại rồi đăng xuất lần nữa."; en "Your session may still be open. Sign in again, then sign out."
+- [x] Sửa test đang khoá hành vi cũ: `useAuth.spec.ts`, `logs out without a session-expired toast when the access token is already dead`.
 
 **Ngoài phạm vi.** Đổi endpoint của Backend; dữ liệu của Tài khoản không bị xoá khi hết phiên giữa chừng ([Ticket 24](24-clear-account-data-on-session-expiry.md)).
 
@@ -42,8 +42,17 @@ blocked-by: []
 
 **Tiêu chí hoàn tất.**
 
-- [ ] Test ở `useAuth.spec.ts`, đỏ trước khi sửa: token hết hạn, `logout` nhận `401` → một `POST /auth/refresh` → `POST /auth/logout` lần hai mang token mới → về Login. Cùng test cho `logoutAll`.
-- [ ] Test: refresh trả `401` khi đăng xuất → đúng một refresh, không toast, về Login không có `?redirect=`.
-- [ ] Test: `logout` và `logoutAll` gặp lỗi mạng, `5xx`, `429` → về Login và hiện đúng một thông báo, chữ có ở cả `vi.json` và `en.json`; đăng xuất thành công hoặc phiên đã chết (`401`) thì không hiện thông báo.
-- [ ] Chạy lại bước R5 của 07/02 trên Backend local, cho cả "Đăng xuất" và "Đăng xuất khỏi mọi thiết bị": tải lại trang vẫn ở Login. Sau đó tick tiêu chí 1 của 07/02 và cập nhật CMS-AUTH-03.c trong [traceability.md](../../../../canonical/testing/traceability.md).
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [x] Test ở `useAuth.spec.ts`, đỏ trước khi sửa: token hết hạn, `logout` nhận `401` → một `POST /auth/refresh` → `POST /auth/logout` lần hai mang token mới → về Login. Cùng test cho `logoutAll`.
+- [x] Test: refresh trả `401` khi đăng xuất → đúng một refresh, không toast, về Login không có `?redirect=`.
+- [x] Test: `logout` và `logoutAll` gặp lỗi mạng, `5xx`, `429` → về Login và hiện đúng một thông báo, chữ có ở cả `vi.json` và `en.json`; đăng xuất thành công hoặc phiên đã chết (`401`) thì không hiện thông báo.
+- [x] Chạy lại bước R5 của 07/02 trên Backend local, cho cả "Đăng xuất" và "Đăng xuất khỏi mọi thiết bị": tải lại trang vẫn ở Login. Sau đó tick tiêu chí 1 của 07/02 và cập nhật CMS-AUTH-03.c trong [traceability.md](../../../../canonical/testing/traceability.md).
+- [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+
+## Comments
+
+- 2026-12-24: đã sửa trên nhánh `fix/23-logout-expired-token-keeps-session`; [report](../../../../../.delivery/tickets/23-logout-expired-token-keeps-session/23-logout-expired-token-keeps-session-report.md).
+  - Backend local thật, `openapi-v0.22.0`, chờ access token hết hạn (900 giây): "Đăng xuất" và "Đăng xuất khỏi mọi thiết bị" đều gửi lệnh `401` → một refresh `200` → lệnh `200`; tải lại trang thì refresh `401` và vẫn ở Login. Sau "Đăng xuất khỏi mọi thiết bị", trình duyệt thứ ba cùng Tài khoản cũng về Login.
+  - Lệnh: `npm run lint`, `npm run typecheck`, `npm test` (893 test), `npm run format:check`, `npm run git-policy:test`, `npm run docs:check`, `npx playwright test e2e/Auth.spec.ts` (15 test): đạt.
+  - Trình duyệt (response giả lập): thông báo phiên có thể chưa đóng hiện đúng một lần ở vi và en, sáng và tối, 1280 và 375, với tên và email dài; đăng xuất bằng bàn phím.
+  - Sửa thêm vì AC về Login: sau khi đăng xuất, Session không refresh hay restore tới lần đăng nhập kế tiếp và bỏ kết quả của refresh đang chạy dở. Trước đó refresh cookie còn sống có thể tự mở lại phiên khi đăng xuất gặp lỗi.
+  - Traceability: CMS-AUTH-03.c `BLOCKED` → `PASS`; thêm CMS-AUTH-03.d.

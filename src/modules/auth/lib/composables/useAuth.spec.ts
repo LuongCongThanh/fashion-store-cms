@@ -1,7 +1,9 @@
+import { onlineManager } from '@tanstack/vue-query'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent, h } from 'vue'
 
+import { ErrorCode } from '@shared/api/errors/errorCode'
 import { buildUser, toUserDto } from '@testing/factories/user.factory'
 import { renderWithPlugins } from '@testing/render'
 
@@ -143,19 +145,6 @@ describe('useAuth', () => {
     expect(http.history.post).toHaveLength(0)
   })
 
-  it('logs out without a session-expired toast when the access token is already dead', async () => {
-    const { http, auth, notifier, runtime } = renderAuth({ accessToken: 'dead' })
-    http.onPost(/\/auth\/logout$/).reply(401, { code: 'UNAUTHORIZED' })
-
-    await auth().logout()
-    await flushPromises()
-
-    expect(http.history.post.map((r) => r.url)).not.toContain('/auth/refresh')
-    expect(notifier.error).not.toHaveBeenCalled()
-    expect(auth().isAuthenticated.value).toBe(false)
-    expect(runtime.router.currentRoute.value.name).toBe('auth.login')
-  })
-
   it('does not call GET /me without a session', async () => {
     const { http, auth } = renderAuth()
     http.onPost(/\/auth\/refresh$/).reply(401, { message: 'Missing refresh token' })
@@ -228,5 +217,144 @@ describe('useAuth', () => {
     expect(http.history.post.map((r) => r.url)).toEqual(['/auth/logout-all'])
     expect(auth().isAuthenticated.value).toBe(false)
     expect(runtime.router.currentRoute.value.name).toBe('auth.login')
+  })
+})
+
+describe.each([
+  ['logout', '/auth/logout'],
+  ['logoutAll', '/auth/logout-all'],
+] as const)('useAuth().%s when the session is not easily revoked', (action, url) => {
+  afterEach(() => {
+    onlineManager.setOnline(true)
+  })
+
+  const postsOf = (http: ReturnType<typeof renderAuth>['http']) =>
+    http.history.post.map((request) => [request.url, request.headers?.Authorization])
+
+  /** Đúng một thông báo "phiên có thể chưa được đóng". */
+  function expectNotRevokedNotice(notifier: ReturnType<typeof renderAuth>['notifier'], status: number) {
+    expect(notifier.error).toHaveBeenCalledTimes(1)
+    expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status, code: ErrorCode.SESSION_NOT_REVOKED })
+  }
+
+  /** Phiên đã nạp Tài khoản và dữ liệu, access token hết hạn; `signOut` bấm đăng xuất rồi chờ điều hướng xong. */
+  async function renderExpired() {
+    const result = renderAuth({ accessToken: 'expired' })
+    result.http.onGet(/\/me$/).reply(200, ME)
+    await result.auth().ensureUser()
+    expect(result.auth().user.value?.id).toBe(USER.id)
+    result.runtime.queryClient.setQueryData(['account-data'], { secret: true })
+    const signOut = async () => {
+      await result.auth()[action]()
+      await flushPromises()
+    }
+    const expectLoggedOut = () => {
+      expect(result.auth().isAuthenticated.value).toBe(false)
+      expect(result.auth().user.value).toBeNull()
+      expect(result.runtime.queryClient.getQueryData(['account-data'])).toBeUndefined()
+      expect(result.runtime.router.currentRoute.value.fullPath).toBe('/login')
+    }
+    return { ...result, signOut, expectLoggedOut }
+  }
+
+  it('refreshes an expired access token once, then revokes the session with the new token', async () => {
+    const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+    http.onPost(url).replyOnce(401, { code: 'UNAUTHORIZED' }).onPost(url).reply(200, { message: 'ok' })
+    http.onPost('/auth/refresh').reply(200, { accessToken: 'fresh' })
+
+    await signOut()
+
+    expect(postsOf(http)).toEqual([
+      [url, 'Bearer expired'],
+      ['/auth/refresh', undefined],
+      [url, 'Bearer fresh'],
+    ])
+    expectLoggedOut()
+    expect(notifier.error).not.toHaveBeenCalled()
+  })
+
+  it('goes to a plain login page without a toast when Backend already ended the session', async () => {
+    const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+    http.onPost(url).reply(401, { code: 'UNAUTHORIZED' })
+    http.onPost('/auth/refresh').reply(401, { code: 'UNAUTHORIZED' })
+
+    await signOut()
+
+    expect(postsOf(http).map(([path]) => path)).toEqual([url, '/auth/refresh'])
+    expectLoggedOut()
+    expect(notifier.error).not.toHaveBeenCalled()
+  })
+
+  it('does not refresh again when the new token is refused too, and says the session may still be open', async () => {
+    const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+    http.onPost(url).reply(401, { code: 'UNAUTHORIZED' })
+    http.onPost('/auth/refresh').reply(200, { accessToken: 'fresh' })
+
+    await signOut()
+
+    expect(postsOf(http).map(([path]) => path)).toEqual([url, '/auth/refresh', url])
+    expectLoggedOut()
+    expectNotRevokedNotice(notifier, 401)
+  })
+
+  it.each([
+    ['network error', 'logout', 0],
+    ['500', 'logout', 500],
+    ['429', 'logout', 429],
+    ['network error', 'refresh', 0],
+    ['503', 'refresh', 503],
+    ['429', 'refresh', 429],
+  ] as const)(
+    'still logs out and says once that the session may still be open on a %s at the %s call',
+    async (_label, failing, status) => {
+      const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+      if (failing === 'refresh') http.onPost(url).reply(401, { code: 'UNAUTHORIZED' })
+      const failingCall = http.onPost(failing === 'refresh' ? '/auth/refresh' : url)
+      if (status === 0) failingCall.networkError()
+      else failingCall.reply(status, {})
+
+      await signOut()
+
+      expectLoggedOut()
+      expectNotRevokedNotice(notifier, status)
+    },
+  )
+
+  // Vue Query tạm dừng mutation khi trình duyệt báo mất mạng: đăng xuất không được chờ có mạng lại.
+  it('logs out at once while the browser is offline', async () => {
+    const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+    http.onPost(url).networkError()
+    onlineManager.setOnline(false)
+
+    void signOut()
+    await flushPromises()
+
+    expectLoggedOut()
+    expectNotRevokedNotice(notifier, 0)
+  })
+
+  it('says the session may still be open when the call sent again with the new token fails', async () => {
+    const { http, notifier, signOut, expectLoggedOut } = await renderExpired()
+    http.onPost(url).replyOnce(401, { code: 'UNAUTHORIZED' }).onPost(url).reply(503, {})
+    http.onPost('/auth/refresh').reply(200, { accessToken: 'fresh' })
+
+    await signOut()
+
+    expectLoggedOut()
+    expectNotRevokedNotice(notifier, 503)
+  })
+
+  it('ends on a plain login page when a request of the page shares the refused refresh', async () => {
+    const { http, runtime, signOut, expectLoggedOut } = await renderExpired()
+    http.onGet('/orders').reply(401, { code: 'UNAUTHORIZED' })
+    http.onPost(url).reply(401, { code: 'UNAUTHORIZED' })
+    http.onPost('/auth/refresh').reply(401, { code: 'UNAUTHORIZED' })
+
+    const pageRequest = runtime.http.get('/orders').catch(() => undefined)
+    await Promise.all([pageRequest, signOut()])
+    await flushPromises()
+
+    expect(postsOf(http).filter(([path]) => path === '/auth/refresh')).toHaveLength(1)
+    expectLoggedOut()
   })
 })

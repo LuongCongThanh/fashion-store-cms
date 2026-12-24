@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/vue-query'
 import { computed, readonly } from 'vue'
 
 import { useAuthApi } from '@modules/auth/lib/api/auth.api'
-import { useLoadSessionAccount } from '@modules/auth/lib/queries/useAuthMutations'
+import { useLoadSessionAccount, useSignOut } from '@modules/auth/lib/queries/useAuthMutations'
 import { useAuthStore } from '@modules/auth/lib/stores/auth.store'
 import { ApiError, isApiError } from '@shared/api/errors/apiError'
 import { ErrorCode } from '@shared/api/errors/errorCode'
@@ -31,6 +31,7 @@ export function useAuth() {
   // Nạp Tài khoản của phiên đang có (guard, F5). Backend từ chối Tài khoản Khách hàng ngay ở `POST /auth/login`
   // (`X-Client-Surface: backoffice`, BR-AUTH-08), nên CMS không tự chặn theo loại tài khoản.
   const loadSessionAccount = useLoadSessionAccount()
+  const runSignOut = useSignOut()
 
   const isAuthenticated = computed(() => session.getAccessToken() !== null)
 
@@ -72,7 +73,10 @@ export function useAuth() {
     await openSession(accessToken)
   }
 
-  /** Xoá state cục bộ; `revoke` = báo BE thu hồi refresh cookie. Best-effort: lỗi thu hồi không chặn đăng xuất. */
+  /**
+   * CMS tự kết thúc phiên (nạp Tài khoản lỗi): xoá state cục bộ; `revoke` = báo BE thu hồi refresh cookie.
+   * Best-effort: lỗi thu hồi không chặn. Người dùng bấm đăng xuất thì đi qua `signOut`.
+   */
   async function endSession({ revoke }: { revoke: boolean }) {
     if (revoke) await api.logout().catch(() => undefined)
     store.clearUser()
@@ -119,15 +123,42 @@ export function useAuth() {
     session.signIn({ accessToken })
   }
 
-  function logout() {
-    return endSession({ revoke: true })
+  /**
+   * Gọi lệnh thu hồi phiên. Access token hết hạn (401) thì lấy token mới rồi gọi lại, mỗi việc đúng một lần;
+   * refresh bị từ chối nghĩa là phiên đã chết, không còn gì để thu hồi.
+   */
+  async function revokeSession(revoke: () => Promise<void>) {
+    try {
+      await revoke()
+    } catch (error) {
+      if (!isApiError(error) || error.status !== 401) throw error
+      if (await session.refresh({ silent: true })) await revoke()
+    }
   }
 
-  /** Đăng xuất khỏi mọi thiết bị (US-1205). Best-effort như logout: state cục bộ luôn được xoá. */
-  async function logoutAll() {
-    await api.logoutAll().catch(() => undefined)
-    store.clearUser()
-    await session.logout()
+  /**
+   * Người dùng đăng xuất: state cục bộ luôn được xoá và về trang đăng nhập. Không thu hồi được phiên thì mutation báo
+   * phiên có thể còn mở; lỗi đã báo nên không ném tiếp cho view.
+   */
+  async function signOut(revoke: () => Promise<void>) {
+    await runSignOut(async () => {
+      try {
+        await revokeSession(revoke)
+      } catch (error) {
+        throw isApiError(error) ? new ApiError(error.status, ErrorCode.SESSION_NOT_REVOKED, error.message) : error
+      } finally {
+        await endSession({ revoke: false })
+      }
+    }).catch(() => undefined)
+  }
+
+  function logout() {
+    return signOut(api.logout)
+  }
+
+  /** Đăng xuất khỏi mọi thiết bị (US-1205). */
+  function logoutAll() {
+    return signOut(api.logoutAll)
   }
 
   return {

@@ -1,0 +1,11 @@
+{
+  "ac": "AC02, AC04",
+  "test": "TC-LOGOUT-003",
+  "title": "TC-LOGOUT-003 signing out of a session that already ended goes to a plain login page without a toast",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.6,
+  "files": [],
+  "collectedAt": "2026-12-24T11:01:01.643Z"
+}
