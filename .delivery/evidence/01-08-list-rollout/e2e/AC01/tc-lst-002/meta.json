@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-LST-002",
+  "title": "TC-LST-002: the order filter controls stay on one line at 640px, and every chip and the clear button are fully visible without page overflow",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.7,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

@@ -1,0 +1,11 @@
+{
+  "ac": "AC03, AC06",
+  "test": "TC-LST-005",
+  "title": "TC-LST-005: the adjust button and the stock status stay inside the table frame and the button opens the dialog at 375px with a long SKU",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.7,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

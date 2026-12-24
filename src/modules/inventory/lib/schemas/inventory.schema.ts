@@ -1,10 +1,14 @@
 import { z } from 'zod'
+
+/** Mọi trạng thái tồn, theo thứ tự hiển thị ở tab. */
+export const INVENTORY_STATUSES = ['in-stock', 'low-stock', 'out-of-stock'] as const
+
 export const inventoryListSchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
   search: z.string().default(''),
   sort: z.enum(['sku', '-sku', 'current', '-current', '-createdAt']).default('sku'),
-  status: z.enum(['in-stock', 'low-stock', 'out-of-stock']).optional(),
+  status: z.enum(INVENTORY_STATUSES).optional(),
 })
 export const stockAdjustSchema = z.object({
   quantity: z.coerce

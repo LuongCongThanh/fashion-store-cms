@@ -419,6 +419,8 @@
     "customerIdLabel": "Khách hàng",
     "minAmountLabel": "Tổng tối thiểu",
     "maxAmountLabel": "Tổng tối đa",
+    "moreFilters": "Bộ lọc khác",
+    "moreFiltersActive": "Bộ lọc khác ({count})",
     "backToList": "Quay lại danh sách đơn",
     "progress": "Tiến trình đơn hàng",
     "terminal": {

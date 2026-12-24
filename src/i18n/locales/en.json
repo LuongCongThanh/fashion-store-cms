@@ -419,6 +419,8 @@
     "customerIdLabel": "Customer",
     "minAmountLabel": "Minimum total",
     "maxAmountLabel": "Maximum total",
+    "moreFilters": "More filters",
+    "moreFiltersActive": "More filters ({count})",
     "backToList": "Back to orders",
     "progress": "Order progress",
     "terminal": {

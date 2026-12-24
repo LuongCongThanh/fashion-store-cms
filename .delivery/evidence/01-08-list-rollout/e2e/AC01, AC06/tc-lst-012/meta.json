@@ -1,0 +1,11 @@
+{
+  "ac": "AC01, AC06",
+  "test": "TC-LST-012",
+  "title": "TC-LST-012: changing the language keeps the current order status tab inside the frame",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.1,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-LST-006",
+  "title": "TC-LST-006: the customer tabs and filter bar fit without page overflow at 375px, and name and status stay inside the table frame",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.9,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

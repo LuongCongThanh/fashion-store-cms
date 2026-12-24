@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-LST-004",
+  "title": "TC-LST-004: the inventory tabs and filter bar fit without page overflow at 375px, and a tab changes the URL and the request",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1,
+  "files": [],
+  "collectedAt": "2026-12-24T09:48:54.134Z"
+}

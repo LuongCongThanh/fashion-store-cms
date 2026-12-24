@@ -1,0 +1,223 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "no filter",
+            "status, payment, dates and amounts active together",
+            "the last of ten status tabs",
+            "a filter that sits behind the more-filters button"
+          ],
+          "invalid": [
+            "unknown status in the URL: the All tab is current and no chip shows"
+          ]
+        }
+      },
+      "cases": [
+        "shows no chip and no clear button while no filter is active",
+        "names the status, payment, date and amount of each chip in the app language instead of the raw value",
+        "a status tab sets status, returns to page 1 and keeps the other filters",
+        "opens and closes the more-filters row, and its button counts the active filters inside",
+        "removes a filter that sits in the closed row through its chip",
+        "keeps the full long customer name as a title and formats the created date",
+        "formats a date without a time and follows the app locale",
+        "TC-LST-001: opening the order list on its last status shows that tab inside the frame at 1280px and 375px, and a tab changes the URL and the request",
+        "TC-LST-002: the order filter controls stay on one line at 1280px and 640px, and every chip and the clear button are fully visible without page overflow",
+        "TC-LST-003: at 375px the order filters stack, more filters opens from the keyboard and every control is fully visible",
+        "TC-LST-009: in English at 375px the longest status of the list is fully visible next to a long name",
+        "keeps the calendar date on a machine west of UTC",
+        "TC-LST-010: the order number and status stay inside the table frame at 1280px, 768px and 640px with a long customer name",
+        "TC-LST-011: below 640px the list shows only its name, status and action columns",
+        "TC-LST-012: changing the language keeps the current order status tab inside the frame"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "no status",
+            "each of PENDING, ACTIVE, DISABLED",
+            "long name and long email"
+          ],
+          "invalid": [
+            "unknown status in the URL: the All tab is current"
+          ]
+        }
+      },
+      "cases": [
+        "choosing a status tab sends that status and leaves q out while the search is empty",
+        "removes one active filter without dropping the other",
+        "keeps the full long name and email as titles",
+        "TC-LST-006: the customer tabs and filter bar fit without page overflow at 1280px, 640px and 375px, and name and status stay inside the table frame",
+        "TC-LST-009: in English at 375px the longest status of the list is fully visible next to a long name",
+        "TC-LST-011: below 640px the list shows only its name, status and action columns",
+        "TC-LST-014: at 640px every filter control is fully visible with a long search term"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "each stock status",
+            "long SKU",
+            "account with inventory:write"
+          ],
+          "invalid": [
+            "account without inventory:write: no action column"
+          ]
+        }
+      },
+      "cases": [
+        "a stock status tab sends that status and its chip removes it",
+        "names the adjust button of each row with its SKU",
+        "shows no action column without inventory:write",
+        "TC-LST-004: the inventory tabs and filter bar fit without page overflow at 1280px, 640px and 375px",
+        "TC-LST-005: the adjust button and the stock status stay inside the table frame and the button opens the dialog at 1280px, 768px, 640px and 375px with a long SKU",
+        "TC-LST-009: in English at 375px the longest status of the list is fully visible next to a long name",
+        "shows the available quantity as a line under each SKU in the app language",
+        "TC-LST-011: below 640px the list shows only its name, status and action columns",
+        "TC-LST-013: the inventory list shows the available quantity under the SKU only below 640px",
+        "TC-LST-014: at 640px every filter control is fully visible with a long search term"
+      ]
+    },
+    {
+      "id": "AC04",
+      "traits": [
+        "ui-change",
+        "user-flow"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "no status",
+            "each of the five voucher statuses",
+            "a 32 character code"
+          ],
+          "invalid": [
+            "unknown status in the URL: the All tab is current"
+          ]
+        }
+      },
+      "cases": [
+        "a voucher status tab sends that status, returns to page 1 and keeps the search",
+        "removes one active filter without dropping the other",
+        "TC-LST-007: the voucher tabs and filter bar fit without page overflow at 1280px, 640px and 375px, and code and status stay inside the table frame",
+        "TC-LST-009: in English at 375px the longest status of the list is fully visible next to a long name",
+        "TC-LST-011: below 640px the list shows only its name, status and action columns",
+        "TC-LST-014: at 640px every filter control is fully visible with a long search term"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "long name",
+            "long email shown in place of a missing name"
+          ],
+          "invalid": [
+            "no filter in the API: no tabs and no filter bar"
+          ]
+        }
+      },
+      "cases": [
+        "shows neither status tabs nor a search box",
+        "TC-LST-008: name and status stay inside the table frame at 375px and the page does not scroll sideways",
+        "TC-LST-009: in English at 375px the longest status of the list is fully visible next to a long name",
+        "TC-LST-011: below 640px the list shows only its name, status and action columns",
+        "TC-LST-010: the internal account name and status stay inside the table frame at 1280px, 768px and 640px with a long name and email"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e",
+        "a11y"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "a list with more than four filters",
+            "a list with one action per row",
+            "a tab group wider than its frame"
+          ],
+          "invalid": [
+            "a list whose API takes no filter"
+          ]
+        }
+      },
+      "cases": [
+        "opens and closes the more-filters row, and its button counts the active filters inside",
+        "shows neither status tabs nor a search box",
+        "names the adjust button of each row with its SKU",
+        "DESIGN.md states each of these reusable exceptions, and TC-LST-001, TC-LST-003, TC-LST-005 and TC-LST-008 show the same behaviour"
+      ]
+    }
+  ]
+}

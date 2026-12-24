@@ -5,12 +5,13 @@ import { useT } from '@i18n/i18n'
 import CustomerFilters from '@modules/customers/lib/components/CustomerFilters.vue'
 import CustomerTable from '@modules/customers/lib/components/CustomerTable.vue'
 import { useCustomersQuery } from '@modules/customers/lib/queries/useCustomersQuery'
-import { customerListSchema } from '@modules/customers/lib/schemas/customerList.schema'
+import { CUSTOMER_STATUSES, customerListSchema } from '@modules/customers/lib/schemas/customerList.schema'
+import SavedFilterTabs from '@shared/components/list/SavedFilterTabs.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'
 const { t } = useT()
-const { params, setFilter, setPage } = useListState(customerListSchema)
+const { params, setFilter, filterLocation, setPage, reset } = useListState(customerListSchema)
 const query = useCustomersQuery(
   computed(() => ({
     page: params.value.page,
@@ -19,12 +20,21 @@ const query = useCustomersQuery(
     status: params.value.status,
   })),
 )
+const statusTabs = computed(() =>
+  [undefined, ...CUSTOMER_STATUSES].map((status) => ({
+    key: status ?? 'all',
+    label: status ? t(`customers.status.${status}`) : t('common.all'),
+    to: filterLocation('status', status),
+    current: params.value.status === status,
+  })),
+)
 </script>
 
 <template>
   <div class="space-y-4">
     <PageHeader :title="t('dashboard.customers')" />
-    <CustomerFilters :search="params.search" :status="params.status" @filter="setFilter" />
+    <SavedFilterTabs :label="t('common.statusTabs')" :items="statusTabs" />
+    <CustomerFilters :search="params.search" :status="params.status" @filter="setFilter" @clear="reset" />
     <CustomerTable
       :data="query.data.value?.data ?? []"
       :loading="query.isPending.value"

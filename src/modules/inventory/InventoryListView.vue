@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import UButton from '@nuxt/ui/components/Button.vue'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useT } from '@i18n/i18n'
 import { useAuth } from '@modules/auth/lib/composables/useAuth'
@@ -8,7 +8,12 @@ import { useInventoryQuery, useStockAdjustMutation } from '@modules/inventory/li
 import InventoryFilters from '@modules/inventory/lib/components/InventoryFilters.vue'
 import InventoryTable from '@modules/inventory/lib/components/InventoryTable.vue'
 import StockAdjustDialog from '@modules/inventory/lib/components/StockAdjustDialog.vue'
-import { inventoryListSchema, stockAdjustSchema } from '@modules/inventory/lib/schemas/inventory.schema'
+import {
+  INVENTORY_STATUSES,
+  inventoryListSchema,
+  stockAdjustSchema,
+} from '@modules/inventory/lib/schemas/inventory.schema'
+import SavedFilterTabs from '@shared/components/list/SavedFilterTabs.vue'
 import PageHeader from '@shared/components/page/PageHeader.vue'
 import DataTablePagination from '@shared/components/table/DataTablePagination.vue'
 import { useListState } from '@shared/composables/useListState'
@@ -16,8 +21,16 @@ import { useListState } from '@shared/composables/useListState'
 import type { InventoryItem } from '@modules/inventory/lib/types/inventory.types'
 const { t } = useT()
 const { can } = useAuth()
-const { params, setFilter, setPage, setSort } = useListState(inventoryListSchema)
+const { params, setFilter, filterLocation, setPage, setSort, reset } = useListState(inventoryListSchema)
 const query = useInventoryQuery(params)
+const statusTabs = computed(() =>
+  [undefined, ...INVENTORY_STATUSES].map((status) => ({
+    key: status ?? 'all',
+    label: status ? t(`inventory.status.${status}`) : t('common.all'),
+    to: filterLocation('status', status),
+    current: params.value.status === status,
+  })),
+)
 const mutation = useStockAdjustMutation()
 const selected = ref<InventoryItem>()
 const errors = ref<Record<string, string>>({})
@@ -50,10 +63,11 @@ function openAdjust(item: InventoryItem) {
   <div class="space-y-4">
     <PageHeader :title="t('inventory.title')">
       <template #actions>
-        <UButton to="/inventory/movements" variant="outline">{{ t('inventory.movements') }}</UButton>
+        <UButton to="/inventory/movements" color="neutral" variant="outline">{{ t('inventory.movements') }}</UButton>
       </template>
     </PageHeader>
-    <InventoryFilters :search="params.search" :status="params.status" @filter="setFilter" />
+    <SavedFilterTabs :label="t('common.statusTabs')" :items="statusTabs" />
+    <InventoryFilters :search="params.search" :status="params.status" @filter="setFilter" @clear="reset" />
     <InventoryTable
       :data="query.data.value?.data ?? []"
       :loading="query.isPending.value"

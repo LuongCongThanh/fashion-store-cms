@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import type { VoucherStatus } from '@modules/vouchers/lib/api/vouchers.api'
+
 const optionalLimit = z.number().int().min(1).nullable()
 
 /**
@@ -32,9 +34,18 @@ export const voucherSchema = z
   })
 export type VoucherInput = z.infer<typeof voucherSchema>
 
+/** Mọi trạng thái Voucher theo Contract, theo thứ tự hiển thị ở tab. */
+export const VOUCHER_STATUSES = [
+  'ACTIVE',
+  'UPCOMING',
+  'ENDED',
+  'EXHAUSTED',
+  'DISABLED',
+] as const satisfies readonly VoucherStatus[]
+
 export const voucherListSchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
   search: z.string().default(''),
-  status: z.enum(['ACTIVE', 'UPCOMING', 'ENDED', 'EXHAUSTED', 'DISABLED']).optional(),
+  status: z.enum(VOUCHER_STATUSES).optional(),
 })
