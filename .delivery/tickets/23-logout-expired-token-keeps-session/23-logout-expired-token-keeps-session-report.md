@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [23](../../../docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md) — Thu hồi phiên Backend khi đăng xuất với access token hết hạn |
+| Ticket | [23](../../../docs/supporting/plan/tasks/done/23-logout-expired-token-keeps-session.md) — Thu hồi phiên Backend khi đăng xuất với access token hết hạn |
 | Code | `fix/23-logout-expired-token-keeps-session` — commits: `git log --oneline --grep "23"` |
 | Date | 2026-12-24 |
 | Mode | full (slice S1) |

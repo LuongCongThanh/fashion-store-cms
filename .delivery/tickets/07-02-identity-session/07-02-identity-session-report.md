@@ -12,7 +12,7 @@
 
 Chạy trên be-demo local với Contract Version `openapi-v0.22.0`. AC02, AC05 và AC06 đạt.
 
-**AC01 chưa đạt.** Đăng nhập, refresh khi token hết hạn thật, refresh lỗi và đăng xuất khi token còn hạn đều đúng. Nhưng đăng xuất khi access token đã hết hạn không thu hồi phiên ở Backend: tải lại trang là vào lại tài khoản cũ. Lỗi được tách sang [Ticket 23](../../../docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md); 07/02 còn mở.
+**AC01 chưa đạt.** Đăng nhập, refresh khi token hết hạn thật, refresh lỗi và đăng xuất khi token còn hạn đều đúng. Nhưng đăng xuất khi access token đã hết hạn không thu hồi phiên ở Backend: tải lại trang là vào lại tài khoản cũ. Lỗi được tách sang [Ticket 23](../../../docs/supporting/plan/tasks/done/23-logout-expired-token-keeps-session.md); 07/02 còn mở.
 
 Không sửa `src/` hay `e2e/`.
 
@@ -39,7 +39,7 @@ Evidence index: `.delivery/evidence/07-02-identity-session/INDEX.md`. Look first
 
 ## 3. External requests
 
-Không cần repo khác làm gì. AC01 chờ [Ticket 23](../../../docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md) của CMS: waiting. Khi xong, chạy lại R5.
+Không cần repo khác làm gì. AC01 chờ [Ticket 23](../../../docs/supporting/plan/tasks/done/23-logout-expired-token-keeps-session.md) của CMS: waiting. Khi xong, chạy lại R5.
 
 Nguyên nhân: CMS gọi `/auth/logout` với `noRefresh` (`src/modules/auth/lib/api/auth.api.ts`), nên `401` không kích hoạt refresh (`src/shared/api/client/httpClient.ts:118`) và `useAuth` nuốt lỗi. Backend chặn token hết hạn bằng `@Authorize()` trước khi thu hồi phiên và xoá cookie. Đề xuất sửa ở CMS: refresh một lần rồi gọi lại; cách này sửa cả `logout-all` và không đổi Contract.
 

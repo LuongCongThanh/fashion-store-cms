@@ -2,7 +2,7 @@
 
 | Mode | Slices | Delivery target | Spec → publish | Batch |
 | --- | --- | --- | --- | --- |
-| full | 1 | review | 2026-12-24 → chưa publish | none |
+| full | 1 | pr | 2026-12-24 → 2026-12-24 (#229) | none |
 
 ## Went well
 

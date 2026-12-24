@@ -3,10 +3,10 @@
   "url": "docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md",
   "title": "Revoke the Backend session when logging out with an expired access token",
   "type": "bug",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "fix/23-logout-expired-token-keeps-session",
   "mode": "full",
-  "next": "phase 6: source check, then commit",
+  "next": "delivered",
   "gates": {
     "g1": "2026-12-24",
     "g2": "2026-12-24"
@@ -79,7 +79,12 @@
   "acceptedPreexisting": [],
   "acceptedRedTests": [],
   "notes": {},
-  "commits": [],
+  "commits": [
+    {
+      "sha": "400063b3a618e821965228f79668b25ea08effc6",
+      "date": "2026-12-24T18:51:10+07:00"
+    }
+  ],
   "pushMode": "one-commit",
   "sessions": [
     {
@@ -128,13 +133,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-24T11:50:24.878Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T11:52:03.673Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-24T11:50:24.878Z",
-    "reason": "G2: user approved commit, push and PR into dev on 2026-12-24"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T11:52:03.673Z",
+    "reason": "G2 ship approval recorded; ship-pr opened PR 229"
   },
   "deliveryTarget": "pr",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24-23-logout-expired-token-keeps-session.md",

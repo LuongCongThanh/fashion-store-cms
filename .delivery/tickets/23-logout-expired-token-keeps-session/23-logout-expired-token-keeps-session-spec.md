@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [23](../../../docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md) |
+| Ticket | [23](../../../docs/supporting/plan/tasks/done/23-logout-expired-token-keeps-session.md) |
 | Linked docs | [report 07/02](../07-02-identity-session/07-02-identity-session-report.md) (bước R5) |
 | API contract | `openapi-v0.22.0` (đang pin, không đổi) |
 | External status | ready: be-demo local và Mailpit chạy (2026-12-24) |

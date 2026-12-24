@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 229
 blocked-by: []
 ---
 
@@ -10,7 +10,7 @@ blocked-by: []
 
 **Mức độ: cao (bảo mật phiên).** Trên máy dùng chung, người ngồi vào sau chỉ cần tải lại trang là vào được CMS bằng tài khoản của người vừa "đăng xuất", với đủ Quyền của người đó. CMS đã hiện trang Login nên người đăng xuất không biết phiên còn sống. Dễ gặp: chỉ cần để yên CMS quá hạn access token (900 giây trên Backend local) rồi bấm "Đăng xuất" trước mọi thao tác khác.
 
-**Các bước tái hiện** (Backend thật, [07/02](07-mvp-api-integration/issues/02-identity-session.md) bước R5):
+**Các bước tái hiện** (Backend thật, [07/02](../todo/07-mvp-api-integration/issues/02-identity-session.md) bước R5):
 
 1. Đăng nhập CMS, để yên trang tới khi access token hết hạn.
 2. Mở menu tài khoản, bấm "Đăng xuất". CMS về trang Login.
@@ -36,7 +36,7 @@ blocked-by: []
 - [x] Người dùng đăng xuất mà không thu hồi được phiên vì mất mạng, `5xx` hoặc `429` (ở lệnh đăng xuất hoặc ở lần refresh): vẫn xoá state cục bộ và về Login, kèm thông báo phiên có thể chưa được đóng. Áp dụng cho cả hai kiểu đăng xuất. Chữ đề xuất: vi "Có thể phiên chưa được đóng. Hãy đăng nhập lại rồi đăng xuất lần nữa."; en "Your session may still be open. Sign in again, then sign out."
 - [x] Sửa test đang khoá hành vi cũ: `useAuth.spec.ts`, `logs out without a session-expired toast when the access token is already dead`.
 
-**Ngoài phạm vi.** Đổi endpoint của Backend; dữ liệu của Tài khoản không bị xoá khi hết phiên giữa chừng ([Ticket 24](24-clear-account-data-on-session-expiry.md)).
+**Ngoài phạm vi.** Đổi endpoint của Backend; dữ liệu của Tài khoản không bị xoá khi hết phiên giữa chừng ([Ticket 24](../todo/24-clear-account-data-on-session-expiry.md)).
 
 **Quyết định** (người dùng, 24/12/2026). Đăng xuất gặp lỗi mạng, `5xx` hoặc `429` thì vẫn về Login và báo cho người dùng biết phiên có thể chưa được đóng, không im lặng.
 
@@ -47,6 +47,12 @@ blocked-by: []
 - [x] Test: `logout` và `logoutAll` gặp lỗi mạng, `5xx`, `429` → về Login và hiện đúng một thông báo, chữ có ở cả `vi.json` và `en.json`; đăng xuất thành công hoặc phiên đã chết (`401`) thì không hiện thông báo.
 - [x] Chạy lại bước R5 của 07/02 trên Backend local, cho cả "Đăng xuất" và "Đăng xuất khỏi mọi thiết bị": tải lại trang vẫn ở Login. Sau đó tick tiêu chí 1 của 07/02 và cập nhật CMS-AUTH-03.c trong [traceability.md](../../../../canonical/testing/traceability.md).
 - [x] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+
+## Kết quả
+
+PR #229. "Đăng xuất" và "Đăng xuất khỏi mọi thiết bị" nhận `401` thì refresh một lần rồi gọi lại một lần, nên phiên ở Backend được thu hồi. Phiên đã chết thì về Login im lặng; không thu hồi được phiên thì vẫn về Login kèm một thông báo. Sau khi đăng xuất, Session không refresh hay restore tới lần đăng nhập kế tiếp. Đã kiểm trên Backend local với token hết hạn thật.
+
+Chưa kiểm: lỗi mạng, `5xx`, `429` do Backend thật gây ra (chỉ giả lập). Backend không phản hồi thì đăng xuất chờ hết timeout của từng lệnh, không có chỉ báo đang chạy.
 
 ## Comments
 
