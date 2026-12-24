@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md",
   "title": "07 — Phase 4.1: Product list làm reference cho archetype List",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "feature/01-07-product-list-reference",
   "gates": {
     "g1": "2026-12-24",
@@ -93,7 +93,12 @@
     "Q5": "components/ may not import vue-router, but RouterLink is registered globally and TableLink, DashboardQueue already render it from a to prop. Order, Customer, Inventory and Voucher list schemas have status; Internal account has none.",
     "probe": "HEAD probe of /products with a mocked API, vi/en, light/dark, 1280/768/375: no control without a name, no console error. Defects found are listed in spec section 4."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "a2669a3caed0555d70a2101229799cd0bc3d90a2",
+      "date": "2026-12-24T11:22:55+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-07-product-list-reference.md",
   "mode": "lite",
@@ -105,13 +110,13 @@
       "since": "2026-12-24T01:48:05.529Z"
     }
   ],
-  "next": "source check, then commit",
+  "next": "delivered",
   "blocked": [],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-24T04:22:45.853Z",
-    "reason": "G2: user 2026-12-24 approved shipping (commit, push, PR into dev) and accepted the tall Order filter bar at 375px until 01-08"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T04:40:55.307Z",
+    "reason": "G2 ship approval recorded; ship-pr opened PR #224"
   },
   "transitions": [
     {
@@ -153,6 +158,11 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-24T04:22:45.853Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T04:40:55.307Z"
     }
   ],
   "pushMode": "one-commit",

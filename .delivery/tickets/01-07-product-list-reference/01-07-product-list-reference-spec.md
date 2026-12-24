@@ -61,6 +61,7 @@ The only home of ticket decisions; plan and report never copy them. Each cell �
 | Q8 | AC02 | Một dòng ở 375px | cuộn trong thanh / xếp dọc | Cuộn trong thanh như 5 bộ lọc khác | Dùng `FilterBar` nguyên trạng | default: DESIGN.md "Thanh lọc"; `FilterBar.vue` | no |
 | Q9 | AC03 | Danh sách không có ảnh | chi tiết tại dòng / gọi API từng dòng | Chi tiết tại dòng | Ảnh và ảnh giả chỉ ở `ProductPreview` | default: DESIGN.md mục Layout, "Sản phẩm và Danh mục" | no |
 | Q10 | AC02 | Ở 375px ô Danh mục bị khuất trong thanh một dòng | xếp dòng dưới `sm` / giữ một dòng | Xếp dòng | Dưới `sm` mỗi control một dòng, rộng hết thanh; thay Q8 | user, 2026-12-24 | DESIGN.md |
+| Q11 | AC02 | Đơn hàng có 8 control, thanh lọc cao 482px ở 375px | chấp nhận / thu gọn ngay | Chấp nhận tới 01-08 | Giữ xếp dòng; 01-08 xem lại | user, G2 2026-12-24 | no |
 
 New glossary terms: none.
 
@@ -76,7 +77,7 @@ Mode: lite. One slice `S1`.
 
 Strings / locale keys: `common.statusTabs` ("Lọc theo trạng thái" / "Filter by status"). Loading / error / empty: không đổi. Shared-environment writes: none.
 
-Shared files: `useListState.ts` (thêm hàm, 8 view dùng), `ActiveFilterTags.vue` (Order, Product; cắt giá trị dài, xuống dòng dưới `sm`), `FilterBar.vue` (5 list khác cũng xếp dòng dưới `sm`), hai file locale (thêm khoá), `docs/canonical/testing/traceability.md`.
+Shared files: `useListState.ts` (thêm hàm, 8 view dùng), `ActiveFilterTags.vue` (Order, Product; cắt giá trị dài, xuống dòng dưới `sm`), `FilterBar.vue` (5 list khác cũng xếp dòng dưới `sm`), hai file locale (thêm khoá), `docs/canonical/testing/traceability.md`. Khi đóng: `docs/supporting/plan/README.md`, `08-list-rollout.md`.
 
 Test cũ phải sửa: `ProductListView.spec.ts` tìm `[role="tab"]` "Bản nháp"; đổi sang link trong `nav`. Không E2E nào bấm tab của màn này (`ProductEditor`, `UiAudit` bấm tab trang sửa).
 

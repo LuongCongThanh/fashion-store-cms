@@ -1,6 +1,6 @@
 # 07 — Phase 4.1: Product list làm reference cho archetype List
 
-Status: in-progress
+Status: done
 Blocked by: 05, 06
 
 Áp archetype List lên `ProductListView`: page header, tab bộ lọc đã lưu (`<nav>` + `aria-current`, đếm qua badge `soft`), thanh lọc một dòng kèm chip, bảng compact có ảnh nhỏ (khi thiếu ảnh dùng ảnh giả theo `DESIGN.md`), phân trang.
@@ -28,3 +28,14 @@ Test: ProductListView spec cho tab đổi query, chip bỏ lọc, fixture xấu 
   - Kiểm trình duyệt bằng API giả (chưa kiểm với Backend thật: không có tài khoản đăng nhập): `vi`/`en`, sáng/tối, 1280px và 375px, thêm 768px với dữ liệu dài nhất; bàn phím đi qua tab, ô tìm, bộ lọc, chip; menu ⋯ mở bằng Enter, đóng bằng Esc và trả focus.
   - Còn lại ngoài ticket: `TableLink` cắt tên dài nhưng không hiện dấu "…" vì ô bảng đặt `white-space: nowrap`; tên đầy đủ vẫn có ở `title`. Lỗi có từ trước, ở component dùng chung.
 - 2026-12-24 (user quyết): duyệt màn này làm reference cho ticket 08. Dưới `sm` thanh lọc xếp dòng để thấy đủ mọi control, áp cả cho các list trong ticket 08. `DESIGN.md` và CMS-UI-06.b đã sửa theo. `FilterBar` là component chung nên Đơn hàng, Khách hàng, Tồn kho, Biến động tồn kho và Voucher cũng xếp dòng dưới `sm` ngay từ thay đổi này; từ `sm` trở lên không đổi.
+
+## Kết quả
+
+Giao qua PR [#224](https://github.com/LuongCongThanh/fashion-store-cms/pull/224). User đã duyệt màn này làm reference cho ticket 08 (2026-12-24).
+
+- Tab trạng thái là `<nav>` + `RouterLink` với đúng một `aria-current="page"`, không có số đếm vì API không trả. Bằng chứng: TC-PRL-001, CMS-UI-06.a.
+- Thanh lọc một dòng từ `sm`, xếp dòng dưới `sm`; mỗi bộ lọc có chip bỏ riêng. Bằng chứng: TC-PRL-002, CMS-UI-06.b.
+- Bảng compact, cột ⋯ ghim mép phải, tên danh mục dài bị cắt và có `title`. Ảnh và ảnh giả nằm ở chi tiết mở trong dòng vì danh sách API không trả ảnh. Bằng chứng: TC-PRL-003, CMS-UI-06.c.
+- `DESIGN.md` đã ghi các quyết định mới về tab, thanh lọc, cột ghim và chiều cao bảng.
+
+Chưa kiểm: màn trên Backend thật; mọi lượt kiểm trình duyệt dùng API giả. Giới hạn khi áp cho list khác nằm ở comment 2026-12-24 phía trên.
