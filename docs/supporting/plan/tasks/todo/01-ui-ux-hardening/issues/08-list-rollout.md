@@ -1,6 +1,6 @@
 # 08 — Phase 4.1: rollout archetype List
 
-Status: in-progress
+Status: done
 Blocked by: 07
 
 Áp pattern của #07 cho list Order, Customer, Inventory, Voucher và Internal account. Exception nào có tính tái dùng thì ghi vào `DESIGN.md` hoặc inventory.
@@ -23,3 +23,15 @@ Test: spec hiện có của từng list vẫn xanh.
   - Dưới `sm`: cột mã hoặc tên nhận phần rộng còn lại và tự cắt, nên Trạng thái luôn thấy đủ trong cả tiếng Việt và tiếng Anh.
   - Kiểm trình duyệt bằng API giả (chưa kiểm với Backend thật): `vi`/`en`, sáng/tối, 1280px và 375px, thêm 768px và 640px với dữ liệu dài nhất; bàn phím đi qua tab, bộ lọc, chip, "Bộ lọc khác", "Điều chỉnh". Danh sách Sản phẩm có computed style giống hệt trước khi sửa ở 18 trạng thái; ảnh chỉ lệch vài pixel ngẫu nhiên ở góc bo, hai lần chụp cùng một code cũng lệch như vậy.
   - Còn lại: ở 1280px với dữ liệu dài nhất, cột cuối của Đơn hàng (Ngày tạo), Voucher (Thời gian) và Khách hàng (Ngày tạo, chỉ tiếng Anh) bị cắt, phải cuộn trong bảng. Ở 375px, số tồn từ năm chữ số làm dòng "Khả dụng" xuống thêm một dòng. Danh sách Sản phẩm (có sẵn, không sửa ở đây): từ tìm kiếm dài làm chip ra ngoài thanh lọc ở 640 và 1280px; cột "Updated" tiếng Anh bị cắt 9px ở 1280px. Màn Đơn hàng và Tồn kho còn gọi `pending-api` (Contract đã có `/admin/orders` và `/admin/inventory`, code chưa nối) nên chỉ kiểm bằng API giả.
+
+## Kết quả
+
+Giao qua PR [#227](https://github.com/LuongCongThanh/fashion-store-cms/pull/227).
+
+- Đơn hàng, Khách hàng, Tồn kho, Voucher có tab trạng thái, thanh lọc kèm chip và nút xoá lọc; Đơn hàng gom năm bộ lọc phụ sau nút "Bộ lọc khác". Bằng chứng: TC-LST-001 tới 007, 012 tới 014; CMS-UI-06.d.
+- Cả năm list có cột Trạng thái ngay sau tên hoặc mã và ẩn bớt cột dưới 640px. Bằng chứng: TC-LST-005 tới 011; CMS-UI-06.e.
+- `DESIGN.md` có thêm bốn luật dùng lại được và sửa lời văn về thanh lọc, nút "Cột hiển thị".
+
+CMS-UI-06.b là `PARTIAL`: ở Product list, từ tìm kiếm dài vẫn đẩy chip ra ngoài thanh lọc ở 640 và 1280px (có từ trước).
+
+Chưa kiểm: Backend thật; mọi lượt chạy dùng API giả.

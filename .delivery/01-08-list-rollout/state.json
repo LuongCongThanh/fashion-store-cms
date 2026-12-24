@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md",
   "title": "08 — Phase 4.1: rollout archetype List",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "feature/01-08-list-rollout",
   "gates": {
     "g1": "2026-12-24",
@@ -107,7 +107,12 @@
     "Q7": "No table combines selection with a pinned column today; the selected-row colour is checked by hand in the browser.",
     "baselines": "None of the seven screens with baselines in 01-13 is one of the five lists. Product list uses SavedFilterTabs and the moved pinned classes and must stay pixel-identical."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "c441ffee4ca3b5e6df98ce7a240094a67c379559",
+      "date": "2026-12-24T16:49:52+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "mode": "full",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/01-08-list-rollout.md",
@@ -119,13 +124,13 @@
       "since": "2026-12-24T04:34:58.680Z"
     }
   ],
-  "next": "commit, push, PR into dev",
+  "next": "delivered",
   "blocked": [],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-24T09:49:51.115Z",
-    "reason": "user approved shipping when the gate is green, 2026-12-24"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T09:50:48.499Z",
+    "reason": "G2 ship approval recorded; PR #227 into dev is open"
   },
   "transitions": [
     {
@@ -167,6 +172,11 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-24T09:49:51.115Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T09:50:48.499Z"
     }
   ],
   "pushMode": "one-commit",
