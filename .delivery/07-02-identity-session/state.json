@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md",
   "title": "Đăng nhập, session và quyền trên API thật",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "gates": {
     "g1": "2026-12-24",
     "g2": "2026-12-24"
@@ -122,12 +122,17 @@
     "Q5": "Trang chi tiết Tài khoản nội bộ cần GET thành công mới hiện nút, nên dùng trang mời: chỉ có một request POST /admin/staff. Không giả response nào ngoài permissions của GET /me.",
     "Q9": "auth.api.ts gọi logout và logoutAll với noRefresh; useAuth nuốt lỗi; Backend đặt @Authorize() trên cả hai nên 401 trước khi thu hồi phiên và xoá cookie."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "2190147851272e16713b236a860f3a5ddfbf77bf",
+      "date": "2026-12-24T16:06:57+07:00"
+    }
+  ],
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
   "branch": "chore/07-02-identity-session",
   "mode": "full",
-  "next": "commit, push, PR into dev",
+  "next": "delivered",
   "sessions": [
     {
       "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
@@ -175,13 +180,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-24T09:06:45.611Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T09:07:48.176Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-24T09:06:45.611Z",
-    "reason": "user approved shipping 2026-12-24; AC01 stays open for Ticket 23"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T09:07:48.176Z",
+    "reason": "G2 ship approval recorded; ticket commit made, PR into dev follows"
   },
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/07-02-identity-session.md",
   "currentSlice": "S1",
