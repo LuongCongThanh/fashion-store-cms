@@ -3,6 +3,8 @@ import MockAdapter from 'axios-mock-adapter'
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
+import type { MutationMeta } from '@tanstack/vue-query'
+
 import { createFakeNotifier } from '@testing/render'
 
 import { createAppRuntime } from './runtime'
@@ -75,7 +77,7 @@ describe('createAppRuntime', () => {
     expect(runtime.queryClient.getQueryData(['products'])).toBeUndefined()
   })
 
-  it('toasts mutation errors globally unless the mutation handles them locally', async () => {
+  it('TC-ERR-002: the runtime toasts an undeclared mutation error once and leaves a declared one to the view', async () => {
     const mock = new MockAdapter(axios.create())
     const notifier = createFakeNotifier()
     const runtime = createAppRuntime({
@@ -86,7 +88,7 @@ describe('createAppRuntime', () => {
     })
     mock.onPost(/\/orders$/).reply(500, {})
     const cache = runtime.queryClient.getMutationCache()
-    const run = (meta?: { errorHandling: 'local' }) =>
+    const run = (meta?: MutationMeta) =>
       cache
         .build(runtime.queryClient, { mutationFn: () => runtime.http.post('/orders', {}), meta })
         .execute(undefined)
@@ -96,7 +98,7 @@ describe('createAppRuntime', () => {
     expect(notifier.error).toHaveBeenCalledTimes(1)
     expect(notifier.error.mock.calls[0]?.[0]).toMatchObject({ status: 500, code: 'SERVER_ERROR' })
 
-    await run({ errorHandling: 'local' })
+    await run({ errors: { 500: { field: 'code', message: 'colors.codeTaken' } } })
     expect(notifier.error).toHaveBeenCalledTimes(1)
   })
 

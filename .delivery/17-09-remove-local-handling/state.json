@@ -1,0 +1,146 @@
+{
+  "key": "17-09-remove-local-handling",
+  "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/09-remove-local-handling.md",
+  "title": "Remove errorHandling local and guard error display with ESLint",
+  "type": "story",
+  "phase": "ship",
+  "branch": "chore/17-09-remove-local-handling",
+  "mode": "lite",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T02:42:28Z",
+      "handoff": {
+        "exports": [
+          "eslint.config.ts: noDynamicParentImport, noApiErrorCheck, noErrorToast"
+        ],
+        "decisions": [
+          "any x.error() except console is reported in *.vue and lib/composables"
+        ],
+        "forNext": [
+          "publish: ADR 0006 done, move Ticket 17 to done/, plan README"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "next": "source check, then commit",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/09-remove-local-handling.md",
+      "version": "e2885de2121f",
+      "snapshot": ".delivery/17-09-remove-local-handling/sources/ticket.md",
+      "sha256": "e2885de2121f54cb61645472ff216a17f4e8cd94eb2f278ecf6e49da1c29a8d9",
+      "fetchedAt": "2026-12-24T01:46:42.201Z",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/issues/09-remove-local-handling.md"
+    },
+    "spec": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md",
+      "version": "18eab4ad9b95",
+      "snapshot": ".delivery/17-09-remove-local-handling/sources/spec.md",
+      "sha256": "18eab4ad9b953683bfd1da33f369852d6c3f03a451f3e45dbd81badf7bbe7f8f",
+      "fetchedAt": "2026-12-24T01:46:42.258Z",
+      "ref": "docs/supporting/plan/tasks/todo/17-declarative-error-handling/spec.md"
+    },
+    "adr": {
+      "kind": "markdown",
+      "url": "docs/canonical/adr/0006-declarative-error-display.md",
+      "version": "70e6b0179998",
+      "snapshot": ".delivery/17-09-remove-local-handling/sources/adr.md",
+      "sha256": "70e6b0179998d2b361841a364a29d99f8544c7e276c13f2e82d4e76781a9c7e1",
+      "fetchedAt": "2026-12-24T01:46:42.328Z",
+      "ref": "docs/canonical/adr/0006-declarative-error-display.md"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "approvedMutations": [],
+  "devRecords": [],
+  "blocked": [],
+  "notes": {
+    "Q2": "Scratch probe of the planned selectors on HEAD: every violating sample red, every allowed sample green, 0 hits over 341 src files. A name-agnostic .error() call selector is needed because selectors cannot follow a variable.",
+    "Q5": "ANSWERED by the user 2026-12-24: fix InventoryListView.vue in this ticket (TC-INV-001).",
+    "codemap": "errorHandling only in vueQuery.d.ts, queryClient.ts, queryClient.spec.ts, runtime.spec.ts. ESLint spec: eslint.config.spec.ts. Links to the ticket folder outside .delivery: ADR 0006 and docs/supporting/plan/README.md (lines 38, 88). CheckDocs skips .delivery.",
+    "AC03": "E2E cells of AC03 and AC04 carry a stated \"not applicable\" (spec Q7); check-test-design stays red for them, accepted by the main session as a tool limitation."
+  },
+  "commits": [],
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "7fec13a4-77cf-4540-9d1a-89dfb9051192",
+      "agent": "claude",
+      "since": "2026-12-24T01:46:52.641Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T01:46:52.641Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T01:46:52.703Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T02:41:22.038Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T03:14:13.543Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T03:14:13.632Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T03:21:31.013Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T03:39:03.150Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T03:39:03.792Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-24T03:39:03.792Z",
+    "reason": "G2: user 2026-12-24 approved shipping (commit, push, PR into dev) and accepted the lint limit"
+  },
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24+17-09-remove-local-handling+01-07-product-list-reference+01-13-quality-gates+07-02-identity-session+01-08-list-rollout/17-09-remove-local-handling.md",
+  "shipStart": 0,
+  "shipBase": "da9d05106f5b1adc8a4035f8bded6dc4583a6766"
+}

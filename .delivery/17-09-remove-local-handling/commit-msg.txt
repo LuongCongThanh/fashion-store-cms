@@ -1,0 +1,6 @@
+refactor: 17-09-remove-local-handling enforce declarative error display
+
+- Remove the errorHandling type and the local branch from the error policy.
+- Ban isApiError in views, and error toasts in views and module composables.
+- Close the stock adjust dialog from onSuccess instead of a try/catch.
+- Record the lint rules, their limit and the CMS-ERROR-01.a evidence.

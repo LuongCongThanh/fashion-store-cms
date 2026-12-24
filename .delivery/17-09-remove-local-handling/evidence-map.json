@@ -1,0 +1,12 @@
+{
+  "TC-ERR-001": "AC01",
+  "TC-ERR-002": "AC01",
+  "TC-LINT-001": "AC03",
+  "TC-LINT-002": "AC03",
+  "TC-LINT-003": "AC03",
+  "TC-LINT-004": "AC03",
+  "TC-INV-001": "AC04",
+  "step:script:docs:check": "AC04",
+  "TC-COL-001": "AC01",
+  "TC-SET-001": "AC01"
+}
