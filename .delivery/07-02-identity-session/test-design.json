@@ -1,0 +1,159 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "backend-dependent"
+      ],
+      "layers": [
+        "unit",
+        "real-api"
+      ],
+      "techniques": [
+        "state-transition"
+      ],
+      "techniqueChecks": {
+        "state-transition": {
+          "valid": [
+            {
+              "from": "guest",
+              "event": "sign in",
+              "to": "signed in",
+              "outcome": "lands on / with the account loaded"
+            },
+            {
+              "from": "access token expired",
+              "event": "open a list",
+              "to": "signed in",
+              "outcome": "one refresh 200, list shown, no toast"
+            },
+            {
+              "from": "signed in",
+              "event": "log out",
+              "to": "guest",
+              "outcome": "login page, still guest after reload"
+            },
+            {
+              "from": "access token expired",
+              "event": "log out",
+              "to": "guest",
+              "outcome": "login page, still guest after reload"
+            }
+          ],
+          "invalid": [
+            {
+              "from": "session revoked elsewhere",
+              "event": "open a list",
+              "outcome": "one refresh 401, /login?redirect=, no further refresh for 15 s"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "signing in opens / and leaves no token in Web Storage",
+        "after the real expiry the next list loads after exactly one refresh, with a new token and no toast",
+        "a refused refresh leads to /login?redirect= with exactly one refresh request and none in the next 15 seconds",
+        "after logging out a reload stays on the login page",
+        "after logging out with an expired access token a reload stays on the login page"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "backend-dependent",
+        "multi-condition"
+      ],
+      "layers": [
+        "component",
+        "unit",
+        "real-api"
+      ],
+      "techniques": [
+        "decision-table"
+      ],
+      "techniqueChecks": {
+        "decision-table": {
+          "conditions": [
+            "role",
+            "permissionShownByCms"
+          ],
+          "rules": [
+            {
+              "when": {
+                "role": "ADMIN",
+                "permissionShownByCms": true
+              },
+              "outcome": "internal accounts and vouchers are in the menu"
+            },
+            {
+              "when": {
+                "role": "STAFF",
+                "permissionShownByCms": false
+              },
+              "outcome": "both are hidden, direct routes show forbidden"
+            },
+            {
+              "when": {
+                "role": "STAFF",
+                "permissionShownByCms": true
+              },
+              "outcome": "Backend answers 403, CMS shows the toast, data unchanged"
+            }
+          ]
+        }
+      },
+      "cases": [
+        "the menu and create buttons match the permissions of GET /me for Admin and shop manager",
+        "a shop manager opening an Admin-only route sees forbidden",
+        "a shop manager sending an invitation gets a real 403, one toast, and no account or email is created",
+        "a shop manager disabling an account gets a real 403 and the account stays ACTIVE"
+      ]
+    },
+    {
+      "id": "AC05",
+      "traits": [
+        "backend-dependent"
+      ],
+      "layers": [
+        "component",
+        "real-api"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "new password",
+            "fresh reset link"
+          ],
+          "invalid": [
+            "old password",
+            "reset link already used",
+            "session opened before the reset"
+          ]
+        }
+      },
+      "cases": [
+        "the reset link from the email sets a new password that signs in",
+        "the old password shows the generic sign-in error",
+        "both sessions opened before the reset end on the login page",
+        "the used link shows the invalid-link state"
+      ]
+    },
+    {
+      "id": "AC06",
+      "traits": [
+        "backend-dependent"
+      ],
+      "layers": [
+        "unit",
+        "real-api"
+      ],
+      "techniques": [],
+      "cases": [
+        "the report names openapi-v0.22.0, the Backend commit, every command and the result of each step"
+      ]
+    }
+  ]
+}

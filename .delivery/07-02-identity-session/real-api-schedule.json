@@ -1,0 +1,108 @@
+[
+  {
+    "id": "R0",
+    "needs": [],
+    "consumes": [],
+    "dependsOn": [],
+    "mutates": false,
+    "retries": 0
+  },
+  {
+    "id": "R1",
+    "needs": [],
+    "consumes": [],
+    "dependsOn": [
+      "R0"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R6",
+    "needs": [
+      "t0702-mgr-session"
+    ],
+    "consumes": [],
+    "dependsOn": [
+      "R1"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R7",
+    "needs": [
+      "t0702-mgr-session"
+    ],
+    "consumes": [],
+    "dependsOn": [
+      "R6"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R4",
+    "needs": [
+      "t0702-mgr-account"
+    ],
+    "consumes": [],
+    "dependsOn": [
+      "R7"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R3",
+    "needs": [
+      "t0702-mgr-account"
+    ],
+    "consumes": [
+      "t0702-mgr-session"
+    ],
+    "dependsOn": [
+      "R4"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R8",
+    "needs": [
+      "t0702-mgr-account"
+    ],
+    "consumes": [
+      "mailpit-reset-link"
+    ],
+    "dependsOn": [
+      "R3"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R2",
+    "needs": [
+      "t0702-exp-account"
+    ],
+    "consumes": [],
+    "dependsOn": [
+      "R1"
+    ],
+    "mutates": true,
+    "retries": 0
+  },
+  {
+    "id": "R5",
+    "needs": [
+      "t0702-exp-account"
+    ],
+    "consumes": [],
+    "dependsOn": [
+      "R2"
+    ],
+    "mutates": true,
+    "retries": 0
+  }
+]

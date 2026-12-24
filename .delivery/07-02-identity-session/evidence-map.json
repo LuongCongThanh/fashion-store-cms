@@ -1,0 +1,11 @@
+{
+  "real-A R1": "AC01",
+  "real-A R2": "AC01",
+  "real-A R3": "AC01",
+  "real-A R4": "AC01",
+  "real-A R5": "AC01",
+  "real-A R6": "AC02",
+  "real-A R7": "AC02",
+  "real-A R8": "AC05",
+  "step:script:docs:check": "AC06"
+}
