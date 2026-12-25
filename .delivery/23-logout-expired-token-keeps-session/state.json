@@ -1,0 +1,159 @@
+{
+  "key": "23-logout-expired-token-keeps-session",
+  "url": "docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md",
+  "title": "Revoke the Backend session when logging out with an expired access token",
+  "type": "bug",
+  "phase": "publish",
+  "branch": "fix/23-logout-expired-token-keeps-session",
+  "mode": "full",
+  "next": "delivered",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": {
+    "origins": [
+      "07-02-identity-session"
+    ],
+    "redCommand": "npx vitest run src/modules/auth/lib/composables/useAuth.spec.ts",
+    "rootCause": "src/modules/auth/lib/api/auth.api.ts:81,84 — noRefresh makes httpClient rethrow the 401 and useAuth swallows it — 20 red tests and step R5 of 07/02",
+    "seam": "useAuth().logout / logoutAll with the real runtime and a mocked transport",
+    "debugTags": []
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T10:28:28Z",
+      "handoff": {
+        "exports": [
+          "Session.refresh({ silent })"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "approvedMutations": [
+    "W1 forgot-password and set-password for t0702-mgr",
+    "W2 login, refresh, logout, logout-all as t0702-mgr"
+  ],
+  "devRecords": [
+    {
+      "id": "t0702-mgr-…@example.test",
+      "date": "2026-12-24",
+      "state": "ACTIVE, STAFF",
+      "note": "W1, W2; mật khẩu không lưu"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md",
+      "version": "dbb0c98ae67a",
+      "snapshot": ".delivery/23-logout-expired-token-keeps-session/sources/ticket.md",
+      "sha256": "dbb0c98ae67a5545fb64ca008a22e079430551e5aad8b8be850faaa4386133e9",
+      "fetchedAt": "2026-12-24T10:26:23.752Z",
+      "ref": "docs/supporting/plan/tasks/todo/23-logout-expired-token-keeps-session.md"
+    },
+    "apiContract": {
+      "source": "https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.22.0/openapi.json",
+      "pattern": "^/api/v1/auth/(login|refresh|logout|logout-all|forgot-password|set-password)$",
+      "scopedSha256": "113e87a571c1",
+      "version": "113e87a571c1",
+      "snapshot": ".delivery/23-logout-expired-token-keeps-session/sources/api-contract.json",
+      "fetchedAt": "2026-12-24T10:26:35.787Z"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "400063b3a618e821965228f79668b25ea08effc6",
+      "date": "2026-12-24T18:51:10+07:00"
+    }
+  ],
+  "pushMode": "one-commit",
+  "sessions": [
+    {
+      "id": "a95a1102-efd9-406f-a6e5-defd1b88cbf3",
+      "agent": "claude",
+      "since": "2026-12-24T10:26:24.957Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T10:26:24.957Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T10:26:36.113Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T10:28:28.572Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-24T10:58:32.704Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-24T10:58:32.755Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T11:01:02.261Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T11:01:11.338Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T11:50:24.878Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T11:52:03.673Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T11:52:03.673Z",
+    "reason": "G2 ship approval recorded; ship-pr opened PR 229"
+  },
+  "deliveryTarget": "pr",
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-24-23-logout-expired-token-keeps-session.md",
+  "deliveryMetrics": {
+    "workers": 2,
+    "reviewFindings": 12,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "dd6b3a82811b1cdf813ca6756bd648d4bf2c78ec"
+}

@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-LOGOUT-001",
+  "title": "TC-LOGOUT-001 signing out with an expired access token ends the session, so a reload stays on login",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.4,
+  "files": [],
+  "collectedAt": "2026-12-24T11:01:01.643Z"
+}

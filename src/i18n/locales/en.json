@@ -159,6 +159,7 @@
     "VALIDATION_FAILED": "The data is invalid.",
     "BUSINESS_RULE": "This action breaks a business rule.",
     "RATE_LIMITED": "Too many requests. Please try again later.",
+    "SESSION_NOT_REVOKED": "Your session may still be open. Sign in again, then sign out.",
     "SERVER_ERROR": "The server encountered an error. Please try again later.",
     "UNKNOWN": "Something went wrong. Please try again."
   },
@@ -166,6 +167,7 @@
     "auth": {
       "login": "Could not sign in",
       "loadAccount": "Could not load your account",
+      "logout": "Could not confirm the sign-out",
       "forgotPassword": "Could not send the password reset email",
       "setPassword": "Could not set the password",
       "updateProfile": "Could not save your profile",

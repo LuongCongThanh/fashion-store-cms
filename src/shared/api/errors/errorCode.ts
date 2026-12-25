@@ -12,6 +12,8 @@ export const ErrorCode = {
   UNKNOWN: 'UNKNOWN',
   /** Đăng nhập đúng nhưng Backend từ chối nạp Tài khoản (`GET /me` 401/403): `useAuth.login` đặt mã này. */
   ACCOUNT_UNAVAILABLE: 'ACCOUNT_UNAVAILABLE',
+  /** Đăng xuất nhưng không thu hồi được phiên ở Backend (mọi lỗi API, trừ khi refresh trả 401): `useAuth` đặt mã này. */
+  SESSION_NOT_REVOKED: 'SESSION_NOT_REVOKED',
 } as const
 export type ErrorCodeValue = (typeof ErrorCode)[keyof typeof ErrorCode]
 

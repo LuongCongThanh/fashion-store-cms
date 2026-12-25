@@ -19,8 +19,13 @@ export interface Session {
   getAccessToken(): string | null
   /** Khôi phục phiên một lần bằng refresh cookie; BE từ chối (401) là guest bình thường. Lỗi mạng/5xx ném tiếp. */
   restore(): Promise<string | null>
-  /** Lấy access token mới bằng refresh cookie; BE từ chối (401) = Hết phiên, phát `authFailure`. Lỗi mạng/5xx ném tiếp, giữ phiên. */
-  refresh(): Promise<string | null>
+  /**
+   * Lấy access token mới bằng refresh cookie; BE từ chối (401) = Hết phiên, phát `authFailure`. Lỗi mạng/5xx ném tiếp, giữ phiên.
+   * `silent`: không phát `authFailure`, dùng khi người dùng đang đăng xuất (phiên chết thì thôi, không báo hết phiên).
+   * Dùng chung lượt refresh với một request khác thì `authFailure` vẫn phát cho request đó.
+   * Đã đăng xuất thì trả `null` ngay, không gọi Backend.
+   */
+  refresh(options?: { silent?: boolean }): Promise<string | null>
   signIn(tokens: AuthTokens): void
   logout(): Promise<void>
 }
@@ -46,6 +51,12 @@ export function createSession(deps: SessionDeps): Session {
 
   let inflight: Promise<string | null> | null = null
   let restoreAttempted = false
+  /**
+   * Tăng mỗi lần đăng xuất: lượt refresh bắt đầu trước đó không được đụng tới phiên nữa. Không thu hồi được phiên thì
+   * refresh cookie còn sống, nên sau khi đăng xuất cũng không refresh hay restore cho tới lần `signIn` kế tiếp.
+   */
+  let logoutCount = 0
+  let isLoggedOut = false
   /** true khi BẤT KỲ caller nào của lượt refresh đang chạy cần phát `authFailure` (không chỉ caller đầu tiên). */
   let notifyOnFailure = false
 
@@ -53,12 +64,20 @@ export function createSession(deps: SessionDeps): Session {
     store.accessToken = null
   }
 
+  function resetInflight() {
+    inflight = null
+    notifyOnFailure = false
+  }
+
   async function doRefresh(): Promise<string | null> {
+    const startedAt = logoutCount
     try {
       const tokens = await deps.callRefresh()
+      if (logoutCount !== startedAt) return null
       store.accessToken = tokens.accessToken
       return tokens.accessToken
     } catch (error) {
+      if (logoutCount !== startedAt) return null
       // Chỉ 401 từ refresh mới là Hết phiên (GLOSSARY). Mất mạng/5xx: giữ token, để request gốc báo lỗi mạng.
       if (!isApiError(error) || error.status !== 401) throw error
       clearTokens()
@@ -68,17 +87,20 @@ export function createSession(deps: SessionDeps): Session {
   }
 
   function refreshOnce(emitFailure: boolean) {
+    if (isLoggedOut) return Promise.resolve(null)
     notifyOnFailure ||= emitFailure
-    inflight ??= doRefresh().finally(() => {
-      inflight = null
-      notifyOnFailure = false
-    })
+    if (!inflight) {
+      const current = doRefresh().finally(() => {
+        if (inflight === current) resetInflight()
+      })
+      inflight = current
+    }
     return inflight
   }
 
   return {
     getAccessToken: () => store.accessToken,
-    refresh: () => refreshOnce(true),
+    refresh: ({ silent = false } = {}) => refreshOnce(!silent),
     restore() {
       if (store.accessToken) return Promise.resolve(store.accessToken)
       if (restoreAttempted) return Promise.resolve(null)
@@ -87,11 +109,15 @@ export function createSession(deps: SessionDeps): Session {
     },
     logout() {
       clearTokens()
+      logoutCount += 1
+      isLoggedOut = true
+      resetInflight()
       deps.clearCache()
       deps.onLoggedOut?.()
       return Promise.resolve()
     },
     signIn(tokens) {
+      isLoggedOut = false
       store.accessToken = tokens.accessToken
     },
   }

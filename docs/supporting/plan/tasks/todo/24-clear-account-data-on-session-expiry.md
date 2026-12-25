@@ -23,7 +23,7 @@ Tìm thấy khi làm [07/02](07-mvp-api-integration/issues/02-identity-session.m
 - [ ] Xác nhận lỗi bằng một test đỏ trước khi sửa. Không tái hiện được thì ghi kết quả vào đây và đóng ticket.
 - [ ] Hết phiên giữa chừng: xoá Query cache và Tài khoản trong store, vẫn về Login với `?redirect=` như hiện nay.
 
-**Ngoài phạm vi.** Thu hồi phiên ở Backend khi đăng xuất ([Ticket 23](23-logout-expired-token-keeps-session.md)); mất mạng khi refresh (phiên được giữ, CMS-AUTH-02.c).
+**Ngoài phạm vi.** Thu hồi phiên ở Backend khi đăng xuất ([Ticket 23](../done/23-logout-expired-token-keeps-session.md)); mất mạng khi refresh (phiên được giữ, CMS-AUTH-02.c).
 
 **Câu hỏi cho triage.** Cùng một người đăng nhập lại thì có cần giữ cache để về trang cũ nhanh hơn không? Nếu có, chỉ xoá khi Tài khoản đăng nhập sau khác Tài khoản trước.
 

@@ -33,7 +33,7 @@ docs/supporting/plan/
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 09, 12 `in-progress` (giao một phần ở #191, #195); 14, 17 `needs-triage`. Đã xong 01–08, 10, 11, 13, 15, 16 |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 02 `in-progress` (còn tiêu chí 1, chờ Ticket 23); 01, 03–05 `needs-triage`; 03, 04, 05 chờ issue 02. Mọi blocker Backend đã đóng |
+| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 02 `in-progress` (đủ tiêu chí sau Ticket 23, chờ đóng); 01, 03–05 `needs-triage`; 03, 04, 05 chờ issue 02. Mọi blocker Backend đã đóng |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 
 ### Ticket một file (`tasks/todo/NN-<slug>.md`)
@@ -46,7 +46,6 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | [20](tasks/todo/20-light-contrast-and-account-menu-name.md) | Tương phản badge và header bảng ở light mode; tên truy cập của nút tài khoản | needs-triage | — |
 | [21](tasks/todo/21-bundle-runtime-icons.md) | Đóng gói 22 icon đang tải từ `api.iconify.design` lúc chạy | needs-triage | — |
 | [22](tasks/todo/22-product-edit-overflow.md) | Form sửa Sản phẩm tràn ngang khi tên Danh mục dài | needs-triage | — |
-| [23](tasks/todo/23-logout-expired-token-keeps-session.md) | Đăng xuất khi access token đã hết hạn không thu hồi phiên: tải lại trang là vào lại tài khoản cũ | ready-for-agent | — |
 | [24](tasks/todo/24-clear-account-data-on-session-expiry.md) | Hết phiên giữa chừng không xoá dữ liệu đã tải: tài khoản đăng nhập sau trong cùng tab có thể thấy thoáng (mới đọc mã) | needs-triage | — |
 | [25](tasks/todo/25-product-list-filter-chips-overflow.md) | Danh sách Sản phẩm: từ tìm kiếm dài đẩy chip lọc ra ngoài thanh lọc ở 640 và 1280px | needs-triage | — |
 
@@ -70,6 +69,7 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | 22/12/2026 | [14-staff-invitations](tasks/done/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời: cột Lời mời, gửi lại, sửa email có xác nhận, bật/tắt | #211 |
 | 23/12/2026 | [16-customers-view-and-lock](tasks/done/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật; Contract `openapi-v0.22.0` | #212 |
 | 24/12/2026 | [17-declarative-error-handling](tasks/done/17-declarative-error-handling/spec.md) | Lỗi khai báo trên mutation, view chỉ hiển thị; ESLint chặn view tự xử lý lỗi (ADR 0006) | #186, #199, #200, #201, #205, #206, #209, #223 |
+| 24/12/2026 | [23-logout-expired-token-keeps-session](tasks/done/23-logout-expired-token-keeps-session.md) | Đăng xuất khi access token đã hết hạn vẫn thu hồi phiên ở Backend; báo khi không thu hồi được | #229 |
 
 ## Không thực hiện (`tasks/wontfix/`)
 

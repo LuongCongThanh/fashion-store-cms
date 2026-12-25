@@ -79,6 +79,19 @@ describe('Session', () => {
     expect(onFailure).toHaveBeenCalledTimes(1)
   })
 
+  it('clears the token without emitting authFailure when a silent refresh is refused', async () => {
+    const onFailure = vi.fn()
+    const { session } = setup({
+      callRefresh: async () => Promise.reject(rejected()),
+      initial: { accessToken: 'old' },
+      onAuthFailure: onFailure,
+    })
+
+    expect(await session.refresh({ silent: true })).toBeNull()
+    expect(session.getAccessToken()).toBeNull()
+    expect(onFailure).not.toHaveBeenCalled()
+  })
+
   it('emits authFailure when a 401 recovery joins a failing restore', async () => {
     const onFailure = vi.fn()
     const { session, callRefresh } = setup({
@@ -121,6 +134,64 @@ describe('Session', () => {
     expect(session.getAccessToken()).toBe('old')
     expect(onFailure).not.toHaveBeenCalled()
     expect(clearCache).not.toHaveBeenCalled()
+  })
+
+  // Phiên mở bằng link đặt mật khẩu chưa từng restore; guard trang đăng nhập gọi restore ngay sau khi đăng xuất.
+  it('does not sign the user back in from the refresh cookie after logout', async () => {
+    const { session, callRefresh } = setup()
+    session.signIn({ accessToken: 'from-email-link' })
+
+    await session.logout()
+
+    expect(await session.restore()).toBeNull()
+    expect(callRefresh).not.toHaveBeenCalled()
+  })
+
+  /** Refresh treo tới khi test trả lời, để đăng xuất chen vào giữa. */
+  function setupPendingRefresh(onAuthFailure = vi.fn()) {
+    let resolve!: (tokens: AuthTokens) => void
+    let reject!: (error: ApiError) => void
+    const answer = new Promise<AuthTokens>((res, rej) => {
+      resolve = res
+      reject = rej
+    })
+    const result = setup({ callRefresh: () => answer, initial: { accessToken: 'old' }, onAuthFailure })
+    return { ...result, pending: { resolve, reject }, onAuthFailure }
+  }
+
+  it('drops the token of a refresh that answers after logout', async () => {
+    const { session, pending } = setupPendingRefresh()
+    const refreshing = session.refresh()
+
+    await session.logout()
+    pending.resolve({ accessToken: 'late' })
+
+    expect(await refreshing).toBeNull()
+    expect(session.getAccessToken()).toBeNull()
+  })
+
+  it('does not end the next session when a refresh from before logout is refused', async () => {
+    const { session, pending, onAuthFailure } = setupPendingRefresh()
+    const refreshing = session.refresh()
+
+    await session.logout()
+    session.signIn({ accessToken: 'next' })
+    pending.reject(rejected())
+
+    expect(await refreshing).toBeNull()
+    expect(session.getAccessToken()).toBe('next')
+    expect(onAuthFailure).not.toHaveBeenCalled()
+  })
+
+  it('does not refresh for a request refused after logout, and refreshes again after the next sign-in', async () => {
+    const { session, callRefresh } = setup({ initial: { accessToken: 'at' } })
+    await session.logout()
+
+    expect(await session.refresh()).toBeNull()
+    expect(callRefresh).not.toHaveBeenCalled()
+
+    session.signIn({ accessToken: 'next' })
+    expect(await session.refresh()).toBe('new-at')
   })
 
   it('clears the token and the cache once and emits loggedOut on logout', async () => {
