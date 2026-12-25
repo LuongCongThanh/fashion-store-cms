@@ -33,7 +33,7 @@ docs/supporting/plan/
 | Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 09, 12 `in-progress` (giao một phần ở #191, #195); 14, 17 `needs-triage`. Đã xong 01–08, 10, 11, 13, 15, 16 |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 02 `in-progress` (đủ tiêu chí sau Ticket 23, chờ đóng); 01, 03–05 `needs-triage`; 03, 04, 05 chờ issue 02. Mọi blocker Backend đã đóng |
+| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Tích hợp API thật và các operation Backend còn thiếu | 01, 03–05 `needs-triage`, không còn blocker. Đã xong 02 |
 | [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Chuẩn hoá ADR và tài liệu CMS theo quy ước trong repo | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
 
 ### Ticket một file (`tasks/todo/NN-<slug>.md`)
