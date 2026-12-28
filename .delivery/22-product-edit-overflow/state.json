@@ -1,12 +1,12 @@
 {
   "key": "22-product-edit-overflow",
-  "url": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md",
+  "url": "docs/supporting/plan/tasks/done/22-product-edit-overflow.md",
   "title": "Keep the Product edit form inside the page when a category name is long",
   "type": "bug",
-  "phase": "ship",
+  "phase": "publish",
   "branch": "fix/22-product-edit-overflow",
   "mode": "lite",
-  "next": "phase 6: commit and ship-pr",
+  "next": "delivered",
   "gates": {
     "g1": "2026-12-28",
     "g2": "2026-12-28"
@@ -39,12 +39,12 @@
   "sources": {
     "ticket": {
       "kind": "markdown",
-      "url": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md",
+      "url": "docs/supporting/plan/tasks/done/22-product-edit-overflow.md",
       "version": "0d1e9f3875a4",
       "snapshot": ".delivery/22-product-edit-overflow/sources/ticket.md",
       "sha256": "0d1e9f3875a4323a6c81f9fa36d3eeeb696c2e49798c1416a36cec61361f1667",
       "fetchedAt": "2026-12-28T07:40:09.585Z",
-      "ref": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md"
+      "ref": "docs/supporting/plan/tasks/done/22-product-edit-overflow.md"
     }
   },
   "sinceRef": null,
@@ -54,7 +54,12 @@
   "acceptedPreexisting": [],
   "acceptedRedTests": [],
   "notes": {},
-  "commits": [],
+  "commits": [
+    {
+      "sha": "4f2c2b940fffe9ecf96053ab34ae8596cd349169",
+      "date": "2026-12-28T15:56:49+07:00"
+    }
+  ],
   "pushMode": "one-commit",
   "deliveryTarget": "pr",
   "sessions": [
@@ -104,13 +109,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-28T08:56:42.309Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-28T08:57:27.594Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-28T08:56:42.309Z",
-    "reason": "G2: the user said yes on 2026-12-28 to ship ticket 22 (commit, push, PR into dev) with CMS-UI-08.a"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-28T08:57:27.594Z",
+    "reason": "G2 ship approval recorded; open-pr opened PR 231"
   },
   "currentSlice": "S1",
   "retroFile": "docs/supporting/reports/retro/tickets/2026-12-28-22-product-edit-overflow.md",

@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [22](../../../docs/supporting/plan/tasks/todo/22-product-edit-overflow.md) |
+| Ticket | [22](../../../docs/supporting/plan/tasks/done/22-product-edit-overflow.md) |
 | Linked docs | [chiến lược test](../../../docs/canonical/testing/strategy.md), [runtime](../../../docs/canonical/testing/runtime.md#cổng-chất-lượng-giao-diện) |
 | API contract | — |
 | External status | — |

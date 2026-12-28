@@ -2,7 +2,7 @@
 
 |  |  |
 | --- | --- |
-| Ticket | [22](../../../docs/supporting/plan/tasks/todo/22-product-edit-overflow.md) — Form sửa Sản phẩm không tràn khi tên Danh mục dài |
+| Ticket | [22](../../../docs/supporting/plan/tasks/done/22-product-edit-overflow.md) — Form sửa Sản phẩm không tràn khi tên Danh mục dài |
 | Code | `fix/22-product-edit-overflow` — commits: `git log --oneline --grep "22-product-edit-overflow"` |
 | Date | 2026-12-28 |
 | Mode | lite (slice S1) |

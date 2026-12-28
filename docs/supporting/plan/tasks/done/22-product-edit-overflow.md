@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: 231
 blocked-by: []
 ---
 
@@ -25,9 +25,15 @@ blocked-by: []
 - [x] `npm run lint`, `typecheck`, `test`, `test:e2e`, `docs:check` đạt.
 - [x] `npm run test:quality` trong image Playwright: TC-FIX-001 của Product edit xanh ở 375, 768 và 1280px. Test này đỏ từ khi có cổng chất lượng, vì lỗi trên.
 
+## Kết quả
+
+PR #231. Ô Danh mục ở form Sản phẩm, ô Màu và Size ở form thêm Biến thể co theo cột và cắt tên dài bằng "…", nên trang không cuộn ngang với tên dài nhất form cho phép. Sáu ảnh chuẩn của màn sửa Sản phẩm đã tạo lại; khung chụp ở 375px cao 1400. Traceability có thêm CMS-UI-08.a.
+
+Chưa kiểm: Backend local thật và trình đọc màn hình.
+
 ## Comments
 
-- 2026-12-28: đã sửa trên nhánh `fix/22-product-edit-overflow`, chưa commit; [report](../../../../../.delivery/tickets/22-product-edit-overflow/22-product-edit-overflow-report.md).
+- 2026-12-28: đã sửa trên nhánh `fix/22-product-edit-overflow`; [report](../../../../../.delivery/tickets/22-product-edit-overflow/22-product-edit-overflow-report.md).
   - Sửa: thêm `min-w-0` cho ô Danh mục (form Sản phẩm), ô Màu và Size (form thêm Biến thể, cùng lỗi, tràn tới 1039px). Form Danh mục, Voucher và bộ lọc danh sách không tràn nên không đổi.
   - Test mới TC-PEF-009, TC-PEF-010 đỏ 7/7 trước khi sửa, xanh sau khi sửa.
   - Lệnh: `npm run lint`, `npm run typecheck`, `npm test` (893 test), `npm run docs:check`, `npm run format:check`: đạt. `npm run test:quality` trong image Playwright: 108/108, có TC-FIX-001 của Product edit ở 375, 768 và 1280px.
