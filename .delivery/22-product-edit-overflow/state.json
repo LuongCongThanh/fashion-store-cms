@@ -1,0 +1,119 @@
+{
+  "key": "22-product-edit-overflow",
+  "url": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md",
+  "title": "Keep the Product edit form inside the page when a category name is long",
+  "type": "bug",
+  "phase": "ship",
+  "branch": "fix/22-product-edit-overflow",
+  "mode": "lite",
+  "next": "phase 6: commit and ship-pr",
+  "gates": {
+    "g1": "2026-12-28",
+    "g2": "2026-12-28"
+  },
+  "bug": {
+    "origins": [
+      "17-07-products",
+      "01-10-product-editor-reference"
+    ],
+    "redCommand": "npx playwright test e2e/ProductEditor.spec.ts -g 'TC-PEF-009|TC-PEF-010'",
+    "rootCause": "src/modules/products/lib/components/common/ProductInfoForm.vue:107 and ProductVariants.vue:144,153 — a grid item keeps min-width auto, so the column grows to the unbroken select text — injecting min-width 0 on the field takes the overflow from 931 to 0px",
+    "seam": "the edit page in a real browser with the longest names the forms accept",
+    "debugTags": []
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-28T07:40:42Z",
+      "handoff": "min-w-0 on the select fields of ProductInfoForm and ProductVariants; e2e TC-PEF-009/010; product-edit images regenerated, 375px height 1400"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md",
+      "version": "0d1e9f3875a4",
+      "snapshot": ".delivery/22-product-edit-overflow/sources/ticket.md",
+      "sha256": "0d1e9f3875a4323a6c81f9fa36d3eeeb696c2e49798c1416a36cec61361f1667",
+      "fetchedAt": "2026-12-28T07:40:09.585Z",
+      "ref": "docs/supporting/plan/tasks/todo/22-product-edit-overflow.md"
+    }
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [],
+  "pushMode": "one-commit",
+  "deliveryTarget": "pr",
+  "sessions": [
+    {
+      "id": "37379cb6-b790-4df4-9771-ccaba63d4f4f",
+      "agent": "claude",
+      "since": "2026-12-28T07:40:09.627Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-28T07:40:09.627Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-28T07:40:42.145Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-28T07:40:42.162Z"
+    },
+    {
+      "from": "code",
+      "to": "test-real",
+      "at": "2026-12-28T08:02:46.873Z"
+    },
+    {
+      "from": "test-real",
+      "to": "verify",
+      "at": "2026-12-28T08:02:46.877Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-28T08:04:22.966Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-28T08:04:52.194Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-28T08:56:42.309Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-28T08:56:42.309Z",
+    "reason": "G2: the user said yes on 2026-12-28 to ship ticket 22 (commit, push, PR into dev) with CMS-UI-08.a"
+  },
+  "currentSlice": "S1",
+  "retroFile": "docs/supporting/reports/retro/tickets/2026-12-28-22-product-edit-overflow.md",
+  "shipStart": 0,
+  "shipBase": "29a1f900bb76690eebffcaa278bd16eadf57b04a"
+}

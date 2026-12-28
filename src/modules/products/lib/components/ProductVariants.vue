@@ -141,7 +141,7 @@ const dirty = (variant: ProductVariant) =>
       data-form="add-variant"
       @submit.prevent="emit('add')"
     >
-      <UFormField :label="t('products.color')" name="colorId" :error="errors.colorId" size="sm">
+      <UFormField :label="t('products.color')" name="colorId" :error="errors.colorId" size="sm" class="min-w-0">
         <USelect
           :modelValue="draft.colorId || undefined"
           :items="colorItems"
@@ -150,7 +150,7 @@ const dirty = (variant: ProductVariant) =>
           @update:modelValue="emit('draft', 'colorId', String($event ?? ''))"
         />
       </UFormField>
-      <UFormField :label="t('products.size')" name="sizeId" :error="errors.sizeId" size="sm">
+      <UFormField :label="t('products.size')" name="sizeId" :error="errors.sizeId" size="sm" class="min-w-0">
         <USelect
           :modelValue="draft.sizeId || undefined"
           :items="sizeItems"

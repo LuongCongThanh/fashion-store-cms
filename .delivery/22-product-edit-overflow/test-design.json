@@ -1,0 +1,85 @@
+{
+  "acs": [
+    {
+      "id": "AC01",
+      "traits": [
+        "layout-change",
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "the longest name the form accepts, at every breakpoint"
+          ],
+          "invalid": [
+            "a column that grows with its text"
+          ]
+        }
+      },
+      "cases": [
+        "the longest category name is cut with an ellipsis inside the form and the page does not scroll sideways"
+      ]
+    },
+    {
+      "id": "AC02",
+      "traits": [
+        "layout-change",
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "the longest name the form accepts, at every breakpoint"
+          ],
+          "invalid": [
+            "a column that grows with its text"
+          ]
+        }
+      },
+      "cases": [
+        "the longest color and size names are cut inside the add variant form at 375, 640, 768 and 1280px"
+      ]
+    },
+    {
+      "id": "AC03",
+      "traits": [
+        "layout-change",
+        "ui-change"
+      ],
+      "layers": [
+        "component",
+        "mocked-e2e"
+      ],
+      "techniques": [
+        "equivalence-partition"
+      ],
+      "techniqueChecks": {
+        "equivalence-partition": {
+          "valid": [
+            "the longest name the form accepts, at every breakpoint"
+          ],
+          "invalid": [
+            "a column that grows with its text"
+          ]
+        }
+      },
+      "cases": [
+        "the Product edit screen does not overflow and matches its regenerated baselines"
+      ]
+    }
+  ]
+}

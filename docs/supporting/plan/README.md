@@ -45,7 +45,7 @@ Ticket một file mới theo khuôn tại [docs-structure](../../agents/docs-str
 | [19](tasks/todo/19-refresh-throttled-blank-page.md) | Màn hình thử lại khi phục hồi phiên bị `429` lúc khởi động | needs-triage | — |
 | [20](tasks/todo/20-light-contrast-and-account-menu-name.md) | Tương phản badge và header bảng ở light mode; tên truy cập của nút tài khoản | needs-triage | — |
 | [21](tasks/todo/21-bundle-runtime-icons.md) | Đóng gói 22 icon đang tải từ `api.iconify.design` lúc chạy | needs-triage | — |
-| [22](tasks/todo/22-product-edit-overflow.md) | Form sửa Sản phẩm tràn ngang khi tên Danh mục dài | needs-triage | — |
+| [22](tasks/todo/22-product-edit-overflow.md) | Form sửa Sản phẩm tràn ngang khi tên Danh mục dài | in-progress | — |
 | [24](tasks/todo/24-clear-account-data-on-session-expiry.md) | Hết phiên giữa chừng không xoá dữ liệu đã tải: tài khoản đăng nhập sau trong cùng tab có thể thấy thoáng (mới đọc mã) | needs-triage | — |
 | [25](tasks/todo/25-product-list-filter-chips-overflow.md) | Danh sách Sản phẩm: từ tìm kiếm dài đẩy chip lọc ra ngoài thanh lọc ở 640 và 1280px | needs-triage | — |
 

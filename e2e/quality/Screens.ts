@@ -66,7 +66,7 @@ export const SCREENS: readonly Screen[] = [
     axeId: 'TC-AXE-004',
     path: '/products/product-0/edit',
     widths: ALL_WIDTHS,
-    height: { 375: 1200, 768: 1150, 1280: 900 },
+    height: { 375: 1400, 768: 1150, 1280: 900 },
     ready: (page) => page.getByRole('button', { name: 'Lưu', exact: true }),
   },
   {
