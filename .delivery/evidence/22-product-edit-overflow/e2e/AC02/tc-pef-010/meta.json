@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-PEF-010",
+  "title": "TC-PEF-010: the longest color and size are cut inside the add variant form at 1280px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 3.5,
+  "files": [],
+  "collectedAt": "2026-12-28T07:59:47.079Z"
+}

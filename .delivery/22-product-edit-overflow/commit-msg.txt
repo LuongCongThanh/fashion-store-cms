@@ -1,0 +1,11 @@
+fix: 22-product-edit-overflow keep the product form inside the page with long names
+
+- The category field shrinks with its column and cuts a long name with an ellipsis, so the product
+  form no longer scrolls sideways [AC01]
+- The color and size fields of the add variant form had the same fault and get the same fix; the
+  category, voucher and filter forms did not overflow [AC02]
+- Six product edit reference images recreated and viewed; the 375px frame is 1400px high because the
+  long name now wraps [AC03]
+- Root cause: grid items default to min-width auto, so the select grew with its text
+- Tests: TC-PEF-009 and TC-PEF-010 measure the layout in a browser
+- Traceability: new criterion CMS-UI-08.a is PASS; spec, report, state, evidence and retro

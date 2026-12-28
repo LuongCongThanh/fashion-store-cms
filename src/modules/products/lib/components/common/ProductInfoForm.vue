@@ -104,7 +104,7 @@ function update<K extends keyof ProductInfoInput>(key: K, value: ProductInfoInpu
         </UFormField> </FormSection
       ><FormSection :title="t('catalog.group')">
         <div class="grid gap-4">
-          <UFormField :label="t('products.category')" name="categoryId" :error="errors.categoryId">
+          <UFormField :label="t('products.category')" name="categoryId" :error="errors.categoryId" class="min-w-0">
             <USelect
               data-field="categoryId"
               :modelValue="modelValue.categoryId || undefined"

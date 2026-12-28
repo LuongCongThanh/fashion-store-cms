@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 import { mockApi } from './MockApi.js'
 
@@ -234,3 +234,66 @@ test('TC-PEF-008: a rejected image shows the rejected message without retry', as
   await expect(page.getByText('Không tải lên được ảnh', { exact: true })).toHaveCount(0)
   expect(requests).toEqual([`POST /products/${product.id}/images`])
 })
+
+/** Tên dài nhất mà form Danh mục (150 ký tự) và form Màu, Size (mã 30, tên 50 ký tự) cho phép. */
+const LONG_TEXT = 'Áo blazer linen dáng rộng hai hàng khuy phối ve lụa phiên bản giới hạn mùa hè 2026 '.repeat(2)
+const longCategory = { ...category, name: LONG_TEXT.slice(0, 150) }
+const longColor = { ...colors[0], code: 'C'.repeat(30), name: LONG_TEXT.slice(0, 50) }
+const longSize = { ...sizes[0], code: 'S'.repeat(30), name: LONG_TEXT.slice(0, 50) }
+
+async function openEditorWithLongNames(page: Page, width: number, query = '') {
+  await page.setViewportSize({ width, height: 900 })
+  await mockApi(page, {
+    role: 'ADMIN',
+    handle: (path) => {
+      if (path.endsWith(`/products/${product.id}`)) return product
+      if (path.endsWith('/categories')) return { ...categories, data: [longCategory] }
+      if (path.endsWith('/admin/sizes')) return [longSize]
+      if (path.endsWith('/admin/colors')) return [longColor]
+      return undefined
+    },
+  })
+  await page.goto(`${EDIT_PATH}${query}`)
+  await expect(page.getByRole('heading', { name: product.name })).toBeVisible()
+}
+
+/** Ô chọn hiện đúng `text` nhưng cắt bằng "…", nằm trọn trong form, và trang không cuộn ngang. */
+async function expectTruncatedInsideForm(select: Locator, text: string) {
+  await expect(select).toHaveText(text)
+  await expect(async () => {
+    const layout = await select.evaluate((element) => {
+      const form = element.closest('form')
+      if (!form) throw new Error('Ô chọn không nằm trong form')
+      const label = Array.from(element.querySelectorAll('*')).find((child) => child.textContent === element.textContent)
+      let pageOverflow = 0
+      for (let el: Element | null = form; el; el = el.parentElement)
+        pageOverflow = Math.max(pageOverflow, el.scrollWidth - el.clientWidth)
+      return {
+        pageOverflow,
+        beyondForm: Math.max(0, element.getBoundingClientRect().right - form.getBoundingClientRect().right),
+        isCut: !!label && label.scrollWidth > label.clientWidth && getComputedStyle(label).textOverflow === 'ellipsis',
+      }
+    })
+    expect(layout).toEqual({ pageOverflow: 0, beyondForm: 0, isCut: true })
+  }).toPass({ timeout: 3000 })
+}
+
+for (const width of [375, 768, 1280]) {
+  test(`TC-PEF-009: the longest category name is cut inside the product form at ${width}px`, async ({ page }) => {
+    await openEditorWithLongNames(page, width)
+    await expectTruncatedInsideForm(page.getByRole('combobox', { name: 'Danh mục' }), longCategory.name.trim())
+  })
+}
+
+for (const width of [375, 640, 768, 1280]) {
+  test(`TC-PEF-010: the longest color and size are cut inside the add variant form at ${width}px`, async ({ page }) => {
+    await openEditorWithLongNames(page, width, '?tab=variants')
+    for (const [name, item] of [['Màu', longColor], ['Size', longSize]] as const) {
+      const text = `${item.code} · ${item.name.trim()}`
+      const select = page.getByRole('combobox', { name })
+      await select.click()
+      await page.getByRole('option', { name: text }).click()
+      await expectTruncatedInsideForm(select, text)
+    }
+  })
+}
